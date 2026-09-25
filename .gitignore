@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.bin
+weights/
+data/
+outputs/
+logs/slurm/
+wandb/
+*.egg-info/
+.DS_Store
