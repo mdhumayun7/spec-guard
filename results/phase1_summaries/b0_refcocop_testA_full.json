@@ -1,0 +1,27 @@
+{
+  "tag": "smoke_test",
+  "programs": "exp/programs/b0_refcoco.jsonl",
+  "n": 10,
+  "mean_iou": 0.0,
+  "acc_iou50": 0.0,
+  "return_kinds": {
+    "error": 10
+  },
+  "errors": {
+    "ModuleNotFoundError": 10
+  },
+  "spatial": {
+    "n": 8,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "non_spatial": {
+    "n": 2,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "elapsed_s": 0.0,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
