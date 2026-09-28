@@ -135,3 +135,18 @@ Earlier entries are left as written. This entry supersedes the statements listed
 - Not established: the cause. For 31509 the concurrent jobs listed by sacct sum to 94 of 94 shards. For 31506 the sacct query started at 00:00, so load before midnight was not seen, and the listed concurrent jobs sum to only 86. Full node1 capacity is therefore a correlation for one job and unchecked for the other. The similar elapsed times are unexplained. The cause should be asked of the HPC administrators.
 - The Qwen job that actually ran after the failures was 31623 (55 shards allocated on node2), not 31539; the outcome of 31539 was not checked.
 - Additional finding: jobs that were killed left partial programs.jsonl files, and scripts/run_grid_gen.sh skipped those cells as already generated. Affected cells: DeepSeek RefCOCO C1 (4320 of 5657), Qwen-7B RefCOCO C4 (208 of 5657) and C5 (176 of 5657). The directories were renamed *_PARTIAL<count>, nothing was deleted, and scripts/run_grid_gen_v2.sh skips a cell only when programs.jsonl has the full count (5657 RefCOCO, 5726 RefCOCO+).
+
+
+## 2026-09-29 - b0clip RefCOCO full testA and the paired b0attr comparison (job 31636)
+
+b0clip on full RefCOCO testA (exp/programs/b0clip_refcoco_testA_full.jsonl, run 20260928T205908, 5657 samples):
+accuracy 32.23%, mean IoU 0.3388, spatial (handover lexicon) 29.16, non-spatial 35.72.
+Job 31635 created an empty run directory of the same tag and was cancelled after 23 s; that directory is renamed *_EMPTY_31635.
+
+Paired comparison with b0attr on identical samples (results/phase1_stats/b0clip_vs_b0attr_refcoco.json, 10000 bootstrap resamples per sample, clustering by ref_id ignored):
+difference b0attr minus b0clip -0.14 points (95% CI -0.87 to 0.58), exact McNemar b/c 223/215, p 0.74.
+Spatial subset -0.23 (-1.56, 1.13). Non-spatial subset -0.04 (-0.26, 0.19), b/c 5/4.
+
+Reading against the pre-registered table: the outcome is approximately equal to b0clip, which the state document maps to "ranking itself is weak for this model; X-VLM worth building". This is RefCOCO only; RefCOCO+ b0clip has not been run, so no decision is recorded yet. b0attr removes spatial words from the text but does not change the crop-only input, so it tests one remedy only.
+The earlier +3.48 in the entry of 2026-09-26 was an artefact of comparing full testA with a 500-sample slice: the same b0clip condition scores 28.60 on that slice and 32.23 on full testA.
+The origin of the 9 discordant non-spatial pairs (5/4) is not yet established; a check on program equality is pending.
