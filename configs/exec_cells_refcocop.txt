@@ -1,0 +1,9 @@
+# tag|dataset|run-directory glob   (priority order; c1=base c2=grounding c4=depth_cond c5=depth_desc)
+q7_refcocop_c1_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_7B_base_greedy
+ds_refcocop_c5_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy
+ds_refcocop_c4_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy
+ds_refcocop_c2_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_grounding_greedy
+ds_refcocop_c1_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy
+q7_refcocop_c2_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_7B_grounding_greedy
+q7_refcocop_c5_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_7B_depth_desc_greedy
+q7_refcocop_c4_testA_full|refcoco+|outputs/runs/*m1_refcoco+_testA_7B_depth_cond_greedy
