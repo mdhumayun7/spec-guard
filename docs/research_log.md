@@ -150,3 +150,9 @@ Spatial subset -0.23 (-1.56, 1.13). Non-spatial subset -0.04 (-0.26, 0.19), b/c 
 Reading against the pre-registered table: the outcome is approximately equal to b0clip, which the state document maps to "ranking itself is weak for this model; X-VLM worth building". This is RefCOCO only; RefCOCO+ b0clip has not been run, so no decision is recorded yet. b0attr removes spatial words from the text but does not change the crop-only input, so it tests one remedy only.
 The earlier +3.48 in the entry of 2026-09-26 was an artefact of comparing full testA with a 500-sample slice: the same b0clip condition scores 28.60 on that slice and 32.23 on full testA.
 The origin of the 9 discordant non-spatial pairs (5/4) is not yet established; a check on program equality is pending.
+
+
+## 2026-09-29 (continued) - Program equality check on b0attr against b0clip
+
+- Non-spatial queries with identical b0attr and b0clip programs: 2491, discordant outcomes: 0. Non-spatial queries with different programs: 152, discordant outcomes: 9. All 9 non-spatial discordant pairs therefore come from a difference in the query text, not from run-to-run variation. Execution gave identical outcomes on identical programs in this comparison (one comparison only).
+- The difference comes from visual_only() in exp/make_programs.py: its last two loops strip leading articles and trailing stopwords or pronouns from every query, including non-spatial ones. b0attr is therefore not only "spatial words removed"; the statements to that effect in the entries of 2026-09-26 and 2026-09-29 are to be read with this qualification. Not all 152 queries were inspected individually.
