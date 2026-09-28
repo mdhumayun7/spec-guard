@@ -5,7 +5,7 @@
 #SBATCH --error=logs/slurm/%x_%j.err
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=04:00:00
+#SBATCH --time=UNLIMITED
 
 # Usage: sbatch --gres=shard:20 scripts/run_eval.sh <programs.jsonl> <dataset> <tag>
 # dataset: refcoco or refcoco+
