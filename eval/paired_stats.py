@@ -53,6 +53,26 @@ def boot(a, b, B=10000, seed=0, chunk=500):
     return ma, mb, mb - ma
 
 
+def boot_cluster(a, b, ref, B=10000, seed=0, chunk=200):
+    uniq, inv = np.unique(ref, return_inverse=True)
+    K = len(uniq)
+    sa = np.bincount(inv, weights=a, minlength=K)
+    sb = np.bincount(inv, weights=b, minlength=K)
+    cnt = np.bincount(inv, minlength=K).astype(float)
+    rng = np.random.default_rng(seed)
+    ma, mb, done = [], [], 0
+    while done < B:
+        m = min(chunk, B - done)
+        idx = rng.integers(0, K, size=(m, K))
+        den = cnt[idx].sum(axis=1)
+        ma.append(sa[idx].sum(axis=1) / den)
+        mb.append(sb[idx].sum(axis=1) / den)
+        done += m
+    ma = np.concatenate(ma)
+    mb = np.concatenate(mb)
+    return ma, mb, mb - ma
+
+
 def ci(x):
     lo, hi = np.percentile(x, [2.5, 97.5])
     return round(float(lo) * 100, 2), round(float(hi) * 100, 2)
@@ -68,6 +88,7 @@ def main():
     p.add_argument("--expect-b", type=float)
     p.add_argument("--boot", type=int, default=10000)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--cluster", action="store_true", help="also report ref_id cluster-bootstrap CIs")
     p.add_argument("--out", required=True)
     g = p.parse_args()
 
@@ -96,6 +117,18 @@ def main():
         sys.exit(1)
     print("gates passed (spatial count, both accuracies)")
 
+    refs = None
+    if g.cluster:
+        import csv
+        man = {5657: "eval/sample_ids/refcoco_testA_full_fileorder.tsv",
+               5726: "eval/sample_ids/refcocop_testA_full_fileorder.tsv"}.get(n)
+        assert man, ("no manifest for n", n)
+        rows = list(csv.reader(open(man), delimiter="\t"))[1:]
+        assert len(rows) == n
+        assert all(rows[i][2] == ra[i]["query"] for i in range(n)), "manifest query mismatch"
+        refs = np.array([r[1] for r in rows])
+        print("cluster mode: ref_id clusters from", man)
+
     res = {"a": g.a, "b": g.b, "label_a": g.label_a, "label_b": g.label_b,
            "n": n, "boot": g.boot, "seed": g.seed, "subsets": {}}
     masks = {"all": np.ones(n, bool), "spatial": sp, "non_spatial": ~sp}
@@ -117,6 +150,14 @@ def main():
               g.label_b, row["acc_b"], row["ci_b"],
               "diff", row["diff_b_minus_a"], row["ci_diff"],
               "b/c=%d/%d" % (nb, nc), "p=%.3g" % row["mcnemar_exact_p"])
+        if g.cluster:
+            cma, cmb, cd = boot_cluster(a, b, refs[m], g.boot, g.seed)
+            row["n_clusters"] = int(len(np.unique(refs[m])))
+            row["cluster_ci_a"] = ci(cma)
+            row["cluster_ci_b"] = ci(cmb)
+            row["cluster_ci_diff"] = ci(cd)
+            print("   cluster CI (ref_id, K=%d): a %s  b %s  diff %s   [McNemar p above is per-sentence]" % (
+                row["n_clusters"], row["cluster_ci_a"], row["cluster_ci_b"], row["cluster_ci_diff"]))
 
     os.makedirs(os.path.dirname(g.out) or ".", exist_ok=True)
     json.dump(res, open(g.out, "w"), indent=1)
