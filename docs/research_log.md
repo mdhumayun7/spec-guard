@@ -191,3 +191,10 @@ Handling: a run directory of job 31657 (ds_refcoco_c2) was renamed by mistake wh
 - This is consistent with all recorded cancellations (CANCELLED by 0, ExitCode 0:0, no OOM, no traceback) and with the crossing points of the trace of job 31672 (entry above). Not verified: that the monitor on the compute nodes is identical to this file; memory traces for 31506, 31509, 31639 do not exist.
 - The earlier statement in this log that shard size does not explain the pattern (entry 2026-09-29, cancelled jobs) is withdrawn.
 - Rule from now on: shards >= 1.15 x measured peak MiB / 1019; unmeasured cells run with 50 shards and the gpumem log.
+
+
+## 2026-09-30 - RefCOCO execution results: Qwen C5, DeepSeek C1
+
+- Qwen-7B C5: 47.11% (spatial 38.16, non-spatial 57.32); peak GPU memory of the job 19580 MiB at 50 shards (job 31673). B0 minus Q7-C5 = +6.29 points, ref_id cluster 95% CI (4.55, 8.01). Q7 C2 to C5 = +8.45 (7.20, 9.70); non-spatial +13.28 (11.32, 15.29), spatial +4.21 (2.63, 5.82). Single greedy run.
+- DeepSeek C1 (job 31676): 0.00%, 5644 of 5657 programs raise SyntaxError; 13 of 5657 programs parse; 8 define execute_command; 5647 contain class ImagePatch. Same pattern as DeepSeek RefCOCO+ C1. This value is a property of unusable output (fenced class re-definition), not a measured effect of the C1 specification alone; the D19 length limit has not been excluded as a cause.
+- Qwen C1 is also 0.00%, but there 99.9% of programs parse; the two zeros have different causes and are not pooled.
