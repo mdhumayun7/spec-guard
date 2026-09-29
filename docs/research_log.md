@@ -156,3 +156,38 @@ The origin of the 9 discordant non-spatial pairs (5/4) is not yet established; a
 
 - Non-spatial queries with identical b0attr and b0clip programs: 2491, discordant outcomes: 0. Non-spatial queries with different programs: 152, discordant outcomes: 9. All 9 non-spatial discordant pairs therefore come from a difference in the query text, not from run-to-run variation. Execution gave identical outcomes on identical programs in this comparison (one comparison only).
 - The difference comes from visual_only() in exp/make_programs.py: its last two loops strip leading articles and trailing stopwords or pronouns from every query, including non-spatial ones. b0attr is therefore not only "spatial words removed"; the statements to that effect in the entries of 2026-09-26 and 2026-09-29 are to be read with this qualification. Not all 152 queries were inspected individually.
+
+
+## 2026-09-29 - RefCOCO full testA: first Qwen-7B and DeepSeek executions, provenance, cancellations
+
+Executions (accuracy IoU>=0.5, single greedy run, scorer eval/execute_refcoco.py, 5657 samples; subsets by the handover lexicon; records in results/phase1_records, comparisons in results/phase1_stats):
+- B0 53.40 (spatial 44.69, non-spatial 63.34). Qwen-7B C1 0.00, C2 38.66 (33.94 / 44.04). DeepSeek C4 44.14 (36.96 / 52.33), C5 49.96 (40.68 / 60.54).
+- Qwen C1 to C2: +38.66, ref_id cluster 95% CI (36.99, 40.29). DeepSeek C4 to C5: +5.82 (4.62, 7.02); non-spatial +8.21 (6.25, 10.21), spatial +3.72 (2.17, 5.20). B0 minus DeepSeek C5: +3.45 points for B0, cluster CI (1.79, 5.11).
+- McNemar p-values in the stats files are per sentence and do not account for clustering; the CIs are the basis for statements. Single run, no seed variance.
+- Outstanding for RefCOCO: DeepSeek C1 (programs being regenerated, job 31656), DeepSeek C2 (job 31657), Qwen C4 and C5.
+
+DeepSeek RefCOCO+ C1: 8 of 5726 programs parse (0.1%); the archived 500-sample run gave 3 of 500. The programs re-define ImagePatch inside a markdown fence and do not define execute_command; the behaviour is the same as before, not a fault of this run.
+
+Provenance: eval/execute_refcoco.py, eval/metrics.py and the six files under src/specguard/api and src/specguard/tools/legacy are byte-identical to the legacy vipergpt_repro files. All runs used PYTHONPATH=vipergpt/src, legacy repository at commit 945904b (tag v1.0-report-sept2026).
+
+Cancelled jobs, all CANCELLED by 0, ExitCode 0:0, no OOM and no traceback in .err: 31506 and 31509 (node1, 2h44m each), 31639 (node2, 2h00m), 31643 (node2, 6h01m). Jobs that ran to completion on the same nodes: 31535 (32h), 31623 (9h40m), 31636 (2h16m), 31642 (5h07m). The cause is not known. The qos normal shows PreemptMode cluster and an empty Preempt list. The administrators are to be asked.
+
+Handling: a run directory of job 31657 (ds_refcoco_c2) was renamed by mistake while the job was running and was renamed back before the job finished a cell. Rule from now on: nothing under outputs/runs is renamed or moved while a job of this project is running.
+
+
+## 2026-09-29 (late) - GPU memory trace of a completed run and the cancellations of 31643 and 31657
+
+- Job 31672 (DeepSeek C2, RefCOCO, 60 shards, node1) completed in 44m42s. Its own process memory (nvidia-smi, sampled every 30 s, pids of the job only) rose to 33544 MiB by sample ~1930 and 35968 MiB by sample ~5180; peak 35968 MiB.
+- The shard limit formula in /etc/slurm/gpu_shard_prolog.sh.old is 1019 MiB per shard (95830 // 94). The live prolog file was not found; the .old file is the only source. Limits: 30 shards 30570 MiB, 35 shards 35665 MiB, 60 shards 61140 MiB.
+- Pre-stated prediction: the cancelled runs 31657 (30 shards, cancelled at sample ~1810) and 31643 (35 shards, cancelled at sample ~5150) should coincide with the memory of this run crossing 30570 and 35665 MiB. Observed first samples above the limit: 30570 at sample ~1840, 35665 at sample ~5180. Both cancellation points lie inside the 30 s sampling window before those samples.
+- Reading: consistent with cancellation when the job's GPU memory exceeds the shard limit. Not established: the content of /opt/gpu_shard_monitor.sh has not been read, the memory trace comes from a different run than the cancelled ones, and no memory trace exists for the earlier cancellations 31506, 31509 (generation) and 31639 (Qwen execution).
+- The plateau shape (flat, then a step) suggests cached allocator memory; the peak depends on the inputs seen, so a peak measured for one cell does not transfer to another.
+
+
+## 2026-09-29 (night) - Cancellation mechanism: /opt/gpu_shard_monitor.sh read
+
+- The script (read from the file) checks every 15 s each /var/run/slurm-gpu-shards/<jobid>.limit, sums the GPU memory of all PIDs of the job (scontrol listpids, nvidia-smi), sets a warning comment when the sum exceeds the limit, and runs scancel when the job is still above the limit 30 s later. scancel by root gives State CANCELLED by 0.
+- Limit per job = 1019 MiB x shards (from gpu_shard_prolog.sh.old; live prolog not found).
+- This is consistent with all recorded cancellations (CANCELLED by 0, ExitCode 0:0, no OOM, no traceback) and with the crossing points of the trace of job 31672 (entry above). Not verified: that the monitor on the compute nodes is identical to this file; memory traces for 31506, 31509, 31639 do not exist.
+- The earlier statement in this log that shard size does not explain the pattern (entry 2026-09-29, cancelled jobs) is withdrawn.
+- Rule from now on: shards >= 1.15 x measured peak MiB / 1019; unmeasured cells run with 50 shards and the gpumem log.
