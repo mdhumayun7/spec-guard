@@ -1,0 +1,37 @@
+{
+  "tag": "q7_refcoco_c1_testA_full",
+  "programs": "outputs/runs/20260926T212118__nogit__m1_refcoco_testA_7B_base_greedy/programs.jsonl",
+  "n": 5657,
+  "mean_iou": 0.0,
+  "acc_iou50": 0.0,
+  "return_kinds": {
+    "str": 3770,
+    "error": 1886,
+    "bool": 1
+  },
+  "errors": {
+    "program did not define execute_command": 1648,
+    "NameError": 13,
+    "AttributeError": 148,
+    "IndexError": 9,
+    "TypeError": 49,
+    "ValueError": 5,
+    "SyntaxError": 8,
+    "RuntimeError": 5,
+    "timeout after 300s": 1
+  },
+  "spatial": {
+    "n": 3014,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "non_spatial": {
+    "n": 2643,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "elapsed_s": 4107.0,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
