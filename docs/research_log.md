@@ -198,3 +198,17 @@ Handling: a run directory of job 31657 (ds_refcoco_c2) was renamed by mistake wh
 - Qwen-7B C5: 47.11% (spatial 38.16, non-spatial 57.32); peak GPU memory of the job 19580 MiB at 50 shards (job 31673). B0 minus Q7-C5 = +6.29 points, ref_id cluster 95% CI (4.55, 8.01). Q7 C2 to C5 = +8.45 (7.20, 9.70); non-spatial +13.28 (11.32, 15.29), spatial +4.21 (2.63, 5.82). Single greedy run.
 - DeepSeek C1 (job 31676): 0.00%, 5644 of 5657 programs raise SyntaxError; 13 of 5657 programs parse; 8 define execute_command; 5647 contain class ImagePatch. Same pattern as DeepSeek RefCOCO+ C1. This value is a property of unusable output (fenced class re-definition), not a measured effect of the C1 specification alone; the D19 length limit has not been excluded as a cause.
 - Qwen C1 is also 0.00%, but there 99.9% of programs parse; the two zeros have different causes and are not pooled.
+
+
+### Addendum 2026-09-30: DeepSeek C1 RefCOCO token length
+5644 of 5657 DeepSeek C1 RefCOCO programs are at least 315 tokens long (maximum 320 = max_new_tokens, D19), the same pattern as RefCOCO+ (5718 of 5726). A control with max_new_tokens=512 has not been run, so the length limit is neither confirmed nor excluded as the cause of the unusable output.
+
+
+## 2026-09-30 - Pre-registered prediction for the D19 control (not yet run)
+
+Control: DeepSeek-Coder-V2-Lite, prompt api.prompt (C1), RefCOCO+ testA, first 500 samples in file order, greedy, max_new_tokens=512 instead of 320.
+Recorded before the run. Reference: with 320 tokens, 8 of 5726 programs parse on the full split and 3 of 500 on the archived 500-sample slice.
+- If the length limit is the main cause of the C1 failure: at least 250 of 500 programs parse.
+- If the limit is not the main cause: fewer than 50 of 500 parse.
+- Between 50 and 249 of 500: partly caused, reported as such.
+The thresholds are fixed here and are not changed after the result.

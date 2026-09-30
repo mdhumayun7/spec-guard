@@ -26,3 +26,12 @@ Next deviation number: D23.
 **Effect on results:** No subsampling is involved, so the sample set is the same as the paper protocol and full-split accuracy is expected to be order-independent. Not re-run under the shuffled order.
 
 **Validated 2026-09-28:** codegen_analysis._REL was printed and compared with the handover appendix section B list. The pattern is the whole-word regex \b(left|right|behind|in\ front|front|above|below|under|underneath|on\ top|top|beneath|next\ to|beside|near|nearest|closest|farthest|closer|between|around|middle|center|corner|side|back|far|facing|over|across)\b and contains the same 30 entries as the handover list. It returns False for "man waiting to take next base", "next man in red shirt" and "next woman", and True for "man next to woman". The codegen_analysis.py label therefore follows the official lexicon and the exp/make_programs.py label (bare "next") is the one that deviates, on 3 queries in total. Subset accuracy for every condition, B0 included, will be recomputed by applying this regex to the query text, not by reading the is_spatial field of any program file.
+
+
+## D19 - addendum 2026-09-30 (measured effect of the 320-token limit)
+
+Token counts of the archived programs (generator tokenizers) show programs at the limit (at least 315 tokens, maximum 320):
+DeepSeek RefCOCO+ C1 5718 of 5726 (8 parse); DeepSeek RefCOCO C1 5644 of 5657 (13 parse); DeepSeek RefCOCO C2 513 of 5657; DeepSeek RefCOCO+ C2 564 of 5726;
+DeepSeek C4 8 (RefCOCO) and 25 (RefCOCO+); DeepSeek C5 2 and 2; Qwen-7B cells 0 to 32.
+DeepSeek results for C1 and C2 are therefore reported with the qualification "length limit not excluded"; DeepSeek C4 and C5 and all Qwen-7B cells are barely affected.
+A control with max_new_tokens=512 is pre-registered in docs/research_log.md (2026-09-30) and has not been run.
