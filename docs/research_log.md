@@ -221,3 +221,11 @@ The thresholds are fixed here and are not changed after the result.
 - The gpumem logs of 31680 and 31681 cover both jobs (pgrep matches every execute_refcoco process on the node), so their peak of 35070 MiB is a sum and invalid. Per-PID peaks: 22570 and 12500 MiB. Which PID belongs to which job was not verified from the pids= line.
 - b0attr and b0clip are approximately equal on RefCOCO and RefCOCO+. The pre-registered reading (ranking itself weak) holds on both datasets for this generator-free control; b0attr also strips articles and trailing pronouns (visual_only), so it is not a pure spatial-word removal.
 - Rule: no two eval jobs on the same node while the gpumem logger uses pgrep on execute_refcoco.
+
+
+## 2026-10-01 - RefCOCO+ complete: Q7 C4 38.02, DS C2 25.31, DS C4 39.52, DS C5 43.26, Q7 C1 0.00, DS C1 0.00; all 16 cells executed
+
+- Job 31692 Q7 C4 38.02; 31693 DS C2 25.31 (728 SyntaxError, D19 not excluded); 31694 DS C4 39.52; 31702 DS C5 43.26; 31703 Q7 C1 0.00 (programs run, no execute_command in 2257, output not a box); 31706 DS C1 0.00 (5718 SyntaxError, D19 not excluded). Single greedy run.
+- ref_id cluster 95% CI: DS C4 to C5 +3.74 (2.27, 5.21), spatial +1.01 (-2.81, 4.71); B0 minus DS C5 +5.75 (4.40, 7.06); B0 minus DS C4 +9.48 (7.98, 11.00); Q7 C2 to C4 and C4 to C5 in stats files.
+- B0 above C5 on both generators and both datasets with CI away from zero.
+- Peaks per job (single job on node): Q7 C4 28168, DS C2 32110, DS C4 28312, DS C5 28874, Q7 C1 27394 MiB.
