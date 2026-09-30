@@ -47,6 +47,15 @@ a = torch.randn(1000,1000,device='cuda')
 print('matmul ok on', torch.cuda.get_device_name(0))
 " || { echo "[FATAL] no GPU"; exit 1; }
 
+# GPU memory log (v2, 2026-09-29): every 30 s: this job's python PIDs, GPU total, per-process usage
+( while true; do
+    echo "$(date +%FT%T) pids=$(pgrep -d, -f execute_refcoco)"
+    nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader
+    nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader
+    sleep 30
+  done ) > "logs/slurm/gpumem_${SLURM_JOB_ID:-local}.log" 2>&1 &
+GPUMEM_PID=$!
+
 [ -f "$PROGRAMS" ] || { echo "[FATAL] programs file not found: $PROGRAMS"; exit 1; }
 
 python -m vipergpt_repro.eval.execute_refcoco \
@@ -58,4 +67,5 @@ python -m vipergpt_repro.eval.execute_refcoco \
     --max-samples 99999 \
   || { echo "[FATAL] execution failed for $TAG"; exit 1; }
 
+kill "$GPUMEM_PID" 2>/dev/null
 echo "=== finished at $(date) ==="

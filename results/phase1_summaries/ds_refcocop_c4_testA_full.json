@@ -1,0 +1,41 @@
+{
+  "tag": "ds_refcocop_c4_testA_full",
+  "programs": "outputs/runs/20260928T073255__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy/programs.jsonl",
+  "n": 5726,
+  "mean_iou": 0.3977,
+  "acc_iou50": 39.52,
+  "return_kinds": {
+    "patch": 5611,
+    "error": 105,
+    "list": 4,
+    "none": 4,
+    "Tensor": 1,
+    "bool": 1
+  },
+  "errors": {
+    "IndexError": 13,
+    "NameError": 9,
+    "AttributeError": 23,
+    "TypeError": 42,
+    "ValueError": 1,
+    "SyntaxError": 11,
+    "UnboundLocalError": 1,
+    "IndentationError": 3,
+    "RuntimeError": 1,
+    "timeout after 300s": 1
+  },
+  "spatial": {
+    "n": 594,
+    "mean_iou": 0.219,
+    "acc_iou50": 19.53
+  },
+  "non_spatial": {
+    "n": 5132,
+    "mean_iou": 0.4184,
+    "acc_iou50": 41.84
+  },
+  "elapsed_s": 6915.5,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
