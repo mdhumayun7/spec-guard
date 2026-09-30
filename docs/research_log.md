@@ -229,3 +229,12 @@ The thresholds are fixed here and are not changed after the result.
 - ref_id cluster 95% CI: DS C4 to C5 +3.74 (2.27, 5.21), spatial +1.01 (-2.81, 4.71); B0 minus DS C5 +5.75 (4.40, 7.06); B0 minus DS C4 +9.48 (7.98, 11.00); Q7 C2 to C4 and C4 to C5 in stats files.
 - B0 above C5 on both generators and both datasets with CI away from zero.
 - Peaks per job (single job on node): Q7 C4 28168, DS C2 32110, DS C4 28312, DS C5 28874, Q7 C1 27394 MiB.
+
+
+## 2026-10-01 - D19 control result (pre-registered prediction of 2026-09-30)
+
+Job 31708: DeepSeek-Coder-V2-Lite, prompt api.prompt (C1), RefCOCO+ testA, first 500 samples in file order (load_queries is deterministic), greedy, batch 2, max_new_tokens 512. Output directory outputs/runs/20260930T203022__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy_D19_512.
+Result: 103 of 500 programs parse (3 of 500 at 320 tokens on the archived slice; 8 of 5726 on the full split).
+Pre-registered reading: at least 250 = limit is the main cause; fewer than 50 = not the main cause; between = partly. 103 falls between: the 320-token limit is a partial cause. 397 of 500 still do not parse, so other causes remain (not separated by this run).
+Parse rate only; the control programs were not executed, so no accuracy is reported. Peak GPU memory of the job 32892 MiB at 45 shards.
+Consequence: DeepSeek C1 and C2 results stay qualified as length-limited (D19); they are not corrected.

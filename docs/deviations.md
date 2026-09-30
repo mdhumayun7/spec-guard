@@ -35,3 +35,7 @@ DeepSeek RefCOCO+ C1 5718 of 5726 (8 parse); DeepSeek RefCOCO C1 5644 of 5657 (1
 DeepSeek C4 8 (RefCOCO) and 25 (RefCOCO+); DeepSeek C5 2 and 2; Qwen-7B cells 0 to 32.
 DeepSeek results for C1 and C2 are therefore reported with the qualification "length limit not excluded"; DeepSeek C4 and C5 and all Qwen-7B cells are barely affected.
 A control with max_new_tokens=512 is pre-registered in docs/research_log.md (2026-09-30) and has not been run.
+
+
+## D19 - addendum 2026-10-01 (control with max_new_tokens=512)
+A control (job 31708, DeepSeek C1, RefCOCO+ testA first 500 samples, 512 tokens) gave 103 of 500 parsing programs against 3 of 500 at 320. The limit is therefore a partial cause of the DeepSeek C1 failure; other causes remain. The control was not executed for accuracy. Full-split results keep the qualification "length limit not excluded".
