@@ -1,0 +1,25 @@
+{
+  "tag": "b0clip_refcocop_testA_full",
+  "programs": "exp/programs/b0clip_refcocop_testA_full.jsonl",
+  "n": 5726,
+  "mean_iou": 0.3269,
+  "acc_iou50": 30.95,
+  "return_kinds": {
+    "patch": 5726
+  },
+  "errors": {},
+  "spatial": {
+    "n": 596,
+    "mean_iou": 0.2448,
+    "acc_iou50": 20.81
+  },
+  "non_spatial": {
+    "n": 5130,
+    "mean_iou": 0.3364,
+    "acc_iou50": 32.12
+  },
+  "elapsed_s": 7700.6,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

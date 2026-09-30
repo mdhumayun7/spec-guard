@@ -212,3 +212,12 @@ Recorded before the run. Reference: with 320 tokens, 8 of 5726 programs parse on
 - If the limit is not the main cause: fewer than 50 of 500 parse.
 - Between 50 and 249 of 500: partly caused, reported as such.
 The thresholds are fixed here and are not changed after the result.
+
+
+## 2026-09-30 - RefCOCO+ results: Q7 C5, b0clip, and paired comparisons
+
+- Q7 C5 43.05 (spatial 17.17 n=594, non-spatial 46.04 n=5132), job 31680. b0clip 30.95 (job 31681; subset counts 596/5130 in the summary use the make_programs label, D21). Q7 C2 28.55 (job 31677).
+- ref_id cluster 95% CI: Q7 C2 to C5 +14.50 (13.03, 15.94); B0 minus Q7 C5 +5.96 (4.84, 7.08); b0attr minus b0clip -0.37 (-0.66, -0.09), spatial -2.86 (-5.19, -0.66), non-spatial -0.08 (-0.25, 0.08). Single greedy run.
+- The gpumem logs of 31680 and 31681 cover both jobs (pgrep matches every execute_refcoco process on the node), so their peak of 35070 MiB is a sum and invalid. Per-PID peaks: 22570 and 12500 MiB. Which PID belongs to which job was not verified from the pids= line.
+- b0attr and b0clip are approximately equal on RefCOCO and RefCOCO+. The pre-registered reading (ranking itself weak) holds on both datasets for this generator-free control; b0attr also strips articles and trailing pronouns (visual_only), so it is not a pure spatial-word removal.
+- Rule: no two eval jobs on the same node while the gpumem logger uses pgrep on execute_refcoco.
