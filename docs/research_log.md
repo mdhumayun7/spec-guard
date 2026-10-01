@@ -238,3 +238,10 @@ Result: 103 of 500 programs parse (3 of 500 at 320 tokens on the archived slice;
 Pre-registered reading: at least 250 = limit is the main cause; fewer than 50 = not the main cause; between = partly. 103 falls between: the 320-token limit is a partial cause. 397 of 500 still do not parse, so other causes remain (not separated by this run).
 Parse rate only; the control programs were not executed, so no accuracy is reported. Peak GPU memory of the job 32892 MiB at 45 shards.
 Consequence: DeepSeek C1 and C2 results stay qualified as length-limited (D19); they are not corrected.
+
+
+## 2026-10-01 - Yi-Coder-9B C4 on RefCOCO+ full testA (job 31707, 60 shards, node1)
+
+Generated 5726 programs, 5661 parse. Elapsed 7h53m52s. Peak GPU memory of the job 26546 MiB (gpumem log, one generation job on the node).
+Bare-noun statistic on find() arguments: Yi-Coder-9B 6698 calls, mean 1.06 words, 94.5% single word; Qwen-7B 96.3%; DeepSeek-V2-Lite 85.9% (C4, RefCOCO+). The earlier 96.6% for Yi-Coder came from a 500-sample slice and is replaced by 94.5% for the full split.
+The Yi-Coder programs were not executed; no accuracy is reported for them.
