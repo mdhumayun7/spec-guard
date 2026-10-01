@@ -245,3 +245,9 @@ Consequence: DeepSeek C1 and C2 results stay qualified as length-limited (D19); 
 Generated 5726 programs, 5661 parse. Elapsed 7h53m52s. Peak GPU memory of the job 26546 MiB (gpumem log, one generation job on the node).
 Bare-noun statistic on find() arguments: Yi-Coder-9B 6698 calls, mean 1.06 words, 94.5% single word; Qwen-7B 96.3%; DeepSeek-V2-Lite 85.9% (C4, RefCOCO+). The earlier 96.6% for Yi-Coder came from a 500-sample slice and is replaced by 94.5% for the full split.
 The Yi-Coder programs were not executed; no accuracy is reported for them.
+
+
+## 2026-10-01 - D19 control: execution of the 512-token programs (job 31761)
+
+The 500 programs of the 512-token control (first 500 RefCOCO+ testA samples, DeepSeek C1, 103 parse) were executed with the same scorer: accuracy IoU>=0.5 0.00 percent (0 of 500). Errors: SyntaxError 390, NameError 49, ImportError 11, IndentationError 7, AttributeError 4, program did not define execute_command 2.
+Reading (descriptive; the pre-registered parse-rate reading 'partly' is unchanged): removing the 320-token limit raised the parse rate from 3 to 103 of 500 but did not produce a correct box in this slice. The limit is a partial cause of unparsable output but not the only reason the C1 programs fail. Single greedy run.

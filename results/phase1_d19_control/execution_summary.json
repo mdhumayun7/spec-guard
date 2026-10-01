@@ -1,0 +1,35 @@
+{
+  "tag": "d19_512_ds_refcocop_c1_first500",
+  "programs": "results/phase1_d19_control/ds_refcocop_c1_512tok_first500.jsonl",
+  "n": 500,
+  "mean_iou": 0.0,
+  "acc_iou50": 0.0,
+  "return_kinds": {
+    "error": 463,
+    "str": 16,
+    "type": 2,
+    "none": 19
+  },
+  "errors": {
+    "SyntaxError": 390,
+    "NameError": 49,
+    "ImportError": 11,
+    "IndentationError": 7,
+    "program did not define execute_command": 2,
+    "AttributeError": 4
+  },
+  "spatial": {
+    "n": 47,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "non_spatial": {
+    "n": 453,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "elapsed_s": 54.4,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
