@@ -41,6 +41,14 @@ if [[ "${DRYRUN:-0}" != "1" ]]; then
     || { echo "[FATAL] no GPU"; exit 1; }
 fi
 
+# GPU memory log (added 2026-10-01): same as run_eval.sh, pids of execute_refcoco only
+( while true; do
+    echo "$(date +%FT%T) pids=$(pgrep -d, -f execute_refcoco)"
+    nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader
+    nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader
+    sleep 30
+  done ) > "logs/slurm/gpumem_${SLURM_JOB_ID:-local}.log" 2>&1 &
+GPUMEM_PID=$!
 DONE=0; SKIP=0; WAIT=0; FAIL=0
 while IFS='|' read -r TAG DS GLOB_PAT; do
   if [[ -z "${TAG:-}" || "$TAG" == \#* ]]; then continue; fi
@@ -73,6 +81,7 @@ while IFS='|' read -r TAG DS GLOB_PAT; do
       --timeout 300 --max-samples 99999 --tag "$TAG" < /dev/null
   if [[ $? -eq 0 ]]; then DONE=$((DONE+1)); else FAIL=$((FAIL+1)); fi
 done < "$CELLS"
+kill "$GPUMEM_PID" 2>/dev/null
 
 echo ""
 echo "============================================================"
