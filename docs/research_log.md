@@ -251,3 +251,8 @@ The Yi-Coder programs were not executed; no accuracy is reported for them.
 
 The 500 programs of the 512-token control (first 500 RefCOCO+ testA samples, DeepSeek C1, 103 parse) were executed with the same scorer: accuracy IoU>=0.5 0.00 percent (0 of 500). Errors: SyntaxError 390, NameError 49, ImportError 11, IndentationError 7, AttributeError 4, program did not define execute_command 2.
 Reading (descriptive; the pre-registered parse-rate reading 'partly' is unchanged): removing the 320-token limit raised the parse rate from 3 to 103 of 500 but did not produce a correct box in this slice. The limit is a partial cause of unparsable output but not the only reason the C1 programs fail. Single greedy run.
+
+
+## 2026-10-01 - Yi-Coder-9B C4 on RefCOCO+ full testA, execution (job 31759, 50 shards, node1)
+
+Accuracy IoU>=0.5 41.49 percent (spatial 16.84 n=594, non-spatial 44.35 n=5132). Elapsed 2h52m54s. Peak of the gpumem log 28312 MiB, identical to the DeepSeek C4 value; not separately verified per PID. Errors: AttributeError 111, SyntaxError 62, TypeError 40, NameError 24, IndexError 18, others small. Single greedy run; paired comparisons in results/phase1_stats (b0_vs_yi_c4, q7_c4_vs_yi_c4, ds_c4_vs_yi_c4).
