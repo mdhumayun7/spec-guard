@@ -94,3 +94,5 @@ Job IDs and readings are in docs/research_log.md. Lines are line counts of the a
 | results/phase1_d19_control/ds_refcocop_c1_512tok_first500.jsonl | 500 | 639685 |
 | results/phase1_d19_control/execution_records.jsonl | 500 | 115929 |
 | results/phase1_d19_control/execution_summary.json | 35 | 697 |
+
+
