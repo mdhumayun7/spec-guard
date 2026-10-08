@@ -256,3 +256,25 @@ Reading (descriptive; the pre-registered parse-rate reading 'partly' is unchange
 ## 2026-10-01 - Yi-Coder-9B C4 on RefCOCO+ full testA, execution (job 31759, 50 shards, node1)
 
 Accuracy IoU>=0.5 41.49 percent (spatial 16.84 n=594, non-spatial 44.35 n=5132). Elapsed 2h52m54s. Peak of the gpumem log 28312 MiB, identical to the DeepSeek C4 value; not separately verified per PID. Errors: AttributeError 111, SyntaxError 62, TypeError 40, NameError 24, IndexError 18, others small. Single greedy run; paired comparisons in results/phase1_stats (b0_vs_yi_c4, q7_c4_vs_yi_c4, ds_c4_vs_yi_c4).
+## 2026-10-08 — C3 (api_depth.prompt) generation and first C3 execution
+
+Generation (programs archived in results/phase1_programs/, MANIFEST rows added in f745df3):
+- 31779 Qwen C3 RefCOCO: COMPLETED 01:51:21, generated 1 skipped 0 failed 0, peak 26664 MiB at 40 shards, parses 5648/5657.
+- 32023 Qwen C3 RefCOCO+: COMPLETED 02:27:07 node2, peak 22114 MiB at 40 shards, parses 5694/5726.
+- 32025 DeepSeek C3 RefCOCO: COMPLETED 03:33:49 node1, peak 33154 MiB at 45 shards, parses 5644/5657.
+- 32042 DeepSeek C3 RefCOCO+: COMPLETED 03:46:16 node1, peak 33154 MiB at 45 shards, parses 5704/5726.
+
+Execution:
+- 32048 Qwen C3 RefCOCO (tag q7_refcoco_c3_testA_full): COMPLETED 02:21:21 node2, peak 27884 MiB at 50 shards, n=5657, accuracy IoU>=0.5 35.60, mean IoU 0.3652, 307 error returns. Not oracle.
+
+Paired stats (cluster CI, ref_id), gates passed:
+- Q7-C2 -> Q7-C3 RefCOCO: all -3.06 (-4.42, -1.66); spatial +1.82 (0.27, 3.40); non-spatial -8.63 (-10.90, -6.32).
+- Q7-C3 -> Q7-C4 RefCOCO: all +7.23 (6.02, 8.47); spatial +0.70 (-0.63, 1.95); non-spatial +14.68 (12.61, 16.76).
+- B0 vs Q7-C3 RefCOCO: all -17.80 (-19.88, -15.71); spatial -8.93 (-11.85, -6.10); non-spatial -27.92 (-30.45, -25.41).
+
+Housekeeping:
+- 32016, 32024, 32046 cancelled manually by the user (not by /opt/gpu_shard_monitor.sh).
+- 32016 left a partial run directory 20261007T103136__nogit__m1_refcoco+_testA_7B_depth_greedy (stopped at 48/5726). Left in place, excluded from archiving.
+- Correction: commit cc8c3b2 message contains a literal parses=<N>; measured value is parses=5644/5657.
+- Pending: 32081 (Qwen C3 RefCOCO+ exec, node1, 50 shards), 32082 (DeepSeek C3 RefCOCO exec, node2, 50 shards).
+
