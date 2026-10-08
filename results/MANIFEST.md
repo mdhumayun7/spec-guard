@@ -94,5 +94,9 @@ Job IDs and readings are in docs/research_log.md. Lines are line counts of the a
 | results/phase1_d19_control/ds_refcocop_c1_512tok_first500.jsonl | 500 | 639685 |
 | results/phase1_d19_control/execution_records.jsonl | 500 | 115929 |
 | results/phase1_d19_control/execution_summary.json | 35 | 697 |
-
-
+| results/phase1_programs/20261001T145144__nogit__m1_refcoco_testA_7B_depth_greedy.jsonl | 5657 | 3079345 |
+| results/phase1_programs/20261007T104121__nogit__m1_refcoco+_testA_7B_depth_greedy.jsonl | 5726 | 3480969 |
+| results/phase1_programs/20261007T130656__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl | 5657 | 2849391 |
+| results/phase1_programs/20261007T164044__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl | 5726 | 3059207 |
+| results/phase1_summaries/q7_refcoco_c3_testA_full.json | 40 | 821 |
+| results/phase1_records/20261008T054612__nogit__m2_q7_refcoco_c3_testA_full.jsonl | 5657 | 1162421 |
