@@ -102,3 +102,7 @@ Job IDs and readings are in docs/research_log.md. Lines are line counts of the a
 | results/phase1_records/20261008T054612__nogit__m2_q7_refcoco_c3_testA_full.jsonl | 5657 | 1162421 |
 | results/phase1_summaries/q7_refcocop_c3_testA_full.json | 38 | 785 |
 | results/phase1_records/20261008T160020__nogit__m2_q7_refcocop_c3_testA_full.jsonl | 5726 | 1183243 |
+| results/phase1_summaries/ds_refcoco_c3_testA_full.json | 40 | 827 |
+| results/phase1_records/20261009T210616__nogit__m2_ds_refcoco_c3_testA_full.jsonl | 5657 | 1160582 |
+| results/phase1_summaries/ds_refcocop_c3_testA_full.json | 42 | 883 |
+| results/phase1_records/20261009T113638__nogit__m2_ds_refcocop_c3_testA_full.jsonl | 5726 | 1175797 |
