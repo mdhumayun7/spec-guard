@@ -110,3 +110,8 @@ Job IDs and readings are in docs/research_log.md. Lines are line counts of the a
 | results/phase1_programs/20261013T145045__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl | 5726 | 2998652 |
 | results/phase1_programs/20261013T191606__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl | 5726 | 3143835 |
 | results/phase1_programs/20261013T232032__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl | 5726 | 2603914 |
+| results/phase1_programs/20261015T094311__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl | 5657 | 3599273 |
+| results/phase1_programs/20261015T180444__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl | 5657 | 2756902 |
+| results/phase1_programs/20261016T040421__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl | 5657 | 2962140 |
+| results/phase1_programs/20261016T110038__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl | 5657 | 2870632 |
+| results/phase1_programs/20261016T224655__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl | 5657 | 2579652 |
