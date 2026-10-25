@@ -1,0 +1,25 @@
+{
+  "tag": "b0_refcocog_test_full",
+  "programs": "exp/programs/b0_refcocog_test_full.jsonl",
+  "n": 9602,
+  "mean_iou": 0.5289,
+  "acc_iou50": 52.73,
+  "return_kinds": {
+    "patch": 9602
+  },
+  "errors": {},
+  "spatial": {
+    "n": 3457,
+    "mean_iou": 0.4574,
+    "acc_iou50": 44.69
+  },
+  "non_spatial": {
+    "n": 6145,
+    "mean_iou": 0.5691,
+    "acc_iou50": 57.25
+  },
+  "elapsed_s": 6144.1,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
