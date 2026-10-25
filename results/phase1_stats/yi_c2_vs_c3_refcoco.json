@@ -1,0 +1,113 @@
+{
+ "a": "results/phase1_records/20261024T191711__nogit__m2_yi_refcoco_c2_testA_full.jsonl",
+ "b": "results/phase1_records/20261024T205140__nogit__m2_yi_refcoco_c3_testA_full.jsonl",
+ "label_a": "Yi-C2",
+ "label_b": "Yi-C3",
+ "n": 5657,
+ "boot": 10000,
+ "seed": 0,
+ "subsets": {
+  "all": {
+   "n": 5657,
+   "acc_a": 45.24,
+   "ci_a": [
+    43.93,
+    46.54
+   ],
+   "acc_b": 40.39,
+   "ci_b": [
+    39.1,
+    41.7
+   ],
+   "diff_b_minus_a": -4.84,
+   "ci_diff": [
+    -5.92,
+    -3.77
+   ],
+   "a_only_correct": 624,
+   "b_only_correct": 350,
+   "mcnemar_exact_p": 1.3007478222098472e-18,
+   "n_clusters": 1975,
+   "cluster_ci_a": [
+    43.61,
+    46.95
+   ],
+   "cluster_ci_b": [
+    38.79,
+    42.06
+   ],
+   "cluster_ci_diff": [
+    -5.97,
+    -3.73
+   ]
+  },
+  "spatial": {
+   "n": 3014,
+   "acc_a": 38.25,
+   "ci_a": [
+    36.53,
+    39.98
+   ],
+   "acc_b": 30.69,
+   "ci_b": [
+    29.06,
+    32.32
+   ],
+   "diff_b_minus_a": -7.56,
+   "ci_diff": [
+    -9.16,
+    -6.01
+   ],
+   "a_only_correct": 414,
+   "b_only_correct": 186,
+   "mcnemar_exact_p": 6.438586305671701e-21,
+   "n_clusters": 1478,
+   "cluster_ci_a": [
+    36.08,
+    40.41
+   ],
+   "cluster_ci_b": [
+    28.7,
+    32.72
+   ],
+   "cluster_ci_diff": [
+    -9.24,
+    -5.9
+   ]
+  },
+  "non_spatial": {
+   "n": 2643,
+   "acc_a": 53.2,
+   "ci_a": [
+    51.31,
+    55.09
+   ],
+   "acc_b": 51.46,
+   "ci_b": [
+    49.56,
+    53.35
+   ],
+   "diff_b_minus_a": -1.74,
+   "ci_diff": [
+    -3.18,
+    -0.3
+   ],
+   "a_only_correct": 210,
+   "b_only_correct": 164,
+   "mcnemar_exact_p": 0.01984877668166455,
+   "n_clusters": 1346,
+   "cluster_ci_a": [
+    50.81,
+    55.53
+   ],
+   "cluster_ci_b": [
+    49.12,
+    53.79
+   ],
+   "cluster_ci_diff": [
+    -3.22,
+    -0.27
+   ]
+  }
+ }
+}

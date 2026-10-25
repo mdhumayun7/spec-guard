@@ -1,0 +1,5 @@
+yi_refcoco_c1_testA_full|refcoco|outputs/runs/*m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy
+yi_refcoco_c2_testA_full|refcoco|outputs/runs/*m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy
+yi_refcoco_c3_testA_full|refcoco|outputs/runs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy
+yi_refcoco_c4_testA_full|refcoco|outputs/runs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy
+yi_refcoco_c5_testA_full|refcoco|outputs/runs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy
