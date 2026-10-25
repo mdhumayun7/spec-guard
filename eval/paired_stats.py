@@ -15,7 +15,7 @@ LEX = ["left", "right", "behind", "in front", "front", "above", "below", "under"
        "center", "corner", "side", "back", "far", "facing", "over", "across"]
 REL = re.compile(r"\b(" + "|".join(re.escape(w) for w in LEX) + r")\b", re.I)
 # spatial counts produced by codegen_analysis.is_spatial on full testA
-EXPECT_SPATIAL = {5657: 3014, 5726: 594}
+EXPECT_SPATIAL = {5657: 3014, 5726: 594, 9602: 3453}
 
 
 def load(path):
@@ -121,7 +121,7 @@ def main():
     if g.cluster:
         import csv
         man = {5657: "eval/sample_ids/refcoco_testA_full_fileorder.tsv",
-               5726: "eval/sample_ids/refcocop_testA_full_fileorder.tsv"}.get(n)
+               5726: "eval/sample_ids/refcocop_testA_full_fileorder.tsv", 9602: "eval/sample_ids/refcocog_test_full_fileorder.tsv"}.get(n)
         assert man, ("no manifest for n", n)
         rows = list(csv.reader(open(man), delimiter="\t"))[1:]
         assert len(rows) == n

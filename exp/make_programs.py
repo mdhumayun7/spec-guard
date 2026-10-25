@@ -121,7 +121,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--variant", required=True, choices=sorted(TAILS))
-    ap.add_argument("--version", default="refcoco", choices=["refcoco", "refcoco+"])
+    ap.add_argument("--version", default="refcoco", choices=["refcoco", "refcoco+", "refcocog"])
     ap.add_argument("--split", default="testA")
     ap.add_argument("--max-samples", type=int, default=500)
     ap.add_argument("--store", default=os.path.expanduser("~/hpc-prog/humayun/vipergpt_store"))
