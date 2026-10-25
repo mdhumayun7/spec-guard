@@ -1,7 +1,7 @@
 """Provenance check for the jxu124 RefCOCO / RefCOCOg annotation parquet files.
 
 1. jxu124/refcoco split 'test' must equal the local RefCOCO UNC testA
-   (refs(unc).p): same ref_ids, same sentences, same boxes.
+   (refs(unc).p): same ref_ids, same sentences, same boxes (jxu124 stores xyxy; local COCO xywh is converted).
 2. jxu124/refcocog split 'test' (UMD) must match the published UMD test
    statistics (5023 refs, 9602 sentences, 2600 images), and every image must
    exist in the local COCO train2014 folder.
@@ -23,7 +23,7 @@ refdir, imgdir = sys.argv[3], sys.argv[4]
 with open(os.path.join(refdir, "refs(unc).p"), "rb") as fh:
     local = {r["ref_id"]: r for r in pickle.load(fh) if r["split"] == "testA"}
 with open(os.path.join(refdir, "instances.json")) as fh:
-    box = {x["id"]: x["bbox"] for x in json.load(fh)["annotations"]}
+    box = {x["id"]: [x["bbox"][0], x["bbox"][1], x["bbox"][0] + x["bbox"][2], x["bbox"][1] + x["bbox"][3]] for x in json.load(fh)["annotations"]}
 hf = {int(r.ref_id): r for r in hf_a.itertuples()}
 
 same_ids = set(local) == set(hf)
