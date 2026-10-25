@@ -1,0 +1,392 @@
+{
+  "20260926T212118__nogit__m1_refcoco_testA_7B_base_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6179,
+      "mean_words": 1.04,
+      "single_word_pct": 96.52
+    },
+    "regex": {
+      "calls": 6189,
+      "mean_words": 1.04,
+      "single_word_pct": 96.53
+    }
+  },
+  "20260927T001529__nogit__m1_refcoco_testA_7B_grounding_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 7059,
+      "mean_words": 1.04,
+      "single_word_pct": 96.69
+    },
+    "regex": {
+      "calls": 7548,
+      "mean_words": 1.03,
+      "single_word_pct": 96.75
+    }
+  },
+  "20260927T120142__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6231,
+      "mean_words": 1.13,
+      "single_word_pct": 89.23
+    },
+    "regex": {
+      "calls": 6242,
+      "mean_words": 1.13,
+      "single_word_pct": 89.25
+    }
+  },
+  "20260927T152247__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6323,
+      "mean_words": 1.13,
+      "single_word_pct": 88.41
+    },
+    "regex": {
+      "calls": 6548,
+      "mean_words": 1.13,
+      "single_word_pct": 88.29
+    }
+  },
+  "20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 5926,
+      "mean_words": 2.26,
+      "single_word_pct": 54.71
+    },
+    "regex": {
+      "calls": 5926,
+      "mean_words": 2.26,
+      "single_word_pct": 54.76
+    }
+  },
+  "20260927T234228__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 1,
+      "mean_words": 2.0,
+      "single_word_pct": 0.0
+    },
+    "regex": {
+      "calls": 3,
+      "mean_words": 1.33,
+      "single_word_pct": 66.67
+    }
+  },
+  "20260928T073255__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6477,
+      "mean_words": 1.18,
+      "single_word_pct": 85.89
+    },
+    "regex": {
+      "calls": 6506,
+      "mean_words": 1.18,
+      "single_word_pct": 85.92
+    }
+  },
+  "20260928T111049__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6753,
+      "mean_words": 1.18,
+      "single_word_pct": 84.26
+    },
+    "regex": {
+      "calls": 7275,
+      "mean_words": 1.18,
+      "single_word_pct": 83.79
+    }
+  },
+  "20260928T173301__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6114,
+      "mean_words": 2.89,
+      "single_word_pct": 35.54
+    },
+    "regex": {
+      "calls": 6115,
+      "mean_words": 2.89,
+      "single_word_pct": 35.62
+    }
+  },
+  "20260928T201357__nogit__m1_refcoco+_testA_7B_base_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6645,
+      "mean_words": 1.06,
+      "single_word_pct": 95.4
+    },
+    "regex": {
+      "calls": 6680,
+      "mean_words": 1.06,
+      "single_word_pct": 95.39
+    }
+  },
+  "20260928T220534__nogit__m1_refcoco+_testA_7B_depth_cond_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6979,
+      "mean_words": 1.04,
+      "single_word_pct": 96.26
+    },
+    "regex": {
+      "calls": 7034,
+      "mean_words": 1.04,
+      "single_word_pct": 96.28
+    }
+  },
+  "20260929T005642__nogit__m1_refcoco+_testA_7B_grounding_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 7564,
+      "mean_words": 1.05,
+      "single_word_pct": 95.97
+    },
+    "regex": {
+      "calls": 8539,
+      "mean_words": 1.05,
+      "single_word_pct": 96.04
+    }
+  },
+  "20260929T040025__nogit__m1_refcoco+_testA_7B_depth_desc_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6361,
+      "mean_words": 2.27,
+      "single_word_pct": 57.0
+    },
+    "regex": {
+      "calls": 6397,
+      "mean_words": 2.27,
+      "single_word_pct": 57.21
+    }
+  },
+  "20260929T090823__nogit__m1_refcoco_testA_7B_depth_cond_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6494,
+      "mean_words": 1.03,
+      "single_word_pct": 96.78
+    },
+    "regex": {
+      "calls": 6512,
+      "mean_words": 1.03,
+      "single_word_pct": 96.79
+    }
+  },
+  "20260929T115549__nogit__m1_refcoco_testA_7B_depth_desc_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6107,
+      "mean_words": 1.92,
+      "single_word_pct": 67.92
+    },
+    "regex": {
+      "calls": 6148,
+      "mean_words": 1.93,
+      "single_word_pct": 67.65
+    }
+  },
+  "20260929T155431__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 5,
+      "mean_words": 1.0,
+      "single_word_pct": 100.0
+    },
+    "regex": {
+      "calls": 5,
+      "mean_words": 1.0,
+      "single_word_pct": 100.0
+    }
+  },
+  "20260930T202730__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6644,
+      "mean_words": 1.06,
+      "single_word_pct": 94.54
+    },
+    "regex": {
+      "calls": 6707,
+      "mean_words": 1.06,
+      "single_word_pct": 94.41
+    }
+  },
+  "20261001T145144__nogit__m1_refcoco_testA_7B_depth_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 7011,
+      "mean_words": 1.05,
+      "single_word_pct": 95.34
+    },
+    "regex": {
+      "calls": 7029,
+      "mean_words": 1.05,
+      "single_word_pct": 95.35
+    }
+  },
+  "20261007T104121__nogit__m1_refcoco+_testA_7B_depth_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 7754,
+      "mean_words": 1.06,
+      "single_word_pct": 94.64
+    },
+    "regex": {
+      "calls": 7828,
+      "mean_words": 1.06,
+      "single_word_pct": 94.6
+    }
+  },
+  "20261007T130656__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6459,
+      "mean_words": 1.17,
+      "single_word_pct": 86.16
+    },
+    "regex": {
+      "calls": 6490,
+      "mean_words": 1.17,
+      "single_word_pct": 86.16
+    }
+  },
+  "20261007T164044__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6901,
+      "mean_words": 1.23,
+      "single_word_pct": 81.76
+    },
+    "regex": {
+      "calls": 6949,
+      "mean_words": 1.23,
+      "single_word_pct": 81.71
+    }
+  },
+  "20261013T100515__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_base_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6006,
+      "mean_words": 1.26,
+      "single_word_pct": 82.25
+    },
+    "regex": {
+      "calls": 6650,
+      "mean_words": 1.25,
+      "single_word_pct": 82.09
+    }
+  },
+  "20261013T145045__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 7363,
+      "mean_words": 1.26,
+      "single_word_pct": 79.36
+    },
+    "regex": {
+      "calls": 7508,
+      "mean_words": 1.26,
+      "single_word_pct": 79.25
+    }
+  },
+  "20261013T191606__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 7412,
+      "mean_words": 1.16,
+      "single_word_pct": 87.34
+    },
+    "regex": {
+      "calls": 7501,
+      "mean_words": 1.16,
+      "single_word_pct": 87.32
+    }
+  },
+  "20261013T232032__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl": {
+    "n_programs": 5726,
+    "ast": {
+      "calls": 6522,
+      "mean_words": 2.29,
+      "single_word_pct": 53.05
+    },
+    "regex": {
+      "calls": 6566,
+      "mean_words": 2.28,
+      "single_word_pct": 53.26
+    }
+  },
+  "20261015T094311__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 5766,
+      "mean_words": 1.18,
+      "single_word_pct": 87.74
+    },
+    "regex": {
+      "calls": 6211,
+      "mean_words": 1.18,
+      "single_word_pct": 87.51
+    }
+  },
+  "20261015T180444__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6693,
+      "mean_words": 1.17,
+      "single_word_pct": 86.21
+    },
+    "regex": {
+      "calls": 6793,
+      "mean_words": 1.17,
+      "single_word_pct": 86.25
+    }
+  },
+  "20261016T040421__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6741,
+      "mean_words": 1.11,
+      "single_word_pct": 91.05
+    },
+    "regex": {
+      "calls": 6799,
+      "mean_words": 1.11,
+      "single_word_pct": 91.04
+    }
+  },
+  "20261016T110038__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6300,
+      "mean_words": 1.04,
+      "single_word_pct": 96.13
+    },
+    "regex": {
+      "calls": 6331,
+      "mean_words": 1.04,
+      "single_word_pct": 96.19
+    }
+  },
+  "20261016T224655__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl": {
+    "n_programs": 5657,
+    "ast": {
+      "calls": 6150,
+      "mean_words": 1.94,
+      "single_word_pct": 65.25
+    },
+    "regex": {
+      "calls": 6190,
+      "mean_words": 1.93,
+      "single_word_pct": 65.46
+    }
+  }
+}
