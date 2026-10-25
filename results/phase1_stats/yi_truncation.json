@@ -1,0 +1,96 @@
+{
+  "tokenizer": "01-ai/Yi-Coder-9B-Chat",
+  "limit": 315,
+  "cells": {
+    "20261015T094311__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl": {
+      "n": 5657,
+      "at_limit": 247,
+      "parse_fail": 313,
+      "parse_fail_at_limit": 225,
+      "acc_all": 4.03,
+      "acc_at_limit": 0.0,
+      "acc_below_limit": 4.21
+    },
+    "20261015T180444__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl": {
+      "n": 5657,
+      "at_limit": 0,
+      "parse_fail": 38,
+      "parse_fail_at_limit": 0,
+      "acc_all": 45.24,
+      "acc_at_limit": null,
+      "acc_below_limit": 45.24
+    },
+    "20261016T040421__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl": {
+      "n": 5657,
+      "at_limit": 21,
+      "parse_fail": 58,
+      "parse_fail_at_limit": 10,
+      "acc_all": 40.39,
+      "acc_at_limit": 4.76,
+      "acc_below_limit": 40.53
+    },
+    "20261016T110038__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl": {
+      "n": 5657,
+      "at_limit": 0,
+      "parse_fail": 39,
+      "parse_fail_at_limit": 0,
+      "acc_all": 45.13,
+      "acc_at_limit": null,
+      "acc_below_limit": 45.13
+    },
+    "20261016T224655__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl": {
+      "n": 5657,
+      "at_limit": 0,
+      "parse_fail": 92,
+      "parse_fail_at_limit": 0,
+      "acc_all": 46.53,
+      "acc_at_limit": null,
+      "acc_below_limit": 46.53
+    },
+    "20261013T100515__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_base_greedy.jsonl": {
+      "n": 5726,
+      "at_limit": 322,
+      "parse_fail": 354,
+      "parse_fail_at_limit": 297,
+      "acc_all": 0.4,
+      "acc_at_limit": 0.0,
+      "acc_below_limit": 0.43
+    },
+    "20261013T145045__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl": {
+      "n": 5726,
+      "at_limit": 0,
+      "parse_fail": 52,
+      "parse_fail_at_limit": 0,
+      "acc_all": 34.67,
+      "acc_at_limit": null,
+      "acc_below_limit": 34.67
+    },
+    "20261013T191606__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl": {
+      "n": 5726,
+      "at_limit": 19,
+      "parse_fail": 56,
+      "parse_fail_at_limit": 10,
+      "acc_all": 35.31,
+      "acc_at_limit": 10.53,
+      "acc_below_limit": 35.4
+    },
+    "20260930T202730__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl": {
+      "n": 5726,
+      "at_limit": 0,
+      "parse_fail": 65,
+      "parse_fail_at_limit": 0,
+      "acc_all": 41.49,
+      "acc_at_limit": null,
+      "acc_below_limit": 41.49
+    },
+    "20261013T232032__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl": {
+      "n": 5726,
+      "at_limit": 1,
+      "parse_fail": 95,
+      "parse_fail_at_limit": 1,
+      "acc_all": 43.0,
+      "acc_at_limit": 0.0,
+      "acc_below_limit": 43.0
+    }
+  }
+}

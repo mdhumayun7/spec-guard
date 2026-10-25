@@ -39,3 +39,10 @@ A control with max_new_tokens=512 is pre-registered in docs/research_log.md (202
 
 ## D19 - addendum 2026-10-01 (control with max_new_tokens=512)
 A control (job 31708, DeepSeek C1, RefCOCO+ testA first 500 samples, 512 tokens) gave 103 of 500 parsing programs against 3 of 500 at 320. The limit is therefore a partial cause of the DeepSeek C1 failure; other causes remain. The control was not executed for accuracy. Full-split results keep the qualification "length limit not excluded".
+### D19 addendum (2026-10-25): Yi-Coder-9B token-limit measurement
+
+Measured with eval/truncation_check.py (Yi-Coder-9B-Chat tokenizer, threshold 315 tokens, max_new_tokens 320); output results/phase1_stats/yi_truncation.json. Accuracy recomputed from archived records matches the logged value for all 10 cells.
+- C1 RefCOCO: 247 of 5657 programs at the limit; 225 of 313 parse failures are at the limit. Accuracy 0.00 at the limit, 4.21 below it.
+- C1 RefCOCO+: 322 of 5726 at the limit; 297 of 354 parse failures are at the limit. Accuracy 0.00 at the limit, 0.43 below it.
+- C3: 21 (RefCOCO) and 19 (RefCOCO+) at the limit. C2, C4, C5: 0 to 1 at the limit.
+Conclusion: truncation explains most Yi C1 parse failures but not the low C1 accuracy, which stays below 5 percent on programs below the limit. The Yi C1 to C2 effect is therefore not a length-limit artefact. The limit is unchanged (320) for comparability.
