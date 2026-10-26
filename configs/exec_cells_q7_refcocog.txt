@@ -1,0 +1,3 @@
+q7_refcocog_c2_test_full|refcocog|outputs/runs/*m1_refcocog_test_7B_grounding_greedy
+q7_refcocog_c4_test_full|refcocog|outputs/runs/*m1_refcocog_test_7B_depth_cond_greedy
+q7_refcocog_c5_test_full|refcocog|outputs/runs/*m1_refcocog_test_7B_depth_desc_greedy

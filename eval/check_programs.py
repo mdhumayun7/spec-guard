@@ -1,13 +1,13 @@
 """
 eval/check_programs.py
 Pre-flight check of a generated programs.jsonl before any GPU time is spent on it.
-usage: python eval/check_programs.py <programs.jsonl> <refcoco|refcoco+>
+usage: python eval/check_programs.py <programs.jsonl> <refcoco|refcoco+|refcocog>
 exit 0 = ready, exit 1 = not ready. Prints one line. Reads files only.
 """
 import csv, json, sys
 
 MANIFEST = {"refcoco": "eval/sample_ids/refcoco_testA_full_fileorder.tsv",
-            "refcoco+": "eval/sample_ids/refcocop_testA_full_fileorder.tsv"}
+            "refcoco+": "eval/sample_ids/refcocop_testA_full_fileorder.tsv", "refcocog": "eval/sample_ids/refcocog_test_full_fileorder.tsv"}
 
 
 def fail(msg):
@@ -17,7 +17,7 @@ def fail(msg):
 
 def main():
     if len(sys.argv) != 3 or sys.argv[2] not in MANIFEST:
-        fail("usage: check_programs.py <programs.jsonl> <refcoco|refcoco+>")
+        fail("usage: check_programs.py <programs.jsonl> <refcoco|refcoco+|refcocog>")
     path, ds = sys.argv[1], sys.argv[2]
     with open(MANIFEST[ds], newline="") as f:
         rd = csv.reader(f, delimiter="\t")
