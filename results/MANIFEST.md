@@ -147,3 +147,4 @@ Job IDs and readings are in docs/research_log.md. Lines are line counts of the a
 | results/phase1_programs/20261025T152424__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl | 9602 | 7973707 |
 | results/phase1_programs/20261026T085059__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl | 9602 | 7118379 |
 | results/phase1_programs/20261026T192034__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl | 9602 | 4898749 |
+| results/phase1_d19_control/ds_refcocog_c2_512tok_first500.jsonl | 500 | 446156 |
