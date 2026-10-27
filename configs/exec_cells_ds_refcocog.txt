@@ -1,0 +1,3 @@
+ds_refcocog_c2_test_full|refcocog|outputs/runs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy
+ds_refcocog_c4_test_full|refcocog|outputs/runs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy
+ds_refcocog_c5_test_full|refcocog|outputs/runs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy

@@ -138,3 +138,12 @@ Job IDs and readings are in docs/research_log.md. Lines are line counts of the a
 | results/phase1_programs/20261025T130733__nogit__m1_refcocog_test_7B_grounding_greedy.jsonl | 9602 | 8507700 |
 | results/phase1_programs/20261025T180521__nogit__m1_refcocog_test_7B_depth_cond_greedy.jsonl | 9602 | 7567362 |
 | results/phase1_programs/20261026T003145__nogit__m1_refcocog_test_7B_depth_desc_greedy.jsonl | 9602 | 5969883 |
+| results/phase1_summaries/q7_refcocog_c2_test_full.json | 42 | 866 |
+| results/phase1_summaries/q7_refcocog_c4_test_full.json | 41 | 850 |
+| results/phase1_summaries/q7_refcocog_c5_test_full.json | 40 | 834 |
+| results/phase1_records/20261026T104036__nogit__m2_q7_refcocog_c2_test_full.jsonl | 9602 | 2284933 |
+| results/phase1_records/20261026T145655__nogit__m2_q7_refcocog_c4_test_full.jsonl | 9602 | 2219678 |
+| results/phase1_records/20261026T234958__nogit__m2_q7_refcocog_c5_test_full.jsonl | 9602 | 2217998 |
+| results/phase1_programs/20261025T152424__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl | 9602 | 7973707 |
+| results/phase1_programs/20261026T085059__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl | 9602 | 7118379 |
+| results/phase1_programs/20261026T192034__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl | 9602 | 4898749 |
