@@ -38,3 +38,7 @@ Status: supervisor confirmation pending.
 
 ## 2026-10-27 - No repair of unparseable programs
 Decision: programs that fail to parse are scored as invalid under the pre-registered rule; no automatic repair is applied. The categories of the DeepSeek C2 RefCOCOg parse failures (unclosed fence, helper stub, incomplete code after preamble removal) are recorded in the research log and the D19 addendum.
+
+## 2026-10-27 - Working decisions adopted
+D23 (testB omitted, reduced RefCOCOg grid) and the replacement of the edge-device target by measured latency and peak memory on the server GPU are adopted as working decisions. The supervisor is informed by email; open questions to the supervisor: final submission date and official dissertation topic.
+
