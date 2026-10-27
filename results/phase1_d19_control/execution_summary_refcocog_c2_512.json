@@ -1,0 +1,36 @@
+{
+  "tag": "ds_refcocog_c2_512tok_first500",
+  "programs": "results/phase1_d19_control/ds_refcocog_c2_512tok_first500.jsonl",
+  "n": 500,
+  "mean_iou": 0.3264,
+  "acc_iou50": 31.0,
+  "return_kinds": {
+    "patch": 457,
+    "error": 37,
+    "none": 5,
+    "list": 1
+  },
+  "errors": {
+    "IndentationError": 3,
+    "TypeError": 13,
+    "NameError": 5,
+    "AttributeError": 8,
+    "ValueError": 1,
+    "RuntimeError": 1,
+    "SyntaxError": 6
+  },
+  "spatial": {
+    "n": 188,
+    "mean_iou": 0.2528,
+    "acc_iou50": 22.87
+  },
+  "non_spatial": {
+    "n": 312,
+    "mean_iou": 0.3707,
+    "acc_iou50": 35.9
+  },
+  "elapsed_s": 692.7,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
