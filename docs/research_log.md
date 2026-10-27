@@ -322,3 +322,4 @@ eval/bare_noun.py, AST method, all 30 programs files in results/phase1_stats/bar
 
 ### Housekeeping
 - Cancelled by the user (not by /opt/gpu_shard_monitor.sh): 32082, 32124, 32328, 32723, 32735, 32753, 32784. 32721 was submitted without its cells file and exited on the usage
+- Untracked stray file "=" in the repository root; not committed.
