@@ -1,0 +1,33 @@
+{
+  "tag": "ds_refcocog_c4_512tok_first500",
+  "programs": "results/phase1_d19_control/ds_refcocog_c4_512tok_first500.jsonl",
+  "n": 500,
+  "mean_iou": 0.414,
+  "acc_iou50": 39.4,
+  "return_kinds": {
+    "patch": 480,
+    "error": 18,
+    "list": 2
+  },
+  "errors": {
+    "AttributeError": 3,
+    "NameError": 5,
+    "TypeError": 8,
+    "timeout after 300s": 1,
+    "ValueError": 1
+  },
+  "spatial": {
+    "n": 188,
+    "mean_iou": 0.2936,
+    "acc_iou50": 25.0
+  },
+  "non_spatial": {
+    "n": 312,
+    "mean_iou": 0.4866,
+    "acc_iou50": 48.08
+  },
+  "elapsed_s": 1179.7,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
