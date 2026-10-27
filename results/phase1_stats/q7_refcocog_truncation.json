@@ -1,0 +1,33 @@
+{
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "limit": 315,
+  "cells": {
+    "20261025T130733__nogit__m1_refcocog_test_7B_grounding_greedy.jsonl": {
+      "n": 9602,
+      "at_limit": 210,
+      "parse_fail": 583,
+      "parse_fail_at_limit": 148,
+      "acc_all": 25.48,
+      "acc_at_limit": 3.81,
+      "acc_below_limit": 25.97
+    },
+    "20261025T180521__nogit__m1_refcocog_test_7B_depth_cond_greedy.jsonl": {
+      "n": 9602,
+      "at_limit": 90,
+      "parse_fail": 126,
+      "parse_fail_at_limit": 48,
+      "acc_all": 34.31,
+      "acc_at_limit": 3.33,
+      "acc_below_limit": 34.6
+    },
+    "20261026T003145__nogit__m1_refcocog_test_7B_depth_desc_greedy.jsonl": {
+      "n": 9602,
+      "at_limit": 28,
+      "parse_fail": 74,
+      "parse_fail_at_limit": 12,
+      "acc_all": 36.14,
+      "acc_at_limit": 14.29,
+      "acc_below_limit": 36.2
+    }
+  }
+}
