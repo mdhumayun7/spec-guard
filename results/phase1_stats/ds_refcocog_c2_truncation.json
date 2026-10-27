@@ -1,0 +1,15 @@
+{
+  "tokenizer": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+  "limit": 315,
+  "cells": {
+    "20261025T152424__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl": {
+      "n": 9602,
+      "at_limit": 359,
+      "parse_fail": 1504,
+      "parse_fail_at_limit": 343,
+      "acc_all": 26.67,
+      "acc_at_limit": 0.84,
+      "acc_below_limit": 27.67
+    }
+  }
+}
