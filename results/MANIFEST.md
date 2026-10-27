@@ -5,7 +5,7 @@ Job IDs and readings are in docs/research_log.md. Lines are line counts of the a
 | file | lines | bytes |
 |---|---|---|
 | results/phase1_summaries/b0_refcoco_testA_full.json | 25 | 467 |
-| results/phase1_summaries/b0_refcocop_testA_full.json | 27 | 452 |
+| results/phase1_summaries/b0_refcocop_testA_full.json | 25 | 469 |
 | results/phase1_summaries/b0attr_refcoco_testA_full.json | 25 | 477 |
 | results/phase1_summaries/b0attr_refcocop_testA_full.json | 25 | 478 |
 | results/phase1_summaries/b0clip_refcoco_testA_full.json | 25 | 477 |
