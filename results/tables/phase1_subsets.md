@@ -36,3 +36,7 @@
 | RefCOCO+ testA | Yi-Coder-9B | C3 | 15.66 [12.61, 18.75] | 37.59 [35.83, 39.32] |
 | RefCOCO+ testA | Yi-Coder-9B | C4 | 16.84 [13.87, 19.87] | 44.35 [42.60, 46.09] |
 | RefCOCO+ testA | Yi-Coder-9B | C5 | 17.85 [14.65, 21.18] | 45.91 [44.13, 47.69] |
+| RefCOCOg test | B0 (detector) | B0 | 44.69 [42.80, 46.52] | 57.25 [55.84, 58.68] |
+| RefCOCOg test | Qwen2.5-Coder-7B | C2 | 21.69 [20.24, 23.14] | 27.61 [26.45, 28.76] |
+| RefCOCOg test | Qwen2.5-Coder-7B | C4 | 25.72 [24.21, 27.25] | 39.13 [37.79, 40.47] |
+| RefCOCOg test | Qwen2.5-Coder-7B | C5 | 26.67 [25.12, 28.23] | 41.45 [40.06, 42.82] |
