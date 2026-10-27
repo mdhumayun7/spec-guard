@@ -323,3 +323,9 @@ eval/bare_noun.py, AST method, all 30 programs files in results/phase1_stats/bar
 ### Housekeeping
 - Cancelled by the user (not by /opt/gpu_shard_monitor.sh): 32082, 32124, 32328, 32723, 32735, 32753, 32784. 32721 was submitted without its cells file and exited on the usage
 - Untracked stray file "=" in the repository root; not committed.
+
+## 2026-10-27 - Phase 1 tables generated from archived JSON; archive correction
+- eval/make_tables.py builds results/tables/phase1_results, phase1_subsets and phase1_significance (Markdown and LaTeX) from results/phase1_stats and results/phase1_summaries only. A cell enters only through a gated paired-statistics file with ref_id cluster CI, and each value is cross-checked against its summary file; tags containing "oracle" are excluded. Current output: 36 cells, 58 comparisons, no mismatch.
+- Archive correction: results/phase1_summaries/b0_refcocop_testA_full.json archived in commit 0f85776 was a 10-sample smoke-test summary (tag smoke_test, n=10). The records file and all statistics were correct (5726 records, accuracy 49.00). Replaced with the summary of run 20260926T162455__nogit__m2_b0_refcocop_testA_full in commit d995424; the MANIFEST row was updated. All other summaries carry a tag that matches their filename.
+- B0-clip vs B0-attr RefCOCO rerun with --cluster (results/phase1_stats/b0clip_vs_b0attr_refcoco_cluster.json): diff -0.14, cluster CI (-0.92, 0.64), gates passed.
+
