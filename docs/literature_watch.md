@@ -27,3 +27,7 @@ Relevance: candidate source for the Phase 2B multi-target and no-target evaluati
 
 ## 2026 scan
 One search on 2026-10-27 for visual programming applied to referring expression grounding returned no further 2026 work beyond OpenRef. To be repeated with narrower queries before the paper draft.
+
+## Corrections
+- 2026-10-27: OpenRef authors verified: Zongjian Wu and Lei Zhang, Chongqing University (arXiv 2605.25706, 26 May 2026). Dataset on Hugging Face as Wuzj/OpenRef.
+

@@ -32,3 +32,13 @@ Last updated: 2026-09-25
 
 SurveillanceVQA-589K contains surveillance video data. An ethics paragraph
 is required in both papers per roadmap Section 6.1.
+
+## Datasets update 2026-10-27 (verified by search unless marked)
+
+| Dataset | Licence | Blocks use? | Source and notes |
+|---|---|---|---|
+| MS COCO 2014 images | Flickr Terms of Use; the COCO Consortium does not own the image copyright | No (research use) | COCO annotations are CC BY 4.0. |
+| RefCOCO / RefCOCO+ / RefCOCOg annotations (REFER) | Not verified; the "UNC / MIT" entry above is unconfirmed | Unknown | Check the lichengunc/refer repository. |
+| RefCOCOg UMD test via jxu124/refcocog (Hugging Face mirror, D24) | No licence stated on the dataset card (observed) | Unknown | Annotations only. Cite Mao et al. (CVPR 2016) for RefCOCOg and Nagaraja et al. (ECCV 2016) for the UMD split. |
+| OpenRef (Hugging Face Wuzj/OpenRef) | apache-2.0 in the dataset card metadata | No, for the card | Zongjian Wu and Lei Zhang, Chongqing University; 32,735 expressions over 17,586 images; boxes normalised to [0, 100]. Licence of the underlying image sources not verified. |
+| SurveillanceVQA-589K (Hugging Face fei213/SurveillanceVQA-589K) | Not found | Unknown | Videos come from UCA, MSAD, MEVA and NWPU, each with its own terms; check the dataset card and every source before use. |
