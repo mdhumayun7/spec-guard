@@ -131,3 +131,24 @@ Rule fixed in advance: the band is the full range of the three values, not a
 confidence interval, and three runs give only a coarse estimate. It is reported
 as such and never presented as a statistical interval. No gap smaller than the
 band is claimed as an effect in any paper or table.
+
+### Result of the variance band measurement (2026-10-29)
+
+Three C4 RefCOCO+ generation runs of 500 samples, executed under identical
+conditions: overall 37.00, 36.80, 36.80. Range 0.20 points.
+
+The prediction of at most 3 points holds. Per-sample IoU differs on 14 of 500
+between two runs whose programs differ on 51 of 500, so program-level variation
+largely does not reach the accuracy metric.
+
+The band used from here on is 0.20 points for a 500-sample C4 cell. It is a
+range over three runs, not a confidence interval, and it is a coarse estimate
+of one cell. It does not license treating larger cells or other conditions as
+equally stable, and it is re-measured where a claim depends on a gap of similar
+size.
+
+Consequence for Phase 1: the smallest reported gap is Yi-Coder-9B C4 to C5 at
++1.40 points, seven times the band, so the Phase 1 orderings are not threatened
+by generation variance. The cluster-bootstrap intervals in the Phase 1 tables
+measure sampling variability over queries and do not include this component;
+the paper states that.
