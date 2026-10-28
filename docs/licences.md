@@ -42,3 +42,41 @@ is required in both papers per roadmap Section 6.1.
 | RefCOCOg UMD test via jxu124/refcocog (Hugging Face mirror, D24) | No licence stated on the dataset card (observed) | Unknown | Annotations only. Cite Mao et al. (CVPR 2016) for RefCOCOg and Nagaraja et al. (ECCV 2016) for the UMD split. |
 | OpenRef (Hugging Face Wuzj/OpenRef) | apache-2.0 in the dataset card metadata | No, for the card | Zongjian Wu and Lei Zhang, Chongqing University; 32,735 expressions over 17,586 images; boxes normalised to [0, 100]. Licence of the underlying image sources not verified. |
 | SurveillanceVQA-589K (Hugging Face fei213/SurveillanceVQA-589K) | Not found | Unknown | Videos come from UCA, MSAD, MEVA and NWPU, each with its own terms; check the dataset card and every source before use. |
+
+## Models update 2026-10-28 (verified from the downloaded repositories)
+
+The "Models (to verify before download)" table above was written before the
+weights were obtained and is retained as a record of expectations. The table
+below supersedes it. All four models were downloaded to
+/home/mazaveri/hf_cache on 2026-10-28.
+
+| Model | HF ID | Size on disk | Licence | Source of the licence |
+|---|---|---|---|---|
+| SAM 3.1 | facebook/sam3.1 | 3.3 GB | SAM License, Last Updated November 19, 2025 | LICENSE file in the downloaded repository |
+| SigLIP 2 So400m patch14-384 | google/siglip2-so400m-patch14-384 | 4.3 GB | Apache 2.0 | license field in the model card metadata; no LICENSE file |
+| Depth Anything 3 Mono Large | depth-anything/DA3MONO-LARGE | 1.3 GB | Apache 2.0 | license field in the model card metadata; no LICENSE file |
+| Qwen3-VL-8B-Instruct | Qwen/Qwen3-VL-8B-Instruct | 17 GB | Apache 2.0 | license field in the model card metadata; no LICENSE file |
+
+Corrections to the earlier table:
+
+- SAM 3 was recorded as "Apache 2.0 (expected)". This is wrong. The SAM
+  License is a custom Meta licence, not an OSI licence, and the repository is
+  gated: access must be requested and granted before the weights can be
+  downloaded. Access was requested and granted on 2026-10-28. The licence asks
+  that use of the SAM Materials be acknowledged in published research.
+- The SigLIP 2 identifier was recorded as google/siglip-2-so400m. The correct
+  identifier is google/siglip2-so400m-patch14-384.
+- Qwen3-VL-8B-Instruct was recorded as "Qwen Licence, check commercial use".
+  The model card declares apache-2.0.
+- Depth Anything V2 is replaced by Depth Anything 3 Mono Large (D26).
+
+Unresolved: a third-party MLX conversion of DA3MONO-LARGE
+(mlx-community/DA3Mono-LARGE-MLX) states that the original weights are
+CC-BY-NC-4.0. This is not supported by the model card of
+depth-anything/DA3MONO-LARGE, which declares apache-2.0, and the repository
+contains no LICENSE file. The model card is treated as the primary source.
+If a non-commercial restriction is later confirmed, it does not block academic
+use but must be stated in the paper.
+
+Still to verify: Qwen3.6-27B, if it is used.
+
