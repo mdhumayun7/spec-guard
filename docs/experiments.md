@@ -67,3 +67,40 @@ against Phase 1 until the difference is explained.
 **Status.** Not started. Wrappers not yet written.
 
 **Result.** To be filled in after the control passes and the runs complete.
+
+### E7 control - pre-migration baseline (written 2026-10-28, before the job was submitted)
+
+Phase 1 is executed by the package vipergpt_repro in
+~/hpc-prog/humayun/vipergpt. The directory spec-guard/src/specguard is
+scaffolding that imports vipergpt_repro and is not itself importable, so the
+migration to a single specguard package is recorded as D28 and is carried out
+before the modern wrappers are written.
+
+Two controls bound the migration:
+
+1. Pre-migration: re-run C4 at 500 samples on the unchanged vipergpt_repro
+   code (run_c4_premig.sh, identical to run_c4.sh except the job name and the
+   output tag). This establishes whether the pipeline reproduces its own
+   archived numbers at all.
+2. Post-migration: run the same cell on the migrated specguard package.
+
+Archived targets, from results/m3_summaries (500 samples, testA, Qwen2.5-
+Coder-7B, greedy, max_new_tokens 320):
+
+| Cell | spatial n / acc | non-spatial n / acc | overall |
+|---|---|---|---|
+| C4 RefCOCO | 289 / 37.02 | 211 / 48.82 | 42.00 |
+| C4 RefCOCO+ | 47 / 19.15 | 453 / 37.09 | 35.40 |
+
+Overall values are computed from the subset accuracies; the summary files
+record subsets only.
+
+Prediction: the pre-migration run reproduces these four subset accuracies
+exactly, since decoding is greedy and the executor is deterministic.
+
+Falsifier: if the pre-migration run does not reproduce them, the pipeline is
+not deterministic, and no post-migration difference may be attributed to the
+migration until the source of variation is identified.
+
+Rule: these control runs are equivalence checks. Their numbers are never
+reported as accuracy and never enter a results table.
