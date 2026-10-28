@@ -329,3 +329,24 @@ eval/bare_noun.py, AST method, all 30 programs files in results/phase1_stats/bar
 - Archive correction: results/phase1_summaries/b0_refcocop_testA_full.json archived in commit 0f85776 was a 10-sample smoke-test summary (tag smoke_test, n=10). The records file and all statistics were correct (5726 records, accuracy 49.00). Replaced with the summary of run 20260926T162455__nogit__m2_b0_refcocop_testA_full in commit d995424; the MANIFEST row was updated. All other summaries carry a tag that matches their filename.
 - B0-clip vs B0-attr RefCOCO rerun with --cluster (results/phase1_stats/b0clip_vs_b0attr_refcoco_cluster.json): diff -0.14, cluster CI (-0.92, 0.64), gates passed.
 
+
+## 2026-10-27 to 2026-10-28 - RefCOCOg completed; D19 controls on RefCOCOg
+
+### Jobs
+- 32785 DeepSeek RefCOCOg execution C2, C4, C5 (no time limit): COMPLETED 09:42:29 node2, executed 3, failed 0. Accuracy C2 26.67, C4 38.51, C5 41.52. Peak not used (node shared with the control jobs).
+- 32784 was cancelled by the user after about 6 s; it left an empty run directory 20261027T152201__nogit__m2_ds_refcocog_c2_test_full. Left in place, not archived.
+- 32786 D19 control generation, DeepSeek C2 RefCOCOg, first 500 queries, 512 tokens: COMPLETED 01:00:14 node2, peak 32904 MiB at 44 shards; parses 491 of 500 (main run, same queries: 428).
+- 32795 and 32796 were cancelled by the user to change the time limit for backfill. 32797 executed the C2 control: COMPLETED 00:11:40 node2, accuracy 31.00 (main run, same queries: 26.20).
+- 32805 D19 control generation, DeepSeek C4 RefCOCOg: COMPLETED 00:34:29 node2, peak 33524 MiB at 44 shards; parses 500 of 500 (main run: 494).
+- 32809 executed the C4 control: COMPLETED 00:19:47 node1, accuracy 39.40 (main run, same queries: 39.00).
+
+### RefCOCOg paired statistics (ref_id cluster CI, K=5023, gates passed, 3453 spatial)
+- B0 52.73.
+- Qwen: C2 to C4 +8.82 (7.75, 9.92); C4 to C5 +1.83 (0.77, 2.89); B0 vs C5 -16.59 (-17.81, -15.34).
+- DeepSeek: C2 to C4 +11.84 (10.72, 12.94); C4 to C5 +3.01 (1.92, 4.13); B0 vs C5 -11.21 (-12.40, -10.00).
+- Qwen C5 to DeepSeek C5: +5.38 (4.39, 6.37).
+
+### Other
+- Token-limit analysis and both controls are recorded in the D19 addendum of 2026-10-28.
+- scripts/run_d19_control_v2.sh takes dataset, split and prompt from the environment; defaults unchanged.
+- Tables regenerated from archived JSON: 43 cells, 65 comparisons, no mismatch.
