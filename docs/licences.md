@@ -80,3 +80,23 @@ use but must be stated in the paper.
 
 Still to verify: Qwen3.6-27B, if it is used.
 
+
+## Depth model licence, verified 2026-10-28
+
+Depth Anything V2 Large (depth-anything/Depth-Anything-V2-Large-hf) is under
+CC-BY-NC-4.0, read from the license field of the model card. The upstream
+project states that only the Small model is Apache-2.0; the Base, Large and
+Giant models are all CC-BY-NC-4.0. Choosing a smaller variant therefore does
+not avoid the non-commercial term unless the Small model (24.8M parameters,
+against 335.3M for Large) is used.
+
+Large is adopted. The restriction does not affect academic use, which is the
+scope of this work, and the stack already contains one non-OSI licence in SAM
+3.1. The Small model was not chosen because depth quality enters the C3, C4 and
+C5 conditions directly, and a thirteen-fold reduction in model size risks
+confounding the specification effect that E7 measures with a weakness of the
+depth model.
+
+Consequence to state in the paper: the depth component is licensed for
+non-commercial use only. Any commercial deployment would require substituting
+Depth Anything V2 Small or another permissively licensed depth model.
