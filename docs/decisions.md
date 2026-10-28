@@ -42,3 +42,19 @@ Decision: programs that fail to parse are scored as invalid under the pre-regist
 ## 2026-10-27 - Working decisions adopted
 D23 (testB omitted, reduced RefCOCOg grid) and the replacement of the edge-device target by measured latency and peak memory on the server GPU are adopted as working decisions. The supervisor is informed by email; open questions to the supervisor: final submission date and official dissertation topic.
 
+## 2026-10-28 - Modern detector: SAM 3.1 rather than SAM 3
+Decision: use SAM 3.1 (facebook/sam3.1) as the modern-stack detector throughout, including the video track if it runs. Recorded as D25.
+Basis: SAM 3.1 was released on 2026-03-27 as a drop-in replacement for SAM 3, after the roadmap was written. Its reported gains are on video throughput rather than image accuracy, so no image-side advantage is claimed, but adopting it now avoids repeating E7 on a second detector in Phase 3. Gated access was requested and granted on 2026-10-28. Licence: SAM License, 19 November 2025, verified from the LICENSE file in the downloaded repository; not an OSI licence.
+
+## 2026-10-28 - Modern depth model: Depth Anything 3 Mono Large
+Decision: use DA3MONO-LARGE in place of Depth Anything V2. Recorded as D26.
+Basis: Depth Anything 3 (arXiv:2511.10647, 2025-11-14) reports outperforming Depth Anything V2 on monocular depth and predicts depth directly rather than disparity, which removes the class of sign-convention error that required a correction for MiDaS in the legacy stack. Same size class (0.3B) and declared Apache 2.0. Affects C3, C4 and C5 only.
+
+## 2026-10-28 - E7 generator coverage
+Decision: on the modern stack, run Qwen2.5-Coder-7B and DeepSeek-Coder-V2-Lite on the full C1 to C5 and B0 grid across all three datasets, and Yi-Coder-9B on C1, C2 and C5 on RefCOCO testA only. Recorded as D27.
+Basis: Yi was the only Phase 1 generator with a non-zero C1 on testA and had the smallest C4 to C5 gains, so those cells are where a generator-dependent effect would show. Retaining three conditions preserves the cross-generator check at about 15 percent extra compute, which the two-job queue limit makes material. Yi weights are kept until E7 is archived, then removed under the roadmap Section 15.4 rule.
+
+## 2026-10-28 - Storage cleanup scope
+Decision: in the shared hf_cache, remove only models belonging to this project. OpenCoder-8B-Instruct was removed (15 GB); models not in the Phase 1 inventory are left untouched regardless of apparent relevance.
+Basis: the cache is shared with another student on the same account. OpenCoder was never run in Phase 1 and is required by no remaining phase. Yi-Coder, CLIP ViT-L/14 and MiDaS are retained until E7 is archived, since E7 is itself the legacy-stack run.
+
