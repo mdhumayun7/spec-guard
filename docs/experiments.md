@@ -104,3 +104,30 @@ migration until the source of variation is identified.
 
 Rule: these control runs are equivalence checks. Their numbers are never
 reported as accuracy and never enter a results table.
+
+### E7 control - generation variance band (written 2026-10-28, before the runs)
+
+Three independent C4 RefCOCO+ generation runs of 500 samples exist from
+2026-10-28, produced under identical settings: Qwen2.5-Coder-7B-Instruct,
+api_depth_cond.prompt, greedy, max_new_tokens 320, batch size 8. Program text
+differs between pairs by 51 to 65 of 500. One has been executed (36.80).
+
+The two remaining runs will be executed under today's code, which is
+deterministic at execution (verified: identical results across two jobs on two
+nodes). Any difference between the three accuracies is therefore attributable
+to generation alone.
+
+Purpose: to obtain the spread of accuracy caused by generation
+non-determinism, so that every gap reported in E7 and in Phase 2B can be
+judged against it.
+
+Prediction: the three accuracies span at most 3 points.
+
+Falsifier: a spread above 3 points means single-run cells cannot support any
+claim smaller than the spread, and every reported condition must be run at
+least three times.
+
+Rule fixed in advance: the band is the full range of the three values, not a
+confidence interval, and three runs give only a coarse estimate. It is reported
+as such and never presented as a statistical interval. No gap smaller than the
+band is claimed as an effect in any paper or table.
