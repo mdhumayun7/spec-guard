@@ -426,3 +426,94 @@ Commits: ee93e04 (deviations), 83eb072 (licences), bbd40fe (experiments),
 ### Next
 Write the tools/modern wrappers against the legacy interface, then run the
 legacy C4 control before any modern-stack cell is recorded.
+
+## 2026-10-28 evening - E7 control: prediction falsified, two separate findings
+
+### What was predicted
+docs/experiments.md recorded, before the job was submitted, that re-running C4
+at 500 samples on unchanged vipergpt_repro code would reproduce the archived
+subset accuracies exactly, since decoding is greedy and the executor is
+deterministic. The falsifier was that any mismatch means no post-migration
+difference may be attributed to the migration.
+
+The prediction was wrong. It is recorded here in full rather than revised.
+
+### Control run (job 32836, 50 shards, node1, COMPLETED 00:44:09)
+| Cell | Run | Archived target |
+|---|---|---|
+| C4 RefCOCO spatial | 37.37 | 37.02 |
+| C4 RefCOCO non-spatial | 48.34 | 48.82 |
+| C4 RefCOCO overall | 42.00 | 42.00 |
+| C4 RefCOCO+ spatial | 21.28 | 19.15 |
+| C4 RefCOCO+ non-spatial | 38.41 | 37.09 |
+| C4 RefCOCO+ overall | 36.80 | 35.40 |
+
+Subset sizes (289/211 and 47/453) matched exactly, so the data, the split and
+the sample order are unchanged. Only outcomes moved.
+
+### Finding 1: generation is not deterministic at temperature 0
+Program text was compared across runs of the same prompt, model, decoding
+settings and shard count on the same day.
+
+- RefCOCO+, three runs of 500: 58, 65 and 51 programs differ between pairs,
+  that is 10 to 13 percent.
+- RefCOCO, partial runs of 208 and the full run: 18 to 26 differ.
+- Against the August 2026 runs: RefCOCO 59 of 500, RefCOCO+ 67 of 500.
+
+Run 1 and run 2 used identical shard counts on the same day, so this is
+run-to-run variation, not an effect of the 25 to 50 shard change.
+
+This is a known effect. He and Thinking Machines Lab, "Defeating
+Nondeterminism in LLM Inference" (September 2025), attribute it to kernels
+that are not batch-invariant: the value computed for one element depends on
+what else is in the batch. Temperature 0 removes sampling randomness only, not
+numerical variation in the forward pass. Their measurement on Qwen3 at
+temperature 0 gave 80 unique completions in 1000 runs with standard kernels
+and 1 with batch-invariant kernels. Later work (arXiv:2601.07239, 2026)
+separates bitwise determinism, distributional reproducibility and semantic
+stability, and argues bitwise determinism should not be the default objective.
+
+Batch-invariant kernels exist as a vLLM proof of concept and are not available
+in the HuggingFace generate path used here, so bitwise reproduction of
+generation is not pursued. The variance is to be measured and reported instead.
+
+### Finding 2: execution is deterministic, but the executor has changed
+The August 2026 RefCOCO+ C4 programs were re-executed unchanged on today's
+code (jobs 32856 node1 and 32857 node2, tags execctrl_aug_refcocoplus and
+_r2).
+
+Both runs: spatial 47 / 21.28, non-spatial 453 / 39.29, overall 37.60.
+Bit-identical across two jobs on two different nodes.
+
+The archived August execution of the same programs gave 47 / 19.15, 453 /
+37.09, overall 35.40.
+
+Execution is therefore deterministic, and the 2.2 point difference is caused
+by changes to the executor made after August: the depth API work, the GLIP
+score work and the D12 candidate-set work all postdate it.
+
+### Consequence
+The archived Phase 1 tables do not reproduce under today's code. Given the same
+programs, today's executor scores 2.2 points higher on C4 RefCOCO+ at 500
+samples. Because execution is deterministic, this is a code difference and not
+noise.
+
+E7 was designed on the assumption that legacy-stack numbers would match the
+archived tables. That assumption does not hold. Two options, for the supervisor
+to decide:
+
+A. Re-run the legacy stack under today's code and refresh the Phase 1 tables.
+B. Keep the archived tables as the Phase 1 record and make E7 self-contained,
+   running both the legacy and the modern stack under today's code, with the
+   provenance of every number stated in the paper.
+
+No table is changed and no number is reported until this is decided.
+
+Jobs: 32833 and 32834 were cancelled externally after about 11 minutes each,
+with no error and no resource limit reached; 32836 then completed normally.
+The account is shared, so job names now carry a hum_ prefix.
+
+### Next
+Measure the accuracy-level spread of generation variance by executing the two
+remaining RefCOCO+ generation runs, then decide between options A and B before
+any wrapper work.
