@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D23.
+Next deviation number: D28.
 
 ---
 
@@ -66,3 +66,21 @@ Measured with eval/truncation_check.py on the saved programs (threshold 315 toke
 - 512-token controls on the first 500 queries, same model and prompt (scripts/run_d19_control_v2.sh; generation jobs 32786 and 32805, execution jobs 32797 and 32809): DeepSeek C2 parses rise from 428 to 491 of 500 and accuracy from 26.20 to 31.00 (131 to 155 correct; 19 correct only at 320 tokens, 43 only at 512). DeepSeek C4 parses rise from 494 to 500 and accuracy from 39.00 to 39.40 (195 to 197; 15 and 17). Point estimates without confidence intervals.
 - Consequence: on RefCOCOg the limit depresses DeepSeek C2 by about 4.8 points on the first 500 queries, so the DeepSeek C2 to C4 gain (+11.84, cluster CI 10.72 to 12.94) contains a truncation component of roughly 4.4 points; the lower bound of the gain stays well above it. C4 to C5 and B0 against C5 are not materially affected (C4 control +0.40; 39 C5 programs at the limit). For Qwen, if all 583 C2 parse failures became valid programs at the C2 accuracy, C2 would rise by about 1.6 points, below the lower bound of the Qwen C2 to C4 gain (7.75); no Qwen control was run.
 - The limit stays at 320 tokens for comparability with testA.
+
+## D25 - Detector: SAM 3.1 instead of SAM 3
+**Paper / official configuration:** Roadmap Section 2.6 and Section 10 (Phase 2A) specify SAM 3 (Carion et al., arXiv:2511.16719, November 2025) as the modern-stack detector.
+**Used instead:** SAM 3.1 (facebook/sam3.1), downloaded 2026-10-28, 3.3 GB, checkpoint sam3.1_multiplex.pt.
+**Reason:** SAM 3.1 was released on 2026-03-27, after the roadmap was written, as a drop-in replacement for SAM 3. It introduces object multiplexing and global reasoning, which improve video throughput without a reported loss of accuracy. Adopting it now avoids repeating E7 on a second detector when the video track (Phase 3) begins. Access to the SAM 3 gating group was requested and granted on 2026-10-28.
+**Effect on results:** The modern stack is SAM 3.1 throughout. Published gains over SAM 3 are on video efficiency, not image-level accuracy, so no image-side advantage is claimed over SAM 3. Licence: SAM License, Last Updated November 19, 2025, verified from the LICENSE file in the downloaded repository. This is not an OSI licence; see docs/licences.md.
+
+## D26 - Depth: Depth Anything 3 Mono Large instead of Depth Anything V2
+**Paper / official configuration:** Roadmap Section 2.7 and Section 10 (Phase 2A) specify Depth Anything V2 as the modern-stack depth model.
+**Used instead:** DA3MONO-LARGE (depth-anything/DA3MONO-LARGE), 0.3B parameters, downloaded 2026-10-28, 1.3 GB.
+**Reason:** Depth Anything 3 (ByteDance Seed, arXiv:2511.10647, released 2025-11-14) was published after the roadmap was written and reports outperforming Depth Anything V2 on monocular depth estimation. Unlike disparity-based models including Depth Anything V2, DA3Mono predicts depth directly, which removes the class of sign-convention error that required a correction for MiDaS in the legacy stack.
+**Effect on results:** Affects conditions C3, C4 and C5 only, through the depth primitive. Licence: the Hugging Face model card metadata declares apache-2.0; the repository contains no LICENSE file. A third-party MLX conversion of the same weights states CC-BY-NC-4.0, which is not supported by the primary source and is recorded as unresolved in docs/licences.md.
+
+## D27 - E7: Yi-Coder-9B-Chat run on a reduced grid
+**Paper / official configuration:** Roadmap Section 10 (Phase 2A) specifies experiment E7 as C1 to C5 and B0 on both the legacy and the modern stack.
+**Used instead:** On the modern stack, Qwen2.5-Coder-7B-Instruct and DeepSeek-Coder-V2-Lite-Instruct are run on the full C1 to C5 and B0 grid across RefCOCO testA, RefCOCO+ testA and RefCOCOg test. Yi-Coder-9B-Chat is run on C1, C2 and C5 on RefCOCO testA only.
+**Reason:** Yi-Coder-9B behaved differently from the other two generators in Phase 1: it was the only generator with a non-zero C1 on testA, and it had the smallest C4 to C5 gains. Those are the cells where a generator-dependent effect would appear, so they are retained as a cross-generator robustness check. Running the full grid for a third generator was judged not to justify the queue time under the two-job limit.
+**Effect on results:** Cross-generator claims on the modern stack rest on two generators at full coverage and a third at three conditions on one dataset. No modern-stack claim is made for Yi-Coder-9B on RefCOCO+ or RefCOCOg, or for C3 and C4.
