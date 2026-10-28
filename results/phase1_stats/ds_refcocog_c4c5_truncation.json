@@ -1,0 +1,24 @@
+{
+  "tokenizer": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+  "limit": 315,
+  "cells": {
+    "20261026T085059__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl": {
+      "n": 9602,
+      "at_limit": 272,
+      "parse_fail": 153,
+      "parse_fail_at_limit": 150,
+      "acc_all": 38.51,
+      "acc_at_limit": 4.78,
+      "acc_below_limit": 39.5
+    },
+    "20261026T192034__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl": {
+      "n": 9602,
+      "at_limit": 39,
+      "parse_fail": 22,
+      "parse_fail_at_limit": 22,
+      "acc_all": 41.52,
+      "acc_at_limit": 0.0,
+      "acc_below_limit": 41.69
+    }
+  }
+}
