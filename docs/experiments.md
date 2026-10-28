@@ -152,3 +152,30 @@ Consequence for Phase 1: the smallest reported gap is Yi-Coder-9B C4 to C5 at
 by generation variance. The cluster-bootstrap intervals in the Phase 1 tables
 measure sampling variability over queries and do not include this component;
 the paper states that.
+
+### Migration control (written 2026-10-29, before the migration)
+
+D28(a) moves the executing code from vipergpt_repro to a single specguard
+package. The files already present under spec-guard/src/specguard are
+byte-identical copies of the running code, verified for depth.py, glip.py,
+vision_bus.py and execute_refcoco.py, so the migration is a change of layout,
+imports and packaging, not of behaviour.
+
+Control: the August 2026 C4 RefCOCO+ programs (500 samples,
+outputs/runs/20260816T001337...), executed unchanged through the migrated
+specguard package.
+
+Target, from two runs of the same programs on two nodes under vipergpt_repro
+on 2026-10-28: spatial 47 / 21.28, non-spatial 453 / 39.29, overall 37.60.
+
+Prediction: the migrated package reproduces these values exactly. Execution was
+shown to be bitwise deterministic across nodes, and no model, weight, threshold
+or code path is altered by the migration, so any difference indicates a
+migration error rather than variance.
+
+Falsifier: any difference at all, however small. The generation variance band
+of 0.20 points does not apply here, because generation is not re-run; the same
+program file is the input to both sides.
+
+Until this control passes, no modern-stack work is built on the migrated
+package and the legacy results stay with vipergpt_repro.
