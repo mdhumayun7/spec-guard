@@ -84,3 +84,37 @@ Measured with eval/truncation_check.py on the saved programs (threshold 315 toke
 **Used instead:** On the modern stack, Qwen2.5-Coder-7B-Instruct and DeepSeek-Coder-V2-Lite-Instruct are run on the full C1 to C5 and B0 grid across RefCOCO testA, RefCOCO+ testA and RefCOCOg test. Yi-Coder-9B-Chat is run on C1, C2 and C5 on RefCOCO testA only.
 **Reason:** Yi-Coder-9B behaved differently from the other two generators in Phase 1: it was the only generator with a non-zero C1 on testA, and it had the smallest C4 to C5 gains. Those are the cells where a generator-dependent effect would appear, so they are retained as a cross-generator robustness check. Running the full grid for a third generator was judged not to justify the queue time under the two-job limit.
 **Effect on results:** Cross-generator claims on the modern stack rest on two generators at full coverage and a third at three conditions on one dataset. No modern-stack claim is made for Yi-Coder-9B on RefCOCO+ or RefCOCOg, or for C3 and C4.
+
+### D26 revision (2026-10-28): Depth Anything 3 rejected, Depth Anything V2 adopted
+DA3MONO-LARGE was downloaded and then rejected before any wrapper was written.
+The depth_anything_3 package cannot be installed into glip_env, the execution
+environment. A pip dry-run against that environment resolved torch 2.14.1,
+torchvision 0.29.1, triton 3.8.0, xformers 0.0.35 and the full nvidia cu13
+stack, alongside open3d, pycolmap, Flask, dash, moviepy and roughly a hundred
+further packages serving 3D reconstruction and demo interfaces rather than
+monocular depth. glip_env is pinned at torch 2.1.2+cu121 because the GLIP fork
+requires it, so this installation would break the legacy detector and with it
+the ability to reproduce the Phase 1 results that E7 compares against.
+
+Three options were considered. Running DA3 in a separate environment as its own
+process would require either inter-process communication or pre-computed depth
+maps, which changes the execution architecture and risks the experiment code
+and the demo code diverging, against roadmap Section 16. Loading the DA3
+weights without the package would mean reimplementing a custom RoPE DINOv2
+backbone against an older torch, where an incorrect load would produce plausible
+numbers rather than an error. Neither affects any claim the paper makes, since
+depth enters only through the C3, C4 and C5 primitives.
+
+Adopted instead: Depth Anything V2, the model named in roadmap Section 2.7.
+It loads through transformers AutoModelForDepthEstimation, the same interface
+the MiDaS wrapper already uses, so the existing sign handling, resampling,
+centre statistic and box indexing are unchanged and no new dependency enters
+glip_env.
+
+The DA3MONO-LARGE weights (1.3 GB) are retained for now in case the depth
+primitive is revisited; they are listed for removal once E7 is archived.
+
+The sign convention of Depth Anything V2 will be established empirically with
+verify_depth.py against ground-truth boxes, as was done for MiDaS, and not
+assumed from the model documentation. A synthetic scene previously gave the
+wrong answer to exactly this question.
