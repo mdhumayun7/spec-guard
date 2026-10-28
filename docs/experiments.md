@@ -179,3 +179,18 @@ program file is the input to both sides.
 
 Until this control passes, no modern-stack work is built on the migrated
 package and the legacy results stay with vipergpt_repro.
+
+### Result of the migration control (2026-10-29)
+
+Job 32872, glip_env, 25 shards, node2. Package confirmed as
+spec-guard/src/specguard/__init__.py in the job log.
+
+August 2026 C4 RefCOCO+ programs executed through the migrated package:
+spatial 47 / 21.28, non-spatial 453 / 39.29, overall 37.60.
+
+Identical to the target in every figure. The prediction holds: the migration
+changed layout, imports and packaging only, and did not change behaviour.
+
+specguard is from this point the executing code. vipergpt_repro is retained
+unchanged as the record of how the Phase 1 and the 2026-10-28 control numbers
+were produced, and is not deleted.
