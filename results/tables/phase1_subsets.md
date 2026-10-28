@@ -40,3 +40,6 @@
 | RefCOCOg test | Qwen2.5-Coder-7B | C2 | 21.69 [20.24, 23.14] | 27.61 [26.45, 28.76] |
 | RefCOCOg test | Qwen2.5-Coder-7B | C4 | 25.72 [24.21, 27.25] | 39.13 [37.79, 40.47] |
 | RefCOCOg test | Qwen2.5-Coder-7B | C5 | 26.67 [25.12, 28.23] | 41.45 [40.06, 42.82] |
+| RefCOCOg test | DeepSeek-Coder-V2-Lite | C2 | 21.43 [20.01, 22.87] | 29.61 [28.41, 30.82] |
+| RefCOCOg test | DeepSeek-Coder-V2-Lite | C4 | 28.44 [26.86, 30.01] | 44.17 [42.76, 45.54] |
+| RefCOCOg test | DeepSeek-Coder-V2-Lite | C5 | 30.73 [29.12, 32.37] | 47.58 [46.14, 49.02] |
