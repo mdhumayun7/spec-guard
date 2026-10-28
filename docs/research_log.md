@@ -350,3 +350,8 @@ eval/bare_noun.py, AST method, all 30 programs files in results/phase1_stats/bar
 - Token-limit analysis and both controls are recorded in the D19 addendum of 2026-10-28.
 - scripts/run_d19_control_v2.sh takes dataset, split and prompt from the environment; defaults unchanged.
 - Tables regenerated from archived JSON: 43 cells, 65 comparisons, no mismatch.
+## 2026-10-28 - Removed model OpenCoder-8B-Instruct from hf_cache
+Size freed: 15 GB (quota 462G -> 447G used; free 38 GB -> 53 GB).
+Reason: not run in Phase 1 (only Qwen2.5-Coder-7B, DeepSeek-Coder-V2-Lite,
+Yi-Coder-9B were run) and not required by any remaining phase.
+Re-download ID: infly/OpenCoder-8B-Instruct (login node only).
