@@ -194,3 +194,41 @@ changed layout, imports and packaging only, and did not change behaviour.
 specguard is from this point the executing code. vipergpt_repro is retained
 unchanged as the record of how the Phase 1 and the 2026-10-28 control numbers
 were produced, and is not deleted.
+
+### Depth model verification (written 2026-10-29, before the runs)
+
+D26 adopted Depth Anything V2 Large in place of MiDaS for the modern stack. The
+sign convention of the new model is established empirically, not from its
+documentation, because a synthetic scene previously gave the wrong answer to
+exactly this question: the scene encoded depth as a brightness gradient and the
+model read the brightness.
+
+Script: scripts/verify_depth_models.py, adapted from verify_depth.py, with the
+depth model taken from the DEPTH_MODEL environment variable, test 2 raised from
+25 to 60 image pairs and test 3 from 15 to 100 queries so that the two models
+can be compared rather than only checked for sign.
+
+Both models are run: Intel/dpt-hybrid-midas and
+depth-anything/Depth-Anything-V2-Large-hf.
+
+Prediction 1 (sign). Depth Anything V2 produces relative inverse depth as MiDaS
+does, so the existing inversion in compute_depth is correct for it unchanged
+and both real-data tests pass.
+
+Falsifier: if the tests fail for DA-V2 with the current code, its output
+convention differs and the wrapper needs an explicit per-model branch, which is
+then recorded as a deviation.
+
+Prediction 2 (quality). DA-V2 scores at least as high as MiDaS on test 3,
+depth-query selection against ground-truth boxes.
+
+Falsifier: if DA-V2 scores lower than MiDaS, the stated reason for D26 does not
+hold on this task and MiDaS is retained for the modern stack, with D26 revised
+again.
+
+Test 1, the synthetic scene, is reported but is not part of the decision. It is
+known to be invalid for this purpose.
+
+The three-run protocol of D28(c) does not apply: no generation is involved and
+execution is deterministic, so one run of each model is sufficient.
+
