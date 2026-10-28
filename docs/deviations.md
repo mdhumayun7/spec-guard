@@ -118,3 +118,67 @@ The sign convention of Depth Anything V2 will be established empirically with
 verify_depth.py against ground-truth boxes, as was done for MiDaS, and not
 assumed from the model documentation. A synthetic scene previously gave the
 wrong answer to exactly this question.
+
+## D28 - Repository migration, provenance of Phase 1 numbers, and the generation variance protocol
+**Paper / official configuration:** Roadmap Section 16 requires one codebase,
+src/specguard, for both the experiments and the demo. Roadmap Section 10 treats
+the Phase 1 results table as the reference against which the Phase 2A legacy
+stack is compared.
+
+**Used instead:** Three linked changes.
+
+(a) Phase 1 is executed by the package vipergpt_repro in
+~/hpc-prog/humayun/vipergpt. The tree spec-guard/src/specguard is scaffolding
+that imports vipergpt_repro and is not itself importable. The migration to a
+single specguard package is adopted, with the modern wrappers written after it.
+
+(b) The archived Phase 1 tables are kept as the Phase 1 record and are not
+regenerated. E7 is made self-contained: the legacy and the modern stack are
+both run under today's code, in the same period, under the same protocol, and
+the legacy-versus-modern comparison in Paper 1 rests on those runs rather than
+on agreement with the August 2026 tables. Every Phase 1 number carried into the
+paper is labelled with the code version that produced it.
+
+(c) Every condition reported in E7 and in Phase 2B is run at least three times,
+and the full range across runs is reported alongside the point estimate. No gap
+smaller than that range is claimed as an effect.
+
+**Reason:** Two measurements on 2026-10-28, both pre-registered in
+docs/experiments.md.
+
+Generation is not deterministic at temperature 0. Across three runs of the same
+prompt, model, decoding settings and shard count on the same day, 51 to 65 of
+500 programs differ. This follows He and Thinking Machines Lab, "Defeating
+Nondeterminism in LLM Inference" (September 2025): kernels that are not
+batch-invariant make one element's result depend on the rest of the batch, and
+temperature 0 removes sampling randomness only. Batch-invariant kernels exist
+as a vLLM proof of concept and are unavailable in the HuggingFace generate path
+used here, so bitwise reproduction of generation is not attainable and is not
+pursued.
+
+The effect does not propagate to accuracy. Executing the three runs under
+identical conditions gives C4 RefCOCO+ overall 36.80, 36.80 and 37.00, a range
+of 0.20 points; per-sample IoU differs on 14 of 500. The pipeline is therefore
+not bitwise reproducible but is semantically stable, the distinction drawn in
+arXiv:2601.07239 (2026), which argues that bitwise determinism should not be
+the default objective for LLM inference.
+
+Execution is deterministic. The August 2026 C4 RefCOCO+ programs re-executed
+unchanged give 47 / 21.28, 453 / 39.29, overall 37.60, bit-identical across two
+jobs on two nodes. The archived August execution of the same programs gave
+47 / 19.15, 453 / 37.09, overall 35.40. That 2.20 point difference is eleven
+times the measured generation range, so it is a change in the executor and not
+noise; the depth API, GLIP score and D12 work all postdate August.
+
+Regenerating the Phase 1 tables under today's code would not produce a
+canonical reference, since any re-run draws a fresh sample from the generation
+distribution. The comparison that Paper 1 claims is legacy against modern, and
+that comparison is sound when both arms are run together under one code
+version.
+
+**Effect on results:** The Phase 1 tables stand as the August 2026 record. The
+legacy-versus-modern comparison in Paper 1 comes from E7 under one code
+version. Reported gaps carry a measured range, and claims smaller than that
+range are not made. A reproducibility subsection in Paper 1 states the
+generation variance, the execution determinism and the code-version provenance
+of every number. Adopted as a working decision; the supervisor is informed.
