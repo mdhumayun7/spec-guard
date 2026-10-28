@@ -122,7 +122,7 @@ class ModuleBus:
     def _register_real(self):
         """Lazily wire real models based on cfg.load_models. Imported on first use
         so that importing this module never requires torch/transformers/GPU."""
-        from vipergpt_repro.models import (  # noqa: F401
+        from specguard.tools.legacy import (  # noqa: F401
             blip2, clip_vlm, codegen, depth, glip, text_llm, xvlm,
         )
 

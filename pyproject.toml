@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specguard"
+version = "0.1.0"
+description = "Spec-Guard: specification checking for visual program synthesis on referring expression grounding."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Md Humayun" }]
+
+# Runtime deps are pinned in the conda environments (vipergpt, glip_env).
+# This list is the human-readable minimum; the environments are authoritative.
+# Install with --no-deps so that pip never resolves against the pinned
+# torch 2.1.2 that the GLIP fork requires.
+dependencies = [
+    "torch",
+    "torchvision",
+    "transformers",
+    "accelerate",
+    "omegaconf",
+    "numpy",
+    "pillow",
+    "opencv-python",
+    "pandas",
+    "tqdm",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "pre-commit"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = [
+    "E501",
+    "E701",
+    "E741",
+    "B905",
+    "UP006", "UP007", "UP035", "UP037",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: marks tests that need GPU or large model weights (deselect with '-m \"not slow\"')",
+]

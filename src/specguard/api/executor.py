@@ -15,8 +15,8 @@ import signal
 from dataclasses import dataclass
 from typing import Any
 
-from vipergpt_repro.pipeline import image_patch as ip
-from vipergpt_repro.pipeline.video_segment import VideoSegment
+from specguard.api import image_patch as ip
+from specguard.api.video_segment import VideoSegment
 
 logger = logging.getLogger(__name__)
 

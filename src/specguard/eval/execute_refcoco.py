@@ -12,11 +12,11 @@ also means the before/after prompt comparison runs the *identical* programs.
 
 Usage (GPU node, glip_env):
 
-    python -m vipergpt_repro.eval.execute_refcoco \\
+    python -m specguard.eval.execute_refcoco \\
         --programs outputs/runs/<baseline_run>/programs.jsonl \\
         --max-samples 100 --tag baseline
 
-    python -m vipergpt_repro.eval.execute_refcoco \\
+    python -m specguard.eval.execute_refcoco \\
         --programs outputs/runs/<grounding_run>/programs.jsonl \\
         --max-samples 100 --tag grounding
 """
@@ -116,8 +116,8 @@ def main():
     import torch
     from PIL import Image
 
-    from vipergpt_repro.pipeline.executor import execute_program
-    from vipergpt_repro.pipeline.vision_bus import ModuleBus
+    from specguard.api.executor import execute_program
+    from specguard.api.vision_bus import ModuleBus
 
     data_root = os.path.join(args.store, "data")
     cfg = _D({
