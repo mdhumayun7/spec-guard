@@ -355,3 +355,74 @@ Size freed: 15 GB (quota 462G -> 447G used; free 38 GB -> 53 GB).
 Reason: not run in Phase 1 (only Qwen2.5-Coder-7B, DeepSeek-Coder-V2-Lite,
 Yi-Coder-9B were run) and not required by any remaining phase.
 Re-download ID: infly/OpenCoder-8B-Instruct (login node only).
+
+## 2026-10-28 - Phase 2A: modern stack downloaded and documented
+
+### Model downloads (login node, HF_HOME=/home/mazaveri/hf_cache)
+Downloaded under the account humayunrahi739 with a read token supplied through
+HF_TOKEN for the session only, so that the stored hf auth login of the other
+user of this shared account was not overwritten.
+
+| Model | HF ID | Size on disk |
+|---|---|---|
+| SAM 3.1 | facebook/sam3.1 | 3.3 GB |
+| SigLIP 2 So400m patch14-384 | google/siglip2-so400m-patch14-384 | 4.3 GB |
+| Depth Anything 3 Mono Large | depth-anything/DA3MONO-LARGE | 1.3 GB |
+| Qwen3-VL-8B-Instruct | Qwen/Qwen3-VL-8B-Instruct | 17 GB |
+
+Quota after the downloads: 472G of 500G used, about 28 GB free.
+
+Completeness checked: no .incomplete files in any of the four repositories.
+SAM 3.1 includes sam3.1_multiplex.pt with tokenizer.json, vocab.json,
+merges.txt, processor_config.json and LICENSE. SigLIP 2 and Qwen3-VL include
+their tokenizer and preprocessor files. DA3MONO-LARGE contains only
+config.json, model.safetensors and README.md; the DA3 configuration is carried
+by the depth_anything_3 package rather than by an HF processor, so this is
+expected. Compute nodes have no internet access, so a missing file would
+otherwise surface only as a job failure.
+
+Access to the SAM 3 gating group was requested and granted on 2026-10-28.
+
+### Planning error to note
+The SigLIP 2 download was estimated at about 1.5 GB and is 4.3 GB, an
+underestimate by a factor of about three. Storage planning for Phase 2B and
+Phase 3 should take model sizes from the Hugging Face file listing rather than
+from the roadmap estimates.
+
+### Licences verified from the downloaded repositories
+SAM 3.1: SAM License, Last Updated November 19, 2025, read from the LICENSE
+file in the repository. This is a custom Meta licence, not an OSI licence, and
+the repository is gated. SigLIP 2, DA3MONO-LARGE and Qwen3-VL-8B-Instruct:
+apache-2.0 from the license field of each model card; none ships a LICENSE
+file.
+
+Three entries in the earlier "to verify before download" table were wrong and
+are corrected in docs/licences.md: SAM 3 was recorded as Apache 2.0, the
+SigLIP 2 identifier was google/siglip-2-so400m, and Qwen3-VL-8B-Instruct was
+recorded as a Qwen Licence with commercial use to be checked.
+
+Unresolved: a third-party MLX conversion of DA3MONO-LARGE states CC-BY-NC-4.0
+for the original weights, which the model card does not support. The model
+card is treated as the primary source.
+
+### Register correction
+The header of docs/deviations.md read "Next deviation number: D23." while D23
+and D24 were already written. Corrected to D28. No existing entry was altered
+and no number was reused.
+
+### Documentation written
+- D25 SAM 3.1 instead of SAM 3; D26 DA3MONO-LARGE instead of Depth Anything
+  V2; D27 Yi-Coder-9B on a reduced grid in E7.
+- Four decisions recorded in docs/decisions.md, including the rule that only
+  models belonging to this project are removed from the shared cache.
+- docs/experiments.md created and E7 pre-registered with three hypotheses,
+  each with a falsifier, and with the legacy control that must pass before any
+  modern number is recorded. The file was empty until now; E1 to E6 were never
+  pre-registered and no retrospective predictions were added.
+
+Commits: ee93e04 (deviations), 83eb072 (licences), bbd40fe (experiments),
+2a0f967 (decisions).
+
+### Next
+Write the tools/modern wrappers against the legacy interface, then run the
+legacy C4 control before any modern-stack cell is recorded.
