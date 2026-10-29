@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D29.
+Next deviation number: D30.
 
 ---
 
@@ -182,3 +182,22 @@ version. Reported gaps carry a measured range, and claims smaller than that
 range are not made. A reproducibility subsection in Paper 1 states the
 generation variance, the execution determinism and the code-version provenance
 of every number. Adopted as a working decision; the supervisor is informed.
+
+## D29 - The legacy and the modern stack run in separate conda environments
+**Paper / official configuration:** Roadmap Section 16 requires one codebase for the experiments and the demo. The roadmap assumes a single execution environment.
+
+**Used instead:** Two environments, one package.
+
+| | glip_env | specguard |
+|---|---|---|
+| Stack | legacy: GLIP-L, CLIP ViT-L/14, MiDaS | modern: SAM 3.1, SigLIP 2, Depth Anything V2 |
+| torch | 2.1.2+cu121 | 2.11.0+cu128 |
+| transformers | 4.36.2 | 5.17.0 |
+
+The specguard package is installed into both, editable, from the same working tree. The code is identical; only the interpreter and the model libraries differ.
+
+**Reason:** glip_env is pinned at torch 2.1.2 and transformers 4.36.2 because the GLIP fork requires them. The modern models need a newer transformers: depth_anything, sam3, siglip2 and qwen3_vl are all registered architectures in transformers 5.17.0 and none of them exists in 4.36.2, where loading Depth Anything V2 raises KeyError: 'depth_anything'. Upgrading glip_env would break the legacy detector and with it the ability to reproduce the Phase 1 results that E7 compares against. The environment is also shared with another user of this account, so changing it has effects outside this project.
+
+A further consequence is that the sam3 pip package is not required: SAM 3.1 loads through the transformers auto classes in the specguard environment.
+
+**Effect on results:** No code difference between the two arms of E7. The depth path was cross-checked across environments: MiDaS on the same image gives a bottom-third mean of 1773.56 in specguard against 1773.60 in glip_env, and a top-third mean of 831.99 against 832.24, agreeing to four significant figures. Every E7 result records the environment it was produced in, and the papers state that the legacy and the modern stack were executed under different library versions, with this cross-check as evidence that the shared code path is unaffected.
