@@ -270,3 +270,61 @@ transformers 4.36.2) to four significant figures: bottom third 1773.56 against
 1773.60, top third 831.99 against 832.24. The depth path does not depend on the
 environment, which matters because the legacy and the modern stack now run in
 different environments.
+
+## E8 - Detector candidate sets: GLIP against SAM 3, before E7
+
+**Written:** 2026-10-29, before the runs.
+
+**Why this runs first.** Two properties of the detector change between the
+legacy and the modern stack, and either could produce a difference in E7 that
+has nothing to do with detection quality. They are measured separately so that
+E7 is not confounded.
+
+First, candidate-set size. A single RefCOCO image gave SAM 3 fifty boxes for
+"person" at its default threshold of 0.3, with scores from 0.96 downward. SAM 3
+segments every instance of a concept exhaustively, where GLIP returns what
+passes a score threshold of 0.2 (D8). Phase 1 experiment E2 established that
+selection, not detection, is where programs lose: the correct box was present
+in 95.8 percent of candidate sets, while detector order recovered only 54.2
+percent and CLIP re-ranking 28.6 percent. A larger candidate set therefore
+makes the selection problem harder even if detection improves.
+
+Second, the box source. Sam3Processor exposes both predicted boxes and instance
+masks from one forward pass. Tight bounding boxes of masks are generally
+tighter than the COCO-style boxes RefCOCO is annotated with, so the choice can
+shift IoU without any change in what the detector found. On one image the two
+sources agreed exactly on all fifty boxes, which is one observation, not a
+result.
+
+**Protocol.** 100 RefCOCO testA images drawn with a fixed seed, recorded in
+eval/sample_ids/. For each referent the prompt is the COCO category name of the
+annotated object, a bare noun: Phase 1 measured that 85.9 to 96.3 percent of
+generated find() calls carry a single-word argument, so this is what the
+pipeline actually passes. GLIP runs in glip_env at threshold 0.2, SAM 3 in the
+specguard environment at 0.3 (D29). Each writes JSON; the comparison is made
+offline from the archived files.
+
+**Prediction 1 (candidate count).** The median number of candidates per image
+is at least twice as large for SAM 3 as for GLIP.
+
+*Falsifier:* a median within 50 percent of GLIP's means candidate-set size is
+not a confound, and no cap is introduced.
+
+**Prediction 2 (box source).** Predicted boxes and tight mask boxes agree
+closely: mean IoU between the two at least 0.95, and fewer than 10 percent of
+detections differing by more than 2 pixels on any side.
+
+*Falsifier:* a mean IoU below 0.95, or more than 10 percent differing, means
+the choice is material and must be settled by evidence against ground truth
+rather than by preference. The default stays at predicted boxes either way
+until that evidence exists.
+
+**Also recorded, as a diagnostic bound and never as accuracy.** The share of
+images in which some candidate reaches IoU 0.5 or more with the ground-truth
+box, for each detector. This is the counterpart of the 95.8 percent ceiling
+measured for GLIP in E2. It is an upper bound under perfect selection, not a
+result, and the project rule that oracle runs are never reported as accuracy
+applies to it.
+
+**Status.** Not started.
+
