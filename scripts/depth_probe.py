@@ -8,7 +8,7 @@ class _D(dict):
     def __getattr__(self, k):
         v = self[k]; return _D(v) if isinstance(v, dict) else v
 
-CFG = _D({"device":"cuda:0","depth_model":"Intel/dpt-hybrid-midas","depth_center_fraction":0.5})
+CFG = _D({"device":"cuda:0","depth_model": os.environ.get("DEPTH_MODEL","Intel/dpt-hybrid-midas"),"depth_center_fraction":0.5})
 d = DepthModel(CFG)
 f = sorted(glob.glob(os.path.expanduser("~/hpc-prog/humayun/vipergpt_store/data/coco/train2014/*.jpg")))[0]
 pil = Image.open(f).convert("RGB"); W, H = pil.size

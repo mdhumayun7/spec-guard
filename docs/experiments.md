@@ -232,3 +232,41 @@ known to be invalid for this purpose.
 The three-run protocol of D28(c) does not apply: no generation is involved and
 execution is deterministic, so one run of each model is sufficient.
 
+
+### Result of the depth model verification (2026-10-29)
+
+Prediction 1 (sign) holds. Job 32875, specguard environment, both models on the
+same COCO image through the same code path.
+
+| | MiDaS dpt-hybrid | DA-V2 Large (hf) |
+|---|---|---|
+| map shape | (480, 640), matches image | (480, 640), matches image |
+| unique values | 303838 | 304912 |
+| min / median / max | 434.00 / 1278.46 / 2174.79 | 2.88 / 210.67 / 458.53 |
+| mean top third | 831.99 | 118.92 |
+| mean bottom third | 1773.56 | 328.67 |
+| bottom greater than top | yes | yes |
+
+Both models produce relative inverse depth, in which a larger raw value means
+nearer. The floor, in the lower part of the frame, is nearer than the upper
+part in both. The inversion already present in compute_depth and
+depth_of_region is therefore correct for DA-V2 unchanged, and no per-model
+branch is needed. The absolute scales differ, which does not matter: the claim
+scope is ordering, not metres, and the ordering primitives require only
+monotonicity in true distance.
+
+Prediction 2 (quality) is not yet tested. The earlier attempt through
+verify_depth.py did not isolate depth: test 1 uses a synthetic scene already
+known to be invalid for this purpose, test 2 rests on the weak heuristic that a
+larger box of the same class is nearer, which scored 48.2 percent for MiDaS and
+so carries no signal either way, and test 3 selects among GLIP candidates and
+therefore measures the detector as much as the depth model. A test against
+ground-truth boxes with no detector in the path is required before any claim
+that one depth model orders better than the other.
+
+Environment cross-check: MiDaS run in the specguard environment (torch 2.11.0,
+transformers 5.17.0) reproduces its result from glip_env (torch 2.1.2,
+transformers 4.36.2) to four significant figures: bottom third 1773.56 against
+1773.60, top third 831.99 against 832.24. The depth path does not depend on the
+environment, which matters because the legacy and the modern stack now run in
+different environments.
