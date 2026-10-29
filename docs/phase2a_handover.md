@@ -93,3 +93,64 @@ depth_anything_3 cannot be installed into glip_env: it resolves torch 2.14.1
 against the pinned 2.1.2 that the GLIP fork requires. This is why Depth
 Anything V2 was adopted (D26 revision). A pip freeze backup of glip_env is at
 ~/glip_env_backup_20261028.txt.
+
+---
+
+## Update, 2026-10-29 evening
+
+### Migration complete
+D28(a) done. specguard is the executing code, installed editable into both
+environments. The migration control reproduced the target exactly
+(47 / 21.28, 453 / 39.29, overall 37.60) and was re-run after every later
+change to shared code, passing each time.
+
+### Modern stack built and verified
+| Tool | Checkpoint | Verified by |
+|---|---|---|
+| Detector | facebook/sam3 | E8: median 6 candidates, ceiling 98.0, top-1 38.0 |
+| Attributes | google/siglip2-so400m-patch14-384 | padding measurement, job 32905 (D30) |
+| Depth | depth-anything/Depth-Anything-V2-Large-hf | sign measurement, job 32875 |
+
+vision_bus now dispatches on cfg["stack"], default "legacy", so every command
+written before the modern stack behaves as before. execute_refcoco reads STACK
+and SAM3_THR from the environment, following the D12 pattern.
+
+Three things were caught by measuring rather than assuming, and each would have
+produced a wrong E7 result silently:
+
+- facebook/sam3.1 is the video checkpoint and carries no transformers weights
+  file. The image model is facebook/sam3. Both are now held; 3.1 is for the
+  Phase 4 video track.
+- The SigLIP 2 checkpoint declares model_type "siglip" and loads through
+  AutoModel; Siglip2Model raises a shape mismatch on it.
+- SigLIP ranks "a photo of a fire hydrant" above "a photo of a person" on a
+  person crop under dynamic padding. It needs padding="max_length" (D30).
+
+### Measurements that stand on their own
+- Generation variance band: 0.20 accuracy points over three runs, against 10 to
+  13 percent program-text churn. Execution is bitwise deterministic on both
+  stacks.
+- Modern stack peak GPU memory: 10920 MiB with all three models loaded, below
+  the legacy stack's 20 to 25 GB. Logged per job through scontrol listpids,
+  which the Phase 1 pgrep-based logger could not do.
+- E8: SAM 3 returns fewer candidates than GLIP (median 6 against 13) with an
+  equal ceiling (98.0 against 99.0) and a higher top-1 (38.0 against 31.0).
+  Predicted boxes and mask boxes differ (mean IoU 0.944) but not at the metric.
+
+### E7 running
+Jobs 32910 (legacy) and 32911 (modern), started 2026-10-29 19:42, unlimited
+time, 50 shards each, resumable on the output tag.
+
+Generation is not repeated: the archived Phase 1 programs are executed once per
+stack, so the comparison is paired on identical program text and the generation
+variance cannot enter the stack delta. Cells run in priority order - B0 first,
+then C5, then C1 and C2 - so the answer arrives before the grid is complete.
+Remaining cells are appended to configs/e7_cells.txt and picked up on the next
+submission.
+
+### Still open
+- Supervisor: submission date, dissertation topic, and the D28(b) decision
+  (taken as a working decision, option B).
+- RefCOCOg and Yi cells not yet in the E7 cell list.
+- Licence checks for SurveillanceVQA-589K and the REFER annotations.
+
