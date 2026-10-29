@@ -328,3 +328,13 @@ applies to it.
 
 **Status.** Not started.
 
+
+**Protocol addendum (2026-10-29, written after the sample was built and before
+any detector ran).** The sample is 97 person referents, 1 dining table, 1 hot
+dog, 1 snowboard. This is a property of RefCOCO testA, which is the
+person-dominated split by construction, and not an artefact of the draw: one
+referent per image, seed 4, recorded in eval/sample_ids/e8_sample.tsv. E7 runs
+on testA under D23, so the sample is representative of where the comparison
+will be made. The consequence is that E8 measures candidate sets for a crowded
+category, where instances per image are many; its conclusions are not extended
+to sparse categories without a separate measurement on testB.

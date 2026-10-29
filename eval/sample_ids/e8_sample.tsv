@@ -1,0 +1,101 @@
+image_id	ref_id	category	gt_x1	gt_y1	gt_x2	gt_y2	sentence
+217925	31505	person	13.20	388.32	152.90	518.42	catcher
+314951	23192	person	2.16	30.08	157.81	308.96	left guy
+308139	23890	person	93.50	64.10	205.32	423.66	person on left
+395853	16126	person	0.00	54.04	126.60	450.31	girl to far left
+380395	17497	person	312.83	0.96	525.20	200.42	above dog person sittong on bench
+581282	47	person	3.24	159.31	159.64	472.12	person bottom left
+109008	40567	person	322.84	203.30	487.14	469.71	man with black shirt and blond hair
+93078	41889	person	3.37	132.58	129.21	496.63	left girl white shirt
+532622	4308	person	62.87	308.83	154.65	630.56	left guy
+244844	29236	person	298.23	62.40	435.37	301.86	little girl
+341636	20602	person	121.35	51.34	276.40	491.92	man
+566245	1406	person	113.74	121.62	263.51	490.99	in front woman
+405136	15348	person	0.00	267.19	196.85	480.00	person driving
+422782	13869	person	293.85	33.06	561.99	425.61	right woman
+21830	48147	person	210.03	2.86	349.02	406.04	red dress woman
+121181	39593	person	386.88	120.81	628.49	631.37	guy with frisbee
+130081	38742	person	45.30	165.06	186.99	388.69	red shirt
+157793	36426	person	3.33	1.67	353.33	436.67	lil guy in blue
+313381	23358	person	136.80	176.69	299.24	400.60	catcher blue
+446726	11752	person	7.71	187.48	321.94	425.55	girl on left with purple shirt
+529352	4580	person	1.08	279.37	208.86	472.08	man with curly hair and black shirt back row on left
+372788	18127	person	285.20	78.87	429.54	307.58	person in blue on right
+54402	45300	person	61.25	348.13	240.00	480.00	catcher
+388403	16786	person	401.91	292.75	583.79	474.99	bottom right guy
+379820	17545	person	0.41	118.18	144.63	382.43	boy on the left
+77005	43288	dining table	108.54	204.79	564.39	393.95	bottom right corner table
+237137	29908	person	358.95	4.13	612.00	501.98	person right
+84167	42678	person	455.93	74.41	553.49	419.85	the man standing
+464917	10136	person	221.82	117.56	343.82	420.35	front black shirt
+410779	14869	person	95.65	0.00	214.16	189.40	orange shirt blue jeans
+61843	44582	person	23.93	0.35	640.00	413.95	red shirt left
+73174	43647	person	48.23	149.63	200.98	385.64	reflection of woman
+341027	20649	person	404.93	143.93	549.82	422.20	right man
+453549	11203	person	74.79	283.69	148.13	556.94	girl to left of guy in green tights jeans
+482454	8685	person	41.08	157.13	215.66	451.87	blue shirt guy
+209178	32217	person	429.65	67.49	629.27	331.75	kid on right
+23420	48006	person	17.26	250.25	205.66	628.49	player in background on left
+20044	48304	person	157.94	69.26	263.51	327.70	left guy
+360399	19040	person	0.00	0.48	98.82	365.07	person left side
+427852	13373	person	293.39	0.00	459.51	122.97	person at top leaning over
+560155	2001	person	173.23	25.23	478.21	388.92	blue guy
+54003	45340	person	419.32	158.03	499.93	396.00	person to the right of bananas
+257301	28146	person	35.52	178.22	124.84	480.00	girl on far left
+571563	954	person	147.58	56.60	275.28	359.47	left guy
+342963	20512	person	0.00	50.05	179.80	249.83	old white har
+290620	25334	person	532.55	164.08	640.00	427.00	bottom right of image
+427238	13439	person	345.83	37.48	480.00	380.44	standing man on right
+294409	25077	person	357.42	0.20	571.81	158.74	arm in background above beer glass
+171943	35305	person	152.34	121.37	323.85	494.13	bitch in white
+406187	15253	person	14.39	140.76	165.04	266.46	reflection of man in front
+262935	27643	person	532.85	253.48	640.00	474.61	partial blue arm on right
+80305	43003	person	494.02	101.48	640.00	301.58	the guy to the far right who is half out of pic
+296635	24891	hot dog	271.09	66.65	501.14	248.21	hot dog right
+45659	46080	person	14.35	100.45	337.22	632.83	catcher
+461530	10449	person	137.69	193.66	335.03	330.61	second girl right
+227012	30676	person	45.73	26.27	383.38	428.13	guy in palid
+180285	34659	person	0.00	135.83	140.15	320.75	black area beside girls head on far left has a red area in middle of it
+204792	32644	person	333.70	42.14	559.60	409.09	woman right
+148047	37250	person	123.60	360.67	262.92	494.38	red jacket
+468465	9856	person	78.14	145.71	220.57	403.58	man standing up playing
+51052	45600	person	299.51	22.46	483.49	221.42	guy in wheelchair
+93885	41812	person	336.94	1.38	612.00	404.33	pants on rigt
+520978	5289	person	75.51	147.78	211.42	458.43	woman wearing black turtle neck
+275180	26684	person	327.68	216.98	447.02	541.57	back person right
+19123	48363	person	230.94	102.54	382.49	488.88	guy in gray shirt standing
+527277	4765	person	76.58	131.15	233.58	421.21	umpire
+487228	8247	person	0.00	0.00	216.24	391.56	red shirt
+128955	38856	person	437.54	30.53	544.28	345.94	women on bike
+16659	48571	person	275.23	92.45	469.13	298.64	baseman
+308524	23857	person	226.25	0.00	584.49	113.13	person in black
+279632	26263	snowboard	6.49	104.81	124.82	439.68	snowboard left
+538518	3805	person	420.93	105.06	562.45	480.00	guy closest black shirt
+9846	49199	person	44.34	104.82	245.79	378.56	girl in orange
+488676	8116	person	364.78	80.25	487.82	418.89	player in front
+420028	14102	person	25.91	193.03	102.83	437.70	far left person
+187577	33990	person	222.63	33.68	480.66	421.86	girl
+111754	40348	person	299.38	155.69	562.30	423.40	man with sunglasses on head
+192400	33633	person	42.05	151.47	205.81	333.56	catcher
+444445	12001	person	426.21	219.15	554.19	374.55	red
+499679	7170	person	458.29	115.63	633.11	298.85	the umpire
+337975	20946	person	327.64	213.45	464.38	460.40	batter
+503906	6799	person	284.43	59.16	511.37	409.35	blurry guy
+299932	24525	person	379.14	39.59	439.91	322.57	white shirt farthest right
+111195	40374	person	236.24	141.36	351.62	387.20	string tie boy in middle of photo
+320957	22659	person	406.68	64.08	529.23	383.00	woman
+111045	40390	person	94.97	186.22	210.98	377.46	guy on ground
+353200	19634	person	276.18	0.55	502.70	189.31	blue shirt in background
+221119	31206	person	356.04	108.83	514.59	542.70	woman with coat on right
+569255	1152	person	326.02	123.10	455.85	279.86	woman in middle on tight
+534559	4159	person	139.24	226.69	311.80	630.39	guy with cow
+290114	25359	person	32.09	65.46	275.34	370.35	woman
+78517	43162	person	278.46	143.43	440.81	334.12	catcher
+143665	37598	person	367.38	108.99	500.00	370.56	chinese woman sitting on right
+76746	43311	person	288.31	99.77	383.55	316.35	cameraman
+182335	34478	person	256.56	70.84	395.37	406.85	girl in green shirt yellow pants
+183495	34389	person	407.20	5.14	601.28	213.00	lady in chair
+135242	38340	person	59.83	31.18	289.04	370.79	guy with black shirt in center playing wi
+496942	7377	person	93.06	174.62	216.02	427.02	guy in tan suit jacket and gray shirt
+151236	36993	person	200.30	120.21	376.19	445.63	batter
+463474	10271	person	1.44	105.10	195.03	401.26	left skateboarder
