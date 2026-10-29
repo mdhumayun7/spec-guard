@@ -338,3 +338,48 @@ on testA under D23, so the sample is representative of where the comparison
 will be made. The consequence is that E8 measures candidate sets for a crowded
 category, where instances per image are many; its conclusions are not extended
 to sparse categories without a separate measurement on testB.
+
+### E8 result (2026-10-29). Both predictions falsified.
+
+Jobs 32901 (GLIP, glip_env) and 32902/32903 (SAM 3, specguard environment),
+100 RefCOCO testA images, prompt is the referent's COCO category name.
+
+| | GLIP-L at 0.2 | SAM 3 at 0.3 |
+|---|---|---|
+| candidates per image, median | 13 | 6 |
+| candidates per image, mean | 19.59 | 10.91 |
+| candidates, max | 100 | 106 |
+| ceiling at IoU 0.5 | 99.0 | 98.0 |
+| top-1 at IoU 0.5 | 31.0 | 38.0 |
+| predicted box against mask box, mean IoU | not applicable | 0.9442 |
+| mask-source ceiling / top-1 | not applicable | 98.0 / 38.0 |
+
+Prediction 1 is falsified, and in the opposite direction. SAM 3 returns fewer
+candidates than GLIP, not at least twice as many: a median of 6 against 13 and
+a mean of 10.91 against 19.59. The fifty detections seen on one image during
+the smoke test were an outlier; the maxima are comparable at 106 and 100.
+Candidate-set inflation is therefore not a confound in E7, and no cap is
+introduced: the D12 knobs max_detections and find_nms_iou stay at 0, the
+setting under which every previously reported number was produced.
+
+Prediction 2 is falsified narrowly. The mean IoU between a predicted box and
+the tight bounding box of its mask is 0.9442, below the stated 0.95. The two
+box sources do differ. The difference does not reach the metric: ceiling is
+98.0 for both and top-1 is 38.0 for both. The default stays at predicted boxes,
+now on evidence rather than on preference, and the mask path remains available
+behind sam3_box_source for any later test at a stricter IoU threshold, where a
+5.6 percent difference in box geometry could matter more.
+
+Observed, not predicted, and therefore not a result of this experiment: SAM 3
+reaches a higher top-1 than GLIP, 38.0 against 31.0, with half the candidates
+and an equal ceiling. If that holds at scale it bears directly on the Phase 1
+E2 finding that selection rather than detection is where programs lose. E7
+tests it on full splits; nothing is claimed from 100 images.
+
+Determinism: the SAM 3 run was repeated in job 32903 and reproduced every
+figure exactly, so the modern detector is deterministic in execution as the
+legacy one is.
+
+Scope. 100 images, 97 of them person referents, one referent per image, testA,
+bare-noun prompts. The ceiling figures are diagnostic bounds under perfect
+selection and are never reported as accuracy.

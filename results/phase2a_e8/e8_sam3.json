@@ -1,0 +1,2031 @@
+{
+ "summary": {
+  "detector": "sam3",
+  "checkpoint": "facebook/sam3",
+  "threshold": 0.3,
+  "n_images": 100,
+  "candidates_median": 6.0,
+  "candidates_mean": 10.91,
+  "candidates_max": 106,
+  "ceiling_iou50": 98.0,
+  "top1_iou50": 38.0,
+  "elapsed_s": 60.7,
+  "box_vs_mask_mean_iou": 0.9441721471821638,
+  "mask_ceiling_iou50": 98.0,
+  "mask_top1_iou50": 38.0
+ },
+ "records": [
+  {
+   "image_id": 217925,
+   "ref_id": 31505,
+   "category": "person",
+   "n_candidates": 106,
+   "max_iou": 0.9279568469647742,
+   "top1_iou": 0.052422358641893534,
+   "rank_of_best": 4,
+   "scores_head": [
+    0.9514,
+    0.946,
+    0.9395,
+    0.9351,
+    0.9334
+   ],
+   "mask_n_candidates": 106,
+   "mask_max_iou": 0.9108211055545267,
+   "mask_top1_iou": 0.048072280683584254,
+   "box_vs_mask_mean_iou": 0.8452727975905614,
+   "box_vs_mask_identical": 2
+  },
+  {
+   "image_id": 314951,
+   "ref_id": 23192,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.9456803518051132,
+   "top1_iou": 0.9456803518051132,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9789,
+    0.9755,
+    0.9717,
+    0.8224,
+    0.7444
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.961189193587424,
+   "mask_top1_iou": 0.961189193587424,
+   "box_vs_mask_mean_iou": 0.9351521237868133,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 308139,
+   "ref_id": 23890,
+   "category": "person",
+   "n_candidates": 7,
+   "max_iou": 0.9385594986103796,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9824,
+    0.982,
+    0.9785,
+    0.7604,
+    0.7384
+   ],
+   "mask_n_candidates": 7,
+   "mask_max_iou": 0.9301936299160611,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9358393459320691,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 395853,
+   "ref_id": 16126,
+   "category": "person",
+   "n_candidates": 8,
+   "max_iou": 0.9678562698321619,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9773,
+    0.977,
+    0.9756,
+    0.9688,
+    0.9485
+   ],
+   "mask_n_candidates": 8,
+   "mask_max_iou": 0.9715028146435568,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9847680201150232,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 380395,
+   "ref_id": 17497,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.004696278863934799,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.941,
+    0.5895,
+    0.3109
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.0068582840514462865,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9572728168696276,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 581282,
+   "ref_id": 47,
+   "category": "person",
+   "n_candidates": 50,
+   "max_iou": 0.9005090875150888,
+   "top1_iou": 0.9005090875150888,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9613,
+    0.9511,
+    0.9453,
+    0.8843,
+    0.8801
+   ],
+   "mask_n_candidates": 50,
+   "mask_max_iou": 0.9005090875150888,
+   "mask_top1_iou": 0.9005090875150888,
+   "box_vs_mask_mean_iou": 0.8172355347976564,
+   "box_vs_mask_identical": 3
+  },
+  {
+   "image_id": 109008,
+   "ref_id": 40567,
+   "category": "person",
+   "n_candidates": 21,
+   "max_iou": 0.9569260506010951,
+   "top1_iou": 0.06843489713152134,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9501,
+    0.949,
+    0.9451,
+    0.927,
+    0.9241
+   ],
+   "mask_n_candidates": 21,
+   "mask_max_iou": 0.9569260506010951,
+   "mask_top1_iou": 0.06866320108238622,
+   "box_vs_mask_mean_iou": 0.920199678598741,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 93078,
+   "ref_id": 41889,
+   "category": "person",
+   "n_candidates": 30,
+   "max_iou": 0.9704947276708269,
+   "top1_iou": 0.9704947276708269,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9653,
+    0.9272,
+    0.9052,
+    0.8864,
+    0.8773
+   ],
+   "mask_n_candidates": 30,
+   "mask_max_iou": 0.962763008703805,
+   "mask_top1_iou": 0.962763008703805,
+   "box_vs_mask_mean_iou": 0.8303725062526156,
+   "box_vs_mask_identical": 2
+  },
+  {
+   "image_id": 532622,
+   "ref_id": 4308,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9681902269469238,
+   "top1_iou": 0.9681902269469238,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9827,
+    0.9802,
+    0.3087
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9574681995347978,
+   "mask_top1_iou": 0.9574681995347978,
+   "box_vs_mask_mean_iou": 0.917730729645545,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 244844,
+   "ref_id": 29236,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.8758155203173416,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9835,
+    0.979
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.8818135263647283,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9904716303734376,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 341636,
+   "ref_id": 20602,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.971721824173162,
+   "top1_iou": 0.5488964156917447,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9196,
+    0.9009,
+    0.4404
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9510140861887076,
+   "mask_top1_iou": 0.548620038837221,
+   "box_vs_mask_mean_iou": 0.9759526317576075,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 566245,
+   "ref_id": 1406,
+   "category": "person",
+   "n_candidates": 12,
+   "max_iou": 0.9844636037535932,
+   "top1_iou": 0.0,
+   "rank_of_best": 5,
+   "scores_head": [
+    0.959,
+    0.9518,
+    0.9359,
+    0.9288,
+    0.9159
+   ],
+   "mask_n_candidates": 12,
+   "mask_max_iou": 0.9579081351384159,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9608278850466165,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 405136,
+   "ref_id": 15348,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9684985302022671,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9633,
+    0.9141,
+    0.4085
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9638197933413865,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9319295847918571,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 422782,
+   "ref_id": 13869,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9624835139919378,
+   "top1_iou": 0.16533899504686436,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9783,
+    0.971
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9564402956538378,
+   "mask_top1_iou": 0.16762157257723626,
+   "box_vs_mask_mean_iou": 0.9858649586272197,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 21830,
+   "ref_id": 48147,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9661453614473634,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9819,
+    0.9757
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.968715263440847,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9793803665968983,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 121181,
+   "ref_id": 39593,
+   "category": "person",
+   "n_candidates": 26,
+   "max_iou": 0.8490582294495214,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9773,
+    0.9746,
+    0.962,
+    0.8649,
+    0.8592
+   ],
+   "mask_n_candidates": 26,
+   "mask_max_iou": 0.8564195609718182,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9429696443027896,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 130081,
+   "ref_id": 38742,
+   "category": "person",
+   "n_candidates": 11,
+   "max_iou": 0.826252827457407,
+   "top1_iou": 0.0,
+   "rank_of_best": 6,
+   "scores_head": [
+    0.9807,
+    0.9682,
+    0.9589,
+    0.9585,
+    0.9472
+   ],
+   "mask_n_candidates": 11,
+   "mask_max_iou": 0.8189112091960231,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9505658851090875,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 157793,
+   "ref_id": 36426,
+   "category": "person",
+   "n_candidates": 4,
+   "max_iou": 0.9676530961055697,
+   "top1_iou": 0.37573406584355645,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9615,
+    0.8845,
+    0.5168,
+    0.3624
+   ],
+   "mask_n_candidates": 4,
+   "mask_max_iou": 0.9501996864396287,
+   "mask_top1_iou": 0.3760232265308281,
+   "box_vs_mask_mean_iou": 0.9757021560562276,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 313381,
+   "ref_id": 23358,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.9574368321724636,
+   "top1_iou": 0.0,
+   "rank_of_best": 3,
+   "scores_head": [
+    0.9805,
+    0.9772,
+    0.971,
+    0.9533,
+    0.9441
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.9600809704507662,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9762152660886091,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 446726,
+   "ref_id": 11752,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9681359990630619,
+   "top1_iou": 0.9681359990630619,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9851,
+    0.9817,
+    0.981
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.969988710790796,
+   "mask_top1_iou": 0.969988710790796,
+   "box_vs_mask_mean_iou": 0.9921503543154394,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 529352,
+   "ref_id": 4580,
+   "category": "person",
+   "n_candidates": 67,
+   "max_iou": 0.9370534738512808,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9525,
+    0.9444,
+    0.9419,
+    0.9295,
+    0.9059
+   ],
+   "mask_n_candidates": 67,
+   "mask_max_iou": 0.9460399883958295,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.8121000112411118,
+   "box_vs_mask_identical": 1
+  },
+  {
+   "image_id": 372788,
+   "ref_id": 18127,
+   "category": "person",
+   "n_candidates": 33,
+   "max_iou": 0.9216344261137456,
+   "top1_iou": 0.9216344261137456,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9769,
+    0.9661,
+    0.9433,
+    0.926,
+    0.9155
+   ],
+   "mask_n_candidates": 33,
+   "mask_max_iou": 0.9343869123213222,
+   "mask_top1_iou": 0.9343869123213222,
+   "box_vs_mask_mean_iou": 0.8414104513621854,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 54402,
+   "ref_id": 45300,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9836769736671156,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9841,
+    0.9743,
+    0.9468
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9892344706934835,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9922819301959507,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 388403,
+   "ref_id": 16786,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.973178576158223,
+   "top1_iou": 0.973178576158223,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9847,
+    0.9793,
+    0.9782
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9720685309400426,
+   "mask_top1_iou": 0.9720685309400426,
+   "box_vs_mask_mean_iou": 0.9862889287098655,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 379820,
+   "ref_id": 17545,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.94968823805872,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9659,
+    0.9634,
+    0.9433,
+    0.824,
+    0.7386
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.9288975712869342,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9780275414814787,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 77005,
+   "ref_id": 43288,
+   "category": "dining table",
+   "n_candidates": 6,
+   "max_iou": 0.5651147299459374,
+   "top1_iou": 0.5651147299459374,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9335,
+    0.6875,
+    0.6305,
+    0.56,
+    0.4901
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.5707846018676614,
+   "mask_top1_iou": 0.5707846018676614,
+   "box_vs_mask_mean_iou": 0.8896766502745957,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 237137,
+   "ref_id": 29908,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.8212462825439546,
+   "top1_iou": 0.8212462825439546,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9767,
+    0.963
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.8329852509474635,
+   "mask_top1_iou": 0.8329852509474635,
+   "box_vs_mask_mean_iou": 0.9871821316501037,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 84167,
+   "ref_id": 42678,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.8069899881531473,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9846,
+    0.9795
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.804648103629066,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9780596895599549,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 464917,
+   "ref_id": 10136,
+   "category": "person",
+   "n_candidates": 28,
+   "max_iou": 0.8983938179342428,
+   "top1_iou": 0.003685649440119935,
+   "rank_of_best": 7,
+   "scores_head": [
+    0.9346,
+    0.9285,
+    0.9276,
+    0.9169,
+    0.9063
+   ],
+   "mask_n_candidates": 28,
+   "mask_max_iou": 0.8748309864717608,
+   "mask_top1_iou": 0.008153328737872336,
+   "box_vs_mask_mean_iou": 0.8357880335152065,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 410779,
+   "ref_id": 14869,
+   "category": "person",
+   "n_candidates": 16,
+   "max_iou": 0.9353567853014705,
+   "top1_iou": 0.10232355214154965,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9635,
+    0.9578,
+    0.9339,
+    0.9297,
+    0.9296
+   ],
+   "mask_n_candidates": 16,
+   "mask_max_iou": 0.9375825690826705,
+   "mask_top1_iou": 0.10064593921010238,
+   "box_vs_mask_mean_iou": 0.9079732747234373,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 61843,
+   "ref_id": 44582,
+   "category": "person",
+   "n_candidates": 13,
+   "max_iou": 0.19858594530960097,
+   "top1_iou": 0.19858594530960097,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9769,
+    0.9758,
+    0.9725,
+    0.9694,
+    0.9664
+   ],
+   "mask_n_candidates": 13,
+   "mask_max_iou": 0.19793054615016334,
+   "mask_top1_iou": 0.19793054615016334,
+   "box_vs_mask_mean_iou": 0.9229977101006077,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 73174,
+   "ref_id": 43647,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9416311425212275,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9837,
+    0.9134
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9557169825205852,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9815256950738395,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 341027,
+   "ref_id": 20649,
+   "category": "person",
+   "n_candidates": 11,
+   "max_iou": 0.9499665014367495,
+   "top1_iou": 0.9499665014367495,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9831,
+    0.9795,
+    0.979,
+    0.9536,
+    0.926
+   ],
+   "mask_n_candidates": 11,
+   "mask_max_iou": 0.9510312893484307,
+   "mask_top1_iou": 0.9510312893484307,
+   "box_vs_mask_mean_iou": 0.8593900930460947,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 453549,
+   "ref_id": 11203,
+   "category": "person",
+   "n_candidates": 39,
+   "max_iou": 0.8418663404981712,
+   "top1_iou": 0.0533358976051806,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9287,
+    0.9107,
+    0.8668,
+    0.8636,
+    0.8133
+   ],
+   "mask_n_candidates": 39,
+   "mask_max_iou": 0.8418663404981712,
+   "mask_top1_iou": 0.05060640664068576,
+   "box_vs_mask_mean_iou": 0.871112395138002,
+   "box_vs_mask_identical": 1
+  },
+  {
+   "image_id": 482454,
+   "ref_id": 8685,
+   "category": "person",
+   "n_candidates": 12,
+   "max_iou": 0.950973891070853,
+   "top1_iou": 0.01328366146545662,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9878,
+    0.981,
+    0.9508,
+    0.9417,
+    0.5675
+   ],
+   "mask_n_candidates": 12,
+   "mask_max_iou": 0.9563583868071411,
+   "mask_top1_iou": 0.010805237347735397,
+   "box_vs_mask_mean_iou": 0.9011128975223123,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 209178,
+   "ref_id": 32217,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9666842771622615,
+   "top1_iou": 0.9666842771622615,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9782,
+    0.9773
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9561798689742403,
+   "mask_top1_iou": 0.9561798689742403,
+   "box_vs_mask_mean_iou": 0.987880644194269,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 23420,
+   "ref_id": 48006,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.8735897812853913,
+   "top1_iou": 0.07315049360276904,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9834,
+    0.9648,
+    0.7817,
+    0.6495,
+    0.4352
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.8686792053884502,
+   "mask_top1_iou": 0.07194017455737407,
+   "box_vs_mask_mean_iou": 0.9323780816983526,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 20044,
+   "ref_id": 48304,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9643920165875428,
+   "top1_iou": 0.9643920165875428,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9632,
+    0.9625,
+    0.9591
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9458460162685516,
+   "mask_top1_iou": 0.9458460162685516,
+   "box_vs_mask_mean_iou": 0.9637883086414107,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 360399,
+   "ref_id": 19040,
+   "category": "person",
+   "n_candidates": 15,
+   "max_iou": 0.8590823268277195,
+   "top1_iou": 0.8590823268277195,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9541,
+    0.9149,
+    0.8901,
+    0.8821,
+    0.88
+   ],
+   "mask_n_candidates": 15,
+   "mask_max_iou": 0.864571246563933,
+   "mask_top1_iou": 0.864571246563933,
+   "box_vs_mask_mean_iou": 0.9094330913814009,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 427852,
+   "ref_id": 13373,
+   "category": "person",
+   "n_candidates": 9,
+   "max_iou": 0.9227357483954218,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9544,
+    0.9221,
+    0.8494,
+    0.7072,
+    0.5939
+   ],
+   "mask_n_candidates": 9,
+   "mask_max_iou": 0.9142453703380069,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.934792404538904,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 560155,
+   "ref_id": 2001,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9801820019467649,
+   "top1_iou": 0.1675273636324475,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.985,
+    0.9836
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9736907304106937,
+   "mask_top1_iou": 0.1686519147415834,
+   "box_vs_mask_mean_iou": 0.9878248318093714,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 54003,
+   "ref_id": 45340,
+   "category": "person",
+   "n_candidates": 7,
+   "max_iou": 0.922403641128253,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9755,
+    0.9716,
+    0.9688,
+    0.9117,
+    0.6969
+   ],
+   "mask_n_candidates": 7,
+   "mask_max_iou": 0.9284454085000039,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9766449158920109,
+   "box_vs_mask_identical": 1
+  },
+  {
+   "image_id": 257301,
+   "ref_id": 28146,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9571511761963358,
+   "top1_iou": 0.9571511761963358,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9796,
+    0.9775,
+    0.9441
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9348918465173512,
+   "mask_top1_iou": 0.9348918465173512,
+   "box_vs_mask_mean_iou": 0.9750654566859649,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 571563,
+   "ref_id": 954,
+   "category": "person",
+   "n_candidates": 7,
+   "max_iou": 0.8601577995103389,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9855,
+    0.9719,
+    0.9598,
+    0.9143,
+    0.602
+   ],
+   "mask_n_candidates": 7,
+   "mask_max_iou": 0.8706859822787626,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9474825556582177,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 342963,
+   "ref_id": 20512,
+   "category": "person",
+   "n_candidates": 4,
+   "max_iou": 0.9706464205266034,
+   "top1_iou": 0.9706464205266034,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9683,
+    0.9658,
+    0.9586,
+    0.3798
+   ],
+   "mask_n_candidates": 4,
+   "mask_max_iou": 0.9744403430255886,
+   "mask_top1_iou": 0.9744403430255886,
+   "box_vs_mask_mean_iou": 0.9087602781110645,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 290620,
+   "ref_id": 25334,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.7810980424684807,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9868,
+    0.9141,
+    0.8691
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.8394221958104296,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9630303926856542,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 427238,
+   "ref_id": 13439,
+   "category": "person",
+   "n_candidates": 4,
+   "max_iou": 0.9854690538077395,
+   "top1_iou": 0.9854690538077395,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9759,
+    0.9731,
+    0.936,
+    0.8619
+   ],
+   "mask_n_candidates": 4,
+   "mask_max_iou": 0.9853338887693794,
+   "mask_top1_iou": 0.9853338887693794,
+   "box_vs_mask_mean_iou": 0.9866213488553294,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 294409,
+   "ref_id": 25077,
+   "category": "person",
+   "n_candidates": 7,
+   "max_iou": 0.9298165144823782,
+   "top1_iou": 0.047218948386943696,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9643,
+    0.9251,
+    0.8642,
+    0.5504,
+    0.5453
+   ],
+   "mask_n_candidates": 7,
+   "mask_max_iou": 0.918888992517045,
+   "mask_top1_iou": 0.04714166127262738,
+   "box_vs_mask_mean_iou": 0.8981031495596051,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 171943,
+   "ref_id": 35305,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9512590683845884,
+   "top1_iou": 0.9512590683845884,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.981,
+    0.9764
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9566279500488908,
+   "mask_top1_iou": 0.9566279500488908,
+   "box_vs_mask_mean_iou": 0.9899600296517688,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 406187,
+   "ref_id": 15253,
+   "category": "person",
+   "n_candidates": 11,
+   "max_iou": 0.9355495643760057,
+   "top1_iou": 0.003035780354020974,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9718,
+    0.9405,
+    0.9277,
+    0.8617,
+    0.8049
+   ],
+   "mask_n_candidates": 11,
+   "mask_max_iou": 0.9345976981298486,
+   "mask_top1_iou": 0.0015413645562863173,
+   "box_vs_mask_mean_iou": 0.9559265774092774,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 262935,
+   "ref_id": 27643,
+   "category": "person",
+   "n_candidates": 18,
+   "max_iou": 0.9421777400822758,
+   "top1_iou": 0.0,
+   "rank_of_best": 6,
+   "scores_head": [
+    0.9534,
+    0.948,
+    0.9406,
+    0.9397,
+    0.9376
+   ],
+   "mask_n_candidates": 18,
+   "mask_max_iou": 0.7190567099765585,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9065111008498667,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 80305,
+   "ref_id": 43003,
+   "category": "person",
+   "n_candidates": 4,
+   "max_iou": 0.8807360353105314,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9705,
+    0.967,
+    0.9649,
+    0.9235
+   ],
+   "mask_n_candidates": 4,
+   "mask_max_iou": 0.8964406508373557,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.977418564664637,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 296635,
+   "ref_id": 24891,
+   "category": "hot dog",
+   "n_candidates": 3,
+   "max_iou": 0.9284202327406861,
+   "top1_iou": 0.034579063313160976,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9634,
+    0.95,
+    0.7245
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.930598144488281,
+   "mask_top1_iou": 0.034684879136204924,
+   "box_vs_mask_mean_iou": 0.9722547717307578,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 45659,
+   "ref_id": 46080,
+   "category": "person",
+   "n_candidates": 5,
+   "max_iou": 0.9758425412080258,
+   "top1_iou": 0.9758425412080258,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9664,
+    0.8127,
+    0.7926,
+    0.7298,
+    0.3259
+   ],
+   "mask_n_candidates": 5,
+   "mask_max_iou": 0.9687155269907455,
+   "mask_top1_iou": 0.9687155269907455,
+   "box_vs_mask_mean_iou": 0.9588214408099482,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 461530,
+   "ref_id": 10449,
+   "category": "person",
+   "n_candidates": 16,
+   "max_iou": 0.780567583609144,
+   "top1_iou": 0.780567583609144,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9551,
+    0.9521,
+    0.9456,
+    0.9454,
+    0.9421
+   ],
+   "mask_n_candidates": 16,
+   "mask_max_iou": 0.7590592149531028,
+   "mask_top1_iou": 0.7590592149531028,
+   "box_vs_mask_mean_iou": 0.9443724305919463,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 227012,
+   "ref_id": 30676,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9377232740104321,
+   "top1_iou": 0.9377232740104321,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9854,
+    0.9802
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9323043889157528,
+   "mask_top1_iou": 0.9323043889157528,
+   "box_vs_mask_mean_iou": 0.9915766329135605,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 180285,
+   "ref_id": 34659,
+   "category": "person",
+   "n_candidates": 14,
+   "max_iou": 0.9550465349779679,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9697,
+    0.936,
+    0.903,
+    0.5753,
+    0.5575
+   ],
+   "mask_n_candidates": 14,
+   "mask_max_iou": 0.9719749829825993,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.8827143880049382,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 204792,
+   "ref_id": 32644,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9580909982573528,
+   "top1_iou": 0.9580909982573528,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9718,
+    0.9233
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.942408320119169,
+   "mask_top1_iou": 0.942408320119169,
+   "box_vs_mask_mean_iou": 0.972974273499988,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 148047,
+   "ref_id": 37250,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.8817280040334872,
+   "top1_iou": 0.8817280040334872,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9717,
+    0.9642
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.8817280040334872,
+   "mask_top1_iou": 0.8817280040334872,
+   "box_vs_mask_mean_iou": 0.9894317084510569,
+   "box_vs_mask_identical": 1
+  },
+  {
+   "image_id": 468465,
+   "ref_id": 9856,
+   "category": "person",
+   "n_candidates": 10,
+   "max_iou": 0.9502255820388336,
+   "top1_iou": 0.18654280689275063,
+   "rank_of_best": 9,
+   "scores_head": [
+    0.9604,
+    0.9148,
+    0.9096,
+    0.8725,
+    0.618
+   ],
+   "mask_n_candidates": 10,
+   "mask_max_iou": 0.9213572547481012,
+   "mask_top1_iou": 0.18922098684452898,
+   "box_vs_mask_mean_iou": 0.9547666723584152,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 51052,
+   "ref_id": 45600,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.8772380155480092,
+   "top1_iou": 0.8772380155480092,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9711,
+    0.9485,
+    0.313
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.8680531927256129,
+   "mask_top1_iou": 0.8680531927256129,
+   "box_vs_mask_mean_iou": 0.9497047815912595,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 93885,
+   "ref_id": 41812,
+   "category": "person",
+   "n_candidates": 9,
+   "max_iou": 0.9570770197009936,
+   "top1_iou": 0.9570770197009936,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9689,
+    0.8786,
+    0.4841,
+    0.4313,
+    0.4073
+   ],
+   "mask_n_candidates": 9,
+   "mask_max_iou": 0.9569731924387578,
+   "mask_top1_iou": 0.9569731924387578,
+   "box_vs_mask_mean_iou": 0.8906104481413251,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 520978,
+   "ref_id": 5289,
+   "category": "person",
+   "n_candidates": 11,
+   "max_iou": 0.9204546096468463,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9822,
+    0.9712,
+    0.9672,
+    0.9665,
+    0.9604
+   ],
+   "mask_n_candidates": 11,
+   "mask_max_iou": 0.9264706528471526,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9690528929982629,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 275180,
+   "ref_id": 26684,
+   "category": "person",
+   "n_candidates": 9,
+   "max_iou": 0.9725693167066264,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9773,
+    0.9773,
+    0.9469,
+    0.932,
+    0.8812
+   ],
+   "mask_n_candidates": 9,
+   "mask_max_iou": 0.9559442001817269,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9457493265870061,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 19123,
+   "ref_id": 48363,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9798953197046513,
+   "top1_iou": 0.9798953197046513,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9766,
+    0.9722,
+    0.9698
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9824026499431734,
+   "mask_top1_iou": 0.9824026499431734,
+   "box_vs_mask_mean_iou": 0.9912222882731777,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 527277,
+   "ref_id": 4765,
+   "category": "person",
+   "n_candidates": 9,
+   "max_iou": 0.9247987622743006,
+   "top1_iou": 0.9247987622743006,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.981,
+    0.977,
+    0.9388,
+    0.9174,
+    0.8803
+   ],
+   "mask_n_candidates": 9,
+   "mask_max_iou": 0.9303701312519983,
+   "mask_top1_iou": 0.9303701312519983,
+   "box_vs_mask_mean_iou": 0.9516804958998417,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 487228,
+   "ref_id": 8247,
+   "category": "person",
+   "n_candidates": 22,
+   "max_iou": 0.9787051949324639,
+   "top1_iou": 0.072310683027787,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9696,
+    0.9617,
+    0.8935,
+    0.8812,
+    0.8496
+   ],
+   "mask_n_candidates": 22,
+   "mask_max_iou": 0.9755886194637294,
+   "mask_top1_iou": 0.07263964700321317,
+   "box_vs_mask_mean_iou": 0.8705854130224271,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 128955,
+   "ref_id": 38856,
+   "category": "person",
+   "n_candidates": 16,
+   "max_iou": 0.909190131302058,
+   "top1_iou": 0.0,
+   "rank_of_best": 5,
+   "scores_head": [
+    0.9608,
+    0.9415,
+    0.939,
+    0.928,
+    0.8741
+   ],
+   "mask_n_candidates": 16,
+   "mask_max_iou": 0.8917322552658472,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9160655831228777,
+   "box_vs_mask_identical": 1
+  },
+  {
+   "image_id": 16659,
+   "ref_id": 48571,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9115752954065486,
+   "top1_iou": 0.9115752954065486,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9833,
+    0.9799
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9162025811700336,
+   "mask_top1_iou": 0.9162025811700336,
+   "box_vs_mask_mean_iou": 0.9805958655486438,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 308524,
+   "ref_id": 23857,
+   "category": "person",
+   "n_candidates": 5,
+   "max_iou": 0.959146668586934,
+   "top1_iou": 0.022512323832522788,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9151,
+    0.9149,
+    0.7736,
+    0.6665,
+    0.3293
+   ],
+   "mask_n_candidates": 5,
+   "mask_max_iou": 0.9394317532699716,
+   "mask_top1_iou": 0.02098923975717293,
+   "box_vs_mask_mean_iou": 0.9713046449338922,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 279632,
+   "ref_id": 26263,
+   "category": "snowboard",
+   "n_candidates": 6,
+   "max_iou": 0.9658259763856929,
+   "top1_iou": 0.9658259763856929,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9812,
+    0.978,
+    0.9623,
+    0.9483,
+    0.9428
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.9625700733007132,
+   "mask_top1_iou": 0.9625700733007132,
+   "box_vs_mask_mean_iou": 0.9649806153453873,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 538518,
+   "ref_id": 3805,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.9644528010725497,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9814,
+    0.9762,
+    0.968,
+    0.9553,
+    0.9162
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.9736116836816131,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9839168556893778,
+   "box_vs_mask_identical": 1
+  },
+  {
+   "image_id": 9846,
+   "ref_id": 49199,
+   "category": "person",
+   "n_candidates": 12,
+   "max_iou": 0.8712755485766311,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9753,
+    0.9685,
+    0.9311,
+    0.8979,
+    0.8868
+   ],
+   "mask_n_candidates": 12,
+   "mask_max_iou": 0.8499298203451624,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9378518981031888,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 488676,
+   "ref_id": 8116,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.9539150110886728,
+   "top1_iou": 0.9539150110886728,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9817,
+    0.9796,
+    0.9647,
+    0.9442,
+    0.8903
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.9485112738278569,
+   "mask_top1_iou": 0.9485112738278569,
+   "box_vs_mask_mean_iou": 0.9659246460330505,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 420028,
+   "ref_id": 14102,
+   "category": "person",
+   "n_candidates": 5,
+   "max_iou": 0.8948049853430371,
+   "top1_iou": 0.0,
+   "rank_of_best": 3,
+   "scores_head": [
+    0.9718,
+    0.9625,
+    0.9603,
+    0.9602,
+    0.9547
+   ],
+   "mask_n_candidates": 5,
+   "mask_max_iou": 0.8790109237099283,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.974823647860483,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 187577,
+   "ref_id": 33990,
+   "category": "person",
+   "n_candidates": 3,
+   "max_iou": 0.9537622442612231,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9716,
+    0.9626,
+    0.8937
+   ],
+   "mask_n_candidates": 3,
+   "mask_max_iou": 0.9657842444146674,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9721502698666019,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 111754,
+   "ref_id": 40348,
+   "category": "person",
+   "n_candidates": 4,
+   "max_iou": 0.9706035852061755,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9754,
+    0.9741,
+    0.97,
+    0.9189
+   ],
+   "mask_n_candidates": 4,
+   "mask_max_iou": 0.9741835483971377,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9849446106761466,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 192400,
+   "ref_id": 33633,
+   "category": "person",
+   "n_candidates": 13,
+   "max_iou": 0.8225611845610794,
+   "top1_iou": 0.0,
+   "rank_of_best": 4,
+   "scores_head": [
+    0.9828,
+    0.9629,
+    0.962,
+    0.9607,
+    0.9512
+   ],
+   "mask_n_candidates": 13,
+   "mask_max_iou": 0.8164155213439171,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.8961644586092307,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 444445,
+   "ref_id": 12001,
+   "category": "person",
+   "n_candidates": 8,
+   "max_iou": 0.9445817602921119,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9811,
+    0.9792,
+    0.9761,
+    0.9137,
+    0.89
+   ],
+   "mask_n_candidates": 8,
+   "mask_max_iou": 0.9521119832466381,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9376609448117886,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 499679,
+   "ref_id": 7170,
+   "category": "person",
+   "n_candidates": 69,
+   "max_iou": 0.9582895308722421,
+   "top1_iou": 0.9582895308722421,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9723,
+    0.9699,
+    0.9312,
+    0.9214,
+    0.9203
+   ],
+   "mask_n_candidates": 69,
+   "mask_max_iou": 0.9740926818688943,
+   "mask_top1_iou": 0.9740926818688943,
+   "box_vs_mask_mean_iou": 0.8188657258450927,
+   "box_vs_mask_identical": 2
+  },
+  {
+   "image_id": 337975,
+   "ref_id": 20946,
+   "category": "person",
+   "n_candidates": 5,
+   "max_iou": 0.9698023383222686,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9805,
+    0.9601,
+    0.957,
+    0.945,
+    0.9124
+   ],
+   "mask_n_candidates": 5,
+   "mask_max_iou": 0.9815234805160493,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9822245394309306,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 503906,
+   "ref_id": 6799,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9106678202884975,
+   "top1_iou": 0.23453046415186735,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9799,
+    0.9244
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.8456603844422027,
+   "mask_top1_iou": 0.23195658422689658,
+   "box_vs_mask_mean_iou": 0.9420961532618898,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 299932,
+   "ref_id": 24525,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.93801857851961,
+   "top1_iou": 0.0,
+   "rank_of_best": 4,
+   "scores_head": [
+    0.9815,
+    0.9783,
+    0.9717,
+    0.9685,
+    0.952
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.8984688923719963,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9719459889200533,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 111195,
+   "ref_id": 40374,
+   "category": "person",
+   "n_candidates": 9,
+   "max_iou": 0.9673887335144129,
+   "top1_iou": 0.9673887335144129,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9728,
+    0.9651,
+    0.9636,
+    0.9607,
+    0.9603
+   ],
+   "mask_n_candidates": 9,
+   "mask_max_iou": 0.9548380633565728,
+   "mask_top1_iou": 0.9548380633565728,
+   "box_vs_mask_mean_iou": 0.9725940940403629,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 320957,
+   "ref_id": 22659,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.9626397875061591,
+   "top1_iou": 0.9626397875061591,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9849,
+    0.9773,
+    0.9749,
+    0.5054,
+    0.4681
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.9626397875061591,
+   "mask_top1_iou": 0.9626397875061591,
+   "box_vs_mask_mean_iou": 0.9256616420029911,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 111045,
+   "ref_id": 40390,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9018851215521544,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9747,
+    0.972
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.8635271707079901,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9691377285951875,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 353200,
+   "ref_id": 19634,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.8756343889410731,
+   "top1_iou": 0.15954371418026048,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9786,
+    0.8983
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.8967505643651735,
+   "mask_top1_iou": 0.161092776483141,
+   "box_vs_mask_mean_iou": 0.9771626131839065,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 221119,
+   "ref_id": 31206,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9774082497364426,
+   "top1_iou": 0.9774082497364426,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9829,
+    0.9806
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9652142718775968,
+   "mask_top1_iou": 0.9652142718775968,
+   "box_vs_mask_mean_iou": 0.9887346970418724,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 569255,
+   "ref_id": 1152,
+   "category": "person",
+   "n_candidates": 5,
+   "max_iou": 0.98672258160277,
+   "top1_iou": 0.98672258160277,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.975,
+    0.9744,
+    0.9725,
+    0.9151,
+    0.8991
+   ],
+   "mask_n_candidates": 5,
+   "mask_max_iou": 0.9872258128575602,
+   "mask_top1_iou": 0.9872258128575602,
+   "box_vs_mask_mean_iou": 0.9801620948389249,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 534559,
+   "ref_id": 4159,
+   "category": "person",
+   "n_candidates": 19,
+   "max_iou": 0.9373354946806035,
+   "top1_iou": 0.07391176530958161,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.953,
+    0.9526,
+    0.8332,
+    0.7559,
+    0.7277
+   ],
+   "mask_n_candidates": 19,
+   "mask_max_iou": 0.9260163072568596,
+   "mask_top1_iou": 0.06755217050157496,
+   "box_vs_mask_mean_iou": 0.9147723941563219,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 290114,
+   "ref_id": 25359,
+   "category": "person",
+   "n_candidates": 2,
+   "max_iou": 0.9624212834991328,
+   "top1_iou": 0.10753589963076239,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9858,
+    0.9685
+   ],
+   "mask_n_candidates": 2,
+   "mask_max_iou": 0.9463846710663161,
+   "mask_top1_iou": 0.10564147644764624,
+   "box_vs_mask_mean_iou": 0.9827258086722783,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 78517,
+   "ref_id": 43162,
+   "category": "person",
+   "n_candidates": 11,
+   "max_iou": 0.9401611766246653,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9698,
+    0.9673,
+    0.9668,
+    0.9565,
+    0.9225
+   ],
+   "mask_n_candidates": 11,
+   "mask_max_iou": 0.9340562339193104,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9316324707259702,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 143665,
+   "ref_id": 37598,
+   "category": "person",
+   "n_candidates": 29,
+   "max_iou": 0.9678768864448714,
+   "top1_iou": 0.1931342518042295,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9731,
+    0.9565,
+    0.9457,
+    0.9113,
+    0.8783
+   ],
+   "mask_n_candidates": 29,
+   "mask_max_iou": 0.962391826883063,
+   "mask_top1_iou": 0.193559213157274,
+   "box_vs_mask_mean_iou": 0.8745552252570434,
+   "box_vs_mask_identical": 5
+  },
+  {
+   "image_id": 76746,
+   "ref_id": 43311,
+   "category": "person",
+   "n_candidates": 10,
+   "max_iou": 0.8196379030305835,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9749,
+    0.9722,
+    0.9684,
+    0.9301,
+    0.7936
+   ],
+   "mask_n_candidates": 10,
+   "mask_max_iou": 0.8358721287490012,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9478989555457366,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 182335,
+   "ref_id": 34478,
+   "category": "person",
+   "n_candidates": 5,
+   "max_iou": 0.9826235024490786,
+   "top1_iou": 0.0,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.9833,
+    0.9831,
+    0.9799,
+    0.974,
+    0.8162
+   ],
+   "mask_n_candidates": 5,
+   "mask_max_iou": 0.9763693387446707,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9788771733435129,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 183495,
+   "ref_id": 34389,
+   "category": "person",
+   "n_candidates": 5,
+   "max_iou": 0.9595337292230668,
+   "top1_iou": 0.0,
+   "rank_of_best": 2,
+   "scores_head": [
+    0.9838,
+    0.9821,
+    0.9802,
+    0.8418,
+    0.6877
+   ],
+   "mask_n_candidates": 5,
+   "mask_max_iou": 0.9548983005794771,
+   "mask_top1_iou": 0.0,
+   "box_vs_mask_mean_iou": 0.9588359155042274,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 135242,
+   "ref_id": 38340,
+   "category": "person",
+   "n_candidates": 12,
+   "max_iou": 0.9680270027427376,
+   "top1_iou": 0.34103069028815236,
+   "rank_of_best": 1,
+   "scores_head": [
+    0.973,
+    0.9711,
+    0.968,
+    0.9555,
+    0.9343
+   ],
+   "mask_n_candidates": 12,
+   "mask_max_iou": 0.9778228268860322,
+   "mask_top1_iou": 0.33384993348123015,
+   "box_vs_mask_mean_iou": 0.9574462489392238,
+   "box_vs_mask_identical": 2
+  },
+  {
+   "image_id": 496942,
+   "ref_id": 7377,
+   "category": "person",
+   "n_candidates": 16,
+   "max_iou": 0.9137204443252962,
+   "top1_iou": 0.9137204443252962,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9623,
+    0.9557,
+    0.9372,
+    0.9292,
+    0.7751
+   ],
+   "mask_n_candidates": 16,
+   "mask_max_iou": 0.9109684311030503,
+   "mask_top1_iou": 0.9109684311030503,
+   "box_vs_mask_mean_iou": 0.9156433110780954,
+   "box_vs_mask_identical": 1
+  },
+  {
+   "image_id": 151236,
+   "ref_id": 36993,
+   "category": "person",
+   "n_candidates": 6,
+   "max_iou": 0.9824617203821546,
+   "top1_iou": 0.9824617203821546,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9814,
+    0.9742,
+    0.6343,
+    0.325,
+    0.3146
+   ],
+   "mask_n_candidates": 6,
+   "mask_max_iou": 0.9872238656477247,
+   "mask_top1_iou": 0.9872238656477247,
+   "box_vs_mask_mean_iou": 0.9747195593516681,
+   "box_vs_mask_identical": 0
+  },
+  {
+   "image_id": 463474,
+   "ref_id": 10271,
+   "category": "person",
+   "n_candidates": 4,
+   "max_iou": 0.8694525823543962,
+   "top1_iou": 0.8694525823543962,
+   "rank_of_best": 0,
+   "scores_head": [
+    0.9659,
+    0.9512,
+    0.9285,
+    0.8885
+   ],
+   "mask_n_candidates": 4,
+   "mask_max_iou": 0.8636030789615244,
+   "mask_top1_iou": 0.8636030789615244,
+   "box_vs_mask_mean_iou": 0.9771972904702317,
+   "box_vs_mask_identical": 0
+  }
+ ]
+}
