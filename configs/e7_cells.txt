@@ -1,0 +1,14 @@
+# E7 cells, most important first. Fields: dataset split programs_path tag
+# B0: the baseline the whole diagnosis rests on
+refcoco  testA exp/programs/b0_refcoco_testA_full.jsonl   b0_refcoco
+refcoco+ testA exp/programs/b0_refcocop_testA_full.jsonl  b0_refcocop
+# C5, the best program condition, both generators
+refcoco  testA results/phase1_programs/20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl  c5_ds_refcoco
+refcoco  testA results/phase1_programs/20260929T115549__nogit__m1_refcoco_testA_7B_depth_desc_greedy.jsonl                     c5_q7_refcoco
+refcoco+ testA results/phase1_programs/20260928T173301__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl c5_ds_refcocop
+refcoco+ testA results/phase1_programs/20260929T040025__nogit__m1_refcoco+_testA_7B_depth_desc_greedy.jsonl                    c5_q7_refcocop
+# C1 and C2: the specification jump, the largest effect in Phase 1
+refcoco  testA results/phase1_programs/20260926T212118__nogit__m1_refcoco_testA_7B_base_greedy.jsonl       c1_q7_refcoco
+refcoco  testA results/phase1_programs/20260927T001529__nogit__m1_refcoco_testA_7B_grounding_greedy.jsonl  c2_q7_refcoco
+refcoco+ testA results/phase1_programs/20260928T201357__nogit__m1_refcoco+_testA_7B_base_greedy.jsonl      c1_q7_refcocop
+refcoco+ testA results/phase1_programs/20260929T005642__nogit__m1_refcoco+_testA_7B_grounding_greedy.jsonl c2_q7_refcocop
