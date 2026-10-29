@@ -122,7 +122,12 @@ def main():
     data_root = os.path.join(args.store, "data")
     cfg = _D({
         "paths": {"pretrained_models": os.path.join(args.store, "pretrained_models")},
-        "detect_thresholds": {"glip": 0.2},        # D8
+        "detect_thresholds": {"glip": 0.2,         # D8
+                              "sam3": float(os.environ.get("SAM3_THR", "0.3"))},
+        # Perception stack: "legacy" (GLIP/CLIP/MiDaS) or "modern"
+        # (SAM 3/SigLIP 2/Depth Anything V2). Default legacy, so every
+        # previously reported number is reproduced by the same command.
+        "stack": os.environ.get("STACK", "legacy"),
         "load_models": {"glip": True, "clip": True, "depth": True,
                         "xvlm": False, "blip2": False, "llm_qa": False},
         "crop_larger_margin": False,

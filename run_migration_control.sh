@@ -25,4 +25,4 @@ python -c "import specguard; print('package:', specguard.__file__)"
 
 P=/home/mazaveri/hpc-prog/humayun/vipergpt/outputs/runs/20260816T001337__nogit__m1_refcoco+_testA_7B_depth_cond_greedy/programs.jsonl
 python -m specguard.eval.execute_refcoco --programs "$P" \
-    --version refcoco+ --max-samples 500 --tag migrctrl_refcocoplus
+    --version refcoco+ --max-samples 500 --tag migrctrl_refcocoplus_postpad

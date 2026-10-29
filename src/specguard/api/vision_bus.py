@@ -120,8 +120,62 @@ class ModuleBus:
 
     # ------------------------------------------------------------------ real
     def _register_real(self):
-        """Lazily wire real models based on cfg.load_models. Imported on first use
-        so that importing this module never requires torch/transformers/GPU."""
+        """Dispatch to the legacy or the modern perception stack.
+
+        cfg["stack"] selects it and defaults to "legacy", so every command and
+        job script written before the modern stack existed behaves exactly as
+        before. The D10 fallbacks are shared by both paths.
+        """
+        stack = self.cfg.get("stack", "legacy")
+        if stack == "modern":
+            self._register_modern()
+        else:
+            self._register_legacy()
+        self._register_d10_fallbacks()
+
+    def _register_d10_fallbacks(self):
+        # D10: neutral fallbacks for the text-answering calls we do not load
+        # (BLIP-2-XXL and an 8B text LLM are out of scope for the grounding task).
+        # Without these, a program calling simple_query/llm_query raises KeyError and
+        # its failure is attributable to OUR configuration rather than to the program.
+        # Returning "" lets such programs run to completion and fail, if they fail,
+        # on the return type alone — which is what we are actually measuring.
+        # Grounding cannot be answered by a string, so this concedes nothing.
+        for _name in ("simple_query", "llm_query", "select_answer"):
+            if _name not in self._handlers:
+                self.register(_name, lambda *a, **k: "")
+                logger.warning("D10: '%s' unhandled -> neutral empty-string fallback.", _name)
+
+    def _register_modern(self):
+        """SAM 3 for find, SigLIP 2 for the attribute calls, Depth Anything V2
+        for depth. Needs transformers 5.x, so the specguard environment (D29).
+        Imported on first use, like the legacy path."""
+        from specguard.tools.modern.depth import DepthAnythingV2Model
+        from specguard.tools.modern.sam3 import SAM3Model
+        from specguard.tools.modern.siglip2 import SigLIP2Model
+
+        lm = self.cfg.load_models
+
+        if lm.get("glip", False):          # same flag: "load a detector"
+            d = SAM3Model(self.cfg)
+            self.register("find", d.find)
+            self.register("exists", d.exists)
+            self._loaded["sam3"] = d
+        if lm.get("clip", False):          # same flag: "load an attribute model"
+            v = SigLIP2Model(self.cfg)
+            self.register("verify_property", v.verify_property)
+            self.register("best_text_match", v.best_text_match)
+            self.register("best_image_match", v.best_image_match)
+            self._loaded["siglip2"] = v
+        if lm.get("depth", False):
+            z = DepthAnythingV2Model(self.cfg)
+            self.register("compute_depth", z.compute_depth)
+            self._loaded["depth"] = z
+        logger.info("Modern stack registered: %s", sorted(self._loaded))
+
+    def _register_legacy(self):
+        """Lazily wire the 2021-22 models based on cfg.load_models. Imported on
+        first use so that importing this module never requires torch/GPU."""
         from specguard.tools.legacy import (  # noqa: F401
             blip2, clip_vlm, codegen, depth, glip, text_llm, xvlm,
         )
@@ -161,14 +215,3 @@ class ModuleBus:
             self.register("select_answer", t.select_answer)
             self._loaded["llm_qa"] = t
 
-        # D10: neutral fallbacks for the text-answering calls we do not load
-        # (BLIP-2-XXL and an 8B text LLM are out of scope for the grounding task).
-        # Without these, a program calling simple_query/llm_query raises KeyError and
-        # its failure is attributable to OUR configuration rather than to the program.
-        # Returning "" lets such programs run to completion and fail, if they fail,
-        # on the return type alone — which is what we are actually measuring.
-        # Grounding cannot be answered by a string, so this concedes nothing.
-        for _name in ("simple_query", "llm_query", "select_answer"):
-            if _name not in self._handlers:
-                self.register(_name, lambda *a, **k: "")
-                logger.warning("D10: '%s' unhandled -> neutral empty-string fallback.", _name)
