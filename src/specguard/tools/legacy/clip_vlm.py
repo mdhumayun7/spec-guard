@@ -29,6 +29,12 @@ class CLIPModel_:
         # CLIP has no natural threshold, so we use a contrastive comparison instead
         # (see verify_property) and keep this only as a floor.
         self.min_sim = float(cfg.get("clip_min_similarity", 0.0))
+        # Tokenizer padding for the text tower. CLIP is unaffected by dynamic
+        # padding and every Phase 1 number was produced with padding=True, so
+        # that stays the default. SigLIP is trained on fixed 64-token padded
+        # sequences and silently mis-ranks under dynamic padding, so the modern
+        # wrapper overrides this to "max_length". See D30.
+        self.text_padding = cfg.get("text_padding", True)
         self._model = None
         self._proc = None
 
@@ -70,7 +76,7 @@ class CLIPModel_:
         pil = self._to_pil(image)
         if pil is None:
             return None
-        inputs = self._proc(text=texts, images=pil, return_tensors="pt", padding=True)
+        inputs = self._proc(text=texts, images=pil, return_tensors="pt", padding=self.text_padding)
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         with torch.no_grad():
             out = self._model(**inputs)
@@ -112,7 +118,7 @@ class CLIPModel_:
             pil = self._to_pil(im)
             if pil is None:
                 continue
-            inputs = self._proc(text=[text], images=pil, return_tensors="pt", padding=True)
+            inputs = self._proc(text=[text], images=pil, return_tensors="pt", padding=self.text_padding)
             inputs = {k: v.to(self.device) for k, v in inputs.items()}
             with torch.no_grad():
                 v = float(self._model(**inputs).logits_per_image[0, 0])
