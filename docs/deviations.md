@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D30.
+Next deviation number: D31.
 
 ---
 
@@ -201,3 +201,22 @@ The specguard package is installed into both, editable, from the same working tr
 A further consequence is that the sam3 pip package is not required: SAM 3.1 loads through the transformers auto classes in the specguard environment.
 
 **Effect on results:** No code difference between the two arms of E7. The depth path was cross-checked across environments: MiDaS on the same image gives a bottom-third mean of 1773.56 in specguard against 1773.60 in glip_env, and a top-third mean of 831.99 against 832.24, agreeing to four significant figures. Every E7 result records the environment it was produced in, and the papers state that the legacy and the modern stack were executed under different library versions, with this cross-check as evidence that the shared code path is unaffected.
+
+## D30 - Tokenizer padding differs between the legacy and the modern attribute model
+**Paper / official configuration:** The attribute calls verify_property, best_text_match and best_image_match score image-text pairs through one encoder. The legacy wrapper tokenises with padding=True, the HuggingFace default for a batch of prompts, and every Phase 1 number was produced that way.
+
+**Used instead:** The legacy wrapper keeps padding=True. The modern wrapper sets padding="max_length", which pads to the text tower's full 64-token context. The setting is read from cfg as text_padding and defaults to True, so the legacy path is byte-for-byte what it was.
+
+**Reason:** Measured, not assumed. Job 32905, a ground-truth person crop from RefCOCO testA, SigLIP 2 So400m scoring three captions:
+
+| caption | padding=True | padding="max_length" |
+|---|---|---|
+| a photo of a person | -13.674 | -10.226 |
+| a photo of a zebra | -14.006 | -15.430 |
+| a photo of a fire hydrant | -11.587 | -19.376 |
+
+Under dynamic padding SigLIP ranks "a photo of a fire hydrant" above "a photo of a person" on a crop of a person. Nothing is raised; the ordering is simply wrong. Under full padding the correct caption wins by five logits and the distractors separate cleanly. SigLIP's text tower is trained on fixed-length padded sequences, which CLIP's is not.
+
+Had this been left at the default, verify_property and best_image_match would have scored on a broken text embedding throughout E7, and the modern stack would have appeared worse than the legacy one for a reason that has nothing to do with either encoder.
+
+**Effect on results:** Each stack runs its encoder in the configuration that encoder was trained for, which is the fair comparison. The legacy path is unchanged, so the Phase 1 numbers and the migration control are unaffected. Both settings are recorded with every run. The papers state the difference and the measurement above, since a reader comparing CLIP with SigLIP would otherwise reasonably assume one tokenisation setting throughout.
