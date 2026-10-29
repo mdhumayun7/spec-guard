@@ -383,3 +383,21 @@ legacy one is.
 Scope. 100 images, 97 of them person referents, one referent per image, testA,
 bare-noun prompts. The ceiling figures are diagnostic bounds under perfect
 selection and are never reported as accuracy.
+
+### E7 protocol amendment (2026-10-29, before any E7 run)
+
+Generation is independent of the perception stack: the text of a generated
+program does not depend on whether it will be executed against GLIP or SAM 3.
+E7 therefore generates each cell once and executes the same programs.jsonl
+twice, once under STACK=legacy in glip_env and once under STACK=modern in the
+specguard environment.
+
+This makes the legacy-versus-modern comparison paired on identical programs, so
+the generation variance measured on 2026-10-28 - 10 to 13 percent of program
+text, 0.20 points of accuracy - cannot contribute to the difference between the
+two stacks. It also halves the generation cost, which matters under the
+two-job queue limit.
+
+The three-run protocol of D28(c) still applies to any claim about a condition's
+accuracy, where the band is reported alongside the point estimate. It does not
+apply to the stack delta, which is exact for a given program set.
