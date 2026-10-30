@@ -36,7 +36,9 @@ while read -r DS SPLIT PROG TAG; do
   if ls outputs/runs/*"${FULLTAG}"/summary.json >/dev/null 2>&1; then
     echo ">>> SKIP $FULLTAG (already scored)"; skip_n=$((skip_n+1)); continue
   fi
-  [ -f "$PROG" ] || { echo ">>> MISSING $PROG"; fail_n=$((fail_n+1)); continue; }
+  # PROG may be a glob; take the newest match so cells can be named by content.
+  PROG=$(ls -1 $PROG 2>/dev/null | tail -1)
+  [ -n "$PROG" ] && [ -f "$PROG" ] || { echo ">>> MISSING cell $TAG"; fail_n=$((fail_n+1)); continue; }
   echo ""; echo ">>> RUN  $FULLTAG  ds=$DS split=$SPLIT"
   if python -m specguard.eval.execute_refcoco --programs "$PROG" \
        --version "$DS" --split "$SPLIT" --timeout 300 --max-samples 99999 \

@@ -12,3 +12,30 @@ refcoco  testA results/phase1_programs/20260926T212118__nogit__m1_refcoco_testA_
 refcoco  testA results/phase1_programs/20260927T001529__nogit__m1_refcoco_testA_7B_grounding_greedy.jsonl  c2_q7_refcoco
 refcoco+ testA results/phase1_programs/20260928T201357__nogit__m1_refcoco+_testA_7B_base_greedy.jsonl      c1_q7_refcocop
 refcoco+ testA results/phase1_programs/20260929T005642__nogit__m1_refcoco+_testA_7B_grounding_greedy.jsonl c2_q7_refcocop
+# C4, completes the ordering hypothesis
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_7B_depth_cond_greedy.jsonl                      c4_q7_refcoco
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl  c4_ds_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_7B_depth_cond_greedy.jsonl                     c4_q7_refcocop
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl c4_ds_refcocop
+# C2 and C5 for DeepSeek, completing both generators on both datasets
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl   c2_ds_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl  c2_ds_refcocop
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl        c1_ds_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl       c1_ds_refcocop
+# RefCOCOg: tests Hypothesis 3, the long-expression split
+refcocog test  exp/programs/b0_refcocog_test_full.jsonl                                                  b0_refcocog
+refcocog test  results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl  c5_ds_refcocog
+refcocog test  results/phase1_programs/*m1_refcocog_test_7B_depth_desc_greedy.jsonl                      c5_q7_refcocog
+refcocog test  results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl   c2_ds_refcocog
+refcocog test  results/phase1_programs/*m1_refcocog_test_7B_grounding_greedy.jsonl                       c2_q7_refcocog
+refcocog test  results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl  c4_ds_refcocog
+refcocog test  results/phase1_programs/*m1_refcocog_test_7B_depth_cond_greedy.jsonl                      c4_q7_refcocog
+# C3, the unconditional depth prompt
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_7B_depth_greedy.jsonl                           c3_q7_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_7B_depth_greedy.jsonl                          c3_q7_refcocop
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl       c3_ds_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl      c3_ds_refcocop
+# Yi-Coder-9B, reduced grid on RefCOCO testA only (D27)
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl              c1_yi_refcoco
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl         c2_yi_refcoco
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl        c5_yi_refcoco
