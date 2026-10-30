@@ -401,3 +401,88 @@ two-job queue limit.
 The three-run protocol of D28(c) still applies to any claim about a condition's
 accuracy, where the band is reported alongside the point estimate. It does not
 apply to the stack delta, which is exact for a given program set.
+
+## E7 result, part 1 (2026-10-30). Hypothesis 2 falsified.
+
+Jobs 32910 (legacy, glip_env, 6:55:42) and 32911 (modern, specguard
+environment, 8:49:08), 50 shards each, 10 of 10 cells executed, none failed.
+Full testA: RefCOCO 5657 expressions, RefCOCO+ 5726. All figures below are from
+results/phase2a_e7/stats/, confidence intervals are ref_id cluster bootstraps,
+and an interval excluding zero is what "significant" means here.
+
+### Control: the legacy arm reproduces Phase 1 exactly
+
+All ten legacy cells equal their Phase 1 full-split values to the last decimal:
+B0 53.40 and 49.00, C5 DeepSeek 49.96 and 43.26, C5 Qwen 47.11 and 43.05, C2
+Qwen 38.66 and 28.55, C1 0.00 on both. The migrated package under today's code
+therefore reproduces the Phase 1 tables on identical programs. The 2.2 point
+drift found on 2026-10-28 is specific to the August 2026 executor and does not
+affect the Phase 1 October results.
+
+### Hypothesis 2: modern B0 exceeds modern C5 in every cell
+
+Falsified. It survives in one of four cells.
+
+| dataset, generator | legacy B0 minus C5 | modern B0 minus C5 |
+|---|---|---|
+| RefCOCO, DeepSeek | 3.45 (1.79, 5.11) | 0.12 (-1.37, 1.60), not significant |
+| RefCOCO, Qwen | 6.29 (4.55, 8.01) | 2.02 (0.53, 3.49) |
+| RefCOCO+, DeepSeek | 5.75 (4.40, 7.06) | **-1.64 (-2.84, -0.47)**, C5 above B0 |
+| RefCOCO+, Qwen | 5.96 (4.84, 7.08) | 0.86 (-0.26, 1.96), not significant |
+
+On the legacy stack B0 beats both generators on both datasets by about 3.5 to
+6.3 points, with McNemar p from 8e-07 to 1e-29. On the modern stack the gap is
+gone in three cells and reversed in the fourth: DeepSeek C5 exceeds B0 on
+RefCOCO+ by 1.64 points, cluster interval (0.47, 2.84), p=0.0029. The reversal
+sits entirely in the non-spatial subset, 1.85 (0.64, 3.04) on n=5132; the
+spatial subset of RefCOCO+ is 594 expressions and shows nothing, -0.17
+(-4.09, 3.65).
+
+### The mechanism: the stack change moves B0 and the programs in opposite directions
+
+Paired on identical programs, so only perception differs.
+
+| cell | legacy to modern | cluster CI | p |
+|---|---|---|---|
+| B0 RefCOCO | +0.67 | (-1.14, 2.52) | 0.40 |
+| B0 RefCOCO+ | **-2.17** | (-3.77, -0.61) | 0.002 |
+| C2 Qwen RefCOCO | +3.13 | (1.76, 4.48) | 3e-07 |
+| C2 Qwen RefCOCO+ | +0.51 | (-0.72, 1.73) | 0.38 |
+| C5 DeepSeek RefCOCO | +4.00 | (2.37, 5.64) | 4e-08 |
+| C5 DeepSeek RefCOCO+ | +5.22 | (3.49, 6.95) | 9e-13 |
+| C5 Qwen RefCOCO | +4.95 | (3.42, 6.45) | 5e-13 |
+| C5 Qwen RefCOCO+ | +2.93 | (1.38, 4.46) | 2e-05 |
+
+The modern stack gives B0 nothing: no change on RefCOCO and a significant loss
+on RefCOCO+. It gives every program condition between 2.9 and 5.2 points, and
+every one of those intervals excludes zero. The closing of the B0-to-C5 gap is
+therefore not B0 standing still while programs catch up by chance; it is the
+same detector helping one and hurting the other.
+
+This is the prediction recorded in roadmap Section 2.6 before any modern run,
+and it now has three independent measurements behind it. E8 found SAM 3 ahead
+of GLIP on bare nouns, top-1 38.0 against 31.0 with half the candidates. The
+SAM 3 paper states the model is not designed for long referring expressions
+(arXiv:2511.16719). B0 passes the whole expression and loses; programs pass
+bare nouns, 85.9 to 96.3 percent of find() calls being single words in Phase 1,
+and gain.
+
+C1 is 0.00 on both stacks on both datasets. A missing return-type contract is a
+program-level failure and no detector repairs it.
+
+### Hypothesis 1: the ordering C1 < C2 < C4 < C5
+
+Holds where measured: C1 0.00 < C2 41.79 < C5 52.06 on modern RefCOCO, and
+0.00 < 29.06 < 45.98 on modern RefCOCO+. C3 and C4 are not yet run, so the
+hypothesis is not yet fully tested.
+
+### Hypothesis 3: the B0 gain is smaller on RefCOCOg
+
+Not yet tested; RefCOCOg is not in the current cell list. The RefCOCO+ result
+points the same way, since B0 loses most where expressions carry attributes
+rather than locations.
+
+### Efficiency, a Phase 2A deliverable
+
+Peak GPU memory, logged per job through scontrol listpids: legacy 33208 MiB
+over 2472 samples, modern
