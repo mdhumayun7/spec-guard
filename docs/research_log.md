@@ -517,3 +517,44 @@ The account is shared, so job names now carry a hum_ prefix.
 Measure the accuracy-level spread of generation variance by executing the two
 remaining RefCOCO+ generation runs, then decide between options A and B before
 any wrapper work.
+
+## 2026-10-31 - Execution determinism: the 500-sample claim was too strong
+
+The E7 legacy arm reproduces the Phase 1 full-split tables exactly in ten of
+fifteen completed cells and differs in five, by 0.01 to 0.05 accuracy points:
+C4 Qwen RefCOCO 42.83 to 42.85, C4 Qwen RefCOCO+ 38.02 to 38.04, C5 Qwen
+RefCOCOg 36.14 to 36.12, C2 DeepSeek RefCOCOg 26.67 to 26.68, C4 DeepSeek
+RefCOCOg 38.51 to 38.55. A matched control cell, C5 DeepSeek RefCOCO, is
+identical on all 5657 samples with no differing IoU.
+
+Same programs, same weights, same thresholds, one program file per cell, so
+the differences are in execution. Two causes, both measured.
+
+Timeouts, load dependent. In C5 Qwen RefCOCOg six samples changed from a
+returned patch to kind=error with "timeout after 300s". Today's job shared
+node2 with other work; the Phase 1 run did not. The executor timeout is 300s
+and programs near that boundary resolve differently under different load.
+
+Perception nondeterminism, rare. In C4 Qwen RefCOCO one sample of 5657 kept
+kind=patch but changed its predicted box from [383, 120, 415, 171] to
+[68, 13, 302, 270], a different object entirely, moving IoU from 0.0 to 0.9755.
+A near-tie among candidates resolved the other way and the selection cascaded.
+This is the execution-side counterpart of the generation nondeterminism
+recorded on 2026-10-28.
+
+Correction to an earlier claim. D28 and the Phase 2A handover state that
+execution is deterministic, bit-identical across two jobs on two nodes. That
+was measured on 500-sample prefixes of RefCOCO+ and is too strong for full
+splits. The accurate statement is that execution is deterministic for all but
+a handful of samples per split, with a run-to-run effect of roughly 0.02 to
+0.05 accuracy points from timeouts and rare selection flips. The 500-sample
+controls remain valid as stated; they simply cannot see an effect of this size.
+
+Consequence for E7. None of the conclusions change: the effects reported on
+2026-10-30 range from 2.9 to 12.4 points, between forty and two hundred times
+this variation, and both E7 arms ran on the same day on the same programs. The
+paper reports this component alongside the generation variance band.
+
+To measure rather than estimate it, a full-split cell will be executed twice on
+the same stack once the legacy job finishes.
+
