@@ -486,3 +486,90 @@ rather than locations.
 
 Peak GPU memory, logged per job through scontrol listpids: legacy 33208 MiB
 over 2472 samples, modern
+
+## E7 result, part 2 (2026-10-31). Hypothesis 3 falsified, in the opposite direction.
+
+Twenty-four of thirty-two cells complete on both stacks, including all of
+RefCOCOg test (9602 expressions). Figures from results/phase2a_e7/stats/,
+ref_id cluster bootstrap intervals, an interval excluding zero means
+significant.
+
+### The B0-to-C5 gap shrinks on every dataset and both generators
+
+| dataset, generator | legacy B0 minus C5 | modern B0 minus C5 |
+|---|---|---|
+| RefCOCO, DeepSeek | 3.45 (1.79, 5.11) | 0.12 (-1.37, 1.60), ns |
+| RefCOCO, Qwen | 6.29 (4.55, 8.01) | 2.02 (0.53, 3.49) |
+| RefCOCO+, DeepSeek | 5.75 (4.40, 7.06) | **-1.64 (-2.84, -0.47)**, C5 above B0 |
+| RefCOCO+, Qwen | 5.96 (4.84, 7.08) | 0.86 (-0.26, 1.96), ns |
+| RefCOCOg, DeepSeek | 11.21 (10.00, 12.40) | 2.01 (0.96, 3.07) |
+| RefCOCOg, Qwen | 16.61 (15.36, 17.83) | 9.85 (8.73, 10.99) |
+
+On the legacy stack B0 beats the program condition in all six cells, by 3.45 to
+16.61 points, every interval excluding zero. On the modern stack B0 still wins
+three, draws two and loses one. The gap falls in every cell: by 97, 68, 86, 82
+and 41 percent respectively, and past zero on RefCOCO+ with DeepSeek.
+
+The Phase 1 headline, that generated programs lose to the detector they call,
+is therefore specific to the 2021-22 perception stack. With a 2026 detector it
+survives only on RefCOCOg with the weaker generator.
+
+### Hypothesis 3: the modern B0 gain is smaller on RefCOCOg
+
+Falsified, and the direction is reversed. The gain is largest there.
+
+| dataset | B0 legacy to modern | significant |
+|---|---|---|
+| RefCOCO+ | **-2.17** (-3.77, -0.61) | yes, a loss |
+| RefCOCO | +0.67 (-1.14, 2.52) | no |
+| RefCOCOg | **+3.18** (1.85, 4.48) | yes, p=2.4e-07 |
+
+The reasoning behind the prediction was that B0 passes the whole expression to
+the detector, that the SAM 3 paper states the model is not designed for long
+referring expressions (arXiv:2511.16719), and that RefCOCOg expressions are
+longest at 8.43 words against 3.61 and 3.53. The data do not support it. B0
+gains most where expressions are longest and loses only on RefCOCO+.
+
+What separates RefCOCO+ is not length but content: it is the split that forbids
+location words, so its expressions are carried by attributes. [Judgment] The
+pattern across the three splits is consistent with SAM 3 being weaker than GLIP
+at discriminating among same-category instances by attribute alone, while being
+stronger on descriptive text that supplies additional noun anchors. This is a
+hypothesis for Phase 2B to test, not a finding of E7; what E7 establishes is
+the split dependence itself.
+
+### The programs gain most where expressions are longest
+
+| cell | legacy to modern | cluster CI |
+|---|---|---|
+| C5 DeepSeek RefCOCOg | **+12.37** | (11.10, 13.63) |
+| C5 Qwen RefCOCOg | +9.94 | (8.70, 11.12) |
+| C2 DeepSeek RefCOCOg | +7.57 | (6.54, 8.59) |
+| C4 DeepSeek RefCOCOg | +6.99 | (5.75, 8.21) |
+| C5 DeepSeek RefCOCO+ | +5.22 | (3.49, 6.95) |
+| C5 Qwen RefCOCO | +4.95 | (3.42, 6.45) |
+| C5 DeepSeek RefCOCO | +4.00 | (2.37, 5.64) |
+| C2 Qwen RefCOCOg | +3.74 | (2.73, 4.76) |
+| C2 Qwen RefCOCO | +3.13 | (1.76, 4.48) |
+| C5 Qwen RefCOCO+ | +2.93 | (1.38, 4.46) |
+| C2 Qwen RefCOCO+ | +0.51 | (-0.72, 1.73), ns |
+
+Every program condition improves, ten of eleven significantly, and the four
+largest gains are all on RefCOCOg. That is the half of the decomposition
+argument the data do support: the longer the expression, the more a program has
+to decompose, and the more the modern detector rewards it. The B0 half of the
+same argument is what failed.
+
+### Consequence for Phase 2B
+
+The target Spec-Guard must reach has moved. On the modern stack B0 is 54.07,
+46.84 and 55.91 on RefCOCO, RefCOCO+ and RefCOCOg, and the unaided C5 condition
+is already level with it on two of six cells and above it on one. The remaining
+gap is largest on RefCOCOg with Qwen, 9.85 points, which is where a
+specification layer has the most to recover.
+
+### Still outstanding
+
+C4 Qwen RefCOCOg, all four C3 cells and the three Yi cells are still executing
+on the legacy side; the modern side finished all thirty-two. The SAM 3
+threshold remains at the library default of 0.3 and is untuned.
