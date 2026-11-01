@@ -7,6 +7,7 @@ or the script aborts. is_spatial is taken from the E7 records so that subsets
 match exactly. Output has the same shape as execute_refcoco, plus the raw model
 text, so the 0-1000 scaling of D31 can be revisited offline without the GPU.
 """
+import csv
 import ast, glob, json, os, re, sys, time, pickle
 import torch
 from PIL import Image
@@ -69,7 +70,8 @@ for ds, vdir, refs_file, manifest, e7tag in SETS:
     ann = {a["id"]: a for a in inst["annotations"]}
     byref = {r["ref_id"]: r for r in refs}
 
-    rows = [l.rstrip("\n").split("\t") for l in open(manifest)][1:]
+    with open(manifest, newline="") as mfh:
+        rows = list(csv.reader(mfh, delimiter="\t"))[1:]
     e7f = sorted(glob.glob(f"outputs/runs/*{e7tag}/records.jsonl"))[-1]
     e7 = {int(json.loads(l)["index"]): json.loads(l) for l in open(e7f)}
     print(f"\n>>> {ds}: {len(rows)} rows, gate against {e7f}", flush=True)

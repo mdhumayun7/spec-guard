@@ -13,5 +13,11 @@
  "unparsed": 11,
  "checkpoint": "Qwen/Qwen3-VL-8B-Instruct",
  "scaling": "normalised 0-1000 (D31)",
- "elapsed_s": 11358.8
+ "elapsed_s": 11358.8,
+ "d32_patched_indices": [
+  1907,
+  2343,
+  2949,
+  4659
+ ]
 }
