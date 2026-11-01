@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D31.
+Next deviation number: D32.
 
 ---
 
@@ -220,3 +220,13 @@ Under dynamic padding SigLIP ranks "a photo of a fire hydrant" above "a photo of
 Had this been left at the default, verify_property and best_image_match would have scored on a broken text embedding throughout E7, and the modern stack would have appeared worse than the legacy one for a reason that has nothing to do with either encoder.
 
 **Effect on results:** Each stack runs its encoder in the configuration that encoder was trained for, which is the fair comparison. The legacy path is unchanged, so the Phase 1 numbers and the migration control are unaffected. Both settings are recorded with every run. The papers state the difference and the measurement above, since a reader comparing CLIP with SigLIP would otherwise reasonably assume one tokenisation setting throughout.
+
+## D31 - Qwen3-VL box coordinates are normalised to 0-1000
+**Paper / official configuration:** The roadmap names Qwen3-VL-8B-Instruct as the end-to-end baseline (Sections 2.5 and 5.1) without specifying how its box output is interpreted. Published documentation is inconsistent: one third-party write-up states normalised 0-1000, while the official fine-tuning example shows bbox_2d [135, 114, 1016, 672], whose 1016 cannot be a 0-1000 value.
+
+**Used instead:** Coordinates are read as normalised to 0-1000 and scaled by the original image width and height, not by the processor-resized dimensions.
+
+**Reason:** Measured, not assumed. Job 32995, 100 RefCOCO testA samples: absolute-on-original 0.0, absolute-on-resized 0.0, normalised-0-1000 95.0 accuracy at IoU 0.5. The three readings are not close; the decision is unambiguous.
+
+**Effect on results:** Every Qwen3-VL figure in the papers uses this scaling. The full-split runs archive the raw model text for each sample, so the scaling can be re-applied or revisited offline without re-running the model. Prompt: "Locate <expression>. Report bbox coordinates in JSON format."; the model returns a fenced JSON list of objects with bbox_2d and label, parsed on 100 of 100 samples.
+

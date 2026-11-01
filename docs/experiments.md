@@ -692,3 +692,56 @@ least fourteen times that combined figure.
 A short concurrent job shared the node during the C3 and Yi cells of the legacy
 arm; timeouts are load-dependent, and this is recorded for provenance.
 
+
+## E9 - Qwen3-VL-8B, the 2026 end-to-end baseline
+
+### Convention probe result (2026-11-01, job 32995)
+
+The box convention was established before any baseline run, because guessing it
+wrong produces an exactly-zero table, which this project treats as the
+signature of a coordinate bug rather than of a weak model.
+
+100 RefCOCO testA samples (eval/sample_ids/e8_sample.tsv, seed 4), prompt
+"Locate <expression>. Report bbox coordinates in JSON format.", scored under
+three candidate conventions:
+
+| convention | acc@IoU 0.5 |
+|---|---|
+| absolute pixels on the original image | 0.0 |
+| absolute pixels on the processor-resized image | 0.0 |
+| **normalised 0 to 1000** | **95.0** |
+
+Qwen3-VL-8B-Instruct returns coordinates normalised to 0-1000, which are scaled
+by the original image width and height. Parsing succeeded on 100 of 100: the
+model answers with a fenced JSON list of objects carrying bbox_2d and label.
+Peak GPU memory 17726 MiB.
+
+The 95.0 figure is a calibration by-product, not a reported result: 100
+samples, 97 of them person referents, one referent per image. The reported
+baseline comes from the full splits.
+
+### What this means for the paper
+
+[Judgment] On standard referring expression grounding there is no accuracy
+contest. The pipeline's best is 54.07 on RefCOCO testA; a 2026 open-weight VLM
+is around 95 on a sample of the same split, consistent with the 90.7 reported
+for Qwen3-VL on RefCOCO val (arXiv:2605.07141). No specification layer closes a
+forty-point gap.
+
+Paper 1 therefore rests on the three things that gap does not touch, and the
+third is no longer optional:
+
+1. The diagnosis, now measured across 32 cells and two perception stacks, and
+   shown to be tool-dependent.
+2. Auditability: an inspectable program and execution trace, which an
+   end-to-end VLM does not provide.
+3. Compositional queries, where 2026 models still degrade (OpenRef,
+   arXiv:2605.25706). If the VLM is at 95 on ordinary expressions, this is the
+   only place a program can win, so the ordinal and multi-target evaluation and
+   experiment E6 move from optional to required.
+
+### Next
+
+Full-split baseline on RefCOCO testA, RefCOCO+ testA and RefCOCOg test, saving
+the raw model output per sample so that the convention can be re-scored offline
+without re-running the model.
