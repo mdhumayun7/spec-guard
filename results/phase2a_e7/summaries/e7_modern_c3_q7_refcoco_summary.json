@@ -1,0 +1,38 @@
+{
+  "tag": "e7_modern_c3_q7_refcoco",
+  "programs": "results/phase1_programs/20261001T145144__nogit__m1_refcoco_testA_7B_depth_greedy.jsonl",
+  "n": 5657,
+  "mean_iou": 0.4279,
+  "acc_iou50": 40.39,
+  "return_kinds": {
+    "patch": 5175,
+    "error": 478,
+    "list": 2,
+    "str": 1,
+    "none": 1
+  },
+  "errors": {
+    "ValueError": 183,
+    "AttributeError": 131,
+    "IndexError": 65,
+    "NameError": 41,
+    "RuntimeError": 6,
+    "TypeError": 42,
+    "SyntaxError": 9,
+    "UnboundLocalError": 1
+  },
+  "spatial": {
+    "n": 3014,
+    "mean_iou": 0.4285,
+    "acc_iou50": 41.9
+  },
+  "non_spatial": {
+    "n": 2643,
+    "mean_iou": 0.4272,
+    "acc_iou50": 38.67
+  },
+  "elapsed_s": 3880.6,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

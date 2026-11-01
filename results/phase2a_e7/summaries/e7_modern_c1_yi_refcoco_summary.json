@@ -1,0 +1,43 @@
+{
+  "tag": "e7_modern_c1_yi_refcoco",
+  "programs": "results/phase1_programs/20261015T094311__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl",
+  "n": 5657,
+  "mean_iou": 0.0503,
+  "acc_iou50": 5.3,
+  "return_kinds": {
+    "error": 4318,
+    "str": 720,
+    "patch": 446,
+    "bool": 62,
+    "list": 13,
+    "int": 57,
+    "none": 37,
+    "Tensor": 2,
+    "float": 2
+  },
+  "errors": {
+    "program did not define execute_command": 3651,
+    "SyntaxError": 328,
+    "NameError": 58,
+    "IndexError": 108,
+    "TypeError": 28,
+    "AttributeError": 56,
+    "ImportError": 26,
+    "ValueError": 60,
+    "IndentationError": 3
+  },
+  "spatial": {
+    "n": 3014,
+    "mean_iou": 0.0913,
+    "acc_iou50": 9.62
+  },
+  "non_spatial": {
+    "n": 2643,
+    "mean_iou": 0.0037,
+    "acc_iou50": 0.38
+  },
+  "elapsed_s": 878.2,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

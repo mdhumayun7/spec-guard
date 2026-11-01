@@ -1,0 +1,25 @@
+{
+  "tag": "e7_legacy_b0_refcoco",
+  "programs": "exp/programs/b0_refcoco_testA_full.jsonl",
+  "n": 5657,
+  "mean_iou": 0.528,
+  "acc_iou50": 53.4,
+  "return_kinds": {
+    "patch": 5657
+  },
+  "errors": {},
+  "spatial": {
+    "n": 3015,
+    "mean_iou": 0.4486,
+    "acc_iou50": 44.71
+  },
+  "non_spatial": {
+    "n": 2642,
+    "mean_iou": 0.6186,
+    "acc_iou50": 63.32
+  },
+  "elapsed_s": 1367.1,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

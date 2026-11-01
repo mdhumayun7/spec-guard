@@ -1,0 +1,40 @@
+{
+  "tag": "e7_legacy_c2_yi_refcoco",
+  "programs": "results/phase1_programs/20261015T180444__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl",
+  "n": 5657,
+  "mean_iou": 0.4473,
+  "acc_iou50": 45.24,
+  "return_kinds": {
+    "patch": 5182,
+    "error": 433,
+    "none": 35,
+    "str": 2,
+    "bool": 1,
+    "list": 4
+  },
+  "errors": {
+    "AttributeError": 143,
+    "TypeError": 171,
+    "IndentationError": 7,
+    "IndexError": 55,
+    "SyntaxError": 31,
+    "NameError": 18,
+    "ValueError": 6,
+    "UnboundLocalError": 1,
+    "RuntimeError": 1
+  },
+  "spatial": {
+    "n": 3014,
+    "mean_iou": 0.3808,
+    "acc_iou50": 38.25
+  },
+  "non_spatial": {
+    "n": 2643,
+    "mean_iou": 0.523,
+    "acc_iou50": 53.2
+  },
+  "elapsed_s": 2713.9,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}
