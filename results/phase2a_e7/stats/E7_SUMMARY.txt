@@ -6,23 +6,33 @@ legacy_b0_vs_c5ds_refcocop            49.00  43.26   -5.75  ( -7.06, -4.40) *   
 legacy_b0_vs_c5q7_refcoco             53.40  47.11   -6.29  ( -8.01, -4.55) *     3.5e-19
 legacy_b0_vs_c5q7_refcocog            52.73  36.12  -16.61  (-17.83,-15.36) *    4.7e-170
 legacy_b0_vs_c5q7_refcocop            49.00  43.05   -5.96  ( -7.08, -4.84) *     1.2e-29
+legacy_b0_vs_c5yi_refcoco             53.40  46.53   -6.88  ( -8.61, -5.12) *     2.8e-21
 modern_b0_vs_c5ds_refcoco             54.07  53.95   -0.12  ( -1.60,  1.37)          0.87
 modern_b0_vs_c5ds_refcocog            55.91  53.90   -2.01  ( -3.07, -0.96) *     0.00011
 modern_b0_vs_c5ds_refcocop            46.84  48.48   +1.64  (  0.47,  2.84) *      0.0029
 modern_b0_vs_c5q7_refcoco             54.07  52.06   -2.02  ( -3.49, -0.53) *      0.0023
 modern_b0_vs_c5q7_refcocog            55.91  46.05   -9.85  (-10.99, -8.73) *     3.7e-69
 modern_b0_vs_c5q7_refcocop            46.84  45.98   -0.86  ( -1.96,  0.26)          0.11
+modern_b0_vs_c5yi_refcoco             54.07  51.71   -2.37  ( -3.83, -0.87) *     0.00046
 stack_delta_b0_refcoco                53.40  54.07   +0.67  ( -1.14,  2.52)           0.4
 stack_delta_b0_refcocog               52.73  55.91   +3.18  (  1.85,  4.48) *     2.4e-07
 stack_delta_b0_refcocop               49.00  46.84   -2.17  ( -3.77, -0.61) *       0.002
+stack_delta_c1_yi_refcoco              4.03   5.30   +1.27  (  0.83,  1.75) *       9e-09
 stack_delta_c2_ds_refcocog            26.68  34.25   +7.57  (  6.54,  8.59) *     1.2e-52
 stack_delta_c2_q7_refcoco             38.66  41.79   +3.13  (  1.76,  4.48) *       3e-07
 stack_delta_c2_q7_refcocog            25.48  29.22   +3.74  (  2.73,  4.76) *     2.1e-14
 stack_delta_c2_q7_refcocop            28.55  29.06   +0.51  ( -0.72,  1.73)          0.38
+stack_delta_c2_yi_refcoco             45.24  47.80   +2.56  (  1.08,  4.02) *     7.8e-05
+stack_delta_c3_ds_refcoco             42.32  46.00   +3.68  (  2.33,  5.05) *     3.9e-09
+stack_delta_c3_ds_refcocop            36.13  36.71   +0.58  ( -0.82,  1.99)          0.38
+stack_delta_c3_q7_refcoco             35.60  40.39   +4.79  (  3.27,  6.32) *       4e-13
+stack_delta_c3_q7_refcocop            26.91  28.05   +1.14  ( -0.25,  2.51)         0.074
 stack_delta_c4_ds_refcocog            38.55  45.54   +6.99  (  5.75,  8.21) *     2.5e-33
+stack_delta_c4_q7_refcocog            34.31  37.37   +3.06  (  1.91,  4.21) *     2.1e-08
 stack_delta_c5_ds_refcoco             49.96  53.95   +4.00  (  2.37,  5.64) *     3.8e-08
 stack_delta_c5_ds_refcocog            41.52  53.90  +12.37  ( 11.10, 13.63) *     5.1e-95
 stack_delta_c5_ds_refcocop            43.26  48.48   +5.22  (  3.49,  6.95) *     8.6e-13
 stack_delta_c5_q7_refcoco             47.11  52.06   +4.95  (  3.42,  6.45) *     4.9e-13
 stack_delta_c5_q7_refcocog            36.12  46.05   +9.94  (  8.70, 11.12) *     1.5e-66
 stack_delta_c5_q7_refcocop            43.05  45.98   +2.93  (  1.38,  4.46) *     1.5e-05
+stack_delta_c5_yi_refcoco             46.53  51.71   +5.18  (  3.72,  6.66) *     1.2e-14

@@ -42,3 +42,24 @@ done
 for C in b0 c5_ds c5_q7 c2_ds c2_q7 c4_ds; do
   run "stack_delta_${C}_refcocog" "$(rec legacy ${C}_refcocog)" "$(rec modern ${C}_refcocog)" "legacy" "modern"
 done
+
+# Remaining cells: C3, C4 Qwen RefCOCOg, Yi
+for C in c3_q7 c3_ds; do
+  for DSU in refcoco refcocop; do
+    run "stack_delta_${C}_${DSU}" "$(rec legacy ${C}_${DSU})" "$(rec modern ${C}_${DSU})" "legacy" "modern"
+  done
+done
+run "stack_delta_c4_q7_refcocog" "$(rec legacy c4_q7_refcocog)" "$(rec modern c4_q7_refcocog)" "legacy" "modern"
+for C in c1_yi c2_yi c5_yi; do
+  run "stack_delta_${C}_refcoco" "$(rec legacy ${C}_refcoco)" "$(rec modern ${C}_refcoco)" "legacy" "modern"
+done
+# Yi against B0, both stacks
+run "modern_b0_vs_c5yi_refcoco" "$(rec modern b0_refcoco)" "$(rec modern c5_yi_refcoco)" "modern B0" "modern C5 Yi"
+run "legacy_b0_vs_c5yi_refcoco" "$(rec legacy b0_refcoco)" "$(rec legacy c5_yi_refcoco)" "legacy B0" "legacy C5 Yi"
+
+# Deltas missed by the first loop: C4 on testA, C2 DeepSeek on testA
+for DSU in refcoco refcocop; do
+  for C in c4_q7 c4_ds c2_ds; do
+    run "stack_delta_${C}_${DSU}" "$(rec legacy ${C}_${DSU})" "$(rec modern ${C}_${DSU})" "legacy" "modern"
+  done
+done

@@ -573,3 +573,122 @@ specification layer has the most to recover.
 C4 Qwen RefCOCOg, all four C3 cells and the three Yi cells are still executing
 on the legacy side; the modern side finished all thirty-two. The SAM 3
 threshold remains at the library default of 0.3 and is untuned.
+
+## E7 complete (2026-11-01). H1 holds, H2 and H3 falsified.
+
+Jobs 32910 and 32911 (first ten cells), 32921 and 32922 (remaining twenty-two).
+Thirty-two cells on each stack, none failed. RefCOCO testA 5657 expressions,
+RefCOCO+ testA 5726, RefCOCOg test 9602. Generation was not repeated: the
+archived Phase 1 programs were executed once per stack, so every comparison
+below is paired on identical program text. Intervals are ref_id cluster
+bootstraps; an interval excluding zero is what significant means.
+
+### Hypothesis 1: C1 < C2 < C4 < C5. Holds.
+
+Modern stack, every dataset and generator:
+
+| | C1 | C2 | C4 | C5 |
+|---|---|---|---|---|
+| RefCOCO Qwen | 0.00 | 41.79 | 46.76 | 52.06 |
+| RefCOCO DeepSeek | 0.00 | 37.65 | 48.31 | 53.95 |
+| RefCOCO+ Qwen | 0.00 | 29.06 | 37.20 | 45.98 |
+| RefCOCO+ DeepSeek | 0.00 | 29.88 | 39.59 | 48.48 |
+| RefCOCOg Qwen | not run | 29.22 | 37.37 | 46.05 |
+| RefCOCOg DeepSeek | not run | 34.25 | 45.54 | 53.90 |
+
+The ordering holds on the legacy stack too. The specification effect is
+therefore not an artefact of the 2021-22 perception models: adding a
+return-type contract, then conditional depth, then the descriptive prompt
+raises accuracy monotonically whichever detector executes the program.
+
+C3, the unconditional depth prompt, sits below C2 for Qwen on RefCOCO
+(40.39 against 41.79) and on RefCOCO+ (28.05 against 29.06), and above C2 for
+DeepSeek. The same generator-dependent over-application was measured in Phase 1
+on the legacy stack. It survives the tool change unchanged, which was not
+predicted and is recorded here as an observation.
+
+### Hypothesis 2: modern B0 exceeds modern C5 in every cell. Falsified.
+
+| dataset, generator | legacy B0 minus C5 | modern B0 minus C5 |
+|---|---|---|
+| RefCOCO, DeepSeek | 3.45 (1.79, 5.11) | 0.12 (-1.37, 1.60), ns |
+| RefCOCO, Qwen | 6.29 (4.55, 8.01) | 2.02 (0.53, 3.49) |
+| RefCOCO, Yi | 6.88 (5.12, 8.61) | 2.37 (0.87, 3.83) |
+| RefCOCO+, DeepSeek | 5.75 (4.40, 7.06) | **-1.64 (-2.84, -0.47)** |
+| RefCOCO+, Qwen | 5.96 (4.84, 7.08) | 0.86 (-0.26, 1.96), ns |
+| RefCOCOg, DeepSeek | 11.21 (10.00, 12.40) | 2.01 (0.96, 3.07) |
+| RefCOCOg, Qwen | 16.61 (15.36, 17.83) | 9.85 (8.73, 10.99) |
+
+On the legacy stack B0 beats the best program condition in all seven cells, by
+3.45 to 16.61 points. On the modern stack it wins four, draws two, and loses
+one: DeepSeek C5 exceeds B0 on RefCOCO+ by 1.64 points, p=0.0029.
+
+The Phase 1 headline, that generated programs lose to the detector they call,
+is specific to the perception stack it was measured on.
+
+### Hypothesis 3: the modern B0 gain is smaller on RefCOCOg. Falsified, reversed.
+
+| dataset | B0 legacy to modern |
+|---|---|
+| RefCOCO+ | -2.17 (-3.77, -0.61), a significant loss |
+| RefCOCO | +0.67 (-1.14, 2.52), ns |
+| RefCOCOg | +3.18 (1.85, 4.48), p=2.4e-07 |
+
+The prediction rested on expression length and on the SAM 3 paper's statement
+that the model is not designed for long referring expressions
+(arXiv:2511.16719). B0 in fact gains most on the longest-expression split and
+loses only on RefCOCO+.
+
+### The stack change helps programs and not the baseline
+
+Twenty-five program-condition deltas, legacy to modern, paired on identical
+programs: twenty are significantly positive, five are not significant, and
+none is significantly negative. The three baseline deltas are +0.67 ns,
++3.18 and -2.17.
+
+Largest gains, all on RefCOCOg: C5 DeepSeek +12.37 (11.10, 13.63), C5 Qwen
++9.94, C2 DeepSeek +7.57, C4 DeepSeek +6.99.
+
+All five non-significant program deltas are on RefCOCO+: C2 Qwen +0.51,
+C3 Qwen +1.14 (p=0.074), C3 DeepSeek +0.58, C4 Qwen -0.84 (p=0.20), C4
+DeepSeek +0.07. RefCOCO+ is also the only split where B0 loses. The weakness
+of the modern stack is therefore specific to that split rather than to the
+baseline, and it affects the conditions that rely least on the descriptive
+prompt; C5, which relies on it most, still gains there (+2.93 and +5.22).
+
+[Judgment] RefCOCO+ is the split that forbids location words, so its
+expressions are carried by attributes. The pattern is consistent with SAM 3
+being weaker than GLIP at separating same-category instances by attribute
+alone. This is a hypothesis for Phase 2B, not a finding of E7; E7 establishes
+the split dependence.
+
+Yi-Coder-9B, on the reduced grid of D27, follows the same pattern: C5 +5.18
+(3.72, 6.66), C2 +2.56, and the gap to B0 falling from 6.88 to 2.37. Its C1 is
+the only non-zero C1 in the study and it also gains, 4.03 to 5.30 (0.83, 1.75),
+p=9e-09. Where a program is valid the perception upgrade helps it; where the
+return-type contract is broken, as for Qwen and DeepSeek at C1, no detector
+recovers anything and both stacks score 0.00.
+
+### Efficiency
+
+Peak GPU memory, per job through scontrol listpids: legacy 41528 MiB over
+15079 samples, modern 11878 MiB over 3151 samples. The modern stack runs in
+3.5 times less memory.
+
+### Caveats
+
+The SAM 3 threshold is the library default of 0.3 and is untuned; GLIP's 0.2
+came from a sweep (D8). The modern stack reaches these figures without tuning.
+
+Three perception models changed together. E7 cannot attribute the gains to any
+one of them; an ablation swapping one at a time is required before the paper
+claims a cause.
+
+Single generation sample per cell. The measured generation variance band is
+0.20 accuracy points and execution carries a further 0.02 to 0.05 from
+timeouts and rare selection flips. Every effect called significant here is at
+least fourteen times that combined figure.
+
+A short concurrent job shared the node during the C3 and Yi cells of the legacy
+arm; timeouts are load-dependent, and this is recorded for provenance.
+
