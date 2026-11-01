@@ -1,0 +1,17 @@
+{
+ "tag": "qwen3vl_refcocog",
+ "n": 9602,
+ "spatial": {
+  "n": 3457,
+  "acc_iou50": 86.49
+ },
+ "non_spatial": {
+  "n": 6145,
+  "acc_iou50": 90.01
+ },
+ "overall_acc_iou50": 88.74,
+ "unparsed": 11,
+ "checkpoint": "Qwen/Qwen3-VL-8B-Instruct",
+ "scaling": "normalised 0-1000 (D31)",
+ "elapsed_s": 11358.8
+}
