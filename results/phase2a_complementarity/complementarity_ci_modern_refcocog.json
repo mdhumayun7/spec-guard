@@ -1,0 +1,192 @@
+{
+  "cells": {
+    "b0": {
+      "paired_delta": {
+        "boot_n": 10000,
+        "ci95": [
+          -33.98,
+          -31.68
+        ],
+        "point": -32.84
+      },
+      "rescue_rate": {
+        "boot_n": 10000,
+        "ci95": [
+          20.11,
+          25.57
+        ],
+        "point": 22.85
+      },
+      "union_gain": {
+        "boot_n": 10000,
+        "ci95": [
+          2.23,
+          2.93
+        ],
+        "point": 2.57
+      }
+    },
+    "c2_ds": {
+      "paired_delta": {
+        "boot_n": 10000,
+        "ci95": [
+          -55.66,
+          -53.31
+        ],
+        "point": -54.49
+      },
+      "rescue_rate": {
+        "boot_n": 10000,
+        "ci95": [
+          13.63,
+          18.13
+        ],
+        "point": 15.82
+      },
+      "union_gain": {
+        "boot_n": 10000,
+        "ci95": [
+          1.51,
+          2.07
+        ],
+        "point": 1.78
+      }
+    },
+    "c2_q7": {
+      "paired_delta": {
+        "boot_n": 10000,
+        "ci95": [
+          -60.64,
+          -58.39
+        ],
+        "point": -59.52
+      },
+      "rescue_rate": {
+        "boot_n": 10000,
+        "ci95": [
+          13.28,
+          17.71
+        ],
+        "point": 15.45
+      },
+      "union_gain": {
+        "boot_n": 10000,
+        "ci95": [
+          1.47,
+          2.02
+        ],
+        "point": 1.74
+      }
+    },
+    "c4_ds": {
+      "paired_delta": {
+        "boot_n": 10000,
+        "ci95": [
+          -44.4,
+          -42.0
+        ],
+        "point": -43.2
+      },
+      "rescue_rate": {
+        "boot_n": 10000,
+        "ci95": [
+          17.43,
+          22.37
+        ],
+        "point": 19.89
+      },
+      "union_gain": {
+        "boot_n": 10000,
+        "ci95": [
+          1.93,
+          2.56
+        ],
+        "point": 2.24
+      }
+    },
+    "c4_q7": {
+      "paired_delta": {
+        "boot_n": 10000,
+        "ci95": [
+          -52.54,
+          -50.16
+        ],
+        "point": -51.37
+      },
+      "rescue_rate": {
+        "boot_n": 10000,
+        "ci95": [
+          12.97,
+          17.47
+        ],
+        "point": 15.17
+      },
+      "union_gain": {
+        "boot_n": 10000,
+        "ci95": [
+          1.44,
+          1.99
+        ],
+        "point": 1.71
+      }
+    },
+    "c5_ds": {
+      "paired_delta": {
+        "boot_n": 10000,
+        "ci95": [
+          -36.01,
+          -33.71
+        ],
+        "point": -34.85
+      },
+      "rescue_rate": {
+        "boot_n": 10000,
+        "ci95": [
+          18.11,
+          23.15
+        ],
+        "point": 20.63
+      },
+      "union_gain": {
+        "boot_n": 10000,
+        "ci95": [
+          2.01,
+          2.64
+        ],
+        "point": 2.32
+      }
+    },
+    "c5_q7": {
+      "paired_delta": {
+        "boot_n": 10000,
+        "ci95": [
+          -43.86,
+          -41.5
+        ],
+        "point": -42.69
+      },
+      "rescue_rate": {
+        "boot_n": 10000,
+        "ci95": [
+          15.04,
+          19.82
+        ],
+        "point": 17.39
+      },
+      "union_gain": {
+        "boot_n": 10000,
+        "ci95": [
+          1.66,
+          2.25
+        ],
+        "point": 1.96
+      }
+    }
+  },
+  "cluster_unit": "ref_id",
+  "dataset": "refcocog",
+  "n_boot": 10000,
+  "n_clusters": 5023,
+  "seed": 4,
+  "stack": "modern"
+}

@@ -1,0 +1,30 @@
+{
+  "a": "c5_ds",
+  "b": "b0",
+  "cluster_unit": "ref_id",
+  "dataset": "refcoco",
+  "n_boot": 10000,
+  "n_clusters": 1975,
+  "rescue_rate": {
+    "a": 17.11,
+    "b": 12.83,
+    "ci95": [
+      0.27,
+      8.38
+    ],
+    "diff": 4.28,
+    "excludes_zero": true
+  },
+  "seed": 4,
+  "stack": "modern",
+  "union_gain": {
+    "a": 1.13,
+    "b": 0.85,
+    "ci95": [
+      0.02,
+      0.56
+    ],
+    "diff": 0.28,
+    "excludes_zero": true
+  }
+}
