@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D32.
+Next deviation number: D33.
 
 ---
 
@@ -230,3 +230,11 @@ Had this been left at the default, verify_property and best_image_match would ha
 
 **Effect on results:** Every Qwen3-VL figure in the papers uses this scaling. The full-split runs archive the raw model text for each sample, so the scaling can be re-applied or revisited offline without re-running the model. Prompt: "Locate <expression>. Report bbox coordinates in JSON format."; the model returns a fenced JSON list of objects with bbox_2d and label, parsed on 100 of 100 samples.
 
+## D32 - Four RefCOCOg prompts carried CSV quoting from the file-order manifest
+**Paper / official configuration:** The Qwen3-VL baseline sends one prompt per sample, "Locate <expression>. Report bbox coordinates in JSON format.", where <expression> is the referring expression exactly as the dataset gives it and exactly as the E7 runs scored it.
+
+**Used instead:** For four of the 9602 RefCOCOg samples the expression carried CSV quoting, that is an enclosing pair of double quotes with every internal double quote doubled. The prompt sent to the model for index 1907 was: Locate "a yellow bus with the words "" yellow buses "" displayed in white above its door". Report bbox coordinates in JSON format. The affected indices are 1907, 2343, 2949 and 4659. All four expressions contain a literal double quote; no sample in RefCOCO testA or RefCOCO+ testA does.
+
+**Reason:** scripts/qwen3vl_baseline.py read the Phase 1 file-order manifest with split("\t") rather than the csv module, so the quoting the manifest writer had applied was never undone. The reader now uses csv.reader with a tab delimiter. scripts/check_manifest_queries.py is the control: across all 20985 rows of the three manifests, csv parsing reproduces the query text in the archived E7 records exactly, and the old parsing differs on exactly these four rows.
+
+**Effect on results:** None on any reported number. The four samples were re-run with the corrected prompt in job 33011, behind two controls that run on the CPU before the model is loaded: iou is re-derived from pred_xyxy and gt_xyxy, and parse_box with the D31 scaling is re-applied to the stored raw model text, over 399 existing records, and both must reproduce the stored values exactly. All four samples were hits before and after, at IoU 0.9869 to 0.9869, 0.6254 to 0.6254, 0.9702 to 0.9702 and 0.7375 to 0.7373. RefCOCOg overall accuracy, both subset accuracies and the unparsed count are unchanged at 88.74, 86.49, 90.01 and 11. The replacement records are archived as qwen3vl_refcocog_d32_rerun.jsonl and applied by scripts/apply_d32_patch.py, which records the patched indices in the summary. The pre-patch records and summary remain in git at commit af6c76b.

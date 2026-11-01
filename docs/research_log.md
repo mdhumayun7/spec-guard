@@ -558,3 +558,63 @@ paper reports this component alongside the generation variance band.
 To measure rather than estimate it, a full-split cell will be executed twice on
 the same stack once the legacy job finishes.
 
+## 2026-11-01 - E7 records archived, complementarity measured, two findings that needed no re-run (job 33011)
+
+The per-sample records behind every E7 stats file were held only in untracked
+run directories under outputs/runs. All 64 tags, that is 32 cells on each
+stack, are now archived under results/phase2a_e7/records with a manifest
+recording each tag's source run directory, timestamp, record count and
+SHA-256. 86.3 MB of records, 5.93 MB once packed. scripts/archive_runs.py
+does this and takes --pattern and --dest, so later experiments archive the
+same way. Until today a figure or table could not have been traced back to
+the samples it came from without the login account's scratch directories.
+
+Complementarity against the Qwen3-VL baseline, paired on identical samples at
+IoU 0.5. Of the samples the baseline gets wrong, the share the pipeline gets
+right: RefCOCO 48 of 374 for B0 and 64 for C5-DeepSeek; RefCOCO+ 83 of 557 and
+97; RefCOCOg 247 of 1081 and 223. Oracle union upper bounds 94.52, 91.97 and
+91.31, which is 1.13, 1.70 and 2.57 points over the baseline and only with a
+perfect selector between the two systems, which does not exist. The samples
+both systems miss are 310, 460 and 834, so between 77 and 80 percent of the
+baseline's errors are not recoverable by the pipeline at all.
+
+On RefCOCOg the detector alone recovers more than any program condition, 247
+against a best of 223. On the two testA splits the program recovers more than
+the detector, 64 against 48 and 97 against 83. The complementarity therefore
+cannot be attributed to the program on all three datasets, and the paper must
+say so rather than quote the strongest cell. Exact McNemar is reported but is
+uninformative here: it only states that the two systems differ, which a 33 to
+42 point gap makes trivially true.
+
+Two things were investigated today and needed no re-run.
+
+C1 reports exactly 0.00 for DeepSeek and for Qwen-7B. By the project's own
+diagnostic rule an exactly zero metric means a coordinate or a type bug, so
+this was checked rather than reported. For Qwen-7B the records show 3711 of
+5657 samples returning kind str: the programs run and return a string, so no
+box exists to score. For DeepSeek 5644 of 5657 archived programs begin with a
+markdown fence and fail to compile on line 1, and their text is an echo of the
+ImagePatch API rather than a program. A static audit of all 36 archived
+program files, scripts/audit_program_text.py, measured what stripping the
+fence would recover: in C1 it raises the compile rate to 20.9 percent but
+leaves 8 of 5657 programs defining execute_command, and in the C2 DeepSeek
+cells it recovers 26 compiles of which none define execute_command. No cell is
+re-run and no number changes. C1 is zero because the program never produces a
+patch, which is the mechanism the prompt ladder is about; the recorded failure
+mode differs by generator and the paper will state it that way.
+
+The same audit produced a measurement worth reporting in its own right. The
+share of generated programs that define execute_command rises from 0.1 percent
+for DeepSeek, 60.3 to 70.7 percent for Qwen-7B and 15.3 to 28.2 percent for
+Yi-Coder under the base prompt, to between 86.8 and 99.3 percent once the
+grounding specification is added, in every generator and on every dataset.
+This is a static property of the program text. No GPU, no executor and no
+perception model enters it, so unlike the accuracy delta it cannot be
+attributed to the tool stack.
+
+One sample of the D32 re-run, index 4659, moved from IoU 0.7375 to 0.7373
+under an identical prompt and identical decoding settings. The query change
+cannot account for a difference of that size when the other three samples
+reproduced to four decimal places. This is the generation nondeterminism of
+D28 appearing in Qwen3-VL as well, and it is the first observation of it
+outside the code generators.
