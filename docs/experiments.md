@@ -781,3 +781,33 @@ measurement alone.
 Reported either way. If H1 is falsified the Phase 2A test numbers are
 recomputed at the adopted threshold, and the deviation records that the E7
 numbers in this document were produced at 0.3.
+## E11 pre-registration - execution variance of a full split
+
+Written before the run. D28 recorded that re-executing the archived August
+programs on today's code was bit-identical across two jobs on two nodes. A
+later research log entry corrected that for full splits: five E7 legacy cells
+differed from the Phase 1 tables by 0.01 to 0.05 points, traced to six samples
+reaching the 300 s timeout under load and one rare candidate-selection flip.
+The size of that component is therefore estimated, not measured.
+
+Design. One cell is executed twice in the same job, on the same node, with the
+same programs, the same stack and the same shard count: legacy C5-DeepSeek on
+RefCOCO testA, 5657 samples, programs
+20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl.
+The two runs are compared per sample, not only on the aggregate.
+
+Metric. The absolute difference in accuracy at IoU 0.5 between the two runs,
+the number of samples whose predicted box differs, and the number whose error
+field differs.
+
+H1. The accuracy difference is at most 0.05 points, the upper end of the range
+already observed. Falsifier: a difference above 0.05.
+
+H2. Every per-sample difference is attributable either to a timeout or to a
+candidate-selection flip, with no third mechanism. Falsifier: a differing
+sample whose error field is unchanged and whose box change cannot be traced to
+either.
+
+Use. The measured value replaces the estimated 0.02 to 0.05 wherever a
+reported gap is compared against execution variance, and the paper quotes it
+alongside the generation variance band.

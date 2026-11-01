@@ -1,0 +1,17 @@
+{
+  "rep1_dir": "20261101T223641__nogit__m2_e11_execvar_rep1",
+  "rep2_dir": "20261101T230720__nogit__m2_e11_execvar_rep2",
+  "n": 5657,
+  "acc_rep1": 49.9558,
+  "acc_rep2": 49.9558,
+  "abs_acc_diff": 0.0,
+  "n_differing": 0,
+  "attributed": {
+    "timeout": 0,
+    "selection_flip": 0,
+    "other": 0
+  },
+  "h1_falsified": false,
+  "h2_falsified": false,
+  "differing_indices": []
+}
