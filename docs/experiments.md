@@ -745,3 +745,39 @@ third is no longer optional:
 Full-split baseline on RefCOCO testA, RefCOCO+ testA and RefCOCOg test, saving
 the raw model output per sample so that the convention can be re-scored offline
 without re-running the model.
+## E10 pre-registration - SAM 3 detection threshold
+
+Written before the run. GLIP's threshold of 0.2 came from a sweep (D8); SAM 3
+has been run throughout Phase 2A at the transformers default of 0.3, which no
+measurement on this data supports.
+
+Design. B0 selects matches[0] from a list sorted by score, with the area
+filter, the candidate cap and NMS all off. Top-1 is therefore invariant to the
+threshold, and the threshold changes the B0 prediction on exactly one class of
+sample: those where the highest detection score falls below it, where B0 falls
+back to returning the whole image. One pass over the split recording the top-1
+box, its score and the whole-image box is sufficient to evaluate every
+threshold offline. Split: RefCOCO val (10834 expressions) and RefCOCO+ val
+(10758), in full, no sampling. Grid: 0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30,
+0.35, 0.40, 0.50. Metric: accuracy at IoU 0.5, as for D8.
+
+Decision rule. The threshold adopted for the modern stack is the one with the
+highest val accuracy on RefCOCO val, with ties broken towards the lower value.
+It is fixed before any test-split number is recomputed, and the test splits are
+not consulted in choosing it.
+
+H1. The accuracy difference across the whole grid is below 0.5 points on both
+val splits, because top-1 is threshold-invariant and the empty-set case is
+rare. Falsifier: a spread of 0.5 points or more between the best and the worst
+threshold on either split.
+
+H2. If H1 holds for B0, the threshold still matters for the program conditions,
+because a program reasons over the whole candidate list rather than its first
+element. Falsifier for the follow-up: a C5 run at the best and at the worst B0
+threshold differing by less than the measured execution variance of 0.05
+points, in which case the default is kept and the matter is closed with the B0
+measurement alone.
+
+Reported either way. If H1 is falsified the Phase 2A test numbers are
+recomputed at the adopted threshold, and the deviation records that the E7
+numbers in this document were produced at 0.3.
