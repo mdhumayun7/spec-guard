@@ -856,3 +856,61 @@ execution is slower and more samples may reach the 300 s timeout. Timeout
 counts are compared against the archived 0.3 runs, where 2 of 32 modern cells
 had any timeout at all.y
 
+## E6 pre-registration - a program over 2026 perception
+
+Written before the run. E9 measured Qwen3-VL-8B-Instruct used alone, at 93.39,
+90.27 and 88.74 on the three splits, 33 to 42 points above the program
+pipeline. E6 asks the opposite question: whether a program placed over that
+same perception beats the perception used alone, at least on the queries where
+the model itself is weakest.
+
+Design. Qwen3-VL replaces the detector behind find(). The program is unchanged
+and the generators are unchanged; only the perception module differs. The
+no-program comparison is E9 itself, which is exactly find(full query)[0] under
+this module, so no new baseline run is needed.
+
+Two design questions are settled by calibration before any cell is run, on 100
+samples of RefCOCO testA, and recorded as a deviation whatever the answer:
+
+  (a) Candidate list. find() requires a list, and the programs iterate and
+      filter over it. The prompt is changed to request every instance of the
+      phrase rather than one box. The calibration records how many boxes are
+      returned per call, whether the count varies with the phrase, and how
+      often a single box is returned.
+
+  (b) Rank. The pipeline sorts candidates by detector confidence and Qwen3-VL
+      reports none. The model's own output order is used as the rank. The
+      calibration reports how often the first returned box is the one closest
+      to the ground truth, which is the only evidence available for whether
+      that order carries signal.
+
+If the calibration shows one box returned on most calls, the programs
+degenerate to the no-program baseline and the experiment answers nothing. In
+that case E6 stops at the calibration, the finding is recorded, and the
+remaining effort goes to Phase 2B.
+
+Cells. Two, chosen to be decisive rather than complete: C5-DeepSeek on
+RefCOCO+ testA, where the baseline's spatial subset trails its non-spatial one
+by 8.62 points, and C5-DeepSeek on RefCOCOg test, where the expressions are
+longest. A program makes one to three find() calls per sample, so each cell is
+roughly 15,000 model calls against E9's 21,592 in 6.5 hours.
+
+H1. Overall accuracy does not beat the baseline. The Phase 1 mechanism
+predicts this: programs reduce the query to bare nouns on 85.9 to 96.3 percent
+of detector calls, which discards the long-expression understanding that gives
+this model its 90 percent. Falsifier: a program condition exceeding the E9
+accuracy on either dataset.
+
+H2. On the spatial and relational subset the program beats the baseline.
+Falsifier: no gain on that subset on either dataset, with the cluster bootstrap
+interval including zero.
+
+H3. The gain, if any, is larger on RefCOCOg than on RefCOCO+, because its
+expressions are longer and carry more relational structure. Falsifier: the
+RefCOCO+ gain exceeding the RefCOCOg gain.
+
+Reported either way. H1 is expected to hold and is registered so that the
+result is not later presented as a surprise. The contribution this experiment
+can support is narrow and stated in advance: that an auditable program over
+2026 perception helps on compositional queries, not that it competes on
+aggregate accuracy.
