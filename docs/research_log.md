@@ -618,3 +618,60 @@ cannot account for a difference of that size when the other three samples
 reproduced to four decimal places. This is the generation nondeterminism of
 D28 appearing in Qwen3-VL as well, and it is the first observation of it
 outside the code generators.
+## 2026-11-02 - the modern stack was handicapped, and the prompt ladder measured in program text (jobs 33021, 33027, 33052, 33053)
+
+The SAM 3 threshold had been left at the transformers default of 0.3 since the
+modern wrappers were written. E10 swept it on both val splits in full, 21,592
+expressions, after a control reproduced the archived E7 B0 prediction on 300
+of 300 RefCOCO testA samples, including the double truncation of the
+coordinate round trip. The pre-registered expectation was a spread under 0.5
+accuracy points, on the argument that B0 takes the top-scoring detection and
+top-1 cannot depend on the threshold.
+
+That argument was right and the conclusion from it was wrong. Top-1 does not
+depend on the threshold, but whether any detection survives does, and when
+none does B0 returns the whole image. The spread is 19.3 points on RefCOCO val
+and 15.0 on RefCOCO+ val, monotone, best at 0.00. At 0.3 no detection survives
+on 31.45 and 31.99 percent of val samples.
+
+Measured on the test splits from the archived records, GLIP at its swept 0.2
+falls back to the whole image on 2.32 and 2.79 percent of RefCOCO and RefCOCO+
+testA; SAM 3 at 0.3 does so on 32.58 and 32.36 percent. Every modern-stack
+number produced in Phase 2A came from a detector that gave up on about a third
+of the samples, against one that gave up on under three percent. The E7
+conclusion that the Phase 1 finding is tool-dependent rested on that
+comparison and is withdrawn until E13 completes. The runs at 0.3 are kept.
+
+What this says about the method used, not only about the number: the threshold
+was never measured because it never produced an error. The wrapper loaded, the
+detector returned boxes, the programs ran and the tables filled. A setting that
+silently discards a third of the signal is the same class of failure as the
+login-node run that produced a complete 0.00 table, and the same lesson
+applies: output is not evidence that the configuration is right.
+
+E12 executed the seven Yi-Coder-9B cells missing from the E7 grid on the legacy
+stack, 7 of 7, so the ladder is complete for a third generator there. Peak GPU
+memory 28,808 MiB, which confirms 40 shards is the right request for legacy
+execution and 30 would be tight.
+
+Separately, the prompt ladder was measured in the program text itself, with the
+find() arguments extracted from the source. The Phase 1 statement that programs
+reduce the query to bare nouns turns out to describe C1 to C4 and not C5. C2,
+C3 and C4 leave argument richness untouched, 1.04 to 1.26 words per call and 79
+to 96 percent single-word. C5 breaks it in all twelve generator by dataset
+combinations: 31.8 to 67.5 percent single-word and 1.94 to 3.56 words.
+
+That separates two mechanisms behind the rescue-rate gains measured yesterday
+against the Qwen3-VL baseline. C3 and C4 improve the rescue rate without
+changing what is asked, so their gain belongs to the added depth primitives.
+C5 improves it while asking for substantially more, so its gain belongs to the
+query reaching the perception module more nearly intact. Both halves are now
+measured, one statically and one behaviourally, and the static half needs no
+GPU and no perception model, so it cannot be attributed to the tool stack.
+
+The DeepSeek C1 cells are excluded from that table rather than reported: 5652
+of 5657 and 5723 of 5726 programs make no find() call at all.
+
+E13 is running at the adopted threshold of 0.00, 39 cells in two jobs, and the
+first verification was that the log prints sam3_thr=0.0 rather than the
+default.
