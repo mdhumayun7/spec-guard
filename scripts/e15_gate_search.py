@@ -156,6 +156,19 @@ def main():
         print(f"  {g:7.2f} {ng:7d} {win:6d} {lose:6d}  {name}")
     if not scored:
         print("\nH1 FALSIFIED on half A already: no gate wins more than it loses")
+        OUT.mkdir(parents=True, exist_ok=True)
+        dest = OUT / f"e15_gate_{args.stack}_{args.dataset}_{args.cell}.json"
+        with open(dest, "w") as fh:
+            json.dump({"stack": args.stack, "dataset": args.dataset,
+                       "cell": args.cell, "n": len(idx), "referents": len(uniq),
+                       "n_half_a": len(idx_a), "n_half_b": len(idx_b),
+                       "gates_evaluated": len(gates), "gates_passing_on_a": 0,
+                       "chosen_gate": None,
+                       "half_b": {"baseline_acc": round(base_b, 2)},
+                       "h1_holds": False,
+                       "h1_falsified_on": "half A: no gate wins more than it loses",
+                       "seed": args.seed}, fh, indent=2)
+        print(f"written to {dest.relative_to(REPO)}")
         return
 
     gA, name, fn, winA, loseA, ngA = scored[0]

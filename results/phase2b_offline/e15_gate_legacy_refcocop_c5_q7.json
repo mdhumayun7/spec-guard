@@ -1,0 +1,18 @@
+{
+  "stack": "legacy",
+  "dataset": "refcocop",
+  "cell": "c5_q7",
+  "n": 5726,
+  "referents": 1975,
+  "n_half_a": 2870,
+  "n_half_b": 2856,
+  "gates_evaluated": 52,
+  "gates_passing_on_a": 0,
+  "chosen_gate": null,
+  "half_b": {
+    "baseline_acc": 48.46
+  },
+  "h1_holds": false,
+  "h1_falsified_on": "half A: no gate wins more than it loses",
+  "seed": 4
+}
