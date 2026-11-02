@@ -12,6 +12,8 @@
 # Resumable: a cell whose summary already exists is skipped.
 set -u
 STACK="${1:-legacy}"
+CELLS="${2:-configs/e7_cells.txt}"
+export SAM3_THR="${3:-0.3}"
 module load anaconda3-2024.2
 module load cuda-12.8
 source "$(conda info --base)/etc/profile.d/conda.sh"
@@ -26,7 +28,7 @@ mkdir -p outputs/slurm
 
 python -c "import torch,sys; ok=torch.cuda.is_available(); print('CUDA:',ok); sys.exit(0 if ok else 1)" \
   || { echo "[FATAL] no GPU"; exit 1; }
-echo "stack=$STACK env=$ENV"
+echo "stack=$STACK env=$ENV cells=$CELLS sam3_thr=$SAM3_THR"
 source scripts/gpumem_logger.sh; gpumem_start 10
 
 done_n=0; skip_n=0; fail_n=0
@@ -47,7 +49,7 @@ while read -r DS SPLIT PROG TAG; do
   else
     echo ">>> FAIL $FULLTAG"; fail_n=$((fail_n+1))
   fi
-done < configs/e7_cells.txt
+done < "$CELLS"
 
 gpumem_stop
 echo "executed $done_n skipped $skip_n failed $fail_n"

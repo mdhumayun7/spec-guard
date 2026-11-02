@@ -1,0 +1,94 @@
+{
+  "dataset": "refcocop",
+  "split": "val",
+  "n": 10758,
+  "grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5
+  ],
+  "table": [
+    {
+      "threshold": 0.0,
+      "n": 10758,
+      "acc_iou50": 53.46,
+      "empty_set": 0,
+      "empty_set_pct": 0.0
+    },
+    {
+      "threshold": 0.05,
+      "n": 10758,
+      "acc_iou50": 49.79,
+      "empty_set": 1493,
+      "empty_set_pct": 13.88
+    },
+    {
+      "threshold": 0.1,
+      "n": 10758,
+      "acc_iou50": 48.01,
+      "empty_set": 2072,
+      "empty_set_pct": 19.26
+    },
+    {
+      "threshold": 0.15,
+      "n": 10758,
+      "acc_iou50": 46.47,
+      "empty_set": 2487,
+      "empty_set_pct": 23.12
+    },
+    {
+      "threshold": 0.2,
+      "n": 10758,
+      "acc_iou50": 44.88,
+      "empty_set": 2839,
+      "empty_set_pct": 26.39
+    },
+    {
+      "threshold": 0.25,
+      "n": 10758,
+      "acc_iou50": 43.58,
+      "empty_set": 3190,
+      "empty_set_pct": 29.65
+    },
+    {
+      "threshold": 0.3,
+      "n": 10758,
+      "acc_iou50": 42.67,
+      "empty_set": 3441,
+      "empty_set_pct": 31.99
+    },
+    {
+      "threshold": 0.35,
+      "n": 10758,
+      "acc_iou50": 41.52,
+      "empty_set": 3715,
+      "empty_set_pct": 34.53
+    },
+    {
+      "threshold": 0.4,
+      "n": 10758,
+      "acc_iou50": 40.56,
+      "empty_set": 3967,
+      "empty_set_pct": 36.87
+    },
+    {
+      "threshold": 0.5,
+      "n": 10758,
+      "acc_iou50": 38.46,
+      "empty_set": 4431,
+      "empty_set_pct": 41.19
+    }
+  ],
+  "best_threshold": 0.0,
+  "best_acc_iou50": 53.46,
+  "spread": 15.0,
+  "e7_threshold": 0.3,
+  "h1_falsified": true
+}

@@ -1,0 +1,22 @@
+# E13 shard 1 of 2. Modern stack at the adopted SAM 3 threshold 0.00.
+# Split so the two jobs carry a comparable number of samples.
+# Fields: dataset split programs_path tag
+refcocog test results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl c2_ds_refcocog_t000
+refcocog test results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl c4_ds_refcocog_t000
+refcocog test results/phase1_programs/*m1_refcocog_test_7B_depth_desc_greedy.jsonl c5_q7_refcocog_t000
+refcocog test exp/programs/b0_refcocog_test_full.jsonl b0_refcocog_t000
+refcoco+ testA results/phase1_programs/20260928T201357__nogit__m1_refcoco+_testA_7B_base_greedy.jsonl c1_q7_refcocop_t000
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl c2_yi_refcocop_t000
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl c5_yi_refcocop_t000
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_base_greedy.jsonl c1_yi_refcocop_t000
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl c3_ds_refcocop_t000
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl c1_ds_refcocop_t000
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_7B_depth_cond_greedy.jsonl c4_q7_refcocop_t000
+refcoco testA results/phase1_programs/20260929T115549__nogit__m1_refcoco_testA_7B_depth_desc_greedy.jsonl c5_q7_refcoco_t000
+refcoco testA results/phase1_programs/20260927T001529__nogit__m1_refcoco_testA_7B_grounding_greedy.jsonl c2_q7_refcoco_t000
+refcoco testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl c2_yi_refcoco_t000
+refcoco testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl c5_yi_refcoco_t000
+refcoco testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl c1_yi_refcoco_t000
+refcoco testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl c3_ds_refcoco_t000
+refcoco testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl c1_ds_refcoco_t000
+refcoco testA results/phase1_programs/*m1_refcoco_testA_7B_depth_cond_greedy.jsonl c4_q7_refcoco_t000

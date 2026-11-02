@@ -1,0 +1,12 @@
+# E12: the Yi-Coder-9B cells missing from the E7 grid (D27 reduced it).
+# Tags keep the e7_ naming so the cells join the existing E7 archive.
+# Fields: dataset split programs_path tag
+# C5 and C2 on RefCOCO+ first: they complete the C5-against-C2 test on a
+# third generator, which is the most valuable single addition.
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl c5_yi_refcocop
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl  c2_yi_refcocop
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl c4_yi_refcocop
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl      c3_yi_refcocop
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_base_greedy.jsonl       c1_yi_refcocop
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl  c4_yi_refcoco
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl       c3_yi_refcoco

@@ -811,3 +811,48 @@ either.
 Use. The measured value replaces the estimated 0.02 to 0.05 wherever a
 reported gap is compared against execution variance, and the paper quotes it
 alongside the generation variance band.
+## E10 result and E13 pre-registration - the modern stack is re-run at the adopted threshold
+
+E10 result. H1 is falsified, and not marginally. On RefCOCO val the accuracy
+across the grid spans 19.3 points and on RefCOCO+ val 15.0, with the best
+value at 0.00 on both and a monotone decline as the threshold rises: 68.52 at
+0.00 against 54.06 at 0.30 on RefCOCO val, and 53.46 against 42.67 on
+RefCOCO+ val. The mechanism is the empty-set fallback. At 0.30 no detection
+survives on 31.45 and 31.99 percent of val samples, and B0 then returns the
+whole image.
+
+The same measurement on the test splits, from the archived E7 B0 records,
+shows how unequal the Phase 2A comparison was: GLIP at its swept threshold of
+0.2 returns the whole image on 2.32 percent of RefCOCO testA and 2.79 percent
+of RefCOCO+ testA, while SAM 3 at 0.3 does so on 32.58 and 32.36 percent.
+
+Adopted threshold: 0.00, by the decision rule registered with E10. For B0 this
+is not a loose setting but the absence of a fallback: the top-scoring detection
+is always taken, and since candidates are ordered by score a low-scoring
+detection can never become the top one.
+
+E13. All modern-stack cells of the E7 grid, and the seven Yi cells added in
+E12, are re-executed at the adopted threshold. The legacy arm is untouched;
+GLIP keeps the threshold swept for it in D8. The archived runs at 0.3 are kept
+as the record of what was executed before and are not overwritten.
+
+Tuning scope. The threshold is tuned on val with the no-program baseline,
+because programs were generated for the test splits only and no val programs
+exist. The same value is then applied to every condition. No test split enters
+the choice.
+
+H3. The modern-stack conclusions of E7 change. Specifically, B0 on the modern
+stack rises by close to the val margin, and the stack delta against the legacy
+arm turns clearly positive where it was near zero. Falsifier: modern B0 on
+RefCOCO testA rising by less than 5 points.
+
+H4. The program conditions gain less than B0 does, because a program reasons
+over the whole candidate list and at threshold 0.00 that list contains every
+detection the model emits, including many weak ones. Falsifier: any program
+condition gaining more than B0 on the same dataset.
+
+Risk recorded in advance: with no threshold, candidate lists are longer, so
+execution is slower and more samples may reach the 300 s timeout. Timeout
+counts are compared against the archived 0.3 runs, where 2 of 32 modern cells
+had any timeout at all.y
+
