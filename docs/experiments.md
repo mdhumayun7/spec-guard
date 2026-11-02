@@ -934,3 +934,69 @@ and both fit in one job.
 Recorded as a result in its own right: the specification that C5 adds is
 visible in the program text as richer find() arguments, which is a static
 measurement of the same mechanism the rescue rate shows behaviourally.
+## E13 withdrawn, and E14 pre-registration - the defect is the fallback, not the threshold
+
+E13 was cancelled after 65 and 45 minutes, jobs 33052 and 33053, before any
+cell completed. Its first cell, modern C2-DeepSeek on RefCOCOg, was running at
+a mean IoU of 0.147 against 0.3524 for the same cell at threshold 0.3. The
+cause is measured: at threshold 0.00 SAM 3 returns exactly 200 candidates on
+every sample, which is its own cap. B0 is unaffected because it takes the top
+one; a program sorts and filters over all 200 and picks badly.
+
+H4 of the E13 pre-registration said the program conditions would gain less
+than B0. They do not gain less, they lose heavily, so H4 is falsified in a
+stronger form than it was written.
+
+The reading of E10 that led to E13 was wrong, and the error is recorded as
+such. Three distinct problems were treated as one. The whole-image fallback
+when no detection survives harms B0, on 32 percent of modern samples. The
+length of the candidate list harms the programs. The threshold is only the
+instrument through which both act, and no single value of it can be right for
+both.
+
+Corrected design, in three parts.
+
+First, the no-program baseline is redefined: B0 returns the detector's
+top-scoring detection unconditionally, rather than the whole image when no
+detection passes the threshold. The detector's best guess for the query is its
+top detection whether or not that detection clears an arbitrary score; the
+whole image is an artefact of the harness, not a property of the baseline.
+This strengthens the baseline that currently beats every program condition,
+which is stated rather than buried.
+
+Second, the modern detector's threshold is calibrated against the candidate
+list length rather than against B0 accuracy, because under the corrected
+definition the threshold no longer affects B0 at all. GLIP at its swept 0.2
+presents the programs with a candidate list of some mean length; the SAM 3
+threshold adopted is the one whose mean length matches it on val. The
+comparison between stacks is then about detection quality at a comparable list
+length, not about one stack handing the programs ten times more candidates
+than the other.
+
+Third, only the modern program cells are re-executed. The legacy program cells
+keep GLIP at 0.2 and are untouched, so the principal finding of this phase,
+the C5 against C2 complementarity, does not depend on any of this: B0 does not
+enter it and the legacy arm does not change.
+
+E14 is the calibration pass that part two needs. One pass per detector per val
+split records, for every sample, the top-scoring box and its score and the
+number of candidates surviving each threshold in the grid 0.00 to 0.50. From
+those records both quantities follow offline: the corrected-B0 accuracy at any
+threshold for either stack, and the mean candidate length per threshold for
+count matching. Splits: RefCOCO val and RefCOCO+ val, in full. Detectors: GLIP
+at its own grid and SAM 3 at its own.
+
+H1. GLIP at 0.2 presents a mean candidate list an order of magnitude shorter
+than SAM 3 at 0.00. Falsifier: the two within a factor of two of each other,
+in which case list length cannot explain the E13 collapse and the diagnosis
+above is wrong.
+
+H2. Under the corrected B0 definition, the modern stack's B0 exceeds the
+legacy stack's on all splits, because SAM 3's top detection is better than
+GLIP's even where its scores are low. Falsifier: modern corrected B0 at or
+below legacy corrected B0 on any split.
+
+H3. The threshold that matches GLIP's mean candidate length lies above 0.00 and
+below 0.30. Falsifier: a matching value outside that interval, which would mean
+the two detectors' score distributions are not comparable in this way and a
+different calibration is needed.
