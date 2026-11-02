@@ -10,6 +10,7 @@
 # sbatch --gres=shard:40 --job-name=hum_e14_modern run_e14.sh modern
 set -u
 STACK="${1:-legacy}"
+SPLITS="${2:-val}"
 module load anaconda3-2024.2
 module load cuda-12.8
 source "$(conda info --base)/etc/profile.d/conda.sh"
@@ -24,9 +25,9 @@ mkdir -p outputs/slurm
 
 python -c "import torch,sys; ok=torch.cuda.is_available(); print('CUDA:',ok); sys.exit(0 if ok else 1)" \
   || { echo "[FATAL] no GPU"; exit 1; }
-echo "stack=$STACK env=$ENV"
+echo "stack=$STACK env=$ENV splits=$SPLITS"
 
 source scripts/gpumem_logger.sh; gpumem_start 10
-python scripts/e14_detector_pass.py --stack "$STACK" --control-n 300 --pass
+python scripts/e14_detector_pass.py --stack "$STACK" --control-n 300 --pass --splits "$SPLITS"
 echo "e14 done"
 gpumem_stop
