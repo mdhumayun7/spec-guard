@@ -675,3 +675,62 @@ of 5657 and 5723 of 5726 programs make no find() call at all.
 E13 is running at the adopted threshold of 0.00, 39 cells in two jobs, and the
 first verification was that the log prints sam3_thr=0.0 rather than the
 default.
+## 2026-11-02 evening - Spec-Guard evaluated offline before being built, and its accuracy aim closed
+
+The whole of Phase 2B's first evaluation ran on archived records, with no
+execution and no GPU. That was possible because three of the four checks are
+routing decisions: when a check fires the program's prediction is replaced by
+the perception module's prediction for the same sample, and that prediction is
+already archived in the B0 records of the same stack and index. The checks were
+specified and committed before any of them was implemented, so no definition
+was fitted to the data it was measured on.
+
+Both pre-registered predictions held. G1 flags only samples whose program
+accuracy is 0.00, on every cell of every split. On the samples G2 flags the
+baseline beats the program on every cell. The checks are sound.
+
+The layer still does not beat the baseline, and the reason is a matter of
+degree rather than of correctness: G2 fires on 35 to 95 percent of samples, so
+it is a switch to the detector, and on the samples it leaves to the program the
+program is worse than the detector would have been. Best configurations: 52.48
+against 53.40, 48.13 against 49.00, 51.59 against 52.73.
+
+One claim in the specification was wrong and is corrected rather than quietly
+dropped. I had written that three checks could be evaluated offline. Only G1
+can. G2's specified action re-issues the find() call inside the program and
+keeps the program's logic; the offline route replaces the whole program with
+the baseline, which is a weaker and different thing. G4 needs the corrected
+baseline, which E14 is still computing.
+
+E15 then inverted the question: is there a condition, decidable without seeing
+either answer, under which the program beats the detector. The headroom is
+real. The program wins where the baseline loses on 7.54 to 12.83 percent of
+samples, and a perfect router would reach 65.42 against the baseline's 53.40
+on RefCOCO testA.
+
+It is not reachable. 25 cells, three generators, three datasets, 1261 gate
+forms from nine features fixed in advance, expressions split by referent with
+one half for the search and the other for the report. H1 holds in none. In 20
+cells no gate wins more often than it loses even on the search half. The only
+direction carrying any signal is the mean word count of the find() arguments,
+which is the same quantity that separates C5 from C2 and the same mechanism
+the complementarity result points at, and it does not transfer: +0.53 on the
+search half, -0.11 on the report half, interval (-0.81, +0.60).
+
+What this changes about the paper. The claim is no longer only that programs
+lose to their own detector. It is that the loss is not recoverable by routing
+on any statically decidable property of the program, the query or the
+execution outcome, which closes a door a reader would otherwise assume open.
+The accuracy route is a measured result now, not an open question, and the
+contribution stands on the diagnosis, the specification mechanism, the
+compositional subset and the auditable trace.
+
+The archive had the same gap twice in one day. E15's early return on the search
+half wrote no record, so the twenty cells the claim rests on were absent from
+results/ while the commit asserted them. Fixed the same way as the E7 records
+were: every cell writes a record, including the ones that fail early.
+
+E14 continues, and its purpose has changed. It was the calibration G4 needed;
+it is now the corrected baseline the paper needs, because the claim that
+programs lose to their detector has to be made against an honest detector
+rather than one that returns the whole image on a third of samples.

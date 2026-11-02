@@ -107,3 +107,52 @@ this way and is run under execution.
 
 Reported either way, and separately per check, so that a gain cannot be
 attributed to the layer as a whole when one check carries it.
+## Amendment, 2026-11-02: the accuracy aim of the router is falsified
+
+Written the same day as the specification above, after evaluating it. The
+specification is kept as written; this amendment records what the evaluation
+did to it.
+
+G1 works as specified and improves the program pipeline. On every cell of
+every split the program's accuracy on the samples G1 flags is 0.00, so the
+contract check has perfect precision in this data: it fires only where the
+program produces nothing usable. Routing those samples to the perception
+module raises the pipeline by up to 5.45 points, C2-DeepSeek on RefCOCO going
+from 30.65 to 36.10.
+
+G2's direction holds and its specified action was not evaluated. On the
+samples G2 flags the baseline beats the program on every cell, by 4.04 to
+49.15 points, so the check identifies real query loss. But G2 fires on 35 to
+95 percent of samples, which makes it a switch to the detector rather than a
+check, and its specified action, re-issuing the find() call with the full
+expression inside the program, requires execution and was not measured. What
+was measured is routing to the baseline on query loss.
+
+The layer does not produce a system that beats the baseline. The best
+configuration reaches 52.48 against the baseline's 53.40 on RefCOCO, 48.13
+against 49.00 on RefCOCO+ and 51.59 against 52.73 on RefCOCOg. Improving the
+program pipeline is not the same as beating the detector it calls, and the
+pipeline's ceiling under this layer is below it.
+
+E15 then asked whether the layer could be inverted: run the detector by
+default and the program only where a condition says it will win. The headroom
+exists, 7.54 to 12.83 percent of samples where the program wins and the
+baseline loses, with a perfect router reaching 65.42 against 53.40 on RefCOCO.
+No condition reaches it. Across 25 cells, three generators, three datasets and
+1261 gate forms built from nine features fixed in advance, under a split-half
+protocol by referent, H1 holds in none. In 20 cells no gate wins more often
+than it loses even on the search half.
+
+What Spec-Guard is, after this. Not a method that competes on aggregate
+accuracy on these datasets: that is now a measured result rather than an open
+question. What survives is G1 as a sound, statically decidable predictor of
+program failure, with the measured gain it brings to the pipeline; the
+specification mechanism, measured both statically in the find() arguments and
+behaviourally in the rescue rate against a 2026 end-to-end baseline; and the
+auditable trace, which is the property the accuracy numbers were never going
+to carry.
+
+Scope of the negative result, stated so it is not overread: it falsifies a
+simple decidable gate over the nine registered features. A learned router over
+richer signals, such as detector score margins or program embeddings, is not
+excluded. G3 is still unevaluated and requires execution.
