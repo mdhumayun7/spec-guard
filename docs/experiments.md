@@ -914,3 +914,23 @@ result is not later presented as a surprise. The contribution this experiment
 can support is narrow and stated in advance: that an auditable program over
 2026 perception helps on compositional queries, not that it competes on
 aggregate accuracy.
+### E6 amendment, before any run
+
+Measured on the archived programs rather than assumed, with the find()
+arguments extracted from the program text. The Phase 1 figure of 85.9 to 96.3
+percent single-word arguments describes conditions like C2. On C2-DeepSeek
+RefCOCO it is 88.3 percent, with 1.13 words per argument; on C5-DeepSeek it is
+54.7 percent, with 2.26 words, and the argument equals the full query on 23.4
+percent of calls against 11.7. C5 also leaves only 25 programs with no find()
+call, against 524 for C2.
+
+Two consequences. H1 stands, because a bare noun still reaches the perception
+module on over half the calls, but its basis is this measurement and not the
+Phase 1 figure, which belongs to a different condition. And the cost estimate
+falls: find() is called 1.05 times per program, so the two cells are about
+6,000 and 10,000 model calls, roughly 1.8 and 3 hours at the rate E9 measured,
+and both fit in one job.
+
+Recorded as a result in its own right: the specification that C5 adds is
+visible in the program text as richer find() arguments, which is a static
+measurement of the same mechanism the rescue rate shows behaviourally.
