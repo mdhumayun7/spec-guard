@@ -1,0 +1,43 @@
+{
+  "stack": "legacy",
+  "dataset": "refcocog",
+  "cell": "c4_ds",
+  "n": 9602,
+  "referents": 5023,
+  "n_half_a": 4804,
+  "n_half_b": 4798,
+  "gates_evaluated": 53,
+  "gates_passing_on_a": 1,
+  "chosen_gate": "g2_ok & is_spatial",
+  "half_a": {
+    "gain": 0.02,
+    "gated": 5,
+    "win": 1,
+    "lose": 0
+  },
+  "half_b": {
+    "gain": -0.04,
+    "gated": 7,
+    "win": 0,
+    "lose": 2,
+    "ci95": [
+      -0.1,
+      0.0
+    ],
+    "excludes_zero": false,
+    "baseline_acc": 53.33,
+    "router_acc": 53.29
+  },
+  "top_gates_on_a": [
+    {
+      "gate": "g2_ok & is_spatial",
+      "gain": 0.02,
+      "gated": 5,
+      "win": 1,
+      "lose": 0
+    }
+  ],
+  "h1_holds": false,
+  "seed": 4,
+  "n_boot": 10000
+}

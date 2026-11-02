@@ -1,0 +1,57 @@
+{
+  "stack": "legacy",
+  "dataset": "refcoco",
+  "cell": "c5_ds",
+  "n": 5657,
+  "referents": 1975,
+  "n_half_a": 2823,
+  "n_half_b": 2834,
+  "gates_evaluated": 51,
+  "gates_passing_on_a": 3,
+  "chosen_gate": "mean_arg_words>=5.0",
+  "half_a": {
+    "gain": 0.53,
+    "gated": 427,
+    "win": 49,
+    "lose": 34
+  },
+  "half_b": {
+    "gain": -0.11,
+    "gated": 494,
+    "win": 48,
+    "lose": 51,
+    "ci95": [
+      -0.81,
+      0.6
+    ],
+    "excludes_zero": false,
+    "baseline_acc": 53.18,
+    "router_acc": 53.07
+  },
+  "top_gates_on_a": [
+    {
+      "gate": "mean_arg_words>=5.0",
+      "gain": 0.53,
+      "gated": 427,
+      "win": 49,
+      "lose": 34
+    },
+    {
+      "gate": "mean_arg_words>=4.0",
+      "gain": 0.28,
+      "gated": 658,
+      "win": 70,
+      "lose": 62
+    },
+    {
+      "gate": "mean_arg_words>=3.0",
+      "gain": 0.11,
+      "gated": 891,
+      "win": 89,
+      "lose": 86
+    }
+  ],
+  "h1_holds": false,
+  "seed": 4,
+  "n_boot": 10000
+}
