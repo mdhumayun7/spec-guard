@@ -1,0 +1,181 @@
+{
+  "stack": "legacy",
+  "dataset": "refcocop",
+  "routing_target": "archived B0 of the same stack",
+  "note": "G4 is not evaluated here: its action is the detector's top detection unconditionally, which the archived B0 does not provide. G1 and G2 gains are lower bounds for the same reason.",
+  "cells": {
+    "c1_ds": {
+      "n": 5726,
+      "program_acc": 0.0,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 99.95,
+      "g2_fire_pct": 0.03,
+      "acc_with_g1": 48.97,
+      "acc_with_g2": 0.0,
+      "acc_with_both": 48.97,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 0.0,
+      "g2_flagged_b0_acc": 0.0,
+      "g1_reasons": {
+        "does not parse": 4382,
+        "no execute_command": 1341
+      },
+      "programs_file": "20260927T234228__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl"
+    },
+    "c1_q7": {
+      "n": 5726,
+      "program_acc": 0.0,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 62.75,
+      "g2_fire_pct": 78.41,
+      "acc_with_g1": 29.72,
+      "acc_with_g2": 33.37,
+      "acc_with_both": 41.43,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 0.0,
+      "g2_flagged_b0_acc": 42.56,
+      "g1_reasons": {
+        "every return is a non-patch literal": 1319,
+        "no execute_command": 2260,
+        "does not parse": 14
+      },
+      "programs_file": "20260928T201357__nogit__m1_refcoco+_testA_7B_base_greedy.jsonl"
+    },
+    "c2_ds": {
+      "n": 5726,
+      "program_acc": 25.31,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 13.22,
+      "g2_fire_pct": 58.1,
+      "acc_with_g1": 30.98,
+      "acc_with_g2": 36.27,
+      "acc_with_both": 41.18,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 22.09,
+      "g2_flagged_b0_acc": 40.97,
+      "g1_reasons": {
+        "does not parse": 731,
+        "no execute_command": 26
+      },
+      "programs_file": "20260928T111049__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl"
+    },
+    "c2_q7": {
+      "n": 5726,
+      "program_acc": 28.55,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 8.38,
+      "g2_fire_pct": 71.31,
+      "acc_with_g1": 32.17,
+      "acc_with_g2": 44.2,
+      "acc_with_both": 45.58,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 18.74,
+      "g2_flagged_b0_acc": 40.68,
+      "g1_reasons": {
+        "does not parse": 479,
+        "no return value": 1
+      },
+      "programs_file": "20260929T005642__nogit__m1_refcoco+_testA_7B_grounding_greedy.jsonl"
+    },
+    "c3_ds": {
+      "n": 5726,
+      "program_acc": 36.13,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 0.38,
+      "g2_fire_pct": 66.56,
+      "acc_with_g1": 36.19,
+      "acc_with_g2": 46.63,
+      "acc_with_both": 46.65,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 25.37,
+      "g2_flagged_b0_acc": 41.14,
+      "g1_reasons": {
+        "does not parse": 22
+      },
+      "programs_file": "20261007T164044__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl"
+    },
+    "c3_q7": {
+      "n": 5726,
+      "program_acc": 26.91,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 0.56,
+      "g2_fire_pct": 71.74,
+      "acc_with_g1": 27.07,
+      "acc_with_g2": 41.27,
+      "acc_with_both": 41.3,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 21.13,
+      "g2_flagged_b0_acc": 41.14,
+      "g1_reasons": {
+        "does not parse": 32
+      },
+      "programs_file": "20261007T104121__nogit__m1_refcoco+_testA_7B_depth_greedy.jsonl"
+    },
+    "c4_ds": {
+      "n": 5726,
+      "program_acc": 39.52,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 0.24,
+      "g2_fire_pct": 72.04,
+      "acc_with_g1": 39.54,
+      "acc_with_g2": 46.59,
+      "acc_with_both": 46.59,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 32.22,
+      "g2_flagged_b0_acc": 42.04,
+      "g1_reasons": {
+        "does not parse": 14
+      },
+      "programs_file": "20260928T073255__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl"
+    },
+    "c4_q7": {
+      "n": 5726,
+      "program_acc": 38.04,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 0.47,
+      "g2_fire_pct": 76.2,
+      "acc_with_g1": 38.12,
+      "acc_with_g2": 46.59,
+      "acc_with_both": 46.61,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 30.71,
+      "g2_flagged_b0_acc": 41.94,
+      "g1_reasons": {
+        "does not parse": 27
+      },
+      "programs_file": "20260928T220534__nogit__m1_refcoco+_testA_7B_depth_cond_greedy.jsonl"
+    },
+    "c5_ds": {
+      "n": 5726,
+      "program_acc": 43.26,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 0.0,
+      "g2_fire_pct": 35.21,
+      "acc_with_g1": 43.26,
+      "acc_with_g2": 46.02,
+      "acc_with_both": 46.02,
+      "g1_flagged_program_acc": null,
+      "g2_flagged_program_acc": 28.57,
+      "g2_flagged_b0_acc": 36.41,
+      "g1_reasons": {},
+      "programs_file": "20260928T173301__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl"
+    },
+    "c5_q7": {
+      "n": 5726,
+      "program_acc": 43.05,
+      "b0_acc": 49.0,
+      "g1_fire_pct": 0.28,
+      "g2_fire_pct": 46.94,
+      "acc_with_g1": 43.1,
+      "acc_with_g2": 48.13,
+      "acc_with_both": 48.13,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 24.0,
+      "g2_flagged_b0_acc": 34.82,
+      "g1_reasons": {
+        "does not parse": 16
+      },
+      "programs_file": "20260929T040025__nogit__m1_refcoco+_testA_7B_depth_desc_greedy.jsonl"
+    }
+  }
+}
