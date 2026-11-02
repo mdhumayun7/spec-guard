@@ -49,7 +49,11 @@ IDS = REPO / "eval" / "sample_ids"
 
 GRID = [0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50]
 E7_THR = {"legacy": 0.2, "modern": 0.3}
-VAL = [("refcoco", "refcoco", "refs(unc).p"), ("refcocop", "refcoco+", "refs(unc).p")]
+SETS = {
+    "refcoco":  ("refcoco",  "refs(unc).p", {"val": "val", "test": "testA"}),
+    "refcocop": ("refcoco+", "refs(unc).p", {"val": "val", "test": "testA"}),
+    "refcocog": ("refcocog", "refs(umd).p", {"test": "test"}),
+}
 
 
 def load_chw(path):
@@ -169,20 +173,25 @@ def control(det, stack, n):
     print("  control passed\n", flush=True)
 
 
-def run_pass(det, stack):
+def run_pass(det, stack, which):
     OUT.mkdir(parents=True, exist_ok=True)
     IDS.mkdir(parents=True, exist_ok=True)
-    for ds, vdir, refs_file in VAL:
-        rows = rows_for(vdir, refs_file, "val")
-        man = IDS / f"{ds}_val_full_fileorder.tsv"
-        if not man.exists():
-            with open(man, "w", newline="") as fh:
-                w = csv.writer(fh, delimiter="\t")
-                w.writerow(["index", "ref_id", "query"])
-                for r in rows:
-                    w.writerow([r["index"], r["ref_id"], r["query"]])
+    for ds, (vdir, refs_file, splits) in SETS.items():
+        if which not in splits:
+            continue
+        split = splits[which]
+        rows = rows_for(vdir, refs_file, split)
 
-        dest = OUT / f"e14_{stack}_{ds}_val.jsonl"
+        if which == "val":
+            man = IDS / f"{ds}_val_full_fileorder.tsv"
+            if not man.exists():
+                with open(man, "w", newline="") as fh:
+                    w = csv.writer(fh, delimiter="\t")
+                    w.writerow(["index", "ref_id", "query"])
+                    for r in rows:
+                        w.writerow([r["index"], r["ref_id"], r["query"]])
+
+        dest = OUT / f"e14_{stack}_{ds}_{which}.jsonl"
         done = set()
         if dest.exists():
             with open(dest) as fh:
@@ -190,7 +199,7 @@ def run_pass(det, stack):
                     if line.strip():
                         done.add(int(json.loads(line)["index"]))
         todo = [r for r in rows if r["index"] not in done]
-        print(f">>> {stack} {ds} val: {len(rows)} expressions, {len(done)} done, "
+        print(f">>> {stack} {ds} {split}: {len(rows)} expressions, {len(done)} done, "
               f"{len(todo)} to run", flush=True)
 
         with open(dest, "a") as out:
@@ -198,7 +207,7 @@ def run_pass(det, stack):
                 f = f"{DATA}/coco/train2014/COCO_train2014_{r['image_id']:012d}.jpg"
                 chw, W, H = load_chw(f)
                 box, score, scores, ncand = detect(det, chw, r["query"])
-                counts = {f"{t:.2f}": sum(1 for s in scores if s >= t) for t in GRID}
+                counts = {f"{t:.2f}": sum(1 for sc in scores if sc >= t) for t in GRID}
                 rec = {"index": r["index"], "ref_id": r["ref_id"],
                        "query": r["query"], "gt_xyxy": r["gt_xyxy"],
                        "W": W, "H": H, "n_cand": ncand,
@@ -214,7 +223,7 @@ def run_pass(det, stack):
         recs = [json.loads(l) for l in open(dest) if l.strip()]
         if len(recs) != len(rows):
             sys.exit(f"[FATAL] {dest.name} has {len(recs)} of {len(rows)} records")
-        summarise(stack, ds, recs)
+        summarise(stack, f"{ds}_{which}", recs)
 
 
 def summarise(stack, ds, recs):
@@ -259,11 +268,12 @@ def main():
     ap.add_argument("--stack", required=True, choices=["legacy", "modern"])
     ap.add_argument("--control-n", type=int, default=300)
     ap.add_argument("--pass", dest="do_pass", action="store_true")
+    ap.add_argument("--splits", default="val", choices=["val", "test"])
     args = ap.parse_args()
     det = build_detector(args.stack)
     control(det, args.stack, args.control_n)
     if args.do_pass:
-        run_pass(det, args.stack)
+        run_pass(det, args.stack, args.splits)
     else:
         print("control only; pass --pass to run the val passes")
 
