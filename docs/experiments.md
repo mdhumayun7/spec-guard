@@ -1000,3 +1000,67 @@ H3. The threshold that matches GLIP's mean candidate length lies above 0.00 and
 below 0.30. Falsifier: a matching value outside that interval, which would mean
 the two detectors' score distributions are not comparable in this way and a
 different calibration is needed.
+## E15 pre-registration - is there a decidable condition under which the program beats the detector
+
+Written before any feature is tried. G1 and G2 as specified route away from
+the program and converge on the baseline, which cannot exceed it. The question
+this experiment settles is the opposite one: whether there is a condition,
+decidable without seeing either answer, under which the program beats the
+no-program baseline. If there is, Spec-Guard runs the detector by default and
+the program only under that condition. If there is not, the accuracy route is
+closed for this method and the contribution stands on the diagnosis, the
+compositional subset and auditability.
+
+Headroom, measured first so the ceiling is known before the search: the share
+of samples the program wins and the baseline loses is 12.02 percent for
+C5-DeepSeek on RefCOCO testA, 7.54 on RefCOCO+ testA and 10.50 on RefCOCOg
+test, with 680 against 875, 432 against 761 and 1008 against 2084 discordant
+samples in the two directions. A perfect router would reach 65.42, 56.55 and
+63.23 against the baseline's 53.40, 49.00 and 52.73. No router can exceed
+that, and only by identifying those samples without the answer.
+
+Protocol against overfitting. Expressions are split by ref_id into two halves
+with numpy seed 4, so no referent appears in both. Gates are searched on half
+A alone. The gate selected there is applied once to half B and that is the
+reported number. Half B is not consulted during the search, and the search is
+not repeated after seeing it.
+
+Candidate features, fixed now, all decidable from the program text, the
+expression, or the recorded execution outcome without knowing whether either
+branch was correct:
+
+  1. G2 does not fire, that is every content word of the expression survives
+     into some find() argument
+  2. G1 does not fire
+  3. is_spatial, the Phase 1 lexicon
+  4. the number of find() calls the program makes
+  5. the mean word count of its find() arguments
+  6. the token count of the expression
+  7. the program uses a depth primitive
+  8. the program sorts or filters over the candidate list
+  9. the recorded return kind is a patch
+
+Selection rule. A gate is a single feature or a conjunction of at most two,
+with numeric features thresholded on a fixed grid of deciles computed on half
+A. The gate chosen is the one maximising the accuracy gain over the baseline
+on half A, subject to the program winning more often than the baseline within
+the gated set. At most 90 candidate gates are evaluated, which is recorded so
+the multiplicity is known.
+
+H1. At least one gate gives a gain over the baseline on half A that is
+positive and survives on half B with a cluster bootstrap interval excluding
+zero. Falsifier: no gate transfers, that is every gate with a positive gain on
+half A has an interval including zero on half B.
+
+H2. The best gate includes feature 1 or feature 5, because both measure
+whether the query reached the perception module intact, which is the mechanism
+the prompt ladder and the complementarity result both point at. Falsifier: the
+best gate using neither.
+
+H3. The gain is larger on C5 cells than on C2 cells, because C5 already has
+the better win-to-loss ratio among discordant samples, 680 against 875 as
+opposed to 543 against 1830. Falsifier: a C2 cell gaining more than every C5
+cell.
+
+Reported either way, and the falsification of H1 is the result that closes the
+accuracy route rather than a setback to be worked around.
