@@ -194,10 +194,24 @@ def run_pass(det, stack, which):
         dest = OUT / f"e14_{stack}_{ds}_{which}.jsonl"
         done = set()
         if dest.exists():
+            # A job killed mid-write leaves a partial last line, so stop at the
+            # first line that does not parse and truncate the file there rather
+            # than failing on it.
+            good = []
             with open(dest) as fh:
                 for line in fh:
-                    if line.strip():
-                        done.add(int(json.loads(line)["index"]))
+                    if not line.strip():
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError:
+                        print(f"    {dest.name}: truncated line, dropping it and "
+                              f"everything after", flush=True)
+                        break
+                    good.append(line)
+                    done.add(int(rec["index"]))
+            with open(dest, "w") as fh:
+                fh.writelines(good)
         todo = [r for r in rows if r["index"] not in done]
         print(f">>> {stack} {ds} {split}: {len(rows)} expressions, {len(done)} done, "
               f"{len(todo)} to run", flush=True)
@@ -252,7 +266,7 @@ def summarise(stack, ds, recs):
                     "not depend on the threshold; old_b0_acc keeps the whole-image "
                     "fallback and is shown for comparison"),
            "grid": rows}
-    with open(OUT / f"e14_{stack}_{ds}_val_summary.json", "w") as fh:
+    with open(OUT / f"e14_{stack}_{ds}_summary.json", "w") as fh:
         json.dump(rep, fh, indent=2)
     print(f"\n  {stack} {ds} val, n={n}")
     print(f"  corrected B0 (top-1 unconditional): {corrected:.2f}")
