@@ -1,0 +1,70 @@
+{
+  "stack": "modern",
+  "dataset": "refcocog_test",
+  "split": "val",
+  "n": 9602,
+  "corrected_b0_acc_iou50": 71.12,
+  "note": "corrected_b0 takes the top detection unconditionally, so it does not depend on the threshold; old_b0_acc keeps the whole-image fallback and is shown for comparison",
+  "grid": [
+    {
+      "threshold": 0.0,
+      "mean_candidates": 199.96,
+      "empty_pct": 0.02,
+      "old_b0_acc": 71.12
+    },
+    {
+      "threshold": 0.05,
+      "mean_candidates": 12.25,
+      "empty_pct": 9.63,
+      "old_b0_acc": 66.67
+    },
+    {
+      "threshold": 0.1,
+      "mean_candidates": 4.74,
+      "empty_pct": 15.16,
+      "old_b0_acc": 63.58
+    },
+    {
+      "threshold": 0.15,
+      "mean_candidates": 2.99,
+      "empty_pct": 19.16,
+      "old_b0_acc": 61.29
+    },
+    {
+      "threshold": 0.2,
+      "mean_candidates": 2.27,
+      "empty_pct": 22.54,
+      "old_b0_acc": 59.24
+    },
+    {
+      "threshold": 0.25,
+      "mean_candidates": 1.86,
+      "empty_pct": 25.45,
+      "old_b0_acc": 57.58
+    },
+    {
+      "threshold": 0.3,
+      "mean_candidates": 1.61,
+      "empty_pct": 28.13,
+      "old_b0_acc": 55.91
+    },
+    {
+      "threshold": 0.35,
+      "mean_candidates": 1.43,
+      "empty_pct": 30.92,
+      "old_b0_acc": 54.25
+    },
+    {
+      "threshold": 0.4,
+      "mean_candidates": 1.29,
+      "empty_pct": 33.42,
+      "old_b0_acc": 52.68
+    },
+    {
+      "threshold": 0.5,
+      "mean_candidates": 1.07,
+      "empty_pct": 38.37,
+      "old_b0_acc": 49.76
+    }
+  ]
+}

@@ -124,11 +124,22 @@ def rows_for(vdir, refs_file, split):
 
 
 def detect(det, img, query):
-    boxes = det.find(img, query)
+    """Per-sample errors are recorded, not raised.
+
+    SAM 3's text encoder caps at 32 tokens, so the longer RefCOCOg
+    expressions make it raise. The executor catches such errors per sample and
+    scores them as misses, so this pass has to do the same or it would not be
+    comparable to the archived runs.
+    """
+    try:
+        boxes = det.find(img, query)
+    except Exception as e:
+        return None, None, [], 0, f"{type(e).__name__}: {e}"
     scores = list(getattr(det, "last_scores", []) or [])
     if not boxes:
-        return None, None, [], 0
-    return list(boxes[0]), (float(scores[0]) if scores else None), scores, len(boxes)
+        return None, None, [], 0, None
+    return (list(boxes[0]), (float(scores[0]) if scores else None),
+            scores, len(boxes), None)
 
 
 def control(det, stack, n):
@@ -148,7 +159,7 @@ def control(det, stack, n):
             sys.exit(f"[FATAL] row {r['index']} does not match the archived record")
         f = f"{DATA}/coco/train2014/COCO_train2014_{r['image_id']:012d}.jpg"
         chw, W, H = load_chw(f)
-        box, score, scores, ncand = detect(det, chw, r["query"])
+        box, score, scores, ncand, err = detect(det, chw, r["query"])
         want = ref.get("pred_xyxy")
         if want is None:
             continue
@@ -220,7 +231,7 @@ def run_pass(det, stack, which):
             for k, r in enumerate(todo):
                 f = f"{DATA}/coco/train2014/COCO_train2014_{r['image_id']:012d}.jpg"
                 chw, W, H = load_chw(f)
-                box, score, scores, ncand = detect(det, chw, r["query"])
+                box, score, scores, ncand, err = detect(det, chw, r["query"])
                 counts = {f"{t:.2f}": sum(1 for sc in scores if sc >= t) for t in GRID}
                 rec = {"index": r["index"], "ref_id": r["ref_id"],
                        "query": r["query"], "gt_xyxy": r["gt_xyxy"],
@@ -228,7 +239,7 @@ def run_pass(det, stack, which):
                        "top1_score": score,
                        "top1_pred": from_find(box, H) if box is not None else None,
                        "whole_image_pred": [0, 0, W, H],
-                       "counts_at": counts}
+                       "counts_at": counts, "error": err}
                 out.write(json.dumps(rec) + "\n")
                 out.flush()
                 if (k + 1) % 500 == 0:
