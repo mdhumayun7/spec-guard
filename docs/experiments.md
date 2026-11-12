@@ -1064,3 +1064,38 @@ cell.
 
 Reported either way, and the falsification of H1 is the result that closes the
 accuracy route rather than a setback to be worked around.
+## E16 pre-registration - the modern arm re-executed at the calibrated threshold
+
+Written while the jobs run and before any cell is read. The design was fixed
+in the E14 entry, which registered that only the modern program cells would be
+re-executed and that the threshold would be whichever value matched GLIP's
+mean candidate-list length. That value is 0.05: GLIP at its swept 0.2 presents
+a mean of 14.54 candidates and SAM 3 presents 14.33 at 0.05.
+
+Cells: the 32 modern cells of the E7 grid plus the 7 Yi cells added in E12, 39
+in all, in two balanced jobs of 19 and 20 cells. Tags carry _t005 so the runs
+at 0.30 are neither skipped nor overwritten; they remain the record of what was
+executed before. The legacy arm is untouched.
+
+The baseline these are compared against is the corrected one from E14, which
+takes the detector's top detection unconditionally: 69.70, 58.35 and 71.12 on
+RefCOCO testA, RefCOCO+ testA and RefCOCOg test, against 53.28, 48.93 and 52.73
+for the legacy detector.
+
+H1. Every modern program condition rises relative to its run at 0.30, because a
+list of 14 candidates is more useful to a program than the 1.86 it had.
+Falsifier: any cell falling.
+
+H2. Every modern program condition remains below the corrected modern baseline,
+by a margin far larger than the 3.45 to 6.88 points Phase 1 measured on the
+legacy stack. Falsifier: any cell reaching or exceeding 69.70, 58.35 or 71.12 on
+its split.
+
+H3. The C5 against C2 complementarity effect, which is this phase's principal
+finding, survives on the modern arm at the new threshold, as it already does on
+the legacy arm. Falsifier: fewer than four of the six modern cells positive.
+
+Reported either way. H2 is expected to hold and is registered so that a result
+making the central claim stronger is not presented as a surprise: the Phase 1
+finding would then hold more clearly under 2026 perception than under 2021,
+which is the opposite of what the uncorrected E7 appeared to show.
