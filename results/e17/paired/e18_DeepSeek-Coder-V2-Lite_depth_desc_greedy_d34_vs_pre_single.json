@@ -1,0 +1,23 @@
+{
+ "category": "single",
+ "n": 503,
+ "a": "S4-DeepSeek-Coder-V2-Lite_depth_desc-d34",
+ "b": "S4-DeepSeek-Coder-V2-Lite_depth_desc-preD34",
+ "f1_a": 72.96222664015905,
+ "f1_b": 69.38369781312127,
+ "diff": 3.5785288270377733,
+ "ci95": [
+  1.9880715705765408,
+  5.36779324055666
+ ],
+ "only_a": 19,
+ "only_b": 1,
+ "both": 348,
+ "neither": 135,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_exec_tau0.40_d34_score_per_sample.jsonl",
+  "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_exec_tau0.40_score_per_sample.jsonl"
+ ]
+}

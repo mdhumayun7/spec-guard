@@ -1,0 +1,10 @@
+{
+ "tag": "test_DeepSeek-Coder-V2-Lite_depth_desc_greedy",
+ "non_crop_programs": 1274,
+ "changed": 0,
+ "changed_ids": [],
+ "crop_programs": 407,
+ "crop_programs_changed": 163,
+ "zero_size_errors_pre": 73,
+ "zero_size_errors_post": 0
+}

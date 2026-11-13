@@ -58,6 +58,13 @@ intervals, 10,000 draws, seed 4. Paper reference values for Qwen3-VL-8B
 | single (n=503) | S4-DeepSeek-Coder-V2-Lite_depth_desc_c5l_dedoctest-d34 | S1 | 68.71 | 74.49 | -5.77 (-9.94, -1.65) | 40 | 135 | 239 | 89 |
 | multi (n=983) | S4-DeepSeek-Coder-V2-Lite_depth_desc_c5l_dedoctest-d34 | S2all | 61.74 | 56.42 | +5.32 (+3.06, +7.52) | 28 | 33 | 178 | 744 |
 | ordinal (n=195) | S4-DeepSeek-Coder-V2-Lite_depth_desc_c5l_dedoctest-d34 | S3 | 15.49 | 73.85 | -58.36 (-65.76, -50.84) | 3 | 124 | 20 | 48 |
+| multi (n=983) | S4-DeepSeek-Coder-V2-Lite_depth_desc-d34 | S4-DeepSeek-Coder-V2-Lite_depth_desc-preD34 | 34.55 | 32.52 | +2.03 (+1.40, +2.70) | 0 | 0 | 0 | 983 |
+| ordinal (n=195) | S4-DeepSeek-Coder-V2-Lite_depth_desc-d34 | S4-DeepSeek-Coder-V2-Lite_depth_desc-preD34 | 14.36 | 14.36 | +0.00 (+0.00, +0.00) | 0 | 0 | 28 | 167 |
+| single (n=503) | S4-DeepSeek-Coder-V2-Lite_depth_desc-d34 | S4-DeepSeek-Coder-V2-Lite_depth_desc-preD34 | 72.96 | 69.38 | +3.58 (+1.99, +5.37) | 19 | 1 | 348 | 135 |
+| ordinal (n=195) | S4-DeepSeek-Coder-V2-Lite_depth_desc-d34 | S1 | 14.36 | 26.67 | -12.31 (-19.49, -5.64) | 13 | 37 | 15 | 130 |
+| single (n=503) | S4-DeepSeek-Coder-V2-Lite_depth_desc-d34 | S1 | 72.96 | 74.49 | -1.52 (-5.77, +2.65) | 56 | 63 | 311 | 73 |
+| multi (n=983) | S4-DeepSeek-Coder-V2-Lite_depth_desc-d34 | S2all | 34.55 | 56.42 | -21.87 (-24.11, -19.66) | 0 | 211 | 0 | 772 |
+| ordinal (n=195) | S4-DeepSeek-Coder-V2-Lite_depth_desc-d34 | S3 | 14.36 | 73.85 | -59.49 (-66.67, -52.31) | 2 | 118 | 26 | 49 |
 | ordinal (n=195) | S4-7B | S1 | 12.31 | 26.67 | -14.36 (-21.54, -7.18) | 12 | 40 | 12 | 131 |
 | ordinal (n=195) | S4-DS | S1 | 3.91 | 26.67 | -22.76 (-28.97, -16.67) | 2 | 48 | 4 | 141 |
 | ordinal (n=195) | S3 | S1 | 73.85 | 26.67 | +47.18 (+38.46, +55.38) | 104 | 12 | 40 | 39 |

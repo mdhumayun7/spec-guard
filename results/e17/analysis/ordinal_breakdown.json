@@ -77,6 +77,12 @@
    "unparsed": 16.666666666666668,
    "all": 3.906845448129851
   },
+  "s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_exec_tau0.40_d34": {
+   "one_clause": 48.78048780487805,
+   "two_clause": 5.298013245033113,
+   "unparsed": 0.0,
+   "all": 14.35897435897436
+  },
   "s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_exec_tau0.40": {
    "one_clause": 48.78048780487805,
    "two_clause": 5.298013245033113,
