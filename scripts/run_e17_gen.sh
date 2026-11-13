@@ -6,12 +6,12 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=UNLIMITED
-# Usage: sbatch --gres=shard:50 scripts/run_e17_gen.sh <deepseek|qwen7b> <dev|test> [limit_per_cat]
+# Usage: sbatch --gres=shard:50 scripts/run_e17_gen.sh <deepseek|qwen7b> <dev|test> [limit_per_cat] [prompt]
 
 KEY=${1:?model key required: deepseek or qwen7b}
 SET=${2:?set required: dev or test}
 LIMIT=${3:-0}
-PROMPT=prompts/api_depth_desc_c5l.prompt
+PROMPT=${4:-prompts/api_depth_desc_c5l.prompt}
 case "$KEY" in
   qwen7b)   MODEL=Qwen/Qwen2.5-Coder-7B-Instruct              ; BATCH=8 ;;
   deepseek) MODEL=deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct ; BATCH=2 ;;

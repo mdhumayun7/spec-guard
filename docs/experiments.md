@@ -1214,3 +1214,23 @@ alpha on dev ordinal F1, because a duplicated detection shifts every ordinal cou
 (c) Selection rule, implemented in scripts/e17_offline.py: tau by the mean of S2's dev
 ordinal, multi and single F1 (all detections >= tau); alpha and NMS by S3 dev ordinal F1
 at that tau; ties to the earlier grid value. S2 top-1 is reported alongside.
+
+### E17 amendment 3 (2026-11-13, after the S4 DeepSeek test execution, before any repair is run)
+Observation (job 33418): 1,652 of 1,681 DeepSeek-Coder-V2-Lite C5-L test programs carry
+the doctest marker ">>> " on every body line and fail with IndentationError; 29 parse.
+Qwen2.5-Coder-7B C5-L programs: 0 of 1,681 carry the marker. Archived DeepSeek C5 programs
+on RefCOCO, RefCOCO+ and RefCOCOg: 0 of 20,985 carry it. The executor ran correctly; the
+failure is in the generated text.
+(a) The pre-registered S4 DeepSeek result is the run on the unmodified programs and is
+reported as such. It is not replaced.
+(b) Post hoc analysis, labelled as post hoc wherever it appears: the same programs with a
+leading ">>>" and at most one following space removed from each line
+(scripts/e17_strip_doctest.py), executed with the same executor and tau. The rule reads no
+ground truth and no execution result. It is applied to both generators; for Qwen it
+changes nothing.
+(c) Cause control on dev, 50 samples per category, DeepSeek: the original C5 prompt and
+the C5-L prompt on the same OpenRef queries. If C5 produces no marker and C5-L does, the
+marker is caused by the C5-L edit; if both do, by the OpenRef queries. Generation only;
+counts of programs carrying the marker are the outcome.
+H1 and H3 are evaluated on the pre-registered runs. The post hoc row is evidence about
+what the programs compute, not a replacement test of H1 or H3.
