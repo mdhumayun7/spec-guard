@@ -1204,3 +1204,13 @@ words after the last ordinal clause), and SAM 3 is queried with that noun, not w
 S1 has no tunable choice; its code is frozen under tag e17-s1-frozen and run on test
 before S2 to S4 are developed. The smoke-run numbers (dev, n = 20 per category) are
 pipeline checks only and enter no table.
+
+### E17 amendment 2 (2026-11-13, before any S2 or S3 result on dev or test)
+(a) The ordinal parser accepts the misspellings found in dev templates ("{nineth}",
+"{eight}", 19 of 776 dev samples) and cardinal number words; dev parse rate 776/776.
+The test parse rate is reported with the results, not tuned.
+(b) S3 grid gains duplicate suppression: greedy NMS at IoU 0.5 or none, chosen with
+alpha on dev ordinal F1, because a duplicated detection shifts every ordinal count.
+(c) Selection rule, implemented in scripts/e17_offline.py: tau by the mean of S2's dev
+ordinal, multi and single F1 (all detections >= tau); alpha and NMS by S3 dev ordinal F1
+at that tau; ties to the earlier grid value. S2 top-1 is reported alongside.
