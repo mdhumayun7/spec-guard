@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D34.
+Next deviation number: D35.
 
 ---
 
@@ -246,3 +246,38 @@ Had this been left at the default, verify_property and best_image_match would ha
 **Reason:** Measured. With the fallback, SAM 3 at 0.3 returned the whole image on 32.58, 32.36 percent of RefCOCO and RefCOCO+ testA against 2.32 and 2.79 for GLIP, which made the modern baseline appear level with the legacy one. Without it the modern baseline is 69.70, 58.35 and 71.12 against 53.28, 48.93 and 52.73 (E14). For the programs the threshold was tested in both directions: at 0.00 SAM 3 returns 200 candidates and the first program cell fell from mean IoU 0.3524 to 0.147 (E13, withdrawn); at 0.05, chosen to match GLIP's mean candidate-list length, three RefCOCOg cells fell by 2.78, 10.31 and 8.80 points with 0 to 7 timeouts (E16). 0.3 is the most favourable of the three settings measured for the programs, so it is kept.
 
 **Effect on results:** The baseline every program is compared against rises by up to 17.22 points on the modern stack and falls by at most 0.12 on the legacy stack. Every modern program-against-baseline comparison in E7 is superseded. The complementarity results are unaffected, since they compare programs against the Qwen3-VL baseline and B0 does not enter them. The program side of every comparison is evaluated at the threshold most favourable to it among those measured, so the gap to the baseline is a conservative figure.
+
+## D34 - ImagePatch cropped the vertically mirrored region (2026-11-13)
+
+**What.** ImagePatch takes coordinates in the bottom-left origin used throughout ViperGPT
+(left, lower, right, upper) but sliced the image as image[:, lower:upper, left:right],
+treating lower and upper as top-origin row indices. The pixels of every child patch came
+from the region mirrored about the image's horizontal midline. The reference
+implementation (cvlab-columbia/viper, image_patch.py, line 92 of the local clone) slices
+image[:, H - upper : H - lower, left:right]. The error was present in the original
+vipergpt repository and was copied into spec-guard at its first commit (1f8dd47).
+
+**How it was found.** E17 execution errors "zero-size array to reduction operation maximum"
+inside verify_property led to the crop code (job 33425). Confirmed by a synthetic test:
+a box over the red top rows of an image produced a crop with mean red 0.0
+(scripts/test_d34_crop.py fails on the old code, passes on the fix).
+
+**What it affects.** Every primitive that reads crop pixels: verify_property,
+best_text_match, simple_query, compute_depth, best_image_match, the depth helpers, crop,
+and find on a non-root patch. Reported box coordinates were always correct.
+Unaffected: B0 and corrected B0 (E14), every find()-only program, coordinate sorts, the
+E17 S1 (Qwen3-VL) and S3 (rule) systems, and the Qwen3-VL baseline E9.
+Affected, by static audit of archived programs (results/d34/impact_audit.json): 15 to 99.9
+percent of programs per cell read crop pixels; C5 cells 19 to 46 percent.
+
+**Status of earlier results.** Every program-condition accuracy in Phase 1, Phase 2A (E7,
+E12, E16, complementarity of program conditions, Spec-Guard offline G1/G2) and E17 S4 was
+produced with mirrored crops and is provisional until re-executed. Programs are archived
+and execution is deterministic (E11), so re-execution needs no regeneration.
+
+**Fix.** Slice rows H - upper .. H - lower, with indices clamped to the image. Reported
+coordinates unchanged. Same code serves experiments and the demo.
+
+**Also observed.** "zero-size array" crashes in verify_property (8,422 of 238,204 archived
+modern records). Whether these persist after D34 is measured on the re-executed runs before
+any further change.

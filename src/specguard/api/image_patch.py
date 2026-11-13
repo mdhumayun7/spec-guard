@@ -37,7 +37,15 @@ class ImagePatch:
             self.right = image.shape[2]  # width
             self.upper = image.shape[1]  # height
         else:
-            self.cropped_image = image[:, lower:upper, left:right]
+            # D34: coordinates are bottom-left origin (ViperGPT convention) and array rows
+            # count from the top, so the box occupies rows H - upper .. H - lower, as in
+            # the reference implementation (cvlab-columbia/viper, image_patch.py).
+            # Before D34 this sliced rows lower:upper, i.e. the vertically mirrored
+            # region. Indices are clamped so a box past the edge is not wrapped.
+            H, W = image.shape[1], image.shape[2]
+            r0, r1 = max(0, H - upper), min(H, H - lower)
+            c0, c1 = max(0, left), min(W, right)
+            self.cropped_image = image[:, r0:r1, c0:c1]
             self.left = left
             self.upper = upper
             self.right = right
