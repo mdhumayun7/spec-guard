@@ -1,0 +1,131 @@
+{
+ "n": {
+  "two_clause": 151,
+  "one_clause": 41,
+  "unparsed": 3
+ },
+ "systems": {
+  "s1_qwen3vl/test": {
+   "one_clause": 43.90243902439025,
+   "two_clause": 21.85430463576159,
+   "unparsed": 33.333333333333336,
+   "all": 26.666666666666668
+  },
+  "s2_b0_all/test": {
+   "one_clause": 22.601626016260166,
+   "two_clause": 0.0,
+   "unparsed": 16.666666666666668,
+   "all": 5.0085470085470085
+  },
+  "s2_b0_top1/test": {
+   "one_clause": 14.634146341463415,
+   "two_clause": 0.0,
+   "unparsed": 0.0,
+   "all": 3.076923076923077
+  },
+  "s3_rule/test": {
+   "one_clause": 78.04878048780488,
+   "two_clause": 74.17218543046357,
+   "unparsed": 0.0,
+   "all": 73.84615384615384
+  },
+  "s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40": {
+   "one_clause": 51.21951219512195,
+   "two_clause": 1.9867549668874172,
+   "unparsed": 0.0,
+   "all": 12.307692307692308
+  }
+ },
+ "programs": {
+  "test_7B_depth_desc_c5l_greedy_exec_tau0.40": {
+   "one_clause": {
+    "kinds": {
+     "patch": 41
+    },
+    "errors": {}
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 109,
+     "error": 41,
+     "list": 1
+    },
+    "errors": {
+     "NameError: name 'next' is not defined": 33,
+     "AttributeError: 'Tensor' object has no attribute 'width'": 3,
+     "NameError: name 'IndexError' is not defined": 2,
+     "IndexError: list index out of range": 2,
+     "ValueError: zero-size array to reduction operation maximum which has n": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "patch": 3
+    },
+    "errors": {}
+   }
+  },
+  "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40": {
+   "one_clause": {
+    "kinds": {
+     "list": 17,
+     "patch": 23,
+     "error": 1
+    },
+    "errors": {
+     "IndexError: list index out of range": 1
+    }
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 38,
+     "list": 108,
+     "error": 5
+    },
+    "errors": {
+     "AttributeError: 'ImagePatch' object has no attribute 'sort'": 2,
+     "TypeError: execute_command() missing 2 required positional arguments: ": 1,
+     "TypeError: 'ImagePatch' object is not subscriptable": 1,
+     "AttributeError: 'ImagePatch' object has no attribute 'dimensions'": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "list": 1,
+     "patch": 2
+    },
+    "errors": {}
+   }
+  },
+  "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_exec_tau0.40": {
+   "one_clause": {
+    "kinds": {
+     "list": 12,
+     "error": 29
+    },
+    "errors": {
+     "IndentationError: expected an indented block after function definition": 29
+    }
+   },
+   "two_clause": {
+    "kinds": {
+     "error": 147,
+     "list": 2,
+     "patch": 2
+    },
+    "errors": {
+     "IndentationError: expected an indented block after function definition": 147
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "list": 1,
+     "error": 2
+    },
+    "errors": {
+     "IndentationError: expected an indented block after function definition": 2
+    }
+   }
+  }
+ }
+}

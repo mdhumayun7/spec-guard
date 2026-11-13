@@ -10,12 +10,17 @@ intervals, 10,000 draws, seed 4. Paper reference values for Qwen3-VL-8B
 | S2 B0, SAM 3 full expression, all >= tau | 195/983/503 | 5.01 (2.80, 7.52) | 56.42 (54.09, 58.79) | 59.68 (55.79, 63.50) |
 | S2 B0, SAM 3 full expression, top-1 | 195/983/503 | 3.08 (1.03, 5.64) | 34.62 (33.09, 36.23) | 72.56 (68.79, 76.34) |
 | S3 rule baseline (template parse, sort, index) | 195 | 73.85 (67.69, 80.00) | - | - |
-| S4 C5-L programs, Qwen2.5-Coder-7B | - | not run | not run | not run |
+| S4 C5-L programs, Qwen2.5-Coder-7B | 195/983/503 | 12.31 (7.69, 16.92) | 57.03 (54.90, 59.19) | 69.07 (65.26, 72.71) |
 | S4 C5-L programs, DeepSeek-Coder-V2-Lite | - | not run | not run | not run |
 
 ## Paired comparisons
 
 | Category | A | B | A | B | A - B (95% CI) | only A | only B | both | neither |
 |---|---|---|---|---|---|---|---|---|---|
+| multi (n=983) | S4-7B | S1 | 57.03 | 38.22 | +18.80 (+16.49, +21.15) | 144 | 31 | 27 | 781 |
+| ordinal (n=195) | S4-7B | S1 | 12.31 | 26.67 | -14.36 (-21.54, -7.18) | 12 | 40 | 12 | 131 |
 | ordinal (n=195) | S3 | S1 | 73.85 | 26.67 | +47.18 (+38.46, +55.38) | 104 | 12 | 40 | 39 |
+| ordinal (n=195) | S4-7B | S3 | 12.31 | 73.85 | -61.54 (-69.23, -53.33) | 7 | 127 | 17 | 44 |
+| multi (n=983) | S4-7B | S2all | 57.03 | 56.42 | +0.61 (-1.50, +2.78) | 20 | 60 | 151 | 752 |
+| single (n=503) | S4-7B | S1 | 69.07 | 74.49 | -5.42 (-9.51, -1.32) | 41 | 108 | 266 | 88 |
 | multi (n=983) | S2all | S1 | 56.42 | 38.22 | +18.19 (+15.73, +20.73) | 180 | 27 | 31 | 745 |
