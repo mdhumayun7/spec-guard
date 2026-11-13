@@ -1,0 +1,11 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt": "prompts/api_depth_desc_c5l.prompt",
+ "set": "dev",
+ "tag": "dev_lim10_7B_depth_desc_c5l_greedy",
+ "max_new_tokens": 320,
+ "batch_size": 8,
+ "decoding": "greedy",
+ "peak_mib": 19583,
+ "elapsed_s_this_run": 33.8
+}
