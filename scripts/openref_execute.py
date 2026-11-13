@@ -78,6 +78,8 @@ def main():
     ap.add_argument("--programs", required=True)
     ap.add_argument("--set", choices=["dev", "test"], required=True)
     ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--suffix", default="",
+                    help="appended to the output name, e.g. _d34 for runs after deviation D34")
     ap.add_argument("--extra-builtins", action="store_true",
                     help="post hoc sensitivity (E17 amendment 4): widen the executor allow-list")
     a = ap.parse_args()
@@ -95,7 +97,7 @@ def main():
         if m is None or m["expression"] != p["query"]:
             sys.exit(f"[FATAL] program {p['id']} does not join the {a.set} manifest")
     src = Path(a.programs)
-    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}{'_xb' if a.extra_builtins else ''}.jsonl"))
+    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}{'_xb' if a.extra_builtins else ''}{a.suffix}.jsonl"))
     have = done_ids(dest)
     todo = [p for p in progs if p["id"] not in have]
     print(f"programs={len(progs)} done={len(have)} todo={len(todo)} tau={tau} out={dest}", flush=True)
@@ -147,7 +149,7 @@ def main():
             fh.flush()
             if (k + 1) % 100 == 0:
                 print(f"    {k+1}/{len(todo)}  {time.time()-t0:.0f}s  kinds {kinds}", flush=True)
-    meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": "modern",
+    meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": "modern", "suffix": a.suffix,
             "timeout_s": a.timeout, "return_kinds_this_run": kinds,
             "extra_builtins": sorted(EXTRA_BUILTINS) if a.extra_builtins else [],
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),

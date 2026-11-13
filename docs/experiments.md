@@ -1256,3 +1256,36 @@ patch, so it is read on ordinal and single; multi is reported but C5 forbids a l
 common exception classes added to the allow-list at run time (openref_execute.py
 --extra-builtins; executor source unchanged). Applied to the Qwen C5-L programs, the
 DeepSeek C5-L programs after the amendment 3 strip, and the C5 programs of (A).
+
+---
+
+## E18 - Re-execution of archived programs after D34 (pre-registered 2026-11-13)
+
+### Question
+Do the program-condition results of Phase 1, Phase 2A and E17 survive when crops show the
+object's own pixels? D34 changes only crop pixels; programs are archived and execution is
+deterministic (E11), so every program is re-executed unchanged with the fixed code and
+compared with its own pre-D34 record.
+
+### Order (two jobs at a time on the cluster; most consequential first)
+1. E17 S4 on OpenRef test: Qwen-7B C5-L; DeepSeek C5-L stripped; Qwen-7B C5; DeepSeek C5.
+2. E7 modern C5, DeepSeek and Qwen, RefCOCO testA, RefCOCO+ testA, RefCOCOg test.
+3. E7 modern C2 and C4 (complementarity).
+4. Legacy stack C2 to C5 (Phase 1 diagnosis).
+B0, corrected B0, S1, S3 and E9 do not read crop pixels and are not re-run.
+
+### Predictions and falsifiers
+- P1 (control): every program that reads no crop pixels (d34_impact_audit) gives the same
+  boxes before and after D34. Any change there means D34 touched more than crops; stop.
+- P2: E17 ordinal, two-clause templates, every generator and prompt stays below 10 F1.
+  Falsified if any post-D34 run exceeds 10 on two-clause ordinals.
+- P3: E17 H1 conclusion holds: S4 (Qwen-7B C5-L) minus S1 on ordinal has a 95% CI
+  that does not lie above zero.
+- P4: Phase 2A headline holds: modern C5-DeepSeek stays below corrected B0 on all three
+  datasets, paired CI excluding zero. Falsified on any dataset where the interval
+  includes zero or lies above it; that dataset's conclusion is then withdrawn.
+
+### Reporting
+Every re-executed cell is reported pre-D34 and post-D34 side by side, with the
+paired difference. Post-D34 numbers replace pre-D34 numbers in every forward-facing table;
+the research log keeps both.
