@@ -1,0 +1,9 @@
+{
+ "set": "test",
+ "keep_score": 0.1,
+ "rows": 1681,
+ "peak_mib": 3945,
+ "elapsed_s_this_run": 713.2,
+ "query_errors": 0,
+ "ordinal_unparsed": 3
+}

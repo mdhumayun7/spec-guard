@@ -1,0 +1,23 @@
+{
+ "category": "multi",
+ "n": 983,
+ "a": "S2all",
+ "b": "S1",
+ "f1_a": 56.41677274619799,
+ "f1_b": 38.223282459298524,
+ "diff": 18.193490286899237,
+ "ci95": [
+  15.729408027233163,
+  20.730135926606366
+ ],
+ "only_a": 180,
+ "only_b": 27,
+ "both": 31,
+ "neither": 745,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e17/s2_b0_all/test_score_per_sample.jsonl",
+  "results/e17/s1_qwen3vl/test_score_per_sample.jsonl"
+ ]
+}

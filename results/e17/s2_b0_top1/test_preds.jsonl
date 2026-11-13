@@ -1,0 +1,1681 @@
+{"id": "test:ordinal:00000", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00001", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00002", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00003", "category": "ordinal", "boxes": [[813.0, 936.0, 1925.0, 1189.0]]}
+{"id": "test:ordinal:00004", "category": "ordinal", "boxes": [[877.0, 182.0, 1184.0, 446.0]]}
+{"id": "test:ordinal:00005", "category": "ordinal", "boxes": [[50.0, 111.0, 569.0, 206.0]]}
+{"id": "test:ordinal:00006", "category": "ordinal", "boxes": [[893.0, 396.0, 1327.0, 585.0]]}
+{"id": "test:ordinal:00007", "category": "ordinal", "boxes": [[411.0, 303.0, 800.0, 393.0]]}
+{"id": "test:ordinal:00008", "category": "ordinal", "boxes": [[1467.0, 1040.0, 1865.0, 1851.0]]}
+{"id": "test:ordinal:00009", "category": "ordinal", "boxes": [[543.0, 80.0, 713.0, 378.0]]}
+{"id": "test:ordinal:00010", "category": "ordinal", "boxes": [[5.0, 225.0, 208.0, 286.0]]}
+{"id": "test:ordinal:00011", "category": "ordinal", "boxes": [[451.0, 160.0, 553.0, 234.0]]}
+{"id": "test:ordinal:00012", "category": "ordinal", "boxes": [[0.0, 64.0, 139.0, 145.0]]}
+{"id": "test:ordinal:00013", "category": "ordinal", "boxes": [[69.0, 145.0, 443.0, 695.0]]}
+{"id": "test:ordinal:00014", "category": "ordinal", "boxes": [[0.0, 233.0, 898.0, 426.0]]}
+{"id": "test:ordinal:00015", "category": "ordinal", "boxes": [[69.0, 268.0, 613.0, 393.0]]}
+{"id": "test:ordinal:00016", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00017", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00018", "category": "ordinal", "boxes": [[185.0, 61.0, 301.0, 430.0]]}
+{"id": "test:ordinal:00019", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00020", "category": "ordinal", "boxes": [[336.0, 325.0, 775.0, 452.0]]}
+{"id": "test:ordinal:00021", "category": "ordinal", "boxes": [[264.0, 109.0, 449.0, 232.0]]}
+{"id": "test:ordinal:00022", "category": "ordinal", "boxes": [[52.0, 240.0, 330.0, 302.0]]}
+{"id": "test:ordinal:00023", "category": "ordinal", "boxes": [[661.0, 246.0, 1034.0, 551.0]]}
+{"id": "test:ordinal:00024", "category": "ordinal", "boxes": [[61.0, 542.0, 688.0, 870.0]]}
+{"id": "test:ordinal:00025", "category": "ordinal", "boxes": [[42.0, 62.0, 1444.0, 244.0]]}
+{"id": "test:ordinal:00026", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00027", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00028", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00029", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00030", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00031", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00032", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00033", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00034", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00035", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00036", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00037", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00038", "category": "ordinal", "boxes": [[183.0, 442.0, 1237.0, 927.0]]}
+{"id": "test:ordinal:00039", "category": "ordinal", "boxes": [[132.0, 655.0, 1446.0, 1031.0]]}
+{"id": "test:ordinal:00040", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00041", "category": "ordinal", "boxes": [[25.0, 25.0, 1510.0, 1092.0]]}
+{"id": "test:ordinal:00042", "category": "ordinal", "boxes": [[267.0, 688.0, 1301.0, 883.0]]}
+{"id": "test:ordinal:00043", "category": "ordinal", "boxes": [[116.0, 506.0, 1442.0, 1081.0]]}
+{"id": "test:ordinal:00044", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00045", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00046", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00047", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00048", "category": "ordinal", "boxes": [[25.0, 561.0, 1479.0, 1094.0]]}
+{"id": "test:ordinal:00049", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00050", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00051", "category": "ordinal", "boxes": [[240.0, 546.0, 1315.0, 1030.0]]}
+{"id": "test:ordinal:00052", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00053", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00054", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00055", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00056", "category": "ordinal", "boxes": [[474.0, 1212.0, 695.0, 1421.0]]}
+{"id": "test:ordinal:00057", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00058", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00059", "category": "ordinal", "boxes": [[484.0, 1151.0, 742.0, 1422.0]]}
+{"id": "test:ordinal:00060", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00061", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00062", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00063", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00064", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00065", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00066", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00067", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00068", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00069", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00070", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00071", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00072", "category": "ordinal", "boxes": [[438.0, 258.0, 718.0, 505.0]]}
+{"id": "test:ordinal:00073", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00074", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00075", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00076", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00077", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00078", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00079", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00080", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00081", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00082", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00083", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00084", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00085", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00086", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00087", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00088", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00089", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00090", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00091", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00092", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00093", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00094", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00095", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00096", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00097", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00098", "category": "ordinal", "boxes": [[41.0, 91.0, 1334.0, 1074.0]]}
+{"id": "test:ordinal:00099", "category": "ordinal", "boxes": [[9.0, 441.0, 1538.0, 1087.0]]}
+{"id": "test:ordinal:00100", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00101", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00102", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00103", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00104", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00105", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00106", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00107", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00108", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00109", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00110", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00111", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00112", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00113", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00114", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00115", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00116", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00117", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00118", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00119", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00120", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00121", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00122", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00123", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00124", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00125", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00126", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00127", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00128", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00129", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00130", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00131", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00132", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00133", "category": "ordinal", "boxes": [[736.0, 330.0, 1003.0, 427.0]]}
+{"id": "test:ordinal:00134", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00135", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00136", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00137", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00138", "category": "ordinal", "boxes": [[0.0, 363.0, 727.0, 527.0]]}
+{"id": "test:ordinal:00139", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00140", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00141", "category": "ordinal", "boxes": [[0.0, 2.0, 1276.0, 794.0]]}
+{"id": "test:ordinal:00142", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00143", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00144", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00145", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00146", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00147", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00148", "category": "ordinal", "boxes": [[409.0, 136.0, 755.0, 214.0]]}
+{"id": "test:ordinal:00149", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00150", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00151", "category": "ordinal", "boxes": [[269.0, 48.0, 491.0, 125.0]]}
+{"id": "test:ordinal:00152", "category": "ordinal", "boxes": [[91.0, 722.0, 408.0, 944.0]]}
+{"id": "test:ordinal:00153", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00154", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00155", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00156", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00157", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00158", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00159", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00160", "category": "ordinal", "boxes": [[617.0, 23.0, 799.0, 183.0]]}
+{"id": "test:ordinal:00161", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00162", "category": "ordinal", "boxes": [[0.0, 1.0, 499.0, 179.0]]}
+{"id": "test:ordinal:00163", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00164", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00165", "category": "ordinal", "boxes": [[367.0, 35.0, 555.0, 95.0]]}
+{"id": "test:ordinal:00166", "category": "ordinal", "boxes": [[0.0, 122.0, 499.0, 500.0]]}
+{"id": "test:ordinal:00167", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00168", "category": "ordinal", "boxes": [[258.0, 202.0, 461.0, 280.0]]}
+{"id": "test:ordinal:00169", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00170", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00171", "category": "ordinal", "boxes": [[363.0, 286.0, 504.0, 478.0]]}
+{"id": "test:ordinal:00172", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00173", "category": "ordinal", "boxes": [[359.0, 104.0, 497.0, 556.0]]}
+{"id": "test:ordinal:00174", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00175", "category": "ordinal", "boxes": [[0.0, 367.0, 406.0, 435.0]]}
+{"id": "test:ordinal:00176", "category": "ordinal", "boxes": [[128.0, 178.0, 270.0, 221.0]]}
+{"id": "test:ordinal:00177", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00178", "category": "ordinal", "boxes": [[13.0, 35.0, 173.0, 73.0]]}
+{"id": "test:ordinal:00179", "category": "ordinal", "boxes": [[44.0, 119.0, 807.0, 135.0]]}
+{"id": "test:ordinal:00180", "category": "ordinal", "boxes": [[-1.0, 109.0, 213.0, 281.0]]}
+{"id": "test:ordinal:00181", "category": "ordinal", "boxes": [[8.0, 333.0, 164.0, 390.0]]}
+{"id": "test:ordinal:00182", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00183", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00184", "category": "ordinal", "boxes": [[46.0, 1.0, 233.0, 98.0]]}
+{"id": "test:ordinal:00185", "category": "ordinal", "boxes": [[93.0, 239.0, 321.0, 312.0]]}
+{"id": "test:ordinal:00186", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00187", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00188", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00189", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00190", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00191", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00192", "category": "ordinal", "boxes": [[89.0, 154.0, 220.0, 301.0]]}
+{"id": "test:ordinal:00193", "category": "ordinal", "boxes": []}
+{"id": "test:ordinal:00194", "category": "ordinal", "boxes": [[36.0, 172.0, 116.0, 188.0]]}
+{"id": "test:multi:00000", "category": "multi", "boxes": [[119.0, 247.0, 297.0, 369.0]]}
+{"id": "test:multi:00001", "category": "multi", "boxes": [[583.0, 145.0, 608.0, 190.0]]}
+{"id": "test:multi:00002", "category": "multi", "boxes": [[256.0, 350.0, 374.0, 413.0]]}
+{"id": "test:multi:00003", "category": "multi", "boxes": [[88.0, 358.0, 200.0, 446.0]]}
+{"id": "test:multi:00004", "category": "multi", "boxes": [[325.0, 220.0, 392.0, 274.0]]}
+{"id": "test:multi:00005", "category": "multi", "boxes": [[444.0, 414.0, 509.0, 447.0]]}
+{"id": "test:multi:00006", "category": "multi", "boxes": [[27.0, 396.0, 70.0, 479.0]]}
+{"id": "test:multi:00007", "category": "multi", "boxes": []}
+{"id": "test:multi:00008", "category": "multi", "boxes": [[744.0, 337.0, 807.0, 374.0]]}
+{"id": "test:multi:00009", "category": "multi", "boxes": [[415.0, 290.0, 464.0, 322.0]]}
+{"id": "test:multi:00010", "category": "multi", "boxes": [[429.0, 315.0, 469.0, 343.0]]}
+{"id": "test:multi:00011", "category": "multi", "boxes": [[787.0, 429.0, 840.0, 477.0]]}
+{"id": "test:multi:00012", "category": "multi", "boxes": [[255.0, 466.0, 294.0, 521.0]]}
+{"id": "test:multi:00013", "category": "multi", "boxes": [[55.0, 244.0, 105.0, 281.0]]}
+{"id": "test:multi:00014", "category": "multi", "boxes": [[413.0, 190.0, 433.0, 224.0]]}
+{"id": "test:multi:00015", "category": "multi", "boxes": [[367.0, 338.0, 402.0, 375.0]]}
+{"id": "test:multi:00016", "category": "multi", "boxes": [[282.0, 462.0, 332.0, 486.0]]}
+{"id": "test:multi:00017", "category": "multi", "boxes": [[559.0, 273.0, 621.0, 328.0]]}
+{"id": "test:multi:00018", "category": "multi", "boxes": [[676.0, 552.0, 737.0, 619.0]]}
+{"id": "test:multi:00019", "category": "multi", "boxes": [[412.0, 295.0, 463.0, 327.0]]}
+{"id": "test:multi:00020", "category": "multi", "boxes": [[787.0, 452.0, 865.0, 567.0]]}
+{"id": "test:multi:00021", "category": "multi", "boxes": [[134.0, 537.0, 228.0, 583.0]]}
+{"id": "test:multi:00022", "category": "multi", "boxes": [[339.0, 154.0, 365.0, 167.0]]}
+{"id": "test:multi:00023", "category": "multi", "boxes": [[98.0, 582.0, 174.0, 642.0]]}
+{"id": "test:multi:00024", "category": "multi", "boxes": [[149.0, 318.0, 194.0, 366.0]]}
+{"id": "test:multi:00025", "category": "multi", "boxes": [[606.0, 714.0, 678.0, 796.0]]}
+{"id": "test:multi:00026", "category": "multi", "boxes": [[515.0, 415.0, 556.0, 486.0]]}
+{"id": "test:multi:00027", "category": "multi", "boxes": [[322.0, 323.0, 360.0, 372.0]]}
+{"id": "test:multi:00028", "category": "multi", "boxes": [[192.0, 450.0, 213.0, 503.0]]}
+{"id": "test:multi:00029", "category": "multi", "boxes": [[367.0, -1.0, 440.0, 137.0]]}
+{"id": "test:multi:00030", "category": "multi", "boxes": [[36.0, 23.0, 86.0, 70.0]]}
+{"id": "test:multi:00031", "category": "multi", "boxes": [[229.0, 346.0, 247.0, 388.0]]}
+{"id": "test:multi:00032", "category": "multi", "boxes": [[164.0, 198.0, 176.0, 224.0]]}
+{"id": "test:multi:00033", "category": "multi", "boxes": [[464.0, 260.0, 489.0, 279.0]]}
+{"id": "test:multi:00034", "category": "multi", "boxes": [[348.0, 415.0, 388.0, 434.0]]}
+{"id": "test:multi:00035", "category": "multi", "boxes": [[57.0, 242.0, 77.0, 255.0]]}
+{"id": "test:multi:00036", "category": "multi", "boxes": [[201.0, 143.0, 210.0, 165.0]]}
+{"id": "test:multi:00037", "category": "multi", "boxes": [[167.0, 29.0, 180.0, 57.0]]}
+{"id": "test:multi:00038", "category": "multi", "boxes": [[232.0, 303.0, 266.0, 360.0]]}
+{"id": "test:multi:00039", "category": "multi", "boxes": [[66.0, 106.0, 95.0, 141.0]]}
+{"id": "test:multi:00040", "category": "multi", "boxes": [[230.0, 387.0, 278.0, 409.0]]}
+{"id": "test:multi:00041", "category": "multi", "boxes": [[61.0, 171.0, 100.0, 202.0]]}
+{"id": "test:multi:00042", "category": "multi", "boxes": [[0.0, 200.0, 29.0, 228.0]]}
+{"id": "test:multi:00043", "category": "multi", "boxes": [[301.0, 286.0, 344.0, 336.0]]}
+{"id": "test:multi:00044", "category": "multi", "boxes": [[203.0, 208.0, 245.0, 231.0]]}
+{"id": "test:multi:00045", "category": "multi", "boxes": [[554.0, 57.0, 572.0, 76.0]]}
+{"id": "test:multi:00046", "category": "multi", "boxes": [[473.0, 71.0, 482.0, 82.0]]}
+{"id": "test:multi:00047", "category": "multi", "boxes": [[301.0, 15.0, 310.0, 23.0]]}
+{"id": "test:multi:00048", "category": "multi", "boxes": [[280.0, 144.0, 291.0, 157.0]]}
+{"id": "test:multi:00049", "category": "multi", "boxes": [[124.0, 101.0, 164.0, 149.0]]}
+{"id": "test:multi:00050", "category": "multi", "boxes": [[185.0, 274.0, 241.0, 328.0]]}
+{"id": "test:multi:00051", "category": "multi", "boxes": [[184.0, 291.0, 223.0, 339.0]]}
+{"id": "test:multi:00052", "category": "multi", "boxes": [[99.0, 370.0, 134.0, 444.0]]}
+{"id": "test:multi:00053", "category": "multi", "boxes": [[72.0, 30.0, 87.0, 44.0]]}
+{"id": "test:multi:00054", "category": "multi", "boxes": [[297.0, 316.0, 333.0, 360.0]]}
+{"id": "test:multi:00055", "category": "multi", "boxes": [[148.0, 66.0, 167.0, 86.0]]}
+{"id": "test:multi:00056", "category": "multi", "boxes": [[365.0, 372.0, 397.0, 434.0]]}
+{"id": "test:multi:00057", "category": "multi", "boxes": [[203.0, 281.0, 219.0, 316.0]]}
+{"id": "test:multi:00058", "category": "multi", "boxes": [[332.0, 327.0, 384.0, 354.0]]}
+{"id": "test:multi:00059", "category": "multi", "boxes": [[372.0, 122.0, 383.0, 140.0]]}
+{"id": "test:multi:00060", "category": "multi", "boxes": [[194.0, 186.0, 208.0, 208.0]]}
+{"id": "test:multi:00061", "category": "multi", "boxes": [[299.0, 110.0, 330.0, 132.0]]}
+{"id": "test:multi:00062", "category": "multi", "boxes": [[146.0, 143.0, 173.0, 175.0]]}
+{"id": "test:multi:00063", "category": "multi", "boxes": [[161.0, 318.0, 189.0, 373.0]]}
+{"id": "test:multi:00064", "category": "multi", "boxes": [[524.0, 67.0, 543.0, 113.0]]}
+{"id": "test:multi:00065", "category": "multi", "boxes": [[11.0, 450.0, 45.0, 523.0]]}
+{"id": "test:multi:00066", "category": "multi", "boxes": [[178.0, 253.0, 216.0, 286.0]]}
+{"id": "test:multi:00067", "category": "multi", "boxes": [[480.0, 358.0, 531.0, 406.0]]}
+{"id": "test:multi:00068", "category": "multi", "boxes": [[176.0, 248.0, 241.0, 291.0]]}
+{"id": "test:multi:00069", "category": "multi", "boxes": [[318.0, 149.0, 386.0, 217.0]]}
+{"id": "test:multi:00070", "category": "multi", "boxes": [[372.0, 326.0, 432.0, 372.0]]}
+{"id": "test:multi:00071", "category": "multi", "boxes": [[345.0, 233.0, 391.0, 290.0]]}
+{"id": "test:multi:00072", "category": "multi", "boxes": [[102.0, 337.0, 147.0, 359.0]]}
+{"id": "test:multi:00073", "category": "multi", "boxes": [[494.0, 362.0, 535.0, 410.0]]}
+{"id": "test:multi:00074", "category": "multi", "boxes": [[41.0, 362.0, 70.0, 425.0]]}
+{"id": "test:multi:00075", "category": "multi", "boxes": [[99.0, 182.0, 131.0, 196.0]]}
+{"id": "test:multi:00076", "category": "multi", "boxes": [[146.0, 362.0, 167.0, 404.0]]}
+{"id": "test:multi:00077", "category": "multi", "boxes": [[369.0, 427.0, 410.0, 493.0]]}
+{"id": "test:multi:00078", "category": "multi", "boxes": [[507.0, 242.0, 568.0, 307.0]]}
+{"id": "test:multi:00079", "category": "multi", "boxes": [[255.0, 203.0, 328.0, 237.0]]}
+{"id": "test:multi:00080", "category": "multi", "boxes": [[98.0, 197.0, 121.0, 222.0]]}
+{"id": "test:multi:00081", "category": "multi", "boxes": [[109.0, 299.0, 169.0, 361.0]]}
+{"id": "test:multi:00082", "category": "multi", "boxes": [[273.0, 147.0, 365.0, 194.0]]}
+{"id": "test:multi:00083", "category": "multi", "boxes": [[203.0, 34.0, 285.0, 111.0]]}
+{"id": "test:multi:00084", "category": "multi", "boxes": [[260.0, 32.0, 278.0, 46.0]]}
+{"id": "test:multi:00085", "category": "multi", "boxes": [[17.0, 341.0, 52.0, 420.0]]}
+{"id": "test:multi:00086", "category": "multi", "boxes": [[102.0, 430.0, 137.0, 509.0]]}
+{"id": "test:multi:00087", "category": "multi", "boxes": [[80.0, 464.0, 128.0, 536.0]]}
+{"id": "test:multi:00088", "category": "multi", "boxes": [[320.0, 409.0, 374.0, 485.0]]}
+{"id": "test:multi:00089", "category": "multi", "boxes": [[-1.0, 563.0, 134.0, 733.0]]}
+{"id": "test:multi:00090", "category": "multi", "boxes": [[965.0, 764.0, 1005.0, 857.0]]}
+{"id": "test:multi:00091", "category": "multi", "boxes": [[690.0, 629.0, 770.0, 666.0]]}
+{"id": "test:multi:00092", "category": "multi", "boxes": [[349.0, 304.0, 401.0, 449.0]]}
+{"id": "test:multi:00093", "category": "multi", "boxes": [[170.0, 308.0, 223.0, 332.0]]}
+{"id": "test:multi:00094", "category": "multi", "boxes": [[385.0, 319.0, 423.0, 382.0]]}
+{"id": "test:multi:00095", "category": "multi", "boxes": [[465.0, 485.0, 475.0, 506.0]]}
+{"id": "test:multi:00096", "category": "multi", "boxes": [[497.0, 144.0, 555.0, 174.0]]}
+{"id": "test:multi:00097", "category": "multi", "boxes": [[230.0, 406.0, 331.0, 462.0]]}
+{"id": "test:multi:00098", "category": "multi", "boxes": [[411.0, 300.0, 447.0, 333.0]]}
+{"id": "test:multi:00099", "category": "multi", "boxes": [[474.0, 217.0, 500.0, 241.0]]}
+{"id": "test:multi:00100", "category": "multi", "boxes": [[163.0, 575.0, 236.0, 613.0]]}
+{"id": "test:multi:00101", "category": "multi", "boxes": [[306.0, 237.0, 342.0, 270.0]]}
+{"id": "test:multi:00102", "category": "multi", "boxes": [[276.0, 489.0, 416.0, 541.0]]}
+{"id": "test:multi:00103", "category": "multi", "boxes": [[276.0, 261.0, 290.0, 304.0]]}
+{"id": "test:multi:00104", "category": "multi", "boxes": [[24.0, 264.0, 99.0, 527.0]]}
+{"id": "test:multi:00105", "category": "multi", "boxes": [[483.0, 441.0, 632.0, 524.0]]}
+{"id": "test:multi:00106", "category": "multi", "boxes": [[19.0, 275.0, 145.0, 330.0]]}
+{"id": "test:multi:00107", "category": "multi", "boxes": [[392.0, 478.0, 555.0, 568.0]]}
+{"id": "test:multi:00108", "category": "multi", "boxes": [[197.0, 263.0, 273.0, 324.0]]}
+{"id": "test:multi:00109", "category": "multi", "boxes": [[294.0, 302.0, 344.0, 335.0]]}
+{"id": "test:multi:00110", "category": "multi", "boxes": [[179.0, 471.0, 290.0, 550.0]]}
+{"id": "test:multi:00111", "category": "multi", "boxes": [[422.0, 258.0, 469.0, 293.0]]}
+{"id": "test:multi:00112", "category": "multi", "boxes": [[434.0, 349.0, 587.0, 409.0]]}
+{"id": "test:multi:00113", "category": "multi", "boxes": [[158.0, 289.0, 259.0, 327.0]]}
+{"id": "test:multi:00114", "category": "multi", "boxes": [[434.0, 398.0, 534.0, 429.0]]}
+{"id": "test:multi:00115", "category": "multi", "boxes": [[337.0, 135.0, 461.0, 184.0]]}
+{"id": "test:multi:00116", "category": "multi", "boxes": [[495.0, 258.0, 522.0, 284.0]]}
+{"id": "test:multi:00117", "category": "multi", "boxes": []}
+{"id": "test:multi:00118", "category": "multi", "boxes": [[692.0, 147.0, 882.0, 390.0]]}
+{"id": "test:multi:00119", "category": "multi", "boxes": [[559.0, 285.0, 633.0, 339.0]]}
+{"id": "test:multi:00120", "category": "multi", "boxes": [[200.0, 86.0, 293.0, 129.0]]}
+{"id": "test:multi:00121", "category": "multi", "boxes": [[202.0, 145.0, 218.0, 185.0]]}
+{"id": "test:multi:00122", "category": "multi", "boxes": [[333.0, 167.0, 438.0, 253.0]]}
+{"id": "test:multi:00123", "category": "multi", "boxes": [[500.0, 51.0, 575.0, 111.0]]}
+{"id": "test:multi:00124", "category": "multi", "boxes": [[489.0, 228.0, 568.0, 297.0]]}
+{"id": "test:multi:00125", "category": "multi", "boxes": [[276.0, 336.0, 354.0, 401.0]]}
+{"id": "test:multi:00126", "category": "multi", "boxes": [[285.0, 393.0, 434.0, 448.0]]}
+{"id": "test:multi:00127", "category": "multi", "boxes": [[0.0, 313.0, 196.0, 398.0]]}
+{"id": "test:multi:00128", "category": "multi", "boxes": [[282.0, 231.0, 426.0, 281.0]]}
+{"id": "test:multi:00129", "category": "multi", "boxes": [[319.0, 187.0, 441.0, 437.0]]}
+{"id": "test:multi:00130", "category": "multi", "boxes": [[154.0, 517.0, 307.0, 597.0]]}
+{"id": "test:multi:00131", "category": "multi", "boxes": [[500.0, 225.0, 562.0, 340.0]]}
+{"id": "test:multi:00132", "category": "multi", "boxes": [[7.0, 416.0, 65.0, 457.0]]}
+{"id": "test:multi:00133", "category": "multi", "boxes": [[213.0, 475.0, 239.0, 513.0]]}
+{"id": "test:multi:00134", "category": "multi", "boxes": [[456.0, 236.0, 588.0, 364.0]]}
+{"id": "test:multi:00135", "category": "multi", "boxes": [[212.0, 397.0, 368.0, 475.0]]}
+{"id": "test:multi:00136", "category": "multi", "boxes": [[458.0, 305.0, 582.0, 410.0]]}
+{"id": "test:multi:00137", "category": "multi", "boxes": [[362.0, 357.0, 426.0, 453.0]]}
+{"id": "test:multi:00138", "category": "multi", "boxes": [[404.0, 338.0, 442.0, 447.0]]}
+{"id": "test:multi:00139", "category": "multi", "boxes": [[1.0, 351.0, 128.0, 411.0]]}
+{"id": "test:multi:00140", "category": "multi", "boxes": [[237.0, 573.0, 396.0, 660.0]]}
+{"id": "test:multi:00141", "category": "multi", "boxes": [[141.0, 347.0, 281.0, 412.0]]}
+{"id": "test:multi:00142", "category": "multi", "boxes": [[340.0, 216.0, 364.0, 236.0]]}
+{"id": "test:multi:00143", "category": "multi", "boxes": [[417.0, 655.0, 459.0, 677.0]]}
+{"id": "test:multi:00144", "category": "multi", "boxes": [[220.0, 534.0, 270.0, 640.0]]}
+{"id": "test:multi:00145", "category": "multi", "boxes": [[279.0, 368.0, 290.0, 406.0]]}
+{"id": "test:multi:00146", "category": "multi", "boxes": [[0.0, 384.0, 106.0, 423.0]]}
+{"id": "test:multi:00147", "category": "multi", "boxes": [[288.0, 326.0, 370.0, 380.0]]}
+{"id": "test:multi:00148", "category": "multi", "boxes": [[421.0, 268.0, 497.0, 500.0]]}
+{"id": "test:multi:00149", "category": "multi", "boxes": [[266.0, 435.0, 290.0, 516.0]]}
+{"id": "test:multi:00150", "category": "multi", "boxes": [[325.0, 330.0, 445.0, 581.0]]}
+{"id": "test:multi:00151", "category": "multi", "boxes": [[368.0, 404.0, 482.0, 460.0]]}
+{"id": "test:multi:00152", "category": "multi", "boxes": [[453.0, 394.0, 509.0, 417.0]]}
+{"id": "test:multi:00153", "category": "multi", "boxes": [[304.0, 155.0, 412.0, 500.0]]}
+{"id": "test:multi:00154", "category": "multi", "boxes": [[186.0, 378.0, 246.0, 461.0]]}
+{"id": "test:multi:00155", "category": "multi", "boxes": [[355.0, 400.0, 473.0, 489.0]]}
+{"id": "test:multi:00156", "category": "multi", "boxes": [[551.0, 413.0, 572.0, 457.0]]}
+{"id": "test:multi:00157", "category": "multi", "boxes": [[223.0, 471.0, 269.0, 541.0]]}
+{"id": "test:multi:00158", "category": "multi", "boxes": [[117.0, 393.0, 159.0, 435.0]]}
+{"id": "test:multi:00159", "category": "multi", "boxes": [[407.0, 668.0, 436.0, 779.0]]}
+{"id": "test:multi:00160", "category": "multi", "boxes": [[221.0, 318.0, 282.0, 515.0]]}
+{"id": "test:multi:00161", "category": "multi", "boxes": [[633.0, 194.0, 801.0, 307.0]]}
+{"id": "test:multi:00162", "category": "multi", "boxes": [[0.0, 410.0, 349.0, 626.0]]}
+{"id": "test:multi:00163", "category": "multi", "boxes": [[398.0, 300.0, 421.0, 337.0]]}
+{"id": "test:multi:00164", "category": "multi", "boxes": [[130.0, 453.0, 169.0, 523.0]]}
+{"id": "test:multi:00165", "category": "multi", "boxes": [[123.0, 329.0, 169.0, 353.0]]}
+{"id": "test:multi:00166", "category": "multi", "boxes": [[159.0, 404.0, 184.0, 487.0]]}
+{"id": "test:multi:00167", "category": "multi", "boxes": [[335.0, 347.0, 427.0, 400.0]]}
+{"id": "test:multi:00168", "category": "multi", "boxes": [[113.0, 241.0, 273.0, 298.0]]}
+{"id": "test:multi:00169", "category": "multi", "boxes": [[134.0, 320.0, 201.0, 450.0]]}
+{"id": "test:multi:00170", "category": "multi", "boxes": [[-1.0, 334.0, 179.0, 447.0]]}
+{"id": "test:multi:00171", "category": "multi", "boxes": [[298.0, 387.0, 512.0, 493.0]]}
+{"id": "test:multi:00172", "category": "multi", "boxes": [[351.0, 379.0, 434.0, 434.0]]}
+{"id": "test:multi:00173", "category": "multi", "boxes": [[118.0, 208.0, 133.0, 259.0]]}
+{"id": "test:multi:00174", "category": "multi", "boxes": [[441.0, 310.0, 494.0, 398.0]]}
+{"id": "test:multi:00175", "category": "multi", "boxes": [[479.0, 232.0, 666.0, 407.0]]}
+{"id": "test:multi:00176", "category": "multi", "boxes": [[235.0, 89.0, 333.0, 169.0]]}
+{"id": "test:multi:00177", "category": "multi", "boxes": [[59.0, 61.0, 142.0, 86.0]]}
+{"id": "test:multi:00178", "category": "multi", "boxes": [[249.0, 380.0, 264.0, 436.0]]}
+{"id": "test:multi:00179", "category": "multi", "boxes": [[214.0, 281.0, 433.0, 381.0]]}
+{"id": "test:multi:00180", "category": "multi", "boxes": [[222.0, 419.0, 261.0, 499.0]]}
+{"id": "test:multi:00181", "category": "multi", "boxes": [[391.0, 267.0, 752.0, 500.0]]}
+{"id": "test:multi:00182", "category": "multi", "boxes": [[207.0, 518.0, 234.0, 568.0]]}
+{"id": "test:multi:00183", "category": "multi", "boxes": [[327.0, 270.0, 452.0, 373.0]]}
+{"id": "test:multi:00184", "category": "multi", "boxes": [[841.0, 235.0, 893.0, 410.0]]}
+{"id": "test:multi:00185", "category": "multi", "boxes": [[198.0, 360.0, 448.0, 639.0]]}
+{"id": "test:multi:00186", "category": "multi", "boxes": [[315.0, 311.0, 324.0, 319.0]]}
+{"id": "test:multi:00187", "category": "multi", "boxes": [[177.0, 215.0, 200.0, 235.0]]}
+{"id": "test:multi:00188", "category": "multi", "boxes": [[93.0, 373.0, 247.0, 444.0]]}
+{"id": "test:multi:00189", "category": "multi", "boxes": [[551.0, 277.0, 582.0, 370.0]]}
+{"id": "test:multi:00190", "category": "multi", "boxes": [[80.0, 384.0, 156.0, 426.0]]}
+{"id": "test:multi:00191", "category": "multi", "boxes": [[440.0, 261.0, 495.0, 346.0]]}
+{"id": "test:multi:00192", "category": "multi", "boxes": [[398.0, 260.0, 428.0, 285.0]]}
+{"id": "test:multi:00193", "category": "multi", "boxes": [[254.0, 193.0, 272.0, 207.0]]}
+{"id": "test:multi:00194", "category": "multi", "boxes": [[465.0, 194.0, 490.0, 246.0]]}
+{"id": "test:multi:00195", "category": "multi", "boxes": [[400.0, 521.0, 436.0, 557.0]]}
+{"id": "test:multi:00196", "category": "multi", "boxes": [[412.0, 275.0, 489.0, 311.0]]}
+{"id": "test:multi:00197", "category": "multi", "boxes": [[38.0, 333.0, 95.0, 352.0]]}
+{"id": "test:multi:00198", "category": "multi", "boxes": [[414.0, 122.0, 550.0, 475.0]]}
+{"id": "test:multi:00199", "category": "multi", "boxes": [[413.0, 281.0, 551.0, 369.0]]}
+{"id": "test:multi:00200", "category": "multi", "boxes": [[565.0, 424.0, 609.0, 480.0]]}
+{"id": "test:multi:00201", "category": "multi", "boxes": [[400.0, 384.0, 434.0, 494.0]]}
+{"id": "test:multi:00202", "category": "multi", "boxes": [[319.0, 365.0, 360.0, 485.0]]}
+{"id": "test:multi:00203", "category": "multi", "boxes": [[71.0, 361.0, 207.0, 423.0]]}
+{"id": "test:multi:00204", "category": "multi", "boxes": [[246.0, 382.0, 264.0, 432.0]]}
+{"id": "test:multi:00205", "category": "multi", "boxes": [[335.0, 283.0, 357.0, 335.0]]}
+{"id": "test:multi:00206", "category": "multi", "boxes": [[265.0, 336.0, 300.0, 413.0]]}
+{"id": "test:multi:00207", "category": "multi", "boxes": [[14.0, 433.0, 99.0, 546.0]]}
+{"id": "test:multi:00208", "category": "multi", "boxes": [[478.0, 366.0, 521.0, 430.0]]}
+{"id": "test:multi:00209", "category": "multi", "boxes": [[55.0, 345.0, 193.0, 405.0]]}
+{"id": "test:multi:00210", "category": "multi", "boxes": [[271.0, 302.0, 294.0, 315.0]]}
+{"id": "test:multi:00211", "category": "multi", "boxes": [[81.0, 393.0, 103.0, 478.0]]}
+{"id": "test:multi:00212", "category": "multi", "boxes": [[301.0, 450.0, 452.0, 553.0]]}
+{"id": "test:multi:00213", "category": "multi", "boxes": []}
+{"id": "test:multi:00214", "category": "multi", "boxes": []}
+{"id": "test:multi:00215", "category": "multi", "boxes": [[363.0, 509.0, 420.0, 603.0]]}
+{"id": "test:multi:00216", "category": "multi", "boxes": [[198.0, 378.0, 218.0, 450.0]]}
+{"id": "test:multi:00217", "category": "multi", "boxes": [[50.0, 382.0, 151.0, 500.0]]}
+{"id": "test:multi:00218", "category": "multi", "boxes": [[428.0, 547.0, 465.0, 609.0]]}
+{"id": "test:multi:00219", "category": "multi", "boxes": [[575.0, 108.0, 669.0, 192.0]]}
+{"id": "test:multi:00220", "category": "multi", "boxes": [[201.0, 208.0, 232.0, 217.0]]}
+{"id": "test:multi:00221", "category": "multi", "boxes": [[456.0, 101.0, 476.0, 126.0]]}
+{"id": "test:multi:00222", "category": "multi", "boxes": [[207.0, 397.0, 289.0, 667.0]]}
+{"id": "test:multi:00223", "category": "multi", "boxes": [[641.0, 344.0, 672.0, 422.0]]}
+{"id": "test:multi:00224", "category": "multi", "boxes": [[435.0, 608.0, 481.0, 641.0]]}
+{"id": "test:multi:00225", "category": "multi", "boxes": [[419.0, 499.0, 475.0, 618.0]]}
+{"id": "test:multi:00226", "category": "multi", "boxes": [[342.0, 451.0, 435.0, 566.0]]}
+{"id": "test:multi:00227", "category": "multi", "boxes": [[238.0, 241.0, 270.0, 278.0]]}
+{"id": "test:multi:00228", "category": "multi", "boxes": [[345.0, 375.0, 443.0, 439.0]]}
+{"id": "test:multi:00229", "category": "multi", "boxes": [[316.0, 135.0, 396.0, 230.0]]}
+{"id": "test:multi:00230", "category": "multi", "boxes": [[7.0, 296.0, 176.0, 366.0]]}
+{"id": "test:multi:00231", "category": "multi", "boxes": [[342.0, 243.0, 444.0, 331.0]]}
+{"id": "test:multi:00232", "category": "multi", "boxes": [[773.0, 280.0, 855.0, 335.0]]}
+{"id": "test:multi:00233", "category": "multi", "boxes": [[141.0, 341.0, 174.0, 364.0]]}
+{"id": "test:multi:00234", "category": "multi", "boxes": [[144.0, 259.0, 192.0, 300.0]]}
+{"id": "test:multi:00235", "category": "multi", "boxes": [[195.0, 113.0, 270.0, 167.0]]}
+{"id": "test:multi:00236", "category": "multi", "boxes": [[698.0, 274.0, 713.0, 318.0]]}
+{"id": "test:multi:00237", "category": "multi", "boxes": [[346.0, 245.0, 459.0, 352.0]]}
+{"id": "test:multi:00238", "category": "multi", "boxes": [[348.0, 360.0, 389.0, 461.0]]}
+{"id": "test:multi:00239", "category": "multi", "boxes": [[386.0, 138.0, 473.0, 214.0]]}
+{"id": "test:multi:00240", "category": "multi", "boxes": [[381.0, 178.0, 410.0, 257.0]]}
+{"id": "test:multi:00241", "category": "multi", "boxes": [[9.0, 364.0, 47.0, 379.0]]}
+{"id": "test:multi:00242", "category": "multi", "boxes": [[431.0, 60.0, 475.0, 103.0]]}
+{"id": "test:multi:00243", "category": "multi", "boxes": [[65.0, 118.0, 93.0, 146.0]]}
+{"id": "test:multi:00244", "category": "multi", "boxes": [[2.0, 238.0, 844.0, 343.0]]}
+{"id": "test:multi:00245", "category": "multi", "boxes": [[813.0, 353.0, 969.0, 471.0]]}
+{"id": "test:multi:00246", "category": "multi", "boxes": [[216.0, 452.0, 279.0, 539.0]]}
+{"id": "test:multi:00247", "category": "multi", "boxes": [[263.0, 136.0, 280.0, 179.0]]}
+{"id": "test:multi:00248", "category": "multi", "boxes": [[105.0, 259.0, 155.0, 294.0]]}
+{"id": "test:multi:00249", "category": "multi", "boxes": [[830.0, 331.0, 854.0, 370.0]]}
+{"id": "test:multi:00250", "category": "multi", "boxes": [[300.0, 199.0, 411.0, 300.0]]}
+{"id": "test:multi:00251", "category": "multi", "boxes": [[364.0, 263.0, 409.0, 301.0]]}
+{"id": "test:multi:00252", "category": "multi", "boxes": [[529.0, 99.0, 600.0, 160.0]]}
+{"id": "test:multi:00253", "category": "multi", "boxes": [[379.0, 215.0, 462.0, 263.0]]}
+{"id": "test:multi:00254", "category": "multi", "boxes": [[192.0, 93.0, 220.0, 118.0]]}
+{"id": "test:multi:00255", "category": "multi", "boxes": [[71.0, 442.0, 93.0, 503.0]]}
+{"id": "test:multi:00256", "category": "multi", "boxes": [[12.0, 332.0, 162.0, 467.0]]}
+{"id": "test:multi:00257", "category": "multi", "boxes": [[427.0, 150.0, 533.0, 189.0]]}
+{"id": "test:multi:00258", "category": "multi", "boxes": [[129.0, 127.0, 215.0, 160.0]]}
+{"id": "test:multi:00259", "category": "multi", "boxes": [[474.0, 174.0, 497.0, 201.0]]}
+{"id": "test:multi:00260", "category": "multi", "boxes": [[191.0, 165.0, 245.0, 210.0]]}
+{"id": "test:multi:00261", "category": "multi", "boxes": [[325.0, 174.0, 367.0, 215.0]]}
+{"id": "test:multi:00262", "category": "multi", "boxes": [[17.0, 233.0, 77.0, 290.0]]}
+{"id": "test:multi:00263", "category": "multi", "boxes": [[196.0, 189.0, 231.0, 229.0]]}
+{"id": "test:multi:00264", "category": "multi", "boxes": [[295.0, 107.0, 343.0, 149.0]]}
+{"id": "test:multi:00265", "category": "multi", "boxes": [[366.0, 371.0, 432.0, 441.0]]}
+{"id": "test:multi:00266", "category": "multi", "boxes": [[352.0, 120.0, 380.0, 147.0]]}
+{"id": "test:multi:00267", "category": "multi", "boxes": [[300.0, 89.0, 314.0, 118.0]]}
+{"id": "test:multi:00268", "category": "multi", "boxes": [[507.0, 173.0, 595.0, 226.0]]}
+{"id": "test:multi:00269", "category": "multi", "boxes": [[58.0, 147.0, 151.0, 219.0]]}
+{"id": "test:multi:00270", "category": "multi", "boxes": [[573.0, 101.0, 692.0, 202.0]]}
+{"id": "test:multi:00271", "category": "multi", "boxes": [[376.0, 201.0, 419.0, 334.0]]}
+{"id": "test:multi:00272", "category": "multi", "boxes": [[322.0, 92.0, 432.0, 184.0]]}
+{"id": "test:multi:00273", "category": "multi", "boxes": [[277.0, 377.0, 332.0, 426.0]]}
+{"id": "test:multi:00274", "category": "multi", "boxes": [[717.0, 272.0, 779.0, 316.0]]}
+{"id": "test:multi:00275", "category": "multi", "boxes": [[94.0, 250.0, 150.0, 293.0]]}
+{"id": "test:multi:00276", "category": "multi", "boxes": []}
+{"id": "test:multi:00277", "category": "multi", "boxes": [[406.0, 191.0, 509.0, 257.0]]}
+{"id": "test:multi:00278", "category": "multi", "boxes": [[274.0, 154.0, 312.0, 185.0]]}
+{"id": "test:multi:00279", "category": "multi", "boxes": [[3.0, 374.0, 239.0, 500.0]]}
+{"id": "test:multi:00280", "category": "multi", "boxes": [[238.0, 144.0, 261.0, 197.0]]}
+{"id": "test:multi:00281", "category": "multi", "boxes": [[365.0, 191.0, 398.0, 228.0]]}
+{"id": "test:multi:00282", "category": "multi", "boxes": [[84.0, 178.0, 101.0, 239.0]]}
+{"id": "test:multi:00283", "category": "multi", "boxes": [[700.0, -2.0, 749.0, 96.0]]}
+{"id": "test:multi:00284", "category": "multi", "boxes": [[382.0, 212.0, 502.0, 327.0]]}
+{"id": "test:multi:00285", "category": "multi", "boxes": [[557.0, 288.0, 576.0, 353.0]]}
+{"id": "test:multi:00286", "category": "multi", "boxes": [[186.0, 119.0, 297.0, 242.0]]}
+{"id": "test:multi:00287", "category": "multi", "boxes": [[671.0, 44.0, 773.0, 111.0]]}
+{"id": "test:multi:00288", "category": "multi", "boxes": [[203.0, 174.0, 245.0, 253.0]]}
+{"id": "test:multi:00289", "category": "multi", "boxes": [[2.0, 324.0, 143.0, 372.0]]}
+{"id": "test:multi:00290", "category": "multi", "boxes": [[492.0, 71.0, 680.0, 178.0]]}
+{"id": "test:multi:00291", "category": "multi", "boxes": [[416.0, 369.0, 532.0, 481.0]]}
+{"id": "test:multi:00292", "category": "multi", "boxes": [[506.0, 239.0, 728.0, 324.0]]}
+{"id": "test:multi:00293", "category": "multi", "boxes": [[752.0, 135.0, 854.0, 225.0]]}
+{"id": "test:multi:00294", "category": "multi", "boxes": [[4.0, 376.0, 46.0, 392.0]]}
+{"id": "test:multi:00295", "category": "multi", "boxes": [[178.0, 289.0, 344.0, 408.0]]}
+{"id": "test:multi:00296", "category": "multi", "boxes": [[273.0, 281.0, 294.0, 316.0]]}
+{"id": "test:multi:00297", "category": "multi", "boxes": [[159.0, 123.0, 302.0, 252.0]]}
+{"id": "test:multi:00298", "category": "multi", "boxes": [[641.0, 202.0, 717.0, 266.0]]}
+{"id": "test:multi:00299", "category": "multi", "boxes": [[450.0, 319.0, 571.0, 353.0]]}
+{"id": "test:multi:00300", "category": "multi", "boxes": [[425.0, 152.0, 512.0, 226.0]]}
+{"id": "test:multi:00301", "category": "multi", "boxes": [[562.0, 292.0, 681.0, 414.0]]}
+{"id": "test:multi:00302", "category": "multi", "boxes": [[481.0, 303.0, 578.0, 385.0]]}
+{"id": "test:multi:00303", "category": "multi", "boxes": [[395.0, 221.0, 440.0, 256.0]]}
+{"id": "test:multi:00304", "category": "multi", "boxes": [[244.0, 209.0, 357.0, 325.0]]}
+{"id": "test:multi:00305", "category": "multi", "boxes": [[555.0, 166.0, 659.0, 268.0]]}
+{"id": "test:multi:00306", "category": "multi", "boxes": [[63.0, 195.0, 177.0, 227.0]]}
+{"id": "test:multi:00307", "category": "multi", "boxes": [[5.0, 328.0, 156.0, 465.0]]}
+{"id": "test:multi:00308", "category": "multi", "boxes": [[321.0, 203.0, 334.0, 261.0]]}
+{"id": "test:multi:00309", "category": "multi", "boxes": [[271.0, 107.0, 376.0, 150.0]]}
+{"id": "test:multi:00310", "category": "multi", "boxes": [[75.0, 280.0, 236.0, 368.0]]}
+{"id": "test:multi:00311", "category": "multi", "boxes": [[80.0, 355.0, 105.0, 391.0]]}
+{"id": "test:multi:00312", "category": "multi", "boxes": [[157.0, 284.0, 332.0, 395.0]]}
+{"id": "test:multi:00313", "category": "multi", "boxes": [[619.0, 193.0, 778.0, 304.0]]}
+{"id": "test:multi:00314", "category": "multi", "boxes": [[272.0, 353.0, 333.0, 421.0]]}
+{"id": "test:multi:00315", "category": "multi", "boxes": [[602.0, 157.0, 613.0, 182.0]]}
+{"id": "test:multi:00316", "category": "multi", "boxes": [[641.0, 454.0, 677.0, 583.0]]}
+{"id": "test:multi:00317", "category": "multi", "boxes": [[435.0, 254.0, 506.0, 319.0]]}
+{"id": "test:multi:00318", "category": "multi", "boxes": [[408.0, 224.0, 580.0, 310.0]]}
+{"id": "test:multi:00319", "category": "multi", "boxes": [[272.0, 34.0, 362.0, 65.0]]}
+{"id": "test:multi:00320", "category": "multi", "boxes": [[220.0, 291.0, 272.0, 403.0]]}
+{"id": "test:multi:00321", "category": "multi", "boxes": [[555.0, 253.0, 601.0, 272.0]]}
+{"id": "test:multi:00322", "category": "multi", "boxes": [[709.0, 186.0, 778.0, 225.0]]}
+{"id": "test:multi:00323", "category": "multi", "boxes": [[244.0, 236.0, 343.0, 308.0]]}
+{"id": "test:multi:00324", "category": "multi", "boxes": [[297.0, 117.0, 319.0, 134.0]]}
+{"id": "test:multi:00325", "category": "multi", "boxes": [[427.0, 130.0, 500.0, 174.0]]}
+{"id": "test:multi:00326", "category": "multi", "boxes": [[328.0, 210.0, 366.0, 245.0]]}
+{"id": "test:multi:00327", "category": "multi", "boxes": [[374.0, 360.0, 501.0, 482.0]]}
+{"id": "test:multi:00328", "category": "multi", "boxes": [[458.0, 292.0, 561.0, 351.0]]}
+{"id": "test:multi:00329", "category": "multi", "boxes": [[777.0, 428.0, 819.0, 472.0]]}
+{"id": "test:multi:00330", "category": "multi", "boxes": [[535.0, 108.0, 575.0, 141.0]]}
+{"id": "test:multi:00331", "category": "multi", "boxes": [[375.0, 110.0, 388.0, 132.0]]}
+{"id": "test:multi:00332", "category": "multi", "boxes": [[373.0, 231.0, 476.0, 321.0]]}
+{"id": "test:multi:00333", "category": "multi", "boxes": [[276.0, 302.0, 294.0, 324.0]]}
+{"id": "test:multi:00334", "category": "multi", "boxes": [[163.0, 166.0, 256.0, 253.0]]}
+{"id": "test:multi:00335", "category": "multi", "boxes": [[332.0, 326.0, 428.0, 374.0]]}
+{"id": "test:multi:00336", "category": "multi", "boxes": [[707.0, 364.0, 778.0, 466.0]]}
+{"id": "test:multi:00337", "category": "multi", "boxes": [[19.0, 602.0, 165.0, 662.0]]}
+{"id": "test:multi:00338", "category": "multi", "boxes": [[14.0, 266.0, 141.0, 352.0]]}
+{"id": "test:multi:00339", "category": "multi", "boxes": [[489.0, 260.0, 596.0, 309.0]]}
+{"id": "test:multi:00340", "category": "multi", "boxes": [[643.0, 439.0, 681.0, 462.0]]}
+{"id": "test:multi:00341", "category": "multi", "boxes": [[263.0, 449.0, 419.0, 600.0]]}
+{"id": "test:multi:00342", "category": "multi", "boxes": [[466.0, 308.0, 497.0, 332.0]]}
+{"id": "test:multi:00343", "category": "multi", "boxes": [[91.0, 147.0, 217.0, 240.0]]}
+{"id": "test:multi:00344", "category": "multi", "boxes": [[263.0, 153.0, 507.0, 285.0]]}
+{"id": "test:multi:00345", "category": "multi", "boxes": [[404.0, 279.0, 440.0, 324.0]]}
+{"id": "test:multi:00346", "category": "multi", "boxes": [[528.0, 393.0, 661.0, 451.0]]}
+{"id": "test:multi:00347", "category": "multi", "boxes": [[431.0, 196.0, 486.0, 227.0]]}
+{"id": "test:multi:00348", "category": "multi", "boxes": [[445.0, 225.0, 506.0, 268.0]]}
+{"id": "test:multi:00349", "category": "multi", "boxes": [[517.0, 332.0, 630.0, 381.0]]}
+{"id": "test:multi:00350", "category": "multi", "boxes": [[273.0, 31.0, 385.0, 75.0]]}
+{"id": "test:multi:00351", "category": "multi", "boxes": [[320.0, 314.0, 428.0, 400.0]]}
+{"id": "test:multi:00352", "category": "multi", "boxes": [[444.0, 165.0, 483.0, 232.0]]}
+{"id": "test:multi:00353", "category": "multi", "boxes": [[296.0, 294.0, 463.0, 401.0]]}
+{"id": "test:multi:00354", "category": "multi", "boxes": [[273.0, 339.0, 347.0, 467.0]]}
+{"id": "test:multi:00355", "category": "multi", "boxes": [[558.0, 78.0, 707.0, 157.0]]}
+{"id": "test:multi:00356", "category": "multi", "boxes": [[159.0, 113.0, 256.0, 179.0]]}
+{"id": "test:multi:00357", "category": "multi", "boxes": [[304.0, 76.0, 351.0, 119.0]]}
+{"id": "test:multi:00358", "category": "multi", "boxes": [[85.0, 275.0, 279.0, 451.0]]}
+{"id": "test:multi:00359", "category": "multi", "boxes": [[297.0, 231.0, 514.0, 290.0]]}
+{"id": "test:multi:00360", "category": "multi", "boxes": [[150.0, 149.0, 203.0, 197.0]]}
+{"id": "test:multi:00361", "category": "multi", "boxes": [[299.0, 82.0, 330.0, 101.0]]}
+{"id": "test:multi:00362", "category": "multi", "boxes": [[633.0, 255.0, 728.0, 339.0]]}
+{"id": "test:multi:00363", "category": "multi", "boxes": [[401.0, 252.0, 545.0, 379.0]]}
+{"id": "test:multi:00364", "category": "multi", "boxes": [[578.0, 130.0, 702.0, 186.0]]}
+{"id": "test:multi:00365", "category": "multi", "boxes": [[1.0, 32.0, 81.0, 74.0]]}
+{"id": "test:multi:00366", "category": "multi", "boxes": [[583.0, 10.0, 599.0, 41.0]]}
+{"id": "test:multi:00367", "category": "multi", "boxes": [[103.0, 243.0, 252.0, 316.0]]}
+{"id": "test:multi:00368", "category": "multi", "boxes": [[321.0, 238.0, 472.0, 354.0]]}
+{"id": "test:multi:00369", "category": "multi", "boxes": [[44.0, 287.0, 166.0, 395.0]]}
+{"id": "test:multi:00370", "category": "multi", "boxes": [[535.0, 97.0, 689.0, 198.0]]}
+{"id": "test:multi:00371", "category": "multi", "boxes": [[631.0, 82.0, 807.0, 203.0]]}
+{"id": "test:multi:00372", "category": "multi", "boxes": [[136.0, 187.0, 199.0, 227.0]]}
+{"id": "test:multi:00373", "category": "multi", "boxes": [[253.0, 168.0, 331.0, 252.0]]}
+{"id": "test:multi:00374", "category": "multi", "boxes": [[210.0, 69.0, 283.0, 158.0]]}
+{"id": "test:multi:00375", "category": "multi", "boxes": [[62.0, 129.0, 104.0, 157.0]]}
+{"id": "test:multi:00376", "category": "multi", "boxes": [[134.0, 262.0, 157.0, 307.0]]}
+{"id": "test:multi:00377", "category": "multi", "boxes": [[511.0, 675.0, 586.0, 742.0]]}
+{"id": "test:multi:00378", "category": "multi", "boxes": [[587.0, 305.0, 620.0, 383.0]]}
+{"id": "test:multi:00379", "category": "multi", "boxes": [[598.0, 651.0, 634.0, 667.0]]}
+{"id": "test:multi:00380", "category": "multi", "boxes": [[583.0, 626.0, 638.0, 730.0]]}
+{"id": "test:multi:00381", "category": "multi", "boxes": [[369.0, 694.0, 487.0, 749.0]]}
+{"id": "test:multi:00382", "category": "multi", "boxes": [[431.0, 445.0, 506.0, 553.0]]}
+{"id": "test:multi:00383", "category": "multi", "boxes": [[471.0, 534.0, 532.0, 672.0]]}
+{"id": "test:multi:00384", "category": "multi", "boxes": [[767.0, 15.0, 780.0, 42.0]]}
+{"id": "test:multi:00385", "category": "multi", "boxes": [[405.0, 485.0, 543.0, 535.0]]}
+{"id": "test:multi:00386", "category": "multi", "boxes": []}
+{"id": "test:multi:00387", "category": "multi", "boxes": [[534.0, 548.0, 574.0, 618.0]]}
+{"id": "test:multi:00388", "category": "multi", "boxes": [[882.0, 312.0, 918.0, 352.0]]}
+{"id": "test:multi:00389", "category": "multi", "boxes": [[247.0, 668.0, 332.0, 709.0]]}
+{"id": "test:multi:00390", "category": "multi", "boxes": [[1293.0, 382.0, 1347.0, 409.0]]}
+{"id": "test:multi:00391", "category": "multi", "boxes": [[939.0, 694.0, 1010.0, 814.0]]}
+{"id": "test:multi:00392", "category": "multi", "boxes": [[696.0, 463.0, 732.0, 517.0]]}
+{"id": "test:multi:00393", "category": "multi", "boxes": [[464.0, 464.0, 991.0, 707.0]]}
+{"id": "test:multi:00394", "category": "multi", "boxes": []}
+{"id": "test:multi:00395", "category": "multi", "boxes": [[1164.0, 865.0, 1229.0, 900.0]]}
+{"id": "test:multi:00396", "category": "multi", "boxes": [[488.0, 56.0, 526.0, 112.0]]}
+{"id": "test:multi:00397", "category": "multi", "boxes": [[186.0, 520.0, 231.0, 611.0]]}
+{"id": "test:multi:00398", "category": "multi", "boxes": [[307.0, 189.0, 374.0, 237.0]]}
+{"id": "test:multi:00399", "category": "multi", "boxes": [[863.0, 612.0, 976.0, 671.0]]}
+{"id": "test:multi:00400", "category": "multi", "boxes": [[310.0, 185.0, 363.0, 239.0]]}
+{"id": "test:multi:00401", "category": "multi", "boxes": [[540.0, 635.0, 625.0, 733.0]]}
+{"id": "test:multi:00402", "category": "multi", "boxes": [[588.0, 934.0, 699.0, 1015.0]]}
+{"id": "test:multi:00403", "category": "multi", "boxes": [[601.0, 652.0, 680.0, 727.0]]}
+{"id": "test:multi:00404", "category": "multi", "boxes": [[163.0, 421.0, 237.0, 455.0]]}
+{"id": "test:multi:00405", "category": "multi", "boxes": []}
+{"id": "test:multi:00406", "category": "multi", "boxes": [[10.0, 38.0, 77.0, 79.0]]}
+{"id": "test:multi:00407", "category": "multi", "boxes": [[122.0, 791.0, 207.0, 878.0]]}
+{"id": "test:multi:00408", "category": "multi", "boxes": [[1022.0, 402.0, 1081.0, 429.0]]}
+{"id": "test:multi:00409", "category": "multi", "boxes": [[586.0, 714.0, 664.0, 826.0]]}
+{"id": "test:multi:00410", "category": "multi", "boxes": [[752.0, 492.0, 799.0, 582.0]]}
+{"id": "test:multi:00411", "category": "multi", "boxes": [[1037.0, 640.0, 1110.0, 746.0]]}
+{"id": "test:multi:00412", "category": "multi", "boxes": [[1.0, 3.0, 1399.0, 1050.0]]}
+{"id": "test:multi:00413", "category": "multi", "boxes": [[758.0, 690.0, 795.0, 773.0]]}
+{"id": "test:multi:00414", "category": "multi", "boxes": [[615.0, 775.0, 720.0, 829.0]]}
+{"id": "test:multi:00415", "category": "multi", "boxes": [[369.0, 532.0, 408.0, 607.0]]}
+{"id": "test:multi:00416", "category": "multi", "boxes": [[351.0, 880.0, 477.0, 939.0]]}
+{"id": "test:multi:00417", "category": "multi", "boxes": [[990.0, 498.0, 1008.0, 521.0]]}
+{"id": "test:multi:00418", "category": "multi", "boxes": []}
+{"id": "test:multi:00419", "category": "multi", "boxes": [[661.0, 485.0, 753.0, 541.0]]}
+{"id": "test:multi:00420", "category": "multi", "boxes": [[746.0, 464.0, 806.0, 501.0]]}
+{"id": "test:multi:00421", "category": "multi", "boxes": [[848.0, 689.0, 914.0, 750.0]]}
+{"id": "test:multi:00422", "category": "multi", "boxes": []}
+{"id": "test:multi:00423", "category": "multi", "boxes": []}
+{"id": "test:multi:00424", "category": "multi", "boxes": []}
+{"id": "test:multi:00425", "category": "multi", "boxes": [[525.0, 880.0, 568.0, 966.0]]}
+{"id": "test:multi:00426", "category": "multi", "boxes": [[685.0, 930.0, 732.0, 954.0]]}
+{"id": "test:multi:00427", "category": "multi", "boxes": [[1152.0, 373.0, 1240.0, 437.0]]}
+{"id": "test:multi:00428", "category": "multi", "boxes": [[871.0, 638.0, 883.0, 663.0]]}
+{"id": "test:multi:00429", "category": "multi", "boxes": [[1123.0, 517.0, 1268.0, 608.0]]}
+{"id": "test:multi:00430", "category": "multi", "boxes": [[593.0, 1.0, 1406.0, 1048.0]]}
+{"id": "test:multi:00431", "category": "multi", "boxes": [[1015.0, 757.0, 1067.0, 834.0]]}
+{"id": "test:multi:00432", "category": "multi", "boxes": [[672.0, 947.0, 722.0, 991.0]]}
+{"id": "test:multi:00433", "category": "multi", "boxes": []}
+{"id": "test:multi:00434", "category": "multi", "boxes": [[931.0, 540.0, 989.0, 593.0]]}
+{"id": "test:multi:00435", "category": "multi", "boxes": [[625.0, 769.0, 722.0, 845.0]]}
+{"id": "test:multi:00436", "category": "multi", "boxes": [[1351.0, 788.0, 1400.0, 823.0]]}
+{"id": "test:multi:00437", "category": "multi", "boxes": [[1206.0, 724.0, 1241.0, 744.0]]}
+{"id": "test:multi:00438", "category": "multi", "boxes": [[1154.0, 887.0, 1196.0, 926.0]]}
+{"id": "test:multi:00439", "category": "multi", "boxes": [[536.0, 888.0, 577.0, 925.0]]}
+{"id": "test:multi:00440", "category": "multi", "boxes": [[1193.0, 838.0, 1227.0, 861.0]]}
+{"id": "test:multi:00441", "category": "multi", "boxes": [[722.0, 947.0, 746.0, 987.0]]}
+{"id": "test:multi:00442", "category": "multi", "boxes": [[419.0, 962.0, 453.0, 1005.0]]}
+{"id": "test:multi:00443", "category": "multi", "boxes": [[680.0, 934.0, 722.0, 987.0]]}
+{"id": "test:multi:00444", "category": "multi", "boxes": [[743.0, 799.0, 815.0, 942.0]]}
+{"id": "test:multi:00445", "category": "multi", "boxes": [[1245.0, 255.0, 1400.0, 358.0]]}
+{"id": "test:multi:00446", "category": "multi", "boxes": [[683.0, 652.0, 734.0, 753.0]]}
+{"id": "test:multi:00447", "category": "multi", "boxes": [[517.0, 585.0, 1408.0, 1050.0]]}
+{"id": "test:multi:00448", "category": "multi", "boxes": [[1104.0, 276.0, 1158.0, 304.0]]}
+{"id": "test:multi:00449", "category": "multi", "boxes": [[1079.0, 718.0, 1193.0, 814.0]]}
+{"id": "test:multi:00450", "category": "multi", "boxes": [[174.0, 730.0, 1401.0, 1050.0]]}
+{"id": "test:multi:00451", "category": "multi", "boxes": []}
+{"id": "test:multi:00452", "category": "multi", "boxes": [[1108.0, 532.0, 1158.0, 593.0]]}
+{"id": "test:multi:00453", "category": "multi", "boxes": [[539.0, 276.0, 917.0, 1045.0]]}
+{"id": "test:multi:00454", "category": "multi", "boxes": [[732.0, 597.0, 820.0, 649.0]]}
+{"id": "test:multi:00455", "category": "multi", "boxes": [[658.0, 307.0, 1403.0, 1049.0]]}
+{"id": "test:multi:00456", "category": "multi", "boxes": [[308.0, 768.0, 379.0, 846.0]]}
+{"id": "test:multi:00457", "category": "multi", "boxes": [[882.0, 796.0, 964.0, 853.0]]}
+{"id": "test:multi:00458", "category": "multi", "boxes": [[470.0, 895.0, 489.0, 956.0]]}
+{"id": "test:multi:00459", "category": "multi", "boxes": [[431.0, 725.0, 452.0, 743.0]]}
+{"id": "test:multi:00460", "category": "multi", "boxes": [[259.0, 898.0, 322.0, 948.0]]}
+{"id": "test:multi:00461", "category": "multi", "boxes": [[215.0, 898.0, 255.0, 944.0]]}
+{"id": "test:multi:00462", "category": "multi", "boxes": [[296.0, 982.0, 363.0, 1049.0]]}
+{"id": "test:multi:00463", "category": "multi", "boxes": [[671.0, 883.0, 695.0, 920.0]]}
+{"id": "test:multi:00464", "category": "multi", "boxes": [[767.0, 567.0, 1014.0, 1050.0]]}
+{"id": "test:multi:00465", "category": "multi", "boxes": [[1042.0, 839.0, 1082.0, 893.0]]}
+{"id": "test:multi:00466", "category": "multi", "boxes": [[1060.0, 794.0, 1311.0, 925.0]]}
+{"id": "test:multi:00467", "category": "multi", "boxes": [[971.0, 864.0, 1072.0, 907.0]]}
+{"id": "test:multi:00468", "category": "multi", "boxes": [[437.0, 856.0, 492.0, 881.0]]}
+{"id": "test:multi:00469", "category": "multi", "boxes": [[960.0, 967.0, 1015.0, 992.0]]}
+{"id": "test:multi:00470", "category": "multi", "boxes": [[1050.0, 726.0, 1162.0, 765.0]]}
+{"id": "test:multi:00471", "category": "multi", "boxes": [[1314.0, 542.0, 1401.0, 629.0]]}
+{"id": "test:multi:00472", "category": "multi", "boxes": [[428.0, 995.0, 518.0, 1047.0]]}
+{"id": "test:multi:00473", "category": "multi", "boxes": [[356.0, 840.0, 401.0, 872.0]]}
+{"id": "test:multi:00474", "category": "multi", "boxes": [[246.0, 673.0, 321.0, 697.0]]}
+{"id": "test:multi:00475", "category": "multi", "boxes": [[242.0, 841.0, 392.0, 979.0]]}
+{"id": "test:multi:00476", "category": "multi", "boxes": [[1248.0, 699.0, 1368.0, 753.0]]}
+{"id": "test:multi:00477", "category": "multi", "boxes": [[35.0, 614.0, 166.0, 657.0]]}
+{"id": "test:multi:00478", "category": "multi", "boxes": [[808.0, 757.0, 841.0, 793.0]]}
+{"id": "test:multi:00479", "category": "multi", "boxes": [[1126.0, 1002.0, 1208.0, 1050.0]]}
+{"id": "test:multi:00480", "category": "multi", "boxes": [[811.0, 664.0, 857.0, 706.0]]}
+{"id": "test:multi:00481", "category": "multi", "boxes": []}
+{"id": "test:multi:00482", "category": "multi", "boxes": [[252.0, 983.0, 313.0, 1050.0]]}
+{"id": "test:multi:00483", "category": "multi", "boxes": [[395.0, 837.0, 454.0, 901.0]]}
+{"id": "test:multi:00484", "category": "multi", "boxes": [[281.0, 740.0, 321.0, 760.0]]}
+{"id": "test:multi:00485", "category": "multi", "boxes": [[952.0, 1018.0, 976.0, 1048.0]]}
+{"id": "test:multi:00486", "category": "multi", "boxes": [[1281.0, 1004.0, 1345.0, 1032.0]]}
+{"id": "test:multi:00487", "category": "multi", "boxes": [[116.0, 757.0, 283.0, 829.0]]}
+{"id": "test:multi:00488", "category": "multi", "boxes": [[1316.0, 832.0, 1405.0, 881.0]]}
+{"id": "test:multi:00489", "category": "multi", "boxes": [[549.0, 763.0, 556.0, 779.0]]}
+{"id": "test:multi:00490", "category": "multi", "boxes": [[119.0, 945.0, 208.0, 985.0]]}
+{"id": "test:multi:00491", "category": "multi", "boxes": [[156.0, 906.0, 182.0, 935.0]]}
+{"id": "test:multi:00492", "category": "multi", "boxes": [[282.0, 593.0, 335.0, 613.0]]}
+{"id": "test:multi:00493", "category": "multi", "boxes": [[18.0, 817.0, 181.0, 957.0]]}
+{"id": "test:multi:00494", "category": "multi", "boxes": [[2.0, 586.0, 1399.0, 1050.0]]}
+{"id": "test:multi:00495", "category": "multi", "boxes": [[1303.0, 749.0, 1315.0, 774.0]]}
+{"id": "test:multi:00496", "category": "multi", "boxes": [[317.0, 980.0, 357.0, 1013.0]]}
+{"id": "test:multi:00497", "category": "multi", "boxes": [[362.0, 568.0, 438.0, 594.0]]}
+{"id": "test:multi:00498", "category": "multi", "boxes": [[790.0, 577.0, 842.0, 600.0]]}
+{"id": "test:multi:00499", "category": "multi", "boxes": [[1211.0, 725.0, 1405.0, 825.0]]}
+{"id": "test:multi:00500", "category": "multi", "boxes": [[722.0, 1149.0, 860.0, 1281.0]]}
+{"id": "test:multi:00501", "category": "multi", "boxes": [[725.0, 1123.0, 863.0, 1252.0]]}
+{"id": "test:multi:00502", "category": "multi", "boxes": [[1377.0, 1154.0, 1544.0, 1243.0]]}
+{"id": "test:multi:00503", "category": "multi", "boxes": [[1211.0, 1111.0, 1360.0, 1193.0]]}
+{"id": "test:multi:00504", "category": "multi", "boxes": [[952.0, 738.0, 1050.0, 782.0]]}
+{"id": "test:multi:00505", "category": "multi", "boxes": []}
+{"id": "test:multi:00506", "category": "multi", "boxes": [[1580.0, 1241.0, 1639.0, 1293.0]]}
+{"id": "test:multi:00507", "category": "multi", "boxes": [[435.0, 417.0, 1995.0, 1500.0]]}
+{"id": "test:multi:00508", "category": "multi", "boxes": [[831.0, 1126.0, 951.0, 1186.0]]}
+{"id": "test:multi:00509", "category": "multi", "boxes": [[826.0, 1135.0, 903.0, 1207.0]]}
+{"id": "test:multi:00510", "category": "multi", "boxes": [[1334.0, -2.0, 1704.0, 146.0]]}
+{"id": "test:multi:00511", "category": "multi", "boxes": []}
+{"id": "test:multi:00512", "category": "multi", "boxes": [[1012.0, 361.0, 1066.0, 385.0]]}
+{"id": "test:multi:00513", "category": "multi", "boxes": [[748.0, 632.0, 785.0, 683.0]]}
+{"id": "test:multi:00514", "category": "multi", "boxes": []}
+{"id": "test:multi:00515", "category": "multi", "boxes": []}
+{"id": "test:multi:00516", "category": "multi", "boxes": [[1454.0, 648.0, 1720.0, 774.0]]}
+{"id": "test:multi:00517", "category": "multi", "boxes": [[95.0, 795.0, 191.0, 868.0]]}
+{"id": "test:multi:00518", "category": "multi", "boxes": []}
+{"id": "test:multi:00519", "category": "multi", "boxes": [[1292.0, 327.0, 1360.0, 427.0]]}
+{"id": "test:multi:00520", "category": "multi", "boxes": [[1855.0, 971.0, 1910.0, 1015.0]]}
+{"id": "test:multi:00521", "category": "multi", "boxes": [[1648.0, 644.0, 1739.0, 684.0]]}
+{"id": "test:multi:00522", "category": "multi", "boxes": [[1282.0, 1302.0, 1367.0, 1355.0]]}
+{"id": "test:multi:00523", "category": "multi", "boxes": [[1494.0, 1442.0, 1625.0, 1498.0]]}
+{"id": "test:multi:00524", "category": "multi", "boxes": [[953.0, 949.0, 988.0, 984.0]]}
+{"id": "test:multi:00525", "category": "multi", "boxes": [[1010.0, 929.0, 1078.0, 956.0]]}
+{"id": "test:multi:00526", "category": "multi", "boxes": [[1196.0, 914.0, 1247.0, 983.0]]}
+{"id": "test:multi:00527", "category": "multi", "boxes": [[1180.0, 1086.0, 1229.0, 1148.0]]}
+{"id": "test:multi:00528", "category": "multi", "boxes": [[859.0, 739.0, 921.0, 766.0]]}
+{"id": "test:multi:00529", "category": "multi", "boxes": [[1225.0, 1028.0, 1309.0, 1077.0]]}
+{"id": "test:multi:00530", "category": "multi", "boxes": [[1472.0, 911.0, 1543.0, 945.0]]}
+{"id": "test:multi:00531", "category": "multi", "boxes": [[1043.0, 1092.0, 1126.0, 1135.0]]}
+{"id": "test:multi:00532", "category": "multi", "boxes": []}
+{"id": "test:multi:00533", "category": "multi", "boxes": []}
+{"id": "test:multi:00534", "category": "multi", "boxes": [[822.0, 1061.0, 868.0, 1120.0]]}
+{"id": "test:multi:00535", "category": "multi", "boxes": [[1172.0, 883.0, 1307.0, 938.0]]}
+{"id": "test:multi:00536", "category": "multi", "boxes": [[1451.0, 805.0, 1564.0, 870.0]]}
+{"id": "test:multi:00537", "category": "multi", "boxes": [[746.0, 1046.0, 797.0, 1147.0]]}
+{"id": "test:multi:00538", "category": "multi", "boxes": [[1546.0, 1180.0, 1671.0, 1267.0]]}
+{"id": "test:multi:00539", "category": "multi", "boxes": []}
+{"id": "test:multi:00540", "category": "multi", "boxes": [[351.0, 1157.0, 476.0, 1230.0]]}
+{"id": "test:multi:00541", "category": "multi", "boxes": [[1675.0, 1084.0, 1760.0, 1174.0]]}
+{"id": "test:multi:00542", "category": "multi", "boxes": []}
+{"id": "test:multi:00543", "category": "multi", "boxes": [[1400.0, 564.0, 1463.0, 595.0]]}
+{"id": "test:multi:00544", "category": "multi", "boxes": [[1100.0, 1054.0, 1173.0, 1144.0]]}
+{"id": "test:multi:00545", "category": "multi", "boxes": [[163.0, 573.0, 216.0, 617.0]]}
+{"id": "test:multi:00546", "category": "multi", "boxes": [[512.0, 1337.0, 575.0, 1423.0]]}
+{"id": "test:multi:00547", "category": "multi", "boxes": [[724.0, 647.0, 1079.0, 1225.0]]}
+{"id": "test:multi:00548", "category": "multi", "boxes": [[902.0, 690.0, 954.0, 797.0]]}
+{"id": "test:multi:00549", "category": "multi", "boxes": [[1767.0, 63.0, 1811.0, 78.0]]}
+{"id": "test:multi:00550", "category": "multi", "boxes": [[701.0, 925.0, 809.0, 970.0]]}
+{"id": "test:multi:00551", "category": "multi", "boxes": [[631.0, 466.0, 670.0, 517.0]]}
+{"id": "test:multi:00552", "category": "multi", "boxes": [[667.0, 1024.0, 710.0, 1087.0]]}
+{"id": "test:multi:00553", "category": "multi", "boxes": [[755.0, 1229.0, 815.0, 1315.0]]}
+{"id": "test:multi:00554", "category": "multi", "boxes": [[836.0, 1096.0, 895.0, 1153.0]]}
+{"id": "test:multi:00555", "category": "multi", "boxes": [[1633.0, 1204.0, 1688.0, 1268.0]]}
+{"id": "test:multi:00556", "category": "multi", "boxes": [[817.0, 1067.0, 869.0, 1131.0]]}
+{"id": "test:multi:00557", "category": "multi", "boxes": [[649.0, 1341.0, 707.0, 1438.0]]}
+{"id": "test:multi:00558", "category": "multi", "boxes": [[1119.0, 1102.0, 1187.0, 1156.0]]}
+{"id": "test:multi:00559", "category": "multi", "boxes": [[1178.0, 996.0, 1231.0, 1057.0]]}
+{"id": "test:multi:00560", "category": "multi", "boxes": [[763.0, 1034.0, 813.0, 1100.0]]}
+{"id": "test:multi:00561", "category": "multi", "boxes": []}
+{"id": "test:multi:00562", "category": "multi", "boxes": [[198.0, 1136.0, 267.0, 1187.0]]}
+{"id": "test:multi:00563", "category": "multi", "boxes": [[671.0, 1098.0, 715.0, 1169.0]]}
+{"id": "test:multi:00564", "category": "multi", "boxes": [[800.0, 1035.0, 831.0, 1090.0]]}
+{"id": "test:multi:00565", "category": "multi", "boxes": [[789.0, 696.0, 815.0, 728.0]]}
+{"id": "test:multi:00566", "category": "multi", "boxes": [[1368.0, 819.0, 1407.0, 866.0]]}
+{"id": "test:multi:00567", "category": "multi", "boxes": [[1775.0, 1040.0, 1818.0, 1093.0]]}
+{"id": "test:multi:00568", "category": "multi", "boxes": [[1837.0, 908.0, 1883.0, 948.0]]}
+{"id": "test:multi:00569", "category": "multi", "boxes": [[1196.0, 1014.0, 1264.0, 1064.0]]}
+{"id": "test:multi:00570", "category": "multi", "boxes": [[1183.0, 616.0, 1208.0, 637.0]]}
+{"id": "test:multi:00571", "category": "multi", "boxes": [[784.0, 1254.0, 860.0, 1294.0]]}
+{"id": "test:multi:00572", "category": "multi", "boxes": []}
+{"id": "test:multi:00573", "category": "multi", "boxes": [[956.0, 1056.0, 1006.0, 1098.0]]}
+{"id": "test:multi:00574", "category": "multi", "boxes": [[1487.0, 1129.0, 2007.0, 1500.0]]}
+{"id": "test:multi:00575", "category": "multi", "boxes": [[326.0, 924.0, 446.0, 1101.0]]}
+{"id": "test:multi:00576", "category": "multi", "boxes": [[262.0, 1214.0, 399.0, 1453.0]]}
+{"id": "test:multi:00577", "category": "multi", "boxes": [[393.0, 1249.0, 498.0, 1433.0]]}
+{"id": "test:multi:00578", "category": "multi", "boxes": [[229.0, 1340.0, 358.0, 1500.0]]}
+{"id": "test:multi:00579", "category": "multi", "boxes": [[1225.0, 1115.0, 1309.0, 1334.0]]}
+{"id": "test:multi:00580", "category": "multi", "boxes": [[1703.0, 377.0, 1804.0, 454.0]]}
+{"id": "test:multi:00581", "category": "multi", "boxes": [[70.0, 453.0, 177.0, 549.0]]}
+{"id": "test:multi:00582", "category": "multi", "boxes": [[614.0, 1294.0, 678.0, 1440.0]]}
+{"id": "test:multi:00583", "category": "multi", "boxes": [[114.0, 495.0, 219.0, 548.0]]}
+{"id": "test:multi:00584", "category": "multi", "boxes": [[502.0, 620.0, 563.0, 717.0]]}
+{"id": "test:multi:00585", "category": "multi", "boxes": [[920.0, 677.0, 991.0, 766.0]]}
+{"id": "test:multi:00586", "category": "multi", "boxes": []}
+{"id": "test:multi:00587", "category": "multi", "boxes": [[779.0, 505.0, 830.0, 567.0]]}
+{"id": "test:multi:00588", "category": "multi", "boxes": [[9.0, 1055.0, 87.0, 1094.0]]}
+{"id": "test:multi:00589", "category": "multi", "boxes": [[894.0, 449.0, 941.0, 535.0]]}
+{"id": "test:multi:00590", "category": "multi", "boxes": [[1224.0, 969.0, 1376.0, 1161.0]]}
+{"id": "test:multi:00591", "category": "multi", "boxes": [[422.0, 832.0, 557.0, 966.0]]}
+{"id": "test:multi:00592", "category": "multi", "boxes": [[331.0, 1179.0, 487.0, 1405.0]]}
+{"id": "test:multi:00593", "category": "multi", "boxes": [[1118.0, 1071.0, 1172.0, 1123.0]]}
+{"id": "test:multi:00594", "category": "multi", "boxes": [[333.0, 1341.0, 363.0, 1371.0]]}
+{"id": "test:multi:00595", "category": "multi", "boxes": [[1149.0, 1401.0, 1213.0, 1438.0]]}
+{"id": "test:multi:00596", "category": "multi", "boxes": [[1212.0, 582.0, 1437.0, 659.0]]}
+{"id": "test:multi:00597", "category": "multi", "boxes": [[1019.0, 1136.0, 1100.0, 1214.0]]}
+{"id": "test:multi:00598", "category": "multi", "boxes": [[10.0, 264.0, 2006.0, 1502.0]]}
+{"id": "test:multi:00599", "category": "multi", "boxes": [[1176.0, 715.0, 1574.0, 1003.0]]}
+{"id": "test:multi:00600", "category": "multi", "boxes": [[1213.0, 869.0, 1552.0, 1002.0]]}
+{"id": "test:multi:00601", "category": "multi", "boxes": [[1562.0, 1113.0, 1631.0, 1153.0]]}
+{"id": "test:multi:00602", "category": "multi", "boxes": [[1133.0, 1377.0, 1435.0, 1497.0]]}
+{"id": "test:multi:00603", "category": "multi", "boxes": [[1015.0, -4.0, 1524.0, 1202.0]]}
+{"id": "test:multi:00604", "category": "multi", "boxes": [[1456.0, 890.0, 1577.0, 1006.0]]}
+{"id": "test:multi:00605", "category": "multi", "boxes": [[700.0, 1077.0, 787.0, 1165.0]]}
+{"id": "test:multi:00606", "category": "multi", "boxes": [[857.0, 808.0, 918.0, 866.0]]}
+{"id": "test:multi:00607", "category": "multi", "boxes": [[-3.0, 796.0, 97.0, 854.0]]}
+{"id": "test:multi:00608", "category": "multi", "boxes": [[-2.0, 416.0, 123.0, 503.0]]}
+{"id": "test:multi:00609", "category": "multi", "boxes": [[1015.0, 783.0, 1108.0, 861.0]]}
+{"id": "test:multi:00610", "category": "multi", "boxes": [[754.0, 841.0, 825.0, 937.0]]}
+{"id": "test:multi:00611", "category": "multi", "boxes": [[47.0, 894.0, 163.0, 938.0]]}
+{"id": "test:multi:00612", "category": "multi", "boxes": [[991.0, 756.0, 1037.0, 791.0]]}
+{"id": "test:multi:00613", "category": "multi", "boxes": [[993.0, 1066.0, 1054.0, 1136.0]]}
+{"id": "test:multi:00614", "category": "multi", "boxes": []}
+{"id": "test:multi:00615", "category": "multi", "boxes": [[921.0, 855.0, 969.0, 911.0]]}
+{"id": "test:multi:00616", "category": "multi", "boxes": [[816.0, 886.0, 873.0, 944.0]]}
+{"id": "test:multi:00617", "category": "multi", "boxes": [[1583.0, 410.0, 1656.0, 447.0]]}
+{"id": "test:multi:00618", "category": "multi", "boxes": [[1526.0, 985.0, 1674.0, 1107.0]]}
+{"id": "test:multi:00619", "category": "multi", "boxes": [[1116.0, 934.0, 1176.0, 982.0]]}
+{"id": "test:multi:00620", "category": "multi", "boxes": [[1729.0, 459.0, 1786.0, 501.0]]}
+{"id": "test:multi:00621", "category": "multi", "boxes": [[380.0, 468.0, 1998.0, 1502.0]]}
+{"id": "test:multi:00622", "category": "multi", "boxes": [[3.0, 185.0, 1994.0, 1271.0]]}
+{"id": "test:multi:00623", "category": "multi", "boxes": [[1663.0, 575.0, 1716.0, 606.0]]}
+{"id": "test:multi:00624", "category": "multi", "boxes": [[244.0, 736.0, 449.0, 906.0]]}
+{"id": "test:multi:00625", "category": "multi", "boxes": []}
+{"id": "test:multi:00626", "category": "multi", "boxes": [[1405.0, 222.0, 1601.0, 324.0]]}
+{"id": "test:multi:00627", "category": "multi", "boxes": [[1455.0, 908.0, 1628.0, 986.0]]}
+{"id": "test:multi:00628", "category": "multi", "boxes": [[904.0, 751.0, 1001.0, 801.0]]}
+{"id": "test:multi:00629", "category": "multi", "boxes": [[1739.0, 387.0, 1778.0, 423.0]]}
+{"id": "test:multi:00630", "category": "multi", "boxes": [[1050.0, 632.0, 1277.0, 734.0]]}
+{"id": "test:multi:00631", "category": "multi", "boxes": [[155.0, 1323.0, 420.0, 1503.0]]}
+{"id": "test:multi:00632", "category": "multi", "boxes": [[1001.0, 661.0, 1223.0, 758.0]]}
+{"id": "test:multi:00633", "category": "multi", "boxes": [[1043.0, 952.0, 1330.0, 1089.0]]}
+{"id": "test:multi:00634", "category": "multi", "boxes": [[603.0, 706.0, 780.0, 830.0]]}
+{"id": "test:multi:00635", "category": "multi", "boxes": [[1015.0, 733.0, 1272.0, 834.0]]}
+{"id": "test:multi:00636", "category": "multi", "boxes": [[944.0, 643.0, 1121.0, 810.0]]}
+{"id": "test:multi:00637", "category": "multi", "boxes": [[1538.0, 847.0, 1650.0, 934.0]]}
+{"id": "test:multi:00638", "category": "multi", "boxes": [[760.0, 1152.0, 871.0, 1361.0]]}
+{"id": "test:multi:00639", "category": "multi", "boxes": [[1824.0, 1080.0, 1920.0, 1152.0]]}
+{"id": "test:multi:00640", "category": "multi", "boxes": []}
+{"id": "test:multi:00641", "category": "multi", "boxes": [[642.0, 526.0, 711.0, 573.0]]}
+{"id": "test:multi:00642", "category": "multi", "boxes": []}
+{"id": "test:multi:00643", "category": "multi", "boxes": [[650.0, 843.0, 733.0, 940.0]]}
+{"id": "test:multi:00644", "category": "multi", "boxes": [[287.0, 1277.0, 483.0, 1501.0]]}
+{"id": "test:multi:00645", "category": "multi", "boxes": [[177.0, 763.0, 306.0, 869.0]]}
+{"id": "test:multi:00646", "category": "multi", "boxes": []}
+{"id": "test:multi:00647", "category": "multi", "boxes": [[1452.0, 1054.0, 1702.0, 1180.0]]}
+{"id": "test:multi:00648", "category": "multi", "boxes": [[1816.0, 755.0, 1884.0, 781.0]]}
+{"id": "test:multi:00649", "category": "multi", "boxes": [[716.0, 1055.0, 1087.0, 1219.0]]}
+{"id": "test:multi:00650", "category": "multi", "boxes": [[438.0, 909.0, 736.0, 1282.0]]}
+{"id": "test:multi:00651", "category": "multi", "boxes": [[946.0, 703.0, 1051.0, 813.0]]}
+{"id": "test:multi:00652", "category": "multi", "boxes": [[1523.0, 1206.0, 1662.0, 1448.0]]}
+{"id": "test:multi:00653", "category": "multi", "boxes": [[1473.0, 838.0, 1655.0, 935.0]]}
+{"id": "test:multi:00654", "category": "multi", "boxes": [[849.0, 996.0, 954.0, 1155.0]]}
+{"id": "test:multi:00655", "category": "multi", "boxes": [[779.0, 741.0, 873.0, 842.0]]}
+{"id": "test:multi:00656", "category": "multi", "boxes": [[826.0, 885.0, 914.0, 1021.0]]}
+{"id": "test:multi:00657", "category": "multi", "boxes": [[8.0, 21.0, 2005.0, 1502.0]]}
+{"id": "test:multi:00658", "category": "multi", "boxes": [[1302.0, 910.0, 1463.0, 1014.0]]}
+{"id": "test:multi:00659", "category": "multi", "boxes": [[351.0, 1224.0, 499.0, 1417.0]]}
+{"id": "test:multi:00660", "category": "multi", "boxes": [[1167.0, 857.0, 1260.0, 959.0]]}
+{"id": "test:multi:00661", "category": "multi", "boxes": [[1146.0, 643.0, 1202.0, 703.0]]}
+{"id": "test:multi:00662", "category": "multi", "boxes": [[959.0, 1183.0, 1047.0, 1347.0]]}
+{"id": "test:multi:00663", "category": "multi", "boxes": [[1476.0, 528.0, 1579.0, 570.0]]}
+{"id": "test:multi:00664", "category": "multi", "boxes": [[732.0, 817.0, 835.0, 916.0]]}
+{"id": "test:multi:00665", "category": "multi", "boxes": [[687.0, 1161.0, 874.0, 1275.0]]}
+{"id": "test:multi:00666", "category": "multi", "boxes": [[1331.0, 943.0, 1352.0, 995.0]]}
+{"id": "test:multi:00667", "category": "multi", "boxes": [[846.0, 422.0, 882.0, 459.0]]}
+{"id": "test:multi:00668", "category": "multi", "boxes": [[1552.0, 649.0, 1664.0, 751.0]]}
+{"id": "test:multi:00669", "category": "multi", "boxes": [[469.0, 508.0, 519.0, 558.0]]}
+{"id": "test:multi:00670", "category": "multi", "boxes": [[1009.0, 469.0, 1052.0, 508.0]]}
+{"id": "test:multi:00671", "category": "multi", "boxes": [[1170.0, 697.0, 1270.0, 742.0]]}
+{"id": "test:multi:00672", "category": "multi", "boxes": [[354.0, 543.0, 436.0, 586.0]]}
+{"id": "test:multi:00673", "category": "multi", "boxes": []}
+{"id": "test:multi:00674", "category": "multi", "boxes": [[1319.0, 874.0, 1336.0, 917.0]]}
+{"id": "test:multi:00675", "category": "multi", "boxes": [[1025.0, 377.0, 1188.0, 449.0]]}
+{"id": "test:multi:00676", "category": "multi", "boxes": [[882.0, 730.0, 979.0, 803.0]]}
+{"id": "test:multi:00677", "category": "multi", "boxes": []}
+{"id": "test:multi:00678", "category": "multi", "boxes": []}
+{"id": "test:multi:00679", "category": "multi", "boxes": [[1767.0, 709.0, 1843.0, 778.0]]}
+{"id": "test:multi:00680", "category": "multi", "boxes": [[924.0, 366.0, 1014.0, 463.0]]}
+{"id": "test:multi:00681", "category": "multi", "boxes": [[101.0, 767.0, 322.0, 1006.0]]}
+{"id": "test:multi:00682", "category": "multi", "boxes": [[798.0, 1266.0, 1020.0, 1453.0]]}
+{"id": "test:multi:00683", "category": "multi", "boxes": [[1029.0, 690.0, 1272.0, 853.0]]}
+{"id": "test:multi:00684", "category": "multi", "boxes": [[1063.0, 202.0, 1172.0, 575.0]]}
+{"id": "test:multi:00685", "category": "multi", "boxes": [[421.0, 224.0, 509.0, 284.0]]}
+{"id": "test:multi:00686", "category": "multi", "boxes": [[1001.0, 975.0, 1148.0, 1150.0]]}
+{"id": "test:multi:00687", "category": "multi", "boxes": [[684.0, 453.0, 738.0, 513.0]]}
+{"id": "test:multi:00688", "category": "multi", "boxes": [[396.0, 746.0, 540.0, 884.0]]}
+{"id": "test:multi:00689", "category": "multi", "boxes": [[749.0, 882.0, 943.0, 1084.0]]}
+{"id": "test:multi:00690", "category": "multi", "boxes": [[150.0, 1379.0, 224.0, 1500.0]]}
+{"id": "test:multi:00691", "category": "multi", "boxes": [[959.0, 295.0, 1005.0, 338.0]]}
+{"id": "test:multi:00692", "category": "multi", "boxes": [[929.0, 389.0, 943.0, 432.0]]}
+{"id": "test:multi:00693", "category": "multi", "boxes": [[1152.0, 438.0, 1248.0, 554.0]]}
+{"id": "test:multi:00694", "category": "multi", "boxes": []}
+{"id": "test:multi:00695", "category": "multi", "boxes": []}
+{"id": "test:multi:00696", "category": "multi", "boxes": [[1177.0, 1070.0, 1588.0, 1358.0]]}
+{"id": "test:multi:00697", "category": "multi", "boxes": []}
+{"id": "test:multi:00698", "category": "multi", "boxes": [[1611.0, 30.0, 2011.0, 295.0]]}
+{"id": "test:multi:00699", "category": "multi", "boxes": [[1864.0, 379.0, 1985.0, 455.0]]}
+{"id": "test:multi:00700", "category": "multi", "boxes": [[5.0, 4.0, 2001.0, 1498.0]]}
+{"id": "test:multi:00701", "category": "multi", "boxes": [[246.0, 785.0, 579.0, 998.0]]}
+{"id": "test:multi:00702", "category": "multi", "boxes": [[1404.0, 818.0, 1441.0, 906.0]]}
+{"id": "test:multi:00703", "category": "multi", "boxes": [[1474.0, 622.0, 1702.0, 703.0]]}
+{"id": "test:multi:00704", "category": "multi", "boxes": [[1766.0, 687.0, 1966.0, 824.0]]}
+{"id": "test:multi:00705", "category": "multi", "boxes": [[1714.0, 599.0, 1985.0, 716.0]]}
+{"id": "test:multi:00706", "category": "multi", "boxes": [[3.0, 4.0, 2000.0, 1495.0]]}
+{"id": "test:multi:00707", "category": "multi", "boxes": [[6.0, 8.0, 1999.0, 1499.0]]}
+{"id": "test:multi:00708", "category": "multi", "boxes": [[711.0, 256.0, 913.0, 344.0]]}
+{"id": "test:multi:00709", "category": "multi", "boxes": [[857.0, 518.0, 979.0, 573.0]]}
+{"id": "test:multi:00710", "category": "multi", "boxes": [[11.0, 1.0, 2000.0, 1493.0]]}
+{"id": "test:multi:00711", "category": "multi", "boxes": [[1359.0, 1298.0, 2001.0, 1510.0]]}
+{"id": "test:multi:00712", "category": "multi", "boxes": [[9.0, 2.0, 2004.0, 1498.0]]}
+{"id": "test:multi:00713", "category": "multi", "boxes": [[638.0, 167.0, 811.0, 232.0]]}
+{"id": "test:multi:00714", "category": "multi", "boxes": [[5.0, -2.0, 2000.0, 1496.0]]}
+{"id": "test:multi:00715", "category": "multi", "boxes": [[1182.0, 643.0, 1487.0, 783.0]]}
+{"id": "test:multi:00716", "category": "multi", "boxes": []}
+{"id": "test:multi:00717", "category": "multi", "boxes": [[1091.0, 333.0, 1339.0, 451.0]]}
+{"id": "test:multi:00718", "category": "multi", "boxes": [[524.0, 0.0, 2022.0, 1493.0]]}
+{"id": "test:multi:00719", "category": "multi", "boxes": [[1678.0, 832.0, 1951.0, 950.0]]}
+{"id": "test:multi:00720", "category": "multi", "boxes": [[763.0, 530.0, 1995.0, 1500.0]]}
+{"id": "test:multi:00721", "category": "multi", "boxes": [[843.0, 989.0, 1194.0, 1169.0]]}
+{"id": "test:multi:00722", "category": "multi", "boxes": [[255.0, 788.0, 305.0, 857.0]]}
+{"id": "test:multi:00723", "category": "multi", "boxes": [[-6.0, -7.0, 1005.0, 218.0]]}
+{"id": "test:multi:00724", "category": "multi", "boxes": [[1639.0, 718.0, 2004.0, 1474.0]]}
+{"id": "test:multi:00725", "category": "multi", "boxes": [[1111.0, 504.0, 1146.0, 588.0]]}
+{"id": "test:multi:00726", "category": "multi", "boxes": [[1308.0, 1041.0, 1585.0, 1237.0]]}
+{"id": "test:multi:00727", "category": "multi", "boxes": [[1268.0, 1075.0, 1419.0, 1376.0]]}
+{"id": "test:multi:00728", "category": "multi", "boxes": []}
+{"id": "test:multi:00729", "category": "multi", "boxes": [[848.0, 1283.0, 1144.0, 1430.0]]}
+{"id": "test:multi:00730", "category": "multi", "boxes": [[1283.0, 579.0, 1445.0, 712.0]]}
+{"id": "test:multi:00731", "category": "multi", "boxes": [[1530.0, 761.0, 1602.0, 816.0]]}
+{"id": "test:multi:00732", "category": "multi", "boxes": []}
+{"id": "test:multi:00733", "category": "multi", "boxes": [[0.0, 96.0, 1996.0, 1508.0]]}
+{"id": "test:multi:00734", "category": "multi", "boxes": [[1001.0, 613.0, 1367.0, 822.0]]}
+{"id": "test:multi:00735", "category": "multi", "boxes": [[649.0, 1321.0, 972.0, 1500.0]]}
+{"id": "test:multi:00736", "category": "multi", "boxes": [[103.0, 2.0, 1801.0, 1496.0]]}
+{"id": "test:multi:00737", "category": "multi", "boxes": []}
+{"id": "test:multi:00738", "category": "multi", "boxes": [[-1.0, 1035.0, 84.0, 1120.0]]}
+{"id": "test:multi:00739", "category": "multi", "boxes": []}
+{"id": "test:multi:00740", "category": "multi", "boxes": [[730.0, 361.0, 796.0, 394.0]]}
+{"id": "test:multi:00741", "category": "multi", "boxes": [[1901.0, 439.0, 1992.0, 476.0]]}
+{"id": "test:multi:00742", "category": "multi", "boxes": [[1197.0, 1141.0, 1434.0, 1372.0]]}
+{"id": "test:multi:00743", "category": "multi", "boxes": [[1030.0, 441.0, 1107.0, 477.0]]}
+{"id": "test:multi:00744", "category": "multi", "boxes": [[1145.0, 655.0, 1286.0, 765.0]]}
+{"id": "test:multi:00745", "category": "multi", "boxes": [[1473.0, 991.0, 1738.0, 1303.0]]}
+{"id": "test:multi:00746", "category": "multi", "boxes": []}
+{"id": "test:multi:00747", "category": "multi", "boxes": [[1392.0, 583.0, 1612.0, 693.0]]}
+{"id": "test:multi:00748", "category": "multi", "boxes": [[825.0, 868.0, 966.0, 1092.0]]}
+{"id": "test:multi:00749", "category": "multi", "boxes": [[1039.0, 257.0, 1073.0, 292.0]]}
+{"id": "test:multi:00750", "category": "multi", "boxes": [[1449.0, 800.0, 1691.0, 904.0]]}
+{"id": "test:multi:00751", "category": "multi", "boxes": [[821.0, 1160.0, 966.0, 1465.0]]}
+{"id": "test:multi:00752", "category": "multi", "boxes": [[705.0, 738.0, 900.0, 833.0]]}
+{"id": "test:multi:00753", "category": "multi", "boxes": [[562.0, 1131.0, 799.0, 1415.0]]}
+{"id": "test:multi:00754", "category": "multi", "boxes": [[1477.0, 932.0, 1933.0, 1212.0]]}
+{"id": "test:multi:00755", "category": "multi", "boxes": [[539.0, 876.0, 664.0, 1023.0]]}
+{"id": "test:multi:00756", "category": "multi", "boxes": [[1702.0, 420.0, 1890.0, 499.0]]}
+{"id": "test:multi:00757", "category": "multi", "boxes": [[1225.0, 998.0, 1587.0, 1297.0]]}
+{"id": "test:multi:00758", "category": "multi", "boxes": [[1814.0, 948.0, 2002.0, 1187.0]]}
+{"id": "test:multi:00759", "category": "multi", "boxes": [[1095.0, 905.0, 1324.0, 1233.0]]}
+{"id": "test:multi:00760", "category": "multi", "boxes": [[1029.0, 1166.0, 1249.0, 1491.0]]}
+{"id": "test:multi:00761", "category": "multi", "boxes": [[806.0, 1223.0, 832.0, 1295.0]]}
+{"id": "test:multi:00762", "category": "multi", "boxes": [[647.0, 647.0, 801.0, 853.0]]}
+{"id": "test:multi:00763", "category": "multi", "boxes": [[1178.0, 1045.0, 1366.0, 1126.0]]}
+{"id": "test:multi:00764", "category": "multi", "boxes": []}
+{"id": "test:multi:00765", "category": "multi", "boxes": [[625.0, 957.0, 750.0, 1019.0]]}
+{"id": "test:multi:00766", "category": "multi", "boxes": [[131.0, 1024.0, 309.0, 1110.0]]}
+{"id": "test:multi:00767", "category": "multi", "boxes": [[1000.0, -2.0, 1051.0, 68.0]]}
+{"id": "test:multi:00768", "category": "multi", "boxes": []}
+{"id": "test:multi:00769", "category": "multi", "boxes": [[809.0, 976.0, 945.0, 1111.0]]}
+{"id": "test:multi:00770", "category": "multi", "boxes": [[370.0, 479.0, 430.0, 503.0]]}
+{"id": "test:multi:00771", "category": "multi", "boxes": [[942.0, 1254.0, 1094.0, 1499.0]]}
+{"id": "test:multi:00772", "category": "multi", "boxes": [[906.0, 1113.0, 1081.0, 1273.0]]}
+{"id": "test:multi:00773", "category": "multi", "boxes": [[692.0, 638.0, 874.0, 753.0]]}
+{"id": "test:multi:00774", "category": "multi", "boxes": [[1084.0, 931.0, 1274.0, 1032.0]]}
+{"id": "test:multi:00775", "category": "multi", "boxes": [[1158.0, 925.0, 1193.0, 954.0]]}
+{"id": "test:multi:00776", "category": "multi", "boxes": [[899.0, 1087.0, 1003.0, 1188.0]]}
+{"id": "test:multi:00777", "category": "multi", "boxes": [[580.0, 1062.0, 715.0, 1135.0]]}
+{"id": "test:multi:00778", "category": "multi", "boxes": [[-7.0, 1151.0, 378.0, 1452.0]]}
+{"id": "test:multi:00779", "category": "multi", "boxes": [[452.0, 500.0, 744.0, 691.0]]}
+{"id": "test:multi:00780", "category": "multi", "boxes": [[1619.0, 1053.0, 1704.0, 1166.0]]}
+{"id": "test:multi:00781", "category": "multi", "boxes": [[1282.0, 873.0, 1382.0, 916.0]]}
+{"id": "test:multi:00782", "category": "multi", "boxes": [[929.0, 104.0, 979.0, 231.0]]}
+{"id": "test:multi:00783", "category": "multi", "boxes": [[885.0, 995.0, 968.0, 1044.0]]}
+{"id": "test:multi:00784", "category": "multi", "boxes": [[102.0, 1196.0, 224.0, 1322.0]]}
+{"id": "test:multi:00785", "category": "multi", "boxes": [[1186.0, 1008.0, 1291.0, 1122.0]]}
+{"id": "test:multi:00786", "category": "multi", "boxes": [[1117.0, 1146.0, 1159.0, 1230.0]]}
+{"id": "test:multi:00787", "category": "multi", "boxes": [[984.0, 534.0, 1091.0, 579.0]]}
+{"id": "test:multi:00788", "category": "multi", "boxes": [[730.0, 777.0, 796.0, 816.0]]}
+{"id": "test:multi:00789", "category": "multi", "boxes": [[1390.0, 578.0, 1435.0, 608.0]]}
+{"id": "test:multi:00790", "category": "multi", "boxes": [[615.0, 649.0, 748.0, 706.0]]}
+{"id": "test:multi:00791", "category": "multi", "boxes": [[1702.0, 469.0, 1892.0, 541.0]]}
+{"id": "test:multi:00792", "category": "multi", "boxes": [[1026.0, 313.0, 1160.0, 373.0]]}
+{"id": "test:multi:00793", "category": "multi", "boxes": [[1185.0, 820.0, 1322.0, 889.0]]}
+{"id": "test:multi:00794", "category": "multi", "boxes": [[1480.0, 1205.0, 1641.0, 1286.0]]}
+{"id": "test:multi:00795", "category": "multi", "boxes": [[1336.0, 830.0, 1993.0, 1500.0]]}
+{"id": "test:multi:00796", "category": "multi", "boxes": [[649.0, 809.0, 724.0, 845.0]]}
+{"id": "test:multi:00797", "category": "multi", "boxes": [[1408.0, 1107.0, 1503.0, 1168.0]]}
+{"id": "test:multi:00798", "category": "multi", "boxes": [[883.0, 953.0, 951.0, 1003.0]]}
+{"id": "test:multi:00799", "category": "multi", "boxes": [[1825.0, 339.0, 1918.0, 471.0]]}
+{"id": "test:multi:00800", "category": "multi", "boxes": [[1570.0, 633.0, 1816.0, 777.0]]}
+{"id": "test:multi:00801", "category": "multi", "boxes": []}
+{"id": "test:multi:00802", "category": "multi", "boxes": [[1096.0, 966.0, 1138.0, 1113.0]]}
+{"id": "test:multi:00803", "category": "multi", "boxes": [[562.0, 1191.0, 764.0, 1425.0]]}
+{"id": "test:multi:00804", "category": "multi", "boxes": [[898.0, 984.0, 1010.0, 1085.0]]}
+{"id": "test:multi:00805", "category": "multi", "boxes": []}
+{"id": "test:multi:00806", "category": "multi", "boxes": []}
+{"id": "test:multi:00807", "category": "multi", "boxes": [[857.0, 628.0, 869.0, 653.0]]}
+{"id": "test:multi:00808", "category": "multi", "boxes": [[267.0, 909.0, 457.0, 1269.0]]}
+{"id": "test:multi:00809", "category": "multi", "boxes": [[687.0, 598.0, 725.0, 671.0]]}
+{"id": "test:multi:00810", "category": "multi", "boxes": [[1004.0, 489.0, 1096.0, 526.0]]}
+{"id": "test:multi:00811", "category": "multi", "boxes": []}
+{"id": "test:multi:00812", "category": "multi", "boxes": [[43.0, 1073.0, 394.0, 1248.0]]}
+{"id": "test:multi:00813", "category": "multi", "boxes": []}
+{"id": "test:multi:00814", "category": "multi", "boxes": [[0.0, 275.0, 145.0, 480.0]]}
+{"id": "test:multi:00815", "category": "multi", "boxes": [[638.0, 1107.0, 733.0, 1354.0]]}
+{"id": "test:multi:00816", "category": "multi", "boxes": [[749.0, 942.0, 872.0, 1125.0]]}
+{"id": "test:multi:00817", "category": "multi", "boxes": [[1638.0, 281.0, 1827.0, 401.0]]}
+{"id": "test:multi:00818", "category": "multi", "boxes": []}
+{"id": "test:multi:00819", "category": "multi", "boxes": [[-1.0, 188.0, 85.0, 260.0]]}
+{"id": "test:multi:00820", "category": "multi", "boxes": []}
+{"id": "test:multi:00821", "category": "multi", "boxes": []}
+{"id": "test:multi:00822", "category": "multi", "boxes": [[1077.0, 873.0, 1157.0, 906.0]]}
+{"id": "test:multi:00823", "category": "multi", "boxes": [[216.0, 464.0, 293.0, 524.0]]}
+{"id": "test:multi:00824", "category": "multi", "boxes": []}
+{"id": "test:multi:00825", "category": "multi", "boxes": []}
+{"id": "test:multi:00826", "category": "multi", "boxes": [[1231.0, 929.0, 1538.0, 1155.0]]}
+{"id": "test:multi:00827", "category": "multi", "boxes": [[1657.0, 744.0, 1794.0, 822.0]]}
+{"id": "test:multi:00828", "category": "multi", "boxes": [[1575.0, 529.0, 1763.0, 621.0]]}
+{"id": "test:multi:00829", "category": "multi", "boxes": []}
+{"id": "test:multi:00830", "category": "multi", "boxes": []}
+{"id": "test:multi:00831", "category": "multi", "boxes": [[1450.0, 237.0, 1532.0, 328.0]]}
+{"id": "test:multi:00832", "category": "multi", "boxes": [[875.0, 1103.0, 1026.0, 1419.0]]}
+{"id": "test:multi:00833", "category": "multi", "boxes": [[1098.0, 1072.0, 1195.0, 1291.0]]}
+{"id": "test:multi:00834", "category": "multi", "boxes": [[1411.0, 929.0, 1483.0, 1028.0]]}
+{"id": "test:multi:00835", "category": "multi", "boxes": []}
+{"id": "test:multi:00836", "category": "multi", "boxes": [[379.0, 607.0, 471.0, 638.0]]}
+{"id": "test:multi:00837", "category": "multi", "boxes": [[231.0, 608.0, 292.0, 636.0]]}
+{"id": "test:multi:00838", "category": "multi", "boxes": [[1491.0, 592.0, 1653.0, 669.0]]}
+{"id": "test:multi:00839", "category": "multi", "boxes": [[228.0, 808.0, 344.0, 843.0]]}
+{"id": "test:multi:00840", "category": "multi", "boxes": [[521.0, 870.0, 649.0, 920.0]]}
+{"id": "test:multi:00841", "category": "multi", "boxes": [[716.0, 221.0, 819.0, 258.0]]}
+{"id": "test:multi:00842", "category": "multi", "boxes": [[990.0, 967.0, 1134.0, 1212.0]]}
+{"id": "test:multi:00843", "category": "multi", "boxes": [[1207.0, 678.0, 1354.0, 732.0]]}
+{"id": "test:multi:00844", "category": "multi", "boxes": [[984.0, 1068.0, 1129.0, 1129.0]]}
+{"id": "test:multi:00845", "category": "multi", "boxes": [[1157.0, 723.0, 1406.0, 951.0]]}
+{"id": "test:multi:00846", "category": "multi", "boxes": [[86.0, 815.0, 443.0, 992.0]]}
+{"id": "test:multi:00847", "category": "multi", "boxes": [[1111.0, 1109.0, 1222.0, 1278.0]]}
+{"id": "test:multi:00848", "category": "multi", "boxes": [[452.0, 945.0, 471.0, 990.0]]}
+{"id": "test:multi:00849", "category": "multi", "boxes": [[1343.0, 755.0, 1409.0, 795.0]]}
+{"id": "test:multi:00850", "category": "multi", "boxes": [[1056.0, 951.0, 1119.0, 1015.0]]}
+{"id": "test:multi:00851", "category": "multi", "boxes": [[821.0, 163.0, 876.0, 223.0]]}
+{"id": "test:multi:00852", "category": "multi", "boxes": [[916.0, 698.0, 1008.0, 876.0]]}
+{"id": "test:multi:00853", "category": "multi", "boxes": [[1574.0, 1095.0, 1766.0, 1211.0]]}
+{"id": "test:multi:00854", "category": "multi", "boxes": [[1106.0, 1297.0, 1177.0, 1386.0]]}
+{"id": "test:multi:00855", "category": "multi", "boxes": [[747.0, 961.0, 858.0, 1197.0]]}
+{"id": "test:multi:00856", "category": "multi", "boxes": [[899.0, 525.0, 941.0, 591.0]]}
+{"id": "test:multi:00857", "category": "multi", "boxes": [[689.0, 1083.0, 788.0, 1194.0]]}
+{"id": "test:multi:00858", "category": "multi", "boxes": [[1032.0, 558.0, 1152.0, 703.0]]}
+{"id": "test:multi:00859", "category": "multi", "boxes": [[156.0, 858.0, 375.0, 980.0]]}
+{"id": "test:multi:00860", "category": "multi", "boxes": [[845.0, 123.0, 861.0, 164.0]]}
+{"id": "test:multi:00861", "category": "multi", "boxes": [[1211.0, 1051.0, 1297.0, 1140.0]]}
+{"id": "test:multi:00862", "category": "multi", "boxes": [[1297.0, 1043.0, 1358.0, 1103.0]]}
+{"id": "test:multi:00863", "category": "multi", "boxes": [[704.0, 316.0, 787.0, 348.0]]}
+{"id": "test:multi:00864", "category": "multi", "boxes": [[239.0, 989.0, 295.0, 1075.0]]}
+{"id": "test:multi:00865", "category": "multi", "boxes": [[1904.0, 1202.0, 1996.0, 1317.0]]}
+{"id": "test:multi:00866", "category": "multi", "boxes": [[845.0, 760.0, 961.0, 825.0]]}
+{"id": "test:multi:00867", "category": "multi", "boxes": [[791.0, 502.0, 833.0, 565.0]]}
+{"id": "test:multi:00868", "category": "multi", "boxes": [[1462.0, 779.0, 1531.0, 818.0]]}
+{"id": "test:multi:00869", "category": "multi", "boxes": [[1791.0, 775.0, 1870.0, 810.0]]}
+{"id": "test:multi:00870", "category": "multi", "boxes": []}
+{"id": "test:multi:00871", "category": "multi", "boxes": []}
+{"id": "test:multi:00872", "category": "multi", "boxes": []}
+{"id": "test:multi:00873", "category": "multi", "boxes": [[974.0, 789.0, 1044.0, 825.0]]}
+{"id": "test:multi:00874", "category": "multi", "boxes": [[931.0, 229.0, 992.0, 263.0]]}
+{"id": "test:multi:00875", "category": "multi", "boxes": [[409.0, 1043.0, 460.0, 1144.0]]}
+{"id": "test:multi:00876", "category": "multi", "boxes": [[911.0, 1151.0, 1010.0, 1202.0]]}
+{"id": "test:multi:00877", "category": "multi", "boxes": [[1661.0, 696.0, 1763.0, 806.0]]}
+{"id": "test:multi:00878", "category": "multi", "boxes": []}
+{"id": "test:multi:00879", "category": "multi", "boxes": [[1368.0, 922.0, 1429.0, 1051.0]]}
+{"id": "test:multi:00880", "category": "multi", "boxes": [[885.0, 598.0, 973.0, 639.0]]}
+{"id": "test:multi:00881", "category": "multi", "boxes": [[958.0, 522.0, 1030.0, 554.0]]}
+{"id": "test:multi:00882", "category": "multi", "boxes": []}
+{"id": "test:multi:00883", "category": "multi", "boxes": [[1855.0, 989.0, 1971.0, 1096.0]]}
+{"id": "test:multi:00884", "category": "multi", "boxes": [[680.0, 985.0, 827.0, 1035.0]]}
+{"id": "test:multi:00885", "category": "multi", "boxes": [[93.0, 923.0, 255.0, 1045.0]]}
+{"id": "test:multi:00886", "category": "multi", "boxes": [[1560.0, 1168.0, 1594.0, 1243.0]]}
+{"id": "test:multi:00887", "category": "multi", "boxes": [[537.0, 566.0, 588.0, 610.0]]}
+{"id": "test:multi:00888", "category": "multi", "boxes": [[1227.0, 694.0, 1243.0, 741.0]]}
+{"id": "test:multi:00889", "category": "multi", "boxes": [[1355.0, 1029.0, 1410.0, 1062.0]]}
+{"id": "test:multi:00890", "category": "multi", "boxes": [[1879.0, 755.0, 2003.0, 874.0]]}
+{"id": "test:multi:00891", "category": "multi", "boxes": []}
+{"id": "test:multi:00892", "category": "multi", "boxes": [[286.0, 1155.0, 353.0, 1198.0]]}
+{"id": "test:multi:00893", "category": "multi", "boxes": [[1672.0, 852.0, 1920.0, 993.0]]}
+{"id": "test:multi:00894", "category": "multi", "boxes": [[1205.0, 1163.0, 1475.0, 1345.0]]}
+{"id": "test:multi:00895", "category": "multi", "boxes": [[305.0, 356.0, 537.0, 507.0]]}
+{"id": "test:multi:00896", "category": "multi", "boxes": [[512.0, 1036.0, 755.0, 1358.0]]}
+{"id": "test:multi:00897", "category": "multi", "boxes": [[911.0, 1033.0, 1024.0, 1195.0]]}
+{"id": "test:multi:00898", "category": "multi", "boxes": [[1132.0, 1202.0, 1304.0, 1451.0]]}
+{"id": "test:multi:00899", "category": "multi", "boxes": [[1036.0, 671.0, 1090.0, 791.0]]}
+{"id": "test:multi:00900", "category": "multi", "boxes": [[900.0, 187.0, 1023.0, 293.0]]}
+{"id": "test:multi:00901", "category": "multi", "boxes": [[103.0, 856.0, 133.0, 881.0]]}
+{"id": "test:multi:00902", "category": "multi", "boxes": []}
+{"id": "test:multi:00903", "category": "multi", "boxes": []}
+{"id": "test:multi:00904", "category": "multi", "boxes": [[254.0, 652.0, 1812.0, 1499.0]]}
+{"id": "test:multi:00905", "category": "multi", "boxes": []}
+{"id": "test:multi:00906", "category": "multi", "boxes": [[356.0, 1002.0, 479.0, 1056.0]]}
+{"id": "test:multi:00907", "category": "multi", "boxes": []}
+{"id": "test:multi:00908", "category": "multi", "boxes": [[1267.0, 604.0, 1377.0, 659.0]]}
+{"id": "test:multi:00909", "category": "multi", "boxes": [[36.0, 1163.0, 169.0, 1298.0]]}
+{"id": "test:multi:00910", "category": "multi", "boxes": [[556.0, 841.0, 638.0, 931.0]]}
+{"id": "test:multi:00911", "category": "multi", "boxes": [[1218.0, 931.0, 1399.0, 1146.0]]}
+{"id": "test:multi:00912", "category": "multi", "boxes": []}
+{"id": "test:multi:00913", "category": "multi", "boxes": [[1215.0, 263.0, 1359.0, 456.0]]}
+{"id": "test:multi:00914", "category": "multi", "boxes": [[842.0, 571.0, 936.0, 798.0]]}
+{"id": "test:multi:00915", "category": "multi", "boxes": [[987.0, 1073.0, 1262.0, 1219.0]]}
+{"id": "test:multi:00916", "category": "multi", "boxes": [[959.0, 544.0, 1008.0, 601.0]]}
+{"id": "test:multi:00917", "category": "multi", "boxes": []}
+{"id": "test:multi:00918", "category": "multi", "boxes": [[223.0, 983.0, 458.0, 1174.0]]}
+{"id": "test:multi:00919", "category": "multi", "boxes": [[147.0, 1079.0, 388.0, 1244.0]]}
+{"id": "test:multi:00920", "category": "multi", "boxes": []}
+{"id": "test:multi:00921", "category": "multi", "boxes": [[410.0, 786.0, 597.0, 895.0]]}
+{"id": "test:multi:00922", "category": "multi", "boxes": [[910.0, 1257.0, 959.0, 1401.0]]}
+{"id": "test:multi:00923", "category": "multi", "boxes": [[1206.0, 1099.0, 1315.0, 1161.0]]}
+{"id": "test:multi:00924", "category": "multi", "boxes": [[659.0, 780.0, 702.0, 847.0]]}
+{"id": "test:multi:00925", "category": "multi", "boxes": [[62.0, 957.0, 136.0, 1035.0]]}
+{"id": "test:multi:00926", "category": "multi", "boxes": []}
+{"id": "test:multi:00927", "category": "multi", "boxes": [[267.0, 758.0, 372.0, 820.0]]}
+{"id": "test:multi:00928", "category": "multi", "boxes": [[1159.0, 1106.0, 1352.0, 1203.0]]}
+{"id": "test:multi:00929", "category": "multi", "boxes": [[772.0, 225.0, 814.0, 267.0]]}
+{"id": "test:multi:00930", "category": "multi", "boxes": [[748.0, 502.0, 849.0, 573.0]]}
+{"id": "test:multi:00931", "category": "multi", "boxes": [[683.0, 872.0, 838.0, 1008.0]]}
+{"id": "test:multi:00932", "category": "multi", "boxes": [[1769.0, 983.0, 1971.0, 1094.0]]}
+{"id": "test:multi:00933", "category": "multi", "boxes": [[751.0, 1237.0, 870.0, 1490.0]]}
+{"id": "test:multi:00934", "category": "multi", "boxes": [[1012.0, 846.0, 1110.0, 989.0]]}
+{"id": "test:multi:00935", "category": "multi", "boxes": [[1754.0, 760.0, 2005.0, 911.0]]}
+{"id": "test:multi:00936", "category": "multi", "boxes": [[982.0, 1279.0, 993.0, 1314.0]]}
+{"id": "test:multi:00937", "category": "multi", "boxes": [[1052.0, 470.0, 1318.0, 626.0]]}
+{"id": "test:multi:00938", "category": "multi", "boxes": [[170.0, 460.0, 319.0, 592.0]]}
+{"id": "test:multi:00939", "category": "multi", "boxes": [[493.0, 365.0, 657.0, 530.0]]}
+{"id": "test:multi:00940", "category": "multi", "boxes": [[778.0, 292.0, 875.0, 394.0]]}
+{"id": "test:multi:00941", "category": "multi", "boxes": [[746.0, 274.0, 799.0, 300.0]]}
+{"id": "test:multi:00942", "category": "multi", "boxes": [[746.0, 317.0, 800.0, 343.0]]}
+{"id": "test:multi:00943", "category": "multi", "boxes": [[745.0, 702.0, 851.0, 754.0]]}
+{"id": "test:multi:00944", "category": "multi", "boxes": [[561.0, 538.0, 612.0, 634.0]]}
+{"id": "test:multi:00945", "category": "multi", "boxes": [[786.0, 290.0, 820.0, 349.0]]}
+{"id": "test:multi:00946", "category": "multi", "boxes": [[157.0, 442.0, 247.0, 484.0]]}
+{"id": "test:multi:00947", "category": "multi", "boxes": [[752.0, 327.0, 823.0, 366.0]]}
+{"id": "test:multi:00948", "category": "multi", "boxes": [[573.0, 508.0, 614.0, 576.0]]}
+{"id": "test:multi:00949", "category": "multi", "boxes": [[1231.0, 380.0, 1302.0, 414.0]]}
+{"id": "test:multi:00950", "category": "multi", "boxes": [[131.0, 625.0, 257.0, 746.0]]}
+{"id": "test:multi:00951", "category": "multi", "boxes": [[460.0, 264.0, 507.0, 329.0]]}
+{"id": "test:multi:00952", "category": "multi", "boxes": [[310.0, 337.0, 410.0, 456.0]]}
+{"id": "test:multi:00953", "category": "multi", "boxes": [[805.0, 647.0, 931.0, 765.0]]}
+{"id": "test:multi:00954", "category": "multi", "boxes": [[136.0, 276.0, 202.0, 309.0]]}
+{"id": "test:multi:00955", "category": "multi", "boxes": [[832.0, 361.0, 865.0, 402.0]]}
+{"id": "test:multi:00956", "category": "multi", "boxes": [[674.0, 288.0, 709.0, 371.0]]}
+{"id": "test:multi:00957", "category": "multi", "boxes": [[562.0, 422.0, 642.0, 543.0]]}
+{"id": "test:multi:00958", "category": "multi", "boxes": [[436.0, 508.0, 554.0, 578.0]]}
+{"id": "test:multi:00959", "category": "multi", "boxes": [[32.0, 319.0, 150.0, 404.0]]}
+{"id": "test:multi:00960", "category": "multi", "boxes": [[54.0, 511.0, 260.0, 605.0]]}
+{"id": "test:multi:00961", "category": "multi", "boxes": [[805.0, 475.0, 891.0, 557.0]]}
+{"id": "test:multi:00962", "category": "multi", "boxes": [[588.0, 386.0, 676.0, 521.0]]}
+{"id": "test:multi:00963", "category": "multi", "boxes": [[1015.0, 42.0, 1125.0, 100.0]]}
+{"id": "test:multi:00964", "category": "multi", "boxes": [[212.0, 69.0, 244.0, 114.0]]}
+{"id": "test:multi:00965", "category": "multi", "boxes": [[566.0, 388.0, 677.0, 514.0]]}
+{"id": "test:multi:00966", "category": "multi", "boxes": [[470.0, 357.0, 704.0, 469.0]]}
+{"id": "test:multi:00967", "category": "multi", "boxes": [[634.0, 87.0, 661.0, 120.0]]}
+{"id": "test:multi:00968", "category": "multi", "boxes": [[548.0, 166.0, 592.0, 223.0]]}
+{"id": "test:multi:00969", "category": "multi", "boxes": [[565.0, 277.0, 615.0, 338.0]]}
+{"id": "test:multi:00970", "category": "multi", "boxes": [[829.0, 642.0, 954.0, 765.0]]}
+{"id": "test:multi:00971", "category": "multi", "boxes": [[453.0, 113.0, 494.0, 131.0]]}
+{"id": "test:multi:00972", "category": "multi", "boxes": [[572.0, 175.0, 615.0, 191.0]]}
+{"id": "test:multi:00973", "category": "multi", "boxes": [[86.0, 296.0, 203.0, 380.0]]}
+{"id": "test:multi:00974", "category": "multi", "boxes": [[987.0, 346.0, 1189.0, 442.0]]}
+{"id": "test:multi:00975", "category": "multi", "boxes": [[701.0, 197.0, 776.0, 281.0]]}
+{"id": "test:multi:00976", "category": "multi", "boxes": [[400.0, 208.0, 472.0, 269.0]]}
+{"id": "test:multi:00977", "category": "multi", "boxes": [[735.0, 40.0, 763.0, 54.0]]}
+{"id": "test:multi:00978", "category": "multi", "boxes": [[684.0, 132.0, 767.0, 280.0]]}
+{"id": "test:multi:00979", "category": "multi", "boxes": [[492.0, 569.0, 569.0, 733.0]]}
+{"id": "test:multi:00980", "category": "multi", "boxes": [[446.0, 174.0, 509.0, 275.0]]}
+{"id": "test:multi:00981", "category": "multi", "boxes": [[594.0, 545.0, 631.0, 608.0]]}
+{"id": "test:multi:00982", "category": "multi", "boxes": [[454.0, 366.0, 520.0, 478.0]]}
+{"id": "test:single:00000", "category": "single", "boxes": [[854.0, 663.0, 886.0, 720.0]]}
+{"id": "test:single:00001", "category": "single", "boxes": [[755.0, 581.0, 767.0, 592.0]]}
+{"id": "test:single:00002", "category": "single", "boxes": [[567.0, 85.0, 604.0, 160.0]]}
+{"id": "test:single:00003", "category": "single", "boxes": [[887.0, 459.0, 917.0, 519.0]]}
+{"id": "test:single:00004", "category": "single", "boxes": []}
+{"id": "test:single:00005", "category": "single", "boxes": [[904.0, 528.0, 942.0, 547.0]]}
+{"id": "test:single:00006", "category": "single", "boxes": [[692.0, 941.0, 708.0, 975.0]]}
+{"id": "test:single:00007", "category": "single", "boxes": [[462.0, 382.0, 477.0, 393.0]]}
+{"id": "test:single:00008", "category": "single", "boxes": [[-4.0, 73.0, 75.0, 112.0]]}
+{"id": "test:single:00009", "category": "single", "boxes": [[592.0, 717.0, 632.0, 749.0]]}
+{"id": "test:single:00010", "category": "single", "boxes": [[397.0, 763.0, 411.0, 784.0]]}
+{"id": "test:single:00011", "category": "single", "boxes": [[465.0, 935.0, 489.0, 963.0]]}
+{"id": "test:single:00012", "category": "single", "boxes": [[1022.0, 675.0, 1138.0, 728.0]]}
+{"id": "test:single:00013", "category": "single", "boxes": [[1116.0, 28.0, 1142.0, 46.0]]}
+{"id": "test:single:00014", "category": "single", "boxes": [[807.0, 863.0, 833.0, 880.0]]}
+{"id": "test:single:00015", "category": "single", "boxes": []}
+{"id": "test:single:00016", "category": "single", "boxes": [[732.0, 853.0, 750.0, 912.0]]}
+{"id": "test:single:00017", "category": "single", "boxes": [[695.0, 563.0, 710.0, 588.0]]}
+{"id": "test:single:00018", "category": "single", "boxes": [[444.0, 715.0, 459.0, 737.0]]}
+{"id": "test:single:00019", "category": "single", "boxes": [[318.0, 1012.0, 337.0, 1043.0]]}
+{"id": "test:single:00020", "category": "single", "boxes": [[706.0, 373.0, 719.0, 399.0]]}
+{"id": "test:single:00021", "category": "single", "boxes": [[606.0, 321.0, 631.0, 348.0]]}
+{"id": "test:single:00022", "category": "single", "boxes": [[513.0, 470.0, 543.0, 489.0]]}
+{"id": "test:single:00023", "category": "single", "boxes": [[505.0, 462.0, 535.0, 486.0]]}
+{"id": "test:single:00024", "category": "single", "boxes": [[226.0, 606.0, 245.0, 628.0]]}
+{"id": "test:single:00025", "category": "single", "boxes": [[1216.0, 617.0, 1237.0, 655.0]]}
+{"id": "test:single:00026", "category": "single", "boxes": [[857.0, 94.0, 899.0, 116.0]]}
+{"id": "test:single:00027", "category": "single", "boxes": [[806.0, 587.0, 848.0, 607.0]]}
+{"id": "test:single:00028", "category": "single", "boxes": [[1012.0, 430.0, 1058.0, 457.0]]}
+{"id": "test:single:00029", "category": "single", "boxes": [[538.0, 917.0, 576.0, 1024.0]]}
+{"id": "test:single:00030", "category": "single", "boxes": [[159.0, 370.0, 304.0, 412.0]]}
+{"id": "test:single:00031", "category": "single", "boxes": [[645.0, 503.0, 791.0, 648.0]]}
+{"id": "test:single:00032", "category": "single", "boxes": [[1221.0, 885.0, 1290.0, 971.0]]}
+{"id": "test:single:00033", "category": "single", "boxes": [[648.0, 521.0, 670.0, 562.0]]}
+{"id": "test:single:00034", "category": "single", "boxes": [[393.0, 357.0, 437.0, 377.0]]}
+{"id": "test:single:00035", "category": "single", "boxes": [[746.0, 131.0, 772.0, 224.0]]}
+{"id": "test:single:00036", "category": "single", "boxes": [[1124.0, 408.0, 1162.0, 426.0]]}
+{"id": "test:single:00037", "category": "single", "boxes": [[1137.0, 725.0, 1175.0, 743.0]]}
+{"id": "test:single:00038", "category": "single", "boxes": [[1030.0, 117.0, 1064.0, 212.0]]}
+{"id": "test:single:00039", "category": "single", "boxes": [[1052.0, 427.0, 1087.0, 519.0]]}
+{"id": "test:single:00040", "category": "single", "boxes": [[1089.0, 773.0, 1127.0, 874.0]]}
+{"id": "test:single:00041", "category": "single", "boxes": [[620.0, 111.0, 647.0, 221.0]]}
+{"id": "test:single:00042", "category": "single", "boxes": [[619.0, 844.0, 645.0, 950.0]]}
+{"id": "test:single:00043", "category": "single", "boxes": [[517.0, 27.0, 553.0, 91.0]]}
+{"id": "test:single:00044", "category": "single", "boxes": [[233.0, 769.0, 319.0, 963.0]]}
+{"id": "test:single:00045", "category": "single", "boxes": [[238.0, 658.0, 327.0, 850.0]]}
+{"id": "test:single:00046", "category": "single", "boxes": [[871.0, 461.0, 917.0, 499.0]]}
+{"id": "test:single:00047", "category": "single", "boxes": [[664.0, 346.0, 678.0, 361.0]]}
+{"id": "test:single:00048", "category": "single", "boxes": [[986.0, 509.0, 1041.0, 578.0]]}
+{"id": "test:single:00049", "category": "single", "boxes": [[792.0, 371.0, 818.0, 413.0]]}
+{"id": "test:single:00050", "category": "single", "boxes": [[377.0, 650.0, 506.0, 843.0]]}
+{"id": "test:single:00051", "category": "single", "boxes": [[799.0, 745.0, 836.0, 797.0]]}
+{"id": "test:single:00052", "category": "single", "boxes": [[508.0, 861.0, 533.0, 893.0]]}
+{"id": "test:single:00053", "category": "single", "boxes": [[691.0, 903.0, 706.0, 919.0]]}
+{"id": "test:single:00054", "category": "single", "boxes": [[510.0, 96.0, 641.0, 173.0]]}
+{"id": "test:single:00055", "category": "single", "boxes": [[978.0, 252.0, 1008.0, 311.0]]}
+{"id": "test:single:00056", "category": "single", "boxes": [[1378.0, 314.0, 1402.0, 340.0]]}
+{"id": "test:single:00057", "category": "single", "boxes": [[1102.0, 687.0, 1246.0, 739.0]]}
+{"id": "test:single:00058", "category": "single", "boxes": [[512.0, 557.0, 603.0, 626.0]]}
+{"id": "test:single:00059", "category": "single", "boxes": [[601.0, 695.0, 666.0, 788.0]]}
+{"id": "test:single:00060", "category": "single", "boxes": [[268.0, 507.0, 351.0, 562.0]]}
+{"id": "test:single:00061", "category": "single", "boxes": [[741.0, 584.0, 823.0, 626.0]]}
+{"id": "test:single:00062", "category": "single", "boxes": []}
+{"id": "test:single:00063", "category": "single", "boxes": [[815.0, 396.0, 849.0, 426.0]]}
+{"id": "test:single:00064", "category": "single", "boxes": [[548.0, 325.0, 584.0, 396.0]]}
+{"id": "test:single:00065", "category": "single", "boxes": [[185.0, 616.0, 231.0, 649.0]]}
+{"id": "test:single:00066", "category": "single", "boxes": [[782.0, 318.0, 840.0, 363.0]]}
+{"id": "test:single:00067", "category": "single", "boxes": [[524.0, 444.0, 619.0, 628.0]]}
+{"id": "test:single:00068", "category": "single", "boxes": [[45.0, 277.0, 195.0, 405.0]]}
+{"id": "test:single:00069", "category": "single", "boxes": [[240.0, 70.0, 317.0, 183.0]]}
+{"id": "test:single:00070", "category": "single", "boxes": [[556.0, 119.0, 617.0, 150.0]]}
+{"id": "test:single:00071", "category": "single", "boxes": [[257.0, 159.0, 324.0, 191.0]]}
+{"id": "test:single:00072", "category": "single", "boxes": [[952.0, 390.0, 1027.0, 432.0]]}
+{"id": "test:single:00073", "category": "single", "boxes": [[443.0, 192.0, 460.0, 219.0]]}
+{"id": "test:single:00074", "category": "single", "boxes": [[505.0, 330.0, 514.0, 354.0]]}
+{"id": "test:single:00075", "category": "single", "boxes": [[433.0, 330.0, 529.0, 375.0]]}
+{"id": "test:single:00076", "category": "single", "boxes": [[219.0, 348.0, 330.0, 450.0]]}
+{"id": "test:single:00077", "category": "single", "boxes": [[195.0, 440.0, 203.0, 463.0]]}
+{"id": "test:single:00078", "category": "single", "boxes": [[410.0, 246.0, 456.0, 285.0]]}
+{"id": "test:single:00079", "category": "single", "boxes": [[122.0, 381.0, 153.0, 427.0]]}
+{"id": "test:single:00080", "category": "single", "boxes": [[345.0, 396.0, 399.0, 438.0]]}
+{"id": "test:single:00081", "category": "single", "boxes": [[232.0, 333.0, 271.0, 385.0]]}
+{"id": "test:single:00082", "category": "single", "boxes": [[630.0, 410.0, 686.0, 455.0]]}
+{"id": "test:single:00083", "category": "single", "boxes": [[444.0, 321.0, 558.0, 400.0]]}
+{"id": "test:single:00084", "category": "single", "boxes": [[556.0, 63.0, 601.0, 83.0]]}
+{"id": "test:single:00085", "category": "single", "boxes": [[698.0, 196.0, 739.0, 223.0]]}
+{"id": "test:single:00086", "category": "single", "boxes": [[403.0, 474.0, 477.0, 517.0]]}
+{"id": "test:single:00087", "category": "single", "boxes": [[152.0, 201.0, 182.0, 221.0]]}
+{"id": "test:single:00088", "category": "single", "boxes": [[606.0, 254.0, 657.0, 293.0]]}
+{"id": "test:single:00089", "category": "single", "boxes": [[126.0, 518.0, 221.0, 567.0]]}
+{"id": "test:single:00090", "category": "single", "boxes": [[399.0, 385.0, 426.0, 401.0]]}
+{"id": "test:single:00091", "category": "single", "boxes": [[716.0, 252.0, 731.0, 274.0]]}
+{"id": "test:single:00092", "category": "single", "boxes": [[479.0, 669.0, 513.0, 688.0]]}
+{"id": "test:single:00093", "category": "single", "boxes": [[626.0, 379.0, 658.0, 398.0]]}
+{"id": "test:single:00094", "category": "single", "boxes": [[270.0, 90.0, 363.0, 164.0]]}
+{"id": "test:single:00095", "category": "single", "boxes": [[36.0, 365.0, 58.0, 412.0]]}
+{"id": "test:single:00096", "category": "single", "boxes": [[238.0, 123.0, 249.0, 144.0]]}
+{"id": "test:single:00097", "category": "single", "boxes": [[359.0, 245.0, 368.0, 259.0]]}
+{"id": "test:single:00098", "category": "single", "boxes": [[76.0, 346.0, 111.0, 364.0]]}
+{"id": "test:single:00099", "category": "single", "boxes": [[30.0, 78.0, 52.0, 108.0]]}
+{"id": "test:single:00100", "category": "single", "boxes": [[468.0, 28.0, 480.0, 55.0]]}
+{"id": "test:single:00101", "category": "single", "boxes": [[434.0, 350.0, 476.0, 372.0]]}
+{"id": "test:single:00102", "category": "single", "boxes": [[215.0, 183.0, 248.0, 252.0]]}
+{"id": "test:single:00103", "category": "single", "boxes": [[48.0, 178.0, 175.0, 249.0]]}
+{"id": "test:single:00104", "category": "single", "boxes": [[60.0, 579.0, 136.0, 621.0]]}
+{"id": "test:single:00105", "category": "single", "boxes": []}
+{"id": "test:single:00106", "category": "single", "boxes": [[351.0, 250.0, 371.0, 349.0]]}
+{"id": "test:single:00107", "category": "single", "boxes": [[313.0, 467.0, 339.0, 491.0]]}
+{"id": "test:single:00108", "category": "single", "boxes": [[137.0, 524.0, 278.0, 622.0]]}
+{"id": "test:single:00109", "category": "single", "boxes": [[211.0, 646.0, 278.0, 754.0]]}
+{"id": "test:single:00110", "category": "single", "boxes": [[176.0, 355.0, 205.0, 463.0]]}
+{"id": "test:single:00111", "category": "single", "boxes": [[104.0, 359.0, 129.0, 447.0]]}
+{"id": "test:single:00112", "category": "single", "boxes": [[219.0, 64.0, 359.0, 205.0]]}
+{"id": "test:single:00113", "category": "single", "boxes": [[278.0, 282.0, 297.0, 329.0]]}
+{"id": "test:single:00114", "category": "single", "boxes": [[385.0, 153.0, 421.0, 197.0]]}
+{"id": "test:single:00115", "category": "single", "boxes": [[585.0, 702.0, 627.0, 803.0]]}
+{"id": "test:single:00116", "category": "single", "boxes": []}
+{"id": "test:single:00117", "category": "single", "boxes": [[142.0, 228.0, 370.0, 667.0]]}
+{"id": "test:single:00118", "category": "single", "boxes": [[259.0, 188.0, 359.0, 214.0]]}
+{"id": "test:single:00119", "category": "single", "boxes": []}
+{"id": "test:single:00120", "category": "single", "boxes": [[353.0, 250.0, 389.0, 259.0]]}
+{"id": "test:single:00121", "category": "single", "boxes": [[100.0, 375.0, 128.0, 423.0]]}
+{"id": "test:single:00122", "category": "single", "boxes": [[495.0, 750.0, 520.0, 835.0]]}
+{"id": "test:single:00123", "category": "single", "boxes": [[117.0, 278.0, 148.0, 319.0]]}
+{"id": "test:single:00124", "category": "single", "boxes": [[306.0, 423.0, 416.0, 472.0]]}
+{"id": "test:single:00125", "category": "single", "boxes": [[362.0, 329.0, 389.0, 356.0]]}
+{"id": "test:single:00126", "category": "single", "boxes": [[121.0, 323.0, 164.0, 468.0]]}
+{"id": "test:single:00127", "category": "single", "boxes": [[360.0, 179.0, 413.0, 210.0]]}
+{"id": "test:single:00128", "category": "single", "boxes": [[457.0, 203.0, 471.0, 243.0]]}
+{"id": "test:single:00129", "category": "single", "boxes": [[163.0, 448.0, 185.0, 498.0]]}
+{"id": "test:single:00130", "category": "single", "boxes": [[336.0, 186.0, 366.0, 232.0]]}
+{"id": "test:single:00131", "category": "single", "boxes": [[413.0, 355.0, 451.0, 424.0]]}
+{"id": "test:single:00132", "category": "single", "boxes": [[37.0, 404.0, 63.0, 412.0]]}
+{"id": "test:single:00133", "category": "single", "boxes": [[353.0, 168.0, 376.0, 200.0]]}
+{"id": "test:single:00134", "category": "single", "boxes": [[168.0, 275.0, 190.0, 286.0]]}
+{"id": "test:single:00135", "category": "single", "boxes": [[207.0, 258.0, 238.0, 274.0]]}
+{"id": "test:single:00136", "category": "single", "boxes": []}
+{"id": "test:single:00137", "category": "single", "boxes": [[481.0, 356.0, 503.0, 404.0]]}
+{"id": "test:single:00138", "category": "single", "boxes": [[397.0, 544.0, 501.0, 613.0]]}
+{"id": "test:single:00139", "category": "single", "boxes": [[319.0, 448.0, 355.0, 485.0]]}
+{"id": "test:single:00140", "category": "single", "boxes": []}
+{"id": "test:single:00141", "category": "single", "boxes": [[645.0, 397.0, 667.0, 498.0]]}
+{"id": "test:single:00142", "category": "single", "boxes": []}
+{"id": "test:single:00143", "category": "single", "boxes": [[145.0, 326.0, 202.0, 500.0]]}
+{"id": "test:single:00144", "category": "single", "boxes": [[0.0, 601.0, 53.0, 638.0]]}
+{"id": "test:single:00145", "category": "single", "boxes": [[196.0, 212.0, 231.0, 228.0]]}
+{"id": "test:single:00146", "category": "single", "boxes": [[493.0, 359.0, 509.0, 382.0]]}
+{"id": "test:single:00147", "category": "single", "boxes": []}
+{"id": "test:single:00148", "category": "single", "boxes": []}
+{"id": "test:single:00149", "category": "single", "boxes": [[310.0, 267.0, 337.0, 281.0]]}
+{"id": "test:single:00150", "category": "single", "boxes": [[563.0, 376.0, 599.0, 388.0]]}
+{"id": "test:single:00151", "category": "single", "boxes": []}
+{"id": "test:single:00152", "category": "single", "boxes": [[185.0, 544.0, 196.0, 550.0]]}
+{"id": "test:single:00153", "category": "single", "boxes": [[667.0, 332.0, 681.0, 341.0]]}
+{"id": "test:single:00154", "category": "single", "boxes": [[206.0, 446.0, 221.0, 473.0]]}
+{"id": "test:single:00155", "category": "single", "boxes": [[261.0, 416.0, 286.0, 447.0]]}
+{"id": "test:single:00156", "category": "single", "boxes": [[538.0, 306.0, 571.0, 347.0]]}
+{"id": "test:single:00157", "category": "single", "boxes": [[518.0, 205.0, 743.0, 278.0]]}
+{"id": "test:single:00158", "category": "single", "boxes": [[135.0, 432.0, 165.0, 461.0]]}
+{"id": "test:single:00159", "category": "single", "boxes": []}
+{"id": "test:single:00160", "category": "single", "boxes": [[715.0, 518.0, 808.0, 568.0]]}
+{"id": "test:single:00161", "category": "single", "boxes": []}
+{"id": "test:single:00162", "category": "single", "boxes": [[298.0, 296.0, 336.0, 325.0]]}
+{"id": "test:single:00163", "category": "single", "boxes": [[391.0, 419.0, 410.0, 436.0]]}
+{"id": "test:single:00164", "category": "single", "boxes": [[373.0, 174.0, 388.0, 185.0]]}
+{"id": "test:single:00165", "category": "single", "boxes": [[299.0, 525.0, 334.0, 547.0]]}
+{"id": "test:single:00166", "category": "single", "boxes": [[415.0, 437.0, 465.0, 586.0]]}
+{"id": "test:single:00167", "category": "single", "boxes": [[217.0, 306.0, 234.0, 349.0]]}
+{"id": "test:single:00168", "category": "single", "boxes": [[74.0, 571.0, 143.0, 628.0]]}
+{"id": "test:single:00169", "category": "single", "boxes": []}
+{"id": "test:single:00170", "category": "single", "boxes": [[82.0, 690.0, 93.0, 707.0]]}
+{"id": "test:single:00171", "category": "single", "boxes": [[202.0, 328.0, 214.0, 333.0]]}
+{"id": "test:single:00172", "category": "single", "boxes": [[150.0, 543.0, 303.0, 596.0]]}
+{"id": "test:single:00173", "category": "single", "boxes": []}
+{"id": "test:single:00174", "category": "single", "boxes": [[407.0, 156.0, 488.0, 194.0]]}
+{"id": "test:single:00175", "category": "single", "boxes": [[2.0, 475.0, 127.0, 601.0]]}
+{"id": "test:single:00176", "category": "single", "boxes": []}
+{"id": "test:single:00177", "category": "single", "boxes": [[560.0, 400.0, 616.0, 428.0]]}
+{"id": "test:single:00178", "category": "single", "boxes": [[350.0, 296.0, 423.0, 351.0]]}
+{"id": "test:single:00179", "category": "single", "boxes": [[614.0, 921.0, 694.0, 984.0]]}
+{"id": "test:single:00180", "category": "single", "boxes": [[429.0, 424.0, 446.0, 449.0]]}
+{"id": "test:single:00181", "category": "single", "boxes": [[264.0, 505.0, 303.0, 617.0]]}
+{"id": "test:single:00182", "category": "single", "boxes": [[379.0, 304.0, 481.0, 381.0]]}
+{"id": "test:single:00183", "category": "single", "boxes": [[450.0, 415.0, 460.0, 438.0]]}
+{"id": "test:single:00184", "category": "single", "boxes": []}
+{"id": "test:single:00185", "category": "single", "boxes": [[200.0, 414.0, 217.0, 462.0]]}
+{"id": "test:single:00186", "category": "single", "boxes": [[428.0, 345.0, 444.0, 369.0]]}
+{"id": "test:single:00187", "category": "single", "boxes": [[132.0, 399.0, 140.0, 414.0]]}
+{"id": "test:single:00188", "category": "single", "boxes": [[498.0, 367.0, 510.0, 382.0]]}
+{"id": "test:single:00189", "category": "single", "boxes": [[18.0, 476.0, 53.0, 506.0]]}
+{"id": "test:single:00190", "category": "single", "boxes": [[740.0, 400.0, 791.0, 441.0]]}
+{"id": "test:single:00191", "category": "single", "boxes": [[510.0, 278.0, 528.0, 292.0]]}
+{"id": "test:single:00192", "category": "single", "boxes": [[0.0, 331.0, 68.0, 458.0]]}
+{"id": "test:single:00193", "category": "single", "boxes": []}
+{"id": "test:single:00194", "category": "single", "boxes": []}
+{"id": "test:single:00195", "category": "single", "boxes": [[57.0, 212.0, 79.0, 239.0]]}
+{"id": "test:single:00196", "category": "single", "boxes": [[675.0, 313.0, 714.0, 344.0]]}
+{"id": "test:single:00197", "category": "single", "boxes": []}
+{"id": "test:single:00198", "category": "single", "boxes": [[0.0, 379.0, 51.0, 402.0]]}
+{"id": "test:single:00199", "category": "single", "boxes": [[102.0, 327.0, 120.0, 355.0]]}
+{"id": "test:single:00200", "category": "single", "boxes": [[133.0, 343.0, 228.0, 454.0]]}
+{"id": "test:single:00201", "category": "single", "boxes": [[430.0, 265.0, 475.0, 312.0]]}
+{"id": "test:single:00202", "category": "single", "boxes": [[25.0, 390.0, 56.0, 429.0]]}
+{"id": "test:single:00203", "category": "single", "boxes": [[77.0, 304.0, 95.0, 334.0]]}
+{"id": "test:single:00204", "category": "single", "boxes": []}
+{"id": "test:single:00205", "category": "single", "boxes": [[126.0, 510.0, 153.0, 585.0]]}
+{"id": "test:single:00206", "category": "single", "boxes": [[568.0, 278.0, 597.0, 343.0]]}
+{"id": "test:single:00207", "category": "single", "boxes": [[527.0, 769.0, 551.0, 794.0]]}
+{"id": "test:single:00208", "category": "single", "boxes": [[158.0, 411.0, 233.0, 667.0]]}
+{"id": "test:single:00209", "category": "single", "boxes": [[380.0, 377.0, 400.0, 410.0]]}
+{"id": "test:single:00210", "category": "single", "boxes": [[183.0, 389.0, 196.0, 436.0]]}
+{"id": "test:single:00211", "category": "single", "boxes": [[411.0, 368.0, 450.0, 388.0]]}
+{"id": "test:single:00212", "category": "single", "boxes": [[410.0, 237.0, 434.0, 256.0]]}
+{"id": "test:single:00213", "category": "single", "boxes": [[175.0, 371.0, 221.0, 453.0]]}
+{"id": "test:single:00214", "category": "single", "boxes": [[861.0, 461.0, 887.0, 476.0]]}
+{"id": "test:single:00215", "category": "single", "boxes": [[443.0, 523.0, 463.0, 565.0]]}
+{"id": "test:single:00216", "category": "single", "boxes": [[255.0, 311.0, 293.0, 394.0]]}
+{"id": "test:single:00217", "category": "single", "boxes": [[266.0, 424.0, 343.0, 500.0]]}
+{"id": "test:single:00218", "category": "single", "boxes": []}
+{"id": "test:single:00219", "category": "single", "boxes": [[690.0, 411.0, 753.0, 458.0]]}
+{"id": "test:single:00220", "category": "single", "boxes": [[503.0, 316.0, 551.0, 341.0]]}
+{"id": "test:single:00221", "category": "single", "boxes": [[383.0, 572.0, 417.0, 584.0]]}
+{"id": "test:single:00222", "category": "single", "boxes": [[139.0, 427.0, 154.0, 433.0]]}
+{"id": "test:single:00223", "category": "single", "boxes": [[384.0, 653.0, 475.0, 739.0]]}
+{"id": "test:single:00224", "category": "single", "boxes": [[131.0, 293.0, 187.0, 317.0]]}
+{"id": "test:single:00225", "category": "single", "boxes": [[106.0, 218.0, 120.0, 224.0]]}
+{"id": "test:single:00226", "category": "single", "boxes": [[168.0, 322.0, 238.0, 495.0]]}
+{"id": "test:single:00227", "category": "single", "boxes": [[28.0, 570.0, 61.0, 607.0]]}
+{"id": "test:single:00228", "category": "single", "boxes": []}
+{"id": "test:single:00229", "category": "single", "boxes": [[420.0, 197.0, 443.0, 206.0]]}
+{"id": "test:single:00230", "category": "single", "boxes": [[317.0, 274.0, 328.0, 283.0]]}
+{"id": "test:single:00231", "category": "single", "boxes": [[1.0, 298.0, 12.0, 305.0]]}
+{"id": "test:single:00232", "category": "single", "boxes": [[222.0, 155.0, 251.0, 172.0]]}
+{"id": "test:single:00233", "category": "single", "boxes": [[626.0, 335.0, 651.0, 399.0]]}
+{"id": "test:single:00234", "category": "single", "boxes": [[22.0, 149.0, 91.0, 180.0]]}
+{"id": "test:single:00235", "category": "single", "boxes": [[833.0, 328.0, 915.0, 363.0]]}
+{"id": "test:single:00236", "category": "single", "boxes": [[529.0, 801.0, 651.0, 895.0]]}
+{"id": "test:single:00237", "category": "single", "boxes": []}
+{"id": "test:single:00238", "category": "single", "boxes": [[424.0, 238.0, 448.0, 273.0]]}
+{"id": "test:single:00239", "category": "single", "boxes": []}
+{"id": "test:single:00240", "category": "single", "boxes": [[284.0, 315.0, 302.0, 326.0]]}
+{"id": "test:single:00241", "category": "single", "boxes": [[0.0, 158.0, 136.0, 247.0]]}
+{"id": "test:single:00242", "category": "single", "boxes": [[138.0, 271.0, 212.0, 314.0]]}
+{"id": "test:single:00243", "category": "single", "boxes": [[38.0, 439.0, 87.0, 458.0]]}
+{"id": "test:single:00244", "category": "single", "boxes": [[387.0, 253.0, 420.0, 294.0]]}
+{"id": "test:single:00245", "category": "single", "boxes": [[1129.0, 1514.0, 1176.0, 1595.0]]}
+{"id": "test:single:00246", "category": "single", "boxes": [[431.0, 234.0, 452.0, 241.0]]}
+{"id": "test:single:00247", "category": "single", "boxes": [[299.0, 431.0, 324.0, 517.0]]}
+{"id": "test:single:00248", "category": "single", "boxes": [[286.0, 222.0, 320.0, 343.0]]}
+{"id": "test:single:00249", "category": "single", "boxes": [[79.0, 233.0, 263.0, 393.0]]}
+{"id": "test:single:00250", "category": "single", "boxes": [[5.0, 381.0, 51.0, 472.0]]}
+{"id": "test:single:00251", "category": "single", "boxes": [[66.0, 333.0, 109.0, 393.0]]}
+{"id": "test:single:00252", "category": "single", "boxes": [[323.0, 143.0, 421.0, 344.0]]}
+{"id": "test:single:00253", "category": "single", "boxes": [[13.0, 175.0, 91.0, 317.0]]}
+{"id": "test:single:00254", "category": "single", "boxes": [[495.0, 174.0, 643.0, 239.0]]}
+{"id": "test:single:00255", "category": "single", "boxes": [[505.0, 409.0, 531.0, 441.0]]}
+{"id": "test:single:00256", "category": "single", "boxes": [[656.0, 443.0, 716.0, 472.0]]}
+{"id": "test:single:00257", "category": "single", "boxes": []}
+{"id": "test:single:00258", "category": "single", "boxes": [[553.0, 333.0, 581.0, 348.0]]}
+{"id": "test:single:00259", "category": "single", "boxes": [[-1.0, 309.0, 116.0, 373.0]]}
+{"id": "test:single:00260", "category": "single", "boxes": [[0.0, 82.0, 31.0, 121.0]]}
+{"id": "test:single:00261", "category": "single", "boxes": []}
+{"id": "test:single:00262", "category": "single", "boxes": []}
+{"id": "test:single:00263", "category": "single", "boxes": [[233.0, 277.0, 308.0, 304.0]]}
+{"id": "test:single:00264", "category": "single", "boxes": [[910.0, 660.0, 974.0, 774.0]]}
+{"id": "test:single:00265", "category": "single", "boxes": [[641.0, 503.0, 732.0, 591.0]]}
+{"id": "test:single:00266", "category": "single", "boxes": []}
+{"id": "test:single:00267", "category": "single", "boxes": [[177.0, 154.0, 257.0, 186.0]]}
+{"id": "test:single:00268", "category": "single", "boxes": [[215.0, 83.0, 235.0, 117.0]]}
+{"id": "test:single:00269", "category": "single", "boxes": [[1110.0, 94.0, 1155.0, 127.0]]}
+{"id": "test:single:00270", "category": "single", "boxes": [[432.0, 330.0, 544.0, 392.0]]}
+{"id": "test:single:00271", "category": "single", "boxes": [[317.0, 259.0, 336.0, 300.0]]}
+{"id": "test:single:00272", "category": "single", "boxes": [[548.0, 228.0, 663.0, 295.0]]}
+{"id": "test:single:00273", "category": "single", "boxes": [[-1.0, 416.0, 229.0, 500.0]]}
+{"id": "test:single:00274", "category": "single", "boxes": [[322.0, 169.0, 386.0, 204.0]]}
+{"id": "test:single:00275", "category": "single", "boxes": [[0.0, 303.0, 90.0, 356.0]]}
+{"id": "test:single:00276", "category": "single", "boxes": [[213.0, 203.0, 319.0, 252.0]]}
+{"id": "test:single:00277", "category": "single", "boxes": [[519.0, 175.0, 599.0, 237.0]]}
+{"id": "test:single:00278", "category": "single", "boxes": [[152.0, 2.0, 192.0, 33.0]]}
+{"id": "test:single:00279", "category": "single", "boxes": [[195.0, 105.0, 234.0, 148.0]]}
+{"id": "test:single:00280", "category": "single", "boxes": [[6.0, 173.0, 171.0, 243.0]]}
+{"id": "test:single:00281", "category": "single", "boxes": [[297.0, 116.0, 330.0, 150.0]]}
+{"id": "test:single:00282", "category": "single", "boxes": [[229.0, 318.0, 305.0, 391.0]]}
+{"id": "test:single:00283", "category": "single", "boxes": [[41.0, 134.0, 120.0, 187.0]]}
+{"id": "test:single:00284", "category": "single", "boxes": [[71.0, 101.0, 131.0, 157.0]]}
+{"id": "test:single:00285", "category": "single", "boxes": []}
+{"id": "test:single:00286", "category": "single", "boxes": [[547.0, 223.0, 578.0, 242.0]]}
+{"id": "test:single:00287", "category": "single", "boxes": [[36.0, 186.0, 68.0, 213.0]]}
+{"id": "test:single:00288", "category": "single", "boxes": [[607.0, 90.0, 646.0, 123.0]]}
+{"id": "test:single:00289", "category": "single", "boxes": [[205.0, 95.0, 223.0, 117.0]]}
+{"id": "test:single:00290", "category": "single", "boxes": [[507.0, 148.0, 558.0, 172.0]]}
+{"id": "test:single:00291", "category": "single", "boxes": [[465.0, 214.0, 502.0, 239.0]]}
+{"id": "test:single:00292", "category": "single", "boxes": [[452.0, 183.0, 492.0, 221.0]]}
+{"id": "test:single:00293", "category": "single", "boxes": [[137.0, 67.0, 164.0, 88.0]]}
+{"id": "test:single:00294", "category": "single", "boxes": [[199.0, 437.0, 249.0, 454.0]]}
+{"id": "test:single:00295", "category": "single", "boxes": [[223.0, 233.0, 243.0, 302.0]]}
+{"id": "test:single:00296", "category": "single", "boxes": [[218.0, 280.0, 284.0, 323.0]]}
+{"id": "test:single:00297", "category": "single", "boxes": [[386.0, 188.0, 608.0, 291.0]]}
+{"id": "test:single:00298", "category": "single", "boxes": [[483.0, 129.0, 521.0, 172.0]]}
+{"id": "test:single:00299", "category": "single", "boxes": [[219.0, 61.0, 262.0, 94.0]]}
+{"id": "test:single:00300", "category": "single", "boxes": [[698.0, 111.0, 800.0, 167.0]]}
+{"id": "test:single:00301", "category": "single", "boxes": [[455.0, 130.0, 501.0, 187.0]]}
+{"id": "test:single:00302", "category": "single", "boxes": [[0.0, 222.0, 116.0, 306.0]]}
+{"id": "test:single:00303", "category": "single", "boxes": [[75.0, 95.0, 218.0, 277.0]]}
+{"id": "test:single:00304", "category": "single", "boxes": [[522.0, 114.0, 615.0, 183.0]]}
+{"id": "test:single:00305", "category": "single", "boxes": [[301.0, 35.0, 318.0, 51.0]]}
+{"id": "test:single:00306", "category": "single", "boxes": [[106.0, 130.0, 169.0, 175.0]]}
+{"id": "test:single:00307", "category": "single", "boxes": [[415.0, 150.0, 446.0, 173.0]]}
+{"id": "test:single:00308", "category": "single", "boxes": [[287.0, 77.0, 376.0, 136.0]]}
+{"id": "test:single:00309", "category": "single", "boxes": [[185.0, 140.0, 233.0, 173.0]]}
+{"id": "test:single:00310", "category": "single", "boxes": [[437.0, 190.0, 685.0, 328.0]]}
+{"id": "test:single:00311", "category": "single", "boxes": []}
+{"id": "test:single:00312", "category": "single", "boxes": [[232.0, 206.0, 253.0, 229.0]]}
+{"id": "test:single:00313", "category": "single", "boxes": [[665.0, 33.0, 701.0, 56.0]]}
+{"id": "test:single:00314", "category": "single", "boxes": [[271.0, 95.0, 312.0, 110.0]]}
+{"id": "test:single:00315", "category": "single", "boxes": []}
+{"id": "test:single:00316", "category": "single", "boxes": [[212.0, 78.0, 264.0, 122.0]]}
+{"id": "test:single:00317", "category": "single", "boxes": [[248.0, 361.0, 326.0, 441.0]]}
+{"id": "test:single:00318", "category": "single", "boxes": [[354.0, 133.0, 394.0, 178.0]]}
+{"id": "test:single:00319", "category": "single", "boxes": []}
+{"id": "test:single:00320", "category": "single", "boxes": [[242.0, 357.0, 300.0, 412.0]]}
+{"id": "test:single:00321", "category": "single", "boxes": [[365.0, 176.0, 387.0, 198.0]]}
+{"id": "test:single:00322", "category": "single", "boxes": [[492.0, 94.0, 523.0, 110.0]]}
+{"id": "test:single:00323", "category": "single", "boxes": [[154.0, 223.0, 275.0, 267.0]]}
+{"id": "test:single:00324", "category": "single", "boxes": [[61.0, 456.0, 117.0, 500.0]]}
+{"id": "test:single:00325", "category": "single", "boxes": [[159.0, 367.0, 322.0, 500.0]]}
+{"id": "test:single:00326", "category": "single", "boxes": [[491.0, 335.0, 630.0, 475.0]]}
+{"id": "test:single:00327", "category": "single", "boxes": [[516.0, 285.0, 544.0, 324.0]]}
+{"id": "test:single:00328", "category": "single", "boxes": [[587.0, 387.0, 719.0, 463.0]]}
+{"id": "test:single:00329", "category": "single", "boxes": [[142.0, 242.0, 215.0, 316.0]]}
+{"id": "test:single:00330", "category": "single", "boxes": [[279.0, 222.0, 436.0, 311.0]]}
+{"id": "test:single:00331", "category": "single", "boxes": [[361.0, 362.0, 462.0, 441.0]]}
+{"id": "test:single:00332", "category": "single", "boxes": [[339.0, 192.0, 390.0, 243.0]]}
+{"id": "test:single:00333", "category": "single", "boxes": [[636.0, 358.0, 726.0, 415.0]]}
+{"id": "test:single:00334", "category": "single", "boxes": []}
+{"id": "test:single:00335", "category": "single", "boxes": [[321.0, 312.0, 409.0, 413.0]]}
+{"id": "test:single:00336", "category": "single", "boxes": [[336.0, 94.0, 383.0, 133.0]]}
+{"id": "test:single:00337", "category": "single", "boxes": [[311.0, 270.0, 414.0, 319.0]]}
+{"id": "test:single:00338", "category": "single", "boxes": []}
+{"id": "test:single:00339", "category": "single", "boxes": [[358.0, 295.0, 482.0, 341.0]]}
+{"id": "test:single:00340", "category": "single", "boxes": [[198.0, 375.0, 364.0, 470.0]]}
+{"id": "test:single:00341", "category": "single", "boxes": [[155.0, 227.0, 212.0, 286.0]]}
+{"id": "test:single:00342", "category": "single", "boxes": [[336.0, 124.0, 384.0, 149.0]]}
+{"id": "test:single:00343", "category": "single", "boxes": [[319.0, 149.0, 408.0, 204.0]]}
+{"id": "test:single:00344", "category": "single", "boxes": [[355.0, 20.0, 470.0, 72.0]]}
+{"id": "test:single:00345", "category": "single", "boxes": [[309.0, 488.0, 414.0, 555.0]]}
+{"id": "test:single:00346", "category": "single", "boxes": [[603.0, 130.0, 644.0, 166.0]]}
+{"id": "test:single:00347", "category": "single", "boxes": [[73.0, 477.0, 171.0, 564.0]]}
+{"id": "test:single:00348", "category": "single", "boxes": [[0.0, 596.0, 151.0, 765.0]]}
+{"id": "test:single:00349", "category": "single", "boxes": []}
+{"id": "test:single:00350", "category": "single", "boxes": [[685.0, 594.0, 781.0, 700.0]]}
+{"id": "test:single:00351", "category": "single", "boxes": [[845.0, 333.0, 891.0, 383.0]]}
+{"id": "test:single:00352", "category": "single", "boxes": [[1167.0, 506.0, 1236.0, 550.0]]}
+{"id": "test:single:00353", "category": "single", "boxes": [[561.0, 367.0, 607.0, 433.0]]}
+{"id": "test:single:00354", "category": "single", "boxes": [[364.0, 484.0, 495.0, 648.0]]}
+{"id": "test:single:00355", "category": "single", "boxes": [[1117.0, 350.0, 1163.0, 380.0]]}
+{"id": "test:single:00356", "category": "single", "boxes": [[986.0, 556.0, 1028.0, 586.0]]}
+{"id": "test:single:00357", "category": "single", "boxes": [[1000.0, 556.0, 1162.0, 648.0]]}
+{"id": "test:single:00358", "category": "single", "boxes": [[757.0, 239.0, 781.0, 251.0]]}
+{"id": "test:single:00359", "category": "single", "boxes": [[890.0, 541.0, 925.0, 580.0]]}
+{"id": "test:single:00360", "category": "single", "boxes": [[902.0, 407.0, 962.0, 437.0]]}
+{"id": "test:single:00361", "category": "single", "boxes": [[1168.0, 695.0, 1296.0, 765.0]]}
+{"id": "test:single:00362", "category": "single", "boxes": []}
+{"id": "test:single:00363", "category": "single", "boxes": [[289.0, 255.0, 339.0, 277.0]]}
+{"id": "test:single:00364", "category": "single", "boxes": [[1167.0, 278.0, 1232.0, 302.0]]}
+{"id": "test:single:00365", "category": "single", "boxes": []}
+{"id": "test:single:00366", "category": "single", "boxes": [[143.0, 244.0, 216.0, 285.0]]}
+{"id": "test:single:00367", "category": "single", "boxes": [[496.0, 123.0, 569.0, 205.0]]}
+{"id": "test:single:00368", "category": "single", "boxes": [[936.0, 587.0, 970.0, 635.0]]}
+{"id": "test:single:00369", "category": "single", "boxes": []}
+{"id": "test:single:00370", "category": "single", "boxes": [[750.0, 204.0, 769.0, 222.0]]}
+{"id": "test:single:00371", "category": "single", "boxes": [[812.0, 138.0, 845.0, 169.0]]}
+{"id": "test:single:00372", "category": "single", "boxes": [[603.0, 401.0, 691.0, 480.0]]}
+{"id": "test:single:00373", "category": "single", "boxes": [[767.0, 299.0, 836.0, 350.0]]}
+{"id": "test:single:00374", "category": "single", "boxes": [[1220.0, 196.0, 1306.0, 212.0]]}
+{"id": "test:single:00375", "category": "single", "boxes": [[608.0, 295.0, 714.0, 372.0]]}
+{"id": "test:single:00376", "category": "single", "boxes": [[805.0, 668.0, 849.0, 730.0]]}
+{"id": "test:single:00377", "category": "single", "boxes": [[870.0, 656.0, 922.0, 714.0]]}
+{"id": "test:single:00378", "category": "single", "boxes": [[442.0, 596.0, 523.0, 633.0]]}
+{"id": "test:single:00379", "category": "single", "boxes": [[1061.0, 104.0, 1093.0, 154.0]]}
+{"id": "test:single:00380", "category": "single", "boxes": [[1350.0, 185.0, 1370.0, 208.0]]}
+{"id": "test:single:00381", "category": "single", "boxes": [[519.0, 700.0, 576.0, 765.0]]}
+{"id": "test:single:00382", "category": "single", "boxes": [[112.0, 113.0, 228.0, 163.0]]}
+{"id": "test:single:00383", "category": "single", "boxes": [[1159.0, 151.0, 1201.0, 198.0]]}
+{"id": "test:single:00384", "category": "single", "boxes": [[1001.0, 266.0, 1087.0, 322.0]]}
+{"id": "test:single:00385", "category": "single", "boxes": [[1079.0, 407.0, 1202.0, 498.0]]}
+{"id": "test:single:00386", "category": "single", "boxes": [[549.0, 430.0, 708.0, 573.0]]}
+{"id": "test:single:00387", "category": "single", "boxes": [[485.0, 171.0, 746.0, 331.0]]}
+{"id": "test:single:00388", "category": "single", "boxes": [[140.0, 253.0, 372.0, 435.0]]}
+{"id": "test:single:00389", "category": "single", "boxes": [[704.0, 388.0, 742.0, 426.0]]}
+{"id": "test:single:00390", "category": "single", "boxes": []}
+{"id": "test:single:00391", "category": "single", "boxes": [[56.0, 443.0, 226.0, 692.0]]}
+{"id": "test:single:00392", "category": "single", "boxes": [[1210.0, 344.0, 1365.0, 455.0]]}
+{"id": "test:single:00393", "category": "single", "boxes": [[170.0, 460.0, 319.0, 591.0]]}
+{"id": "test:single:00394", "category": "single", "boxes": [[816.0, 1.0, 874.0, 79.0]]}
+{"id": "test:single:00395", "category": "single", "boxes": [[732.0, 499.0, 768.0, 556.0]]}
+{"id": "test:single:00396", "category": "single", "boxes": [[711.0, 536.0, 750.0, 602.0]]}
+{"id": "test:single:00397", "category": "single", "boxes": [[537.0, 566.0, 582.0, 641.0]]}
+{"id": "test:single:00398", "category": "single", "boxes": [[352.0, 202.0, 414.0, 228.0]]}
+{"id": "test:single:00399", "category": "single", "boxes": []}
+{"id": "test:single:00400", "category": "single", "boxes": [[966.0, 40.0, 1005.0, 56.0]]}
+{"id": "test:single:00401", "category": "single", "boxes": [[802.0, 620.0, 847.0, 705.0]]}
+{"id": "test:single:00402", "category": "single", "boxes": [[261.0, 300.0, 375.0, 420.0]]}
+{"id": "test:single:00403", "category": "single", "boxes": [[552.0, 224.0, 583.0, 264.0]]}
+{"id": "test:single:00404", "category": "single", "boxes": [[830.0, 396.0, 871.0, 433.0]]}
+{"id": "test:single:00405", "category": "single", "boxes": [[820.0, 384.0, 885.0, 425.0]]}
+{"id": "test:single:00406", "category": "single", "boxes": [[721.0, 260.0, 774.0, 314.0]]}
+{"id": "test:single:00407", "category": "single", "boxes": [[217.0, 289.0, 291.0, 346.0]]}
+{"id": "test:single:00408", "category": "single", "boxes": [[0.0, 596.0, 109.0, 754.0]]}
+{"id": "test:single:00409", "category": "single", "boxes": [[548.0, 57.0, 565.0, 73.0]]}
+{"id": "test:single:00410", "category": "single", "boxes": []}
+{"id": "test:single:00411", "category": "single", "boxes": [[-3.0, 444.0, 123.0, 611.0]]}
+{"id": "test:single:00412", "category": "single", "boxes": [[473.0, 333.0, 511.0, 379.0]]}
+{"id": "test:single:00413", "category": "single", "boxes": [[562.0, 271.0, 591.0, 301.0]]}
+{"id": "test:single:00414", "category": "single", "boxes": [[610.0, 170.0, 626.0, 183.0]]}
+{"id": "test:single:00415", "category": "single", "boxes": [[492.0, 343.0, 538.0, 402.0]]}
+{"id": "test:single:00416", "category": "single", "boxes": [[567.0, 172.0, 598.0, 209.0]]}
+{"id": "test:single:00417", "category": "single", "boxes": [[1233.0, 419.0, 1297.0, 464.0]]}
+{"id": "test:single:00418", "category": "single", "boxes": []}
+{"id": "test:single:00419", "category": "single", "boxes": [[644.0, 194.0, 668.0, 226.0]]}
+{"id": "test:single:00420", "category": "single", "boxes": [[384.0, 472.0, 557.0, 568.0]]}
+{"id": "test:single:00421", "category": "single", "boxes": [[505.0, 361.0, 679.0, 438.0]]}
+{"id": "test:single:00422", "category": "single", "boxes": [[704.0, 477.0, 821.0, 536.0]]}
+{"id": "test:single:00423", "category": "single", "boxes": [[732.0, 109.0, 749.0, 134.0]]}
+{"id": "test:single:00424", "category": "single", "boxes": [[625.0, 279.0, 661.0, 365.0]]}
+{"id": "test:single:00425", "category": "single", "boxes": [[634.0, 265.0, 670.0, 347.0]]}
+{"id": "test:single:00426", "category": "single", "boxes": []}
+{"id": "test:single:00427", "category": "single", "boxes": []}
+{"id": "test:single:00428", "category": "single", "boxes": [[643.0, 266.0, 716.0, 342.0]]}
+{"id": "test:single:00429", "category": "single", "boxes": [[875.0, 394.0, 999.0, 465.0]]}
+{"id": "test:single:00430", "category": "single", "boxes": [[601.0, 416.0, 642.0, 547.0]]}
+{"id": "test:single:00431", "category": "single", "boxes": [[312.0, 517.0, 480.0, 621.0]]}
+{"id": "test:single:00432", "category": "single", "boxes": [[0.0, 177.0, 49.0, 266.0]]}
+{"id": "test:single:00433", "category": "single", "boxes": []}
+{"id": "test:single:00434", "category": "single", "boxes": [[545.0, 407.0, 608.0, 501.0]]}
+{"id": "test:single:00435", "category": "single", "boxes": [[647.0, 29.0, 702.0, 129.0]]}
+{"id": "test:single:00436", "category": "single", "boxes": [[1044.0, 298.0, 1235.0, 405.0]]}
+{"id": "test:single:00437", "category": "single", "boxes": [[870.0, 725.0, 989.0, 766.0]]}
+{"id": "test:single:00438", "category": "single", "boxes": [[154.0, 132.0, 233.0, 182.0]]}
+{"id": "test:single:00439", "category": "single", "boxes": [[379.0, 92.0, 447.0, 153.0]]}
+{"id": "test:single:00440", "category": "single", "boxes": [[300.0, 320.0, 372.0, 402.0]]}
+{"id": "test:single:00441", "category": "single", "boxes": [[1133.0, 264.0, 1155.0, 287.0]]}
+{"id": "test:single:00442", "category": "single", "boxes": [[314.0, 434.0, 628.0, 607.0]]}
+{"id": "test:single:00443", "category": "single", "boxes": [[774.0, 336.0, 887.0, 453.0]]}
+{"id": "test:single:00444", "category": "single", "boxes": [[701.0, 625.0, 802.0, 726.0]]}
+{"id": "test:single:00445", "category": "single", "boxes": []}
+{"id": "test:single:00446", "category": "single", "boxes": [[783.0, 95.0, 810.0, 126.0]]}
+{"id": "test:single:00447", "category": "single", "boxes": [[906.0, 231.0, 967.0, 283.0]]}
+{"id": "test:single:00448", "category": "single", "boxes": [[1034.0, 360.0, 1097.0, 402.0]]}
+{"id": "test:single:00449", "category": "single", "boxes": []}
+{"id": "test:single:00450", "category": "single", "boxes": [[493.0, 603.0, 621.0, 765.0]]}
+{"id": "test:single:00451", "category": "single", "boxes": [[1152.0, 441.0, 1285.0, 600.0]]}
+{"id": "test:single:00452", "category": "single", "boxes": [[952.0, 477.0, 1147.0, 685.0]]}
+{"id": "test:single:00453", "category": "single", "boxes": [[582.0, 142.0, 706.0, 200.0]]}
+{"id": "test:single:00454", "category": "single", "boxes": [[178.0, 104.0, 315.0, 174.0]]}
+{"id": "test:single:00455", "category": "single", "boxes": [[671.0, 396.0, 803.0, 462.0]]}
+{"id": "test:single:00456", "category": "single", "boxes": [[1071.0, 680.0, 1261.0, 765.0]]}
+{"id": "test:single:00457", "category": "single", "boxes": [[824.0, 454.0, 890.0, 555.0]]}
+{"id": "test:single:00458", "category": "single", "boxes": []}
+{"id": "test:single:00459", "category": "single", "boxes": [[675.0, 327.0, 788.0, 405.0]]}
+{"id": "test:single:00460", "category": "single", "boxes": [[655.0, 289.0, 709.0, 357.0]]}
+{"id": "test:single:00461", "category": "single", "boxes": [[457.0, 137.0, 506.0, 169.0]]}
+{"id": "test:single:00462", "category": "single", "boxes": [[469.0, 399.0, 503.0, 488.0]]}
+{"id": "test:single:00463", "category": "single", "boxes": []}
+{"id": "test:single:00464", "category": "single", "boxes": [[837.0, 475.0, 927.0, 581.0]]}
+{"id": "test:single:00465", "category": "single", "boxes": [[661.0, 38.0, 676.0, 60.0]]}
+{"id": "test:single:00466", "category": "single", "boxes": [[629.0, 156.0, 667.0, 200.0]]}
+{"id": "test:single:00467", "category": "single", "boxes": [[407.0, 575.0, 471.0, 686.0]]}
+{"id": "test:single:00468", "category": "single", "boxes": [[467.0, 354.0, 532.0, 428.0]]}
+{"id": "test:single:00469", "category": "single", "boxes": [[476.0, 366.0, 538.0, 444.0]]}
+{"id": "test:single:00470", "category": "single", "boxes": [[748.0, 316.0, 801.0, 365.0]]}
+{"id": "test:single:00471", "category": "single", "boxes": [[808.0, 123.0, 828.0, 147.0]]}
+{"id": "test:single:00472", "category": "single", "boxes": [[652.0, 209.0, 678.0, 220.0]]}
+{"id": "test:single:00473", "category": "single", "boxes": [[539.0, 496.0, 570.0, 555.0]]}
+{"id": "test:single:00474", "category": "single", "boxes": [[460.0, 186.0, 570.0, 254.0]]}
+{"id": "test:single:00475", "category": "single", "boxes": [[1034.0, 132.0, 1137.0, 193.0]]}
+{"id": "test:single:00476", "category": "single", "boxes": [[217.0, 416.0, 414.0, 517.0]]}
+{"id": "test:single:00477", "category": "single", "boxes": [[148.0, 333.0, 274.0, 434.0]]}
+{"id": "test:single:00478", "category": "single", "boxes": [[174.0, 66.0, 214.0, 94.0]]}
+{"id": "test:single:00479", "category": "single", "boxes": [[460.0, 560.0, 489.0, 593.0]]}
+{"id": "test:single:00480", "category": "single", "boxes": [[881.0, 346.0, 952.0, 410.0]]}
+{"id": "test:single:00481", "category": "single", "boxes": [[1160.0, 674.0, 1269.0, 765.0]]}
+{"id": "test:single:00482", "category": "single", "boxes": [[738.0, 228.0, 765.0, 253.0]]}
+{"id": "test:single:00483", "category": "single", "boxes": [[41.0, 285.0, 109.0, 375.0]]}
+{"id": "test:single:00484", "category": "single", "boxes": [[538.0, 218.0, 578.0, 250.0]]}
+{"id": "test:single:00485", "category": "single", "boxes": [[890.0, 608.0, 1088.0, 765.0]]}
+{"id": "test:single:00486", "category": "single", "boxes": []}
+{"id": "test:single:00487", "category": "single", "boxes": [[636.0, 245.0, 681.0, 289.0]]}
+{"id": "test:single:00488", "category": "single", "boxes": [[317.0, 346.0, 550.0, 464.0]]}
+{"id": "test:single:00489", "category": "single", "boxes": [[714.0, 70.0, 747.0, 105.0]]}
+{"id": "test:single:00490", "category": "single", "boxes": [[488.0, 499.0, 595.0, 733.0]]}
+{"id": "test:single:00491", "category": "single", "boxes": [[1272.0, 99.0, 1353.0, 138.0]]}
+{"id": "test:single:00492", "category": "single", "boxes": [[530.0, 424.0, 612.0, 535.0]]}
+{"id": "test:single:00493", "category": "single", "boxes": [[592.0, 48.0, 617.0, 77.0]]}
+{"id": "test:single:00494", "category": "single", "boxes": [[488.0, 350.0, 531.0, 393.0]]}
+{"id": "test:single:00495", "category": "single", "boxes": [[1303.0, 187.0, 1364.0, 248.0]]}
+{"id": "test:single:00496", "category": "single", "boxes": [[459.0, 406.0, 491.0, 449.0]]}
+{"id": "test:single:00497", "category": "single", "boxes": [[601.0, 239.0, 653.0, 343.0]]}
+{"id": "test:single:00498", "category": "single", "boxes": [[473.0, 431.0, 524.0, 487.0]]}
+{"id": "test:single:00499", "category": "single", "boxes": [[412.0, 676.0, 482.0, 766.0]]}
+{"id": "test:single:00500", "category": "single", "boxes": []}
+{"id": "test:single:00501", "category": "single", "boxes": [[628.0, 232.0, 668.0, 310.0]]}
+{"id": "test:single:00502", "category": "single", "boxes": [[1289.0, 161.0, 1320.0, 181.0]]}

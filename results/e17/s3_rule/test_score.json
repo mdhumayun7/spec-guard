@@ -1,0 +1,19 @@
+{
+  "manifest": "results/e17/s3_rule/test_manifest.jsonl",
+  "pred": "results/e17/s3_rule/test_preds.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {
+    "ordinal": {
+      "n": 195,
+      "f1": 73.84615384615384,
+      "ci95": [
+        67.6923076923077,
+        80.0
+      ],
+      "empty_pred": 18,
+      "mean_n_pred": 0.9076923076923077
+    }
+  }
+}

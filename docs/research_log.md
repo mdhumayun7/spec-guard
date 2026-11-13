@@ -823,3 +823,29 @@ enough for E17 numbers to be set beside the paper's.
 
 Observation, not a result: S1 returns 1.66 boxes per multi sample on average, while
 test multi samples have 2 to 50 targets.
+## 2026-11-13 - E17 S2 and S3 on test; H2 confirmed (jobs 33402, 33411)
+
+SAM 3 pass on dev (job 33402, 2,912 s, peak 3,945 MiB, 0 query errors, 0 ordinal templates
+unparsed). Selection on dev only, frozen at tag e17-s2s3-frozen before any test pass:
+tau 0.4 (S2 mean of dev ordinal/multi/single F1, 40.08), alpha 0.3 and NMS 0.5 (S3 dev
+ordinal F1 54.12). alpha 0.3 is the lowest value of the pre-registered grid; the grid was
+not extended, which can only understate S3.
+
+SAM 3 pass on test (job 33411, 713 s, 0 query errors). 3 of 195 test ordinal templates do
+not parse, all through dataset misspellings ("from tight", "{forth}"); the parser was
+frozen, so these score 0 for S3.
+
+Test F1 (95% bootstrap CI):
+  S1 Qwen3-VL-8B   ordinal 26.67 (20.51, 32.82)  multi 38.22 (36.25, 40.20)  single 74.49 (70.64, 78.20)
+  S2 B0 all>=tau   ordinal  5.01 ( 2.80,  7.52)  multi 56.42 (54.09, 58.79)  single 59.68 (55.79, 63.50)
+  S2 B0 top-1      ordinal  3.08 ( 1.03,  5.64)  multi 34.62 (33.09, 36.23)  single 72.56 (68.79, 76.34)
+  S3 rule          ordinal 73.85 (67.69, 80.00)
+
+H2 (S3 > S1 on ordinal): confirmed. Paired difference +47.18 (95% CI +38.46, +55.38);
+104 samples correct only for S3, 12 only for S1, 40 both, 39 neither.
+S2 all>=tau against S1 on multi: +18.19 (+15.73, +20.73).
+
+Reading: SAM 3 given the full ordinal expression scores 5.01; the same detector given the
+template noun, with a fixed sort-and-index rule, scores 73.85. The failure on ordinal
+queries is composition, not detection. Whether LLM-written programs (S4) recover this is
+the open question; dev smoke programs did not form rows or columns for two-clause templates.

@@ -1,0 +1,23 @@
+{
+ "category": "ordinal",
+ "n": 195,
+ "a": "S3",
+ "b": "S1",
+ "f1_a": 73.84615384615384,
+ "f1_b": 26.666666666666668,
+ "diff": 47.17948717948718,
+ "ci95": [
+  38.46153846153847,
+  55.38461538461539
+ ],
+ "only_a": 104,
+ "only_b": 12,
+ "both": 40,
+ "neither": 39,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e17/s3_rule/test_score_per_sample.jsonl",
+  "results/e17/s1_qwen3vl/test_score_per_sample.jsonl"
+ ]
+}

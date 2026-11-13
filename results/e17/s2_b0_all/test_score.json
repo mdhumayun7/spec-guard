@@ -1,0 +1,39 @@
+{
+  "manifest": "results/e17/s2_b0_all/test_manifest.jsonl",
+  "pred": "results/e17/s2_b0_all/test_preds.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {
+    "multi": {
+      "n": 983,
+      "f1": 56.41677274619799,
+      "ci95": [
+        54.09275672320456,
+        58.78620803061558
+      ],
+      "empty_pred": 207,
+      "mean_n_pred": 5.047812817904374
+    },
+    "ordinal": {
+      "n": 195,
+      "f1": 5.0085470085470085,
+      "ci95": [
+        2.803418803418803,
+        7.521367521367522
+      ],
+      "empty_pred": 156,
+      "mean_n_pred": 0.40512820512820513
+    },
+    "single": {
+      "n": 503,
+      "f1": 59.67583112712336,
+      "ci95": [
+        55.78698968360995,
+        63.49852268341334
+      ],
+      "empty_pred": 123,
+      "mean_n_pred": 1.2504970178926442
+    }
+  }
+}
