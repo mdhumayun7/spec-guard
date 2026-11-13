@@ -896,3 +896,32 @@ column and counting within it. The specification "k-th in the j-th row" does not
 program. Same detector and API give 74.17 when the structure is supplied by a fixed rule.
 DeepSeek pre-registered run is reported as measured; it is not interpretable as program
 quality because of the marker failure below.
+## 2026-11-13 - D34: ImagePatch cropped the mirrored region since the start of the project
+
+Found while diagnosing E17 errors "zero-size array to reduction operation maximum" in
+verify_property (job 33425). ImagePatch takes bottom-left coordinates but sliced
+image[:, lower:upper, left:right]; the reference implementation (viper_official, line 92)
+slices image[:, H - upper : H - lower, left:right]. Present in the vipergpt repository and
+copied into spec-guard at its first commit (1f8dd47). Confirmed by a synthetic test: a box
+over the red top rows produced a crop with mean red 0.0 (scripts/test_d34_crop.py, fails
+before the fix, passes after). Fixed in commit 08bf37a, tag d34-fixed.
+
+Every primitive that reads crop pixels saw the wrong region: verify_property,
+best_text_match, simple_query, compute_depth, best_image_match, the depth helpers, crop and
+nested find. Box coordinates were always correct, so B0, corrected B0, find-only programs,
+coordinate sorts, E9, and E17 S1 and S3 are unaffected. Static audit of archived programs
+(results/d34/impact_audit.json): 15 to 99.9 percent of programs per cell read crop pixels;
+C5 cells 19 to 46 percent.
+
+Consequence: every program-condition accuracy reported so far, Phase 1 through E17 S4, is
+provisional. The principal claims that depend on them (programs below their own detector;
+the C5 minus C2 rescue-rate gain; E17 H1 and the two-clause mechanism) are held open until
+E18 re-executes the archived programs with the fixed code. Pre-registered predictions for
+E18 are in docs/experiments.md (tag e18-registered).
+
+What was believed before today, for the record: that crops were correct, because coordinates
+were checked against archived boxes (E14 control) and those checks only compare boxes, not
+pixels. That check could not have caught this.
+
+Jobs 33427 (DeepSeek C5-L stripped, extra builtins) and 33428 (Qwen C5, extra builtins)
+started before the fix and ran the pre-D34 code. They are kept as pre-D34 sensitivity runs.
