@@ -41,6 +41,12 @@
    "unparsed": 0.0,
    "all": 12.307692307692308
   },
+  "s4_programs/test_7B_depth_desc_greedy_exec_tau0.40": {
+   "one_clause": 51.21951219512195,
+   "two_clause": 2.6490066225165565,
+   "unparsed": 33.333333333333336,
+   "all": 13.333333333333334
+  },
   "s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40": {
    "one_clause": 53.65853658536585,
    "two_clause": 5.760275674196678,
@@ -52,6 +58,12 @@
    "two_clause": 0.07837657208821922,
    "unparsed": 16.666666666666668,
    "all": 3.906845448129851
+  },
+  "s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_exec_tau0.40": {
+   "one_clause": 48.78048780487805,
+   "two_clause": 5.298013245033113,
+   "unparsed": 0.0,
+   "all": 14.35897435897436
   }
  },
  "programs": {
@@ -110,7 +122,65 @@
     "errors": {}
    }
   },
+  "test_7B_depth_desc_greedy_exec_tau0.40": {
+   "one_clause": {
+    "kinds": {
+     "patch": 41
+    },
+    "errors": {}
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 121,
+     "error": 30
+    },
+    "errors": {
+     "NameError: name 'next' is not defined": 23,
+     "AttributeError: 'Tensor' object has no attribute 'width'": 3,
+     "IndexError: list index out of range": 3,
+     "NameError: name 'IndexError' is not defined": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "patch": 3
+    },
+    "errors": {}
+   }
+  },
   "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40": {
+   "one_clause": {
+    "kinds": {
+     "list": 17,
+     "patch": 23,
+     "error": 1
+    },
+    "errors": {
+     "IndexError: list index out of range": 1
+    }
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 38,
+     "list": 108,
+     "error": 5
+    },
+    "errors": {
+     "AttributeError: 'ImagePatch' object has no attribute 'sort'": 2,
+     "TypeError: execute_command() missing 2 required positional arguments: ": 1,
+     "TypeError: 'ImagePatch' object is not subscriptable": 1,
+     "AttributeError: 'ImagePatch' object has no attribute 'dimensions'": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "list": 1,
+     "patch": 2
+    },
+    "errors": {}
+   }
+  },
+  "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40_xb": {
    "one_clause": {
     "kinds": {
      "list": 17,
@@ -169,6 +239,37 @@
     },
     "errors": {
      "IndentationError: expected an indented block after function definition": 2
+    }
+   }
+  },
+  "test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_exec_tau0.40": {
+   "one_clause": {
+    "kinds": {
+     "patch": 39,
+     "error": 2
+    },
+    "errors": {
+     "IndexError: list index out of range": 2
+    }
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 114,
+     "error": 37
+    },
+    "errors": {
+     "AttributeError: 'ImagePatch' object has no attribute 'sort'": 33,
+     "IndexError: list index out of range": 4
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "patch": 1,
+     "error": 2
+    },
+    "errors": {
+     "ValueError: slice step cannot be zero": 1,
+     "AttributeError: 'ImagePatch' object has no attribute 'sort'": 1
     }
    }
   }

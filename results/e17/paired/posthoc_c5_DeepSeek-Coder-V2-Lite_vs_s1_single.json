@@ -1,0 +1,23 @@
+{
+ "category": "single",
+ "n": 503,
+ "a": "C5-DeepSeek-Coder-V2-Lite",
+ "b": "S1",
+ "f1_a": 69.38369781312127,
+ "f1_b": 74.48641484426773,
+ "diff": -5.1027170311464545,
+ "ci95": [
+  -9.410205434062293,
+  -0.7289595758780648
+ ],
+ "only_a": 51,
+ "only_b": 76,
+ "both": 298,
+ "neither": 78,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_exec_tau0.40_score_per_sample.jsonl",
+  "results/e17/s1_qwen3vl/test_score_per_sample.jsonl"
+ ]
+}

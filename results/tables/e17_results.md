@@ -20,9 +20,9 @@ intervals, 10,000 draws, seed 4. Paper reference values for Qwen3-VL-8B
 | C5-L, DeepSeek, doctest markers stripped | 195/983/503 | 16.00 (11.46, 20.98) | 59.73 (57.54, 61.93) | 67.59 (63.99, 71.11) |
 | C5-L, DeepSeek, markers stripped, extra builtins | - | not run | not run | not run |
 | C5-L, Qwen2.5-Coder-7B, extra builtins | 195/983/503 | 12.31 (7.69, 16.92) | 57.03 (54.90, 59.19) | 69.07 (65.26, 72.71) |
-| C5 (original prompt), Qwen2.5-Coder-7B | - | not run | not run | not run |
+| C5 (original prompt), Qwen2.5-Coder-7B | 195/983/503 | 13.33 (8.72, 18.46) | 18.88 (17.29, 20.52) | 47.51 (43.14, 51.89) |
 | C5 (original prompt), Qwen2.5-Coder-7B, extra builtins | - | not run | not run | not run |
-| C5 (original prompt), DeepSeek | - | not run | not run | not run |
+| C5 (original prompt), DeepSeek | 195/983/503 | 14.36 (9.74, 19.49) | 32.52 (30.91, 34.18) | 69.38 (65.41, 73.36) |
 | C5 (original prompt), DeepSeek, extra builtins | - | not run | not run | not run |
 
 ## Paired comparisons
@@ -39,6 +39,12 @@ intervals, 10,000 draws, seed 4. Paper reference values for Qwen3-VL-8B
 | single (n=503) | S4-7B | S1 | 69.07 | 74.49 | -5.42 (-9.51, -1.32) | 41 | 108 | 266 | 88 |
 | ordinal (n=195) | S4-7B-xb | S4-7B | 12.31 | 12.31 | +0.00 (+0.00, +0.00) | 0 | 0 | 24 | 171 |
 | ordinal (n=195) | S4-7B-xb | S1 | 12.31 | 26.67 | -14.36 (-21.54, -7.18) | 12 | 40 | 12 | 131 |
+| ordinal (n=195) | C5-7B | S1 | 13.33 | 26.67 | -13.33 (-20.51, -6.15) | 13 | 39 | 13 | 130 |
+| single (n=503) | C5-7B | S1 | 47.51 | 74.49 | -26.97 (-32.14, -21.80) | 40 | 175 | 199 | 89 |
+| ordinal (n=195) | C5-7B | S3 | 13.33 | 73.85 | -60.51 (-68.72, -52.31) | 8 | 126 | 18 | 43 |
+| ordinal (n=195) | C5-DeepSeek-Coder-V2-Lite | S1 | 14.36 | 26.67 | -12.31 (-19.49, -5.64) | 13 | 37 | 15 | 130 |
+| single (n=503) | C5-DeepSeek-Coder-V2-Lite | S1 | 69.38 | 74.49 | -5.10 (-9.41, -0.73) | 51 | 76 | 298 | 78 |
+| ordinal (n=195) | C5-DeepSeek-Coder-V2-Lite | S3 | 14.36 | 73.85 | -59.49 (-66.67, -52.31) | 2 | 118 | 26 | 49 |
 | ordinal (n=195) | DS-stripped | S1 | 16.00 | 26.67 | -10.67 (-18.00, -3.29) | 14 | 42 | 10 | 129 |
 | multi (n=983) | DS-stripped | S2all | 59.73 | 56.42 | +3.32 (+0.99, +5.60) | 24 | 37 | 174 | 748 |
 | ordinal (n=195) | DS-stripped | S3 | 16.00 | 73.85 | -57.85 (-65.24, -50.24) | 3 | 123 | 21 | 48 |
