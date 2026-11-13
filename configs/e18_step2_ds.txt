@@ -1,0 +1,4 @@
+# E18 step 2: modern C5 after D34, DeepSeek. Fields: dataset split programs_path tag
+refcoco  testA results/phase1_programs/20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl  d34_c5_ds_refcoco
+refcoco+ testA results/phase1_programs/20260928T173301__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl d34_c5_ds_refcocop
+refcocog test  results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl                        d34_c5_ds_refcocog
