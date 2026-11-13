@@ -781,3 +781,29 @@ wrong, on both stacks; the pipeline's loss to its own detector holds under
 2026 perception more clearly than under 2021; that loss is not recoverable by
 any decidable routing rule among those tested; and the mechanism is visible
 statically in what the programs ask for.
+## 2026-11-13 - E17 data preparation (OpenRef)
+
+OpenRef (arXiv 2605.25706, Apache-2.0) downloaded from Hugging Face Wuzj/OpenRef with the
+student's own account (gated, terms accepted). Files and SHA-256 in
+vipergpt_store/data/openref/SHA256SUMS.txt. test.zip contains labelled per-category test
+files, so test is used for reported numbers and train + val as the development set.
+
+Version checks: train 12,286 + val 1,760 + test 3,540 = 17,586 records, equal to the
+paper's image count; 37,698 boxes in total, equal to the paper's object-instance count.
+
+Manifests (scripts/openref_manifest.py, commit bdd6289): test 1,681 (ordinal 195,
+multi 983, single 503), dev 6,704 (ordinal 776, multi 3,924, single 2,004). Every
+manifest image found on disk; annotated size equals actual size for all 8,385 images.
+
+Box format: x, y is the top-left corner, in percent. Under that reading 1 of 37,698 boxes
+leaves the image; under a centre reading 2,171 (x) and 2,995 (y) do. The single
+exception is dev:train:multi:02169 (ground_multi_0355.jpg), whose box lies wholly
+outside a 500-pixel-wide image: an annotation error. Dev only; kept, and scored as an
+unmatchable target after clipping.
+
+A visual check of six dev overlays (results/e17_checks/gt_overlay_dev.png) was planned
+and replaced by the numeric test above, which covers every box rather than six.
+
+Scorer scripts/openref_score.py: per-sample F1 at IoU 0.5 as in the paper, one-to-one
+greedy matching (the paper does not specify; our choice, pre-registered in E17),
+boxes clipped to the image. 20 unit tests pass locally and on the cluster.
