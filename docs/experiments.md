@@ -1194,3 +1194,13 @@ deviation.
 ### Not concluded from this experiment
 Any claim about None (rejection), named-entity categories, or about Spec-Guard. E6
 (Qwen3-VL inside find()) is a separate experiment.
+
+### E17 amendment 1 (2026-11-13, before any test run)
+Dev smoke run of S1 (job 33397, 20 dev samples per category) showed that ordinal
+templates name arbitrary objects ("... {third} peach", "... {ninth} car"), not only
+persons. S3 is therefore amended: the object noun is taken from the template (the
+words after the last ordinal clause), and SAM 3 is queried with that noun, not with
+"person". No other part of E17 changes.
+S1 has no tunable choice; its code is frozen under tag e17-s1-frozen and run on test
+before S2 to S4 are developed. The smoke-run numbers (dev, n = 20 per category) are
+pipeline checks only and enter no table.

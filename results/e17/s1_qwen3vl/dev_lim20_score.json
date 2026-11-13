@@ -1,0 +1,39 @@
+{
+  "manifest": "results/e17/s1_qwen3vl/dev_lim20_manifest.jsonl",
+  "pred": "results/e17/s1_qwen3vl/dev_lim20_preds.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {
+    "multi": {
+      "n": 20,
+      "f1": 73.9978354978355,
+      "ci95": [
+        64.61904761904763,
+        83.28571428571428
+      ],
+      "empty_pred": 0,
+      "mean_n_pred": 1.7
+    },
+    "ordinal": {
+      "n": 20,
+      "f1": 25.0,
+      "ci95": [
+        10.0,
+        45.0
+      ],
+      "empty_pred": 0,
+      "mean_n_pred": 1.0
+    },
+    "single": {
+      "n": 20,
+      "f1": 90.0,
+      "ci95": [
+        75.0,
+        100.0
+      ],
+      "empty_pred": 0,
+      "mean_n_pred": 1.0
+    }
+  }
+}
