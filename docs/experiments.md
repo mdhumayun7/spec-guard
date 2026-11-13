@@ -1099,3 +1099,25 @@ Reported either way. H2 is expected to hold and is registered so that a result
 making the central claim stronger is not presented as a surprise: the Phase 1
 finding would then hold more clearly under 2026 perception than under 2021,
 which is the opposite of what the uncorrected E7 appeared to show.
+### E16 result - H1 falsified; the run stopped after three cells
+
+Three RefCOCOg cells completed before the run was stopped, jobs 33388 and
+33389; 33388 was also cancelled externally at 23:40. All three fell relative to
+the same cells at 0.3: C5-DeepSeek 53.90 to 51.12, C2-DeepSeek 34.25 to 23.94,
+C2-Qwen-7B 29.22 to 20.42. Timeouts were 7, 3 and 0 of 9602, so this is not a
+load effect. H1 is falsified in every cell measured, and the remaining 36 cells
+were not run, since they would have taken about three days to repeat a
+direction already established three times.
+
+The calibration criterion was wrong. Matching the mean candidate count to
+GLIP's assumed that a candidate means the same thing under both detectors. It
+does not: SAM 3's low-scoring candidates are mostly spurious, and a program
+choosing among 14 of them by position picks badly. The fall is smallest for C5,
+which passes descriptive phrases, and largest for C2, which passes bare nouns,
+so the threshold interacts with the same argument-richness mechanism the
+prompt ladder shows.
+
+H2 is untested at 0.05 and holds at 0.3: the best modern program condition,
+C5-DeepSeek, is 15.75, 9.87 and 17.22 points below the corrected baseline.
+H3 is unaffected, because the complementarity result never involved B0.
+Programs are therefore evaluated at 0.3 (D33).

@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D33.
+Next deviation number: D34.
 
 ---
 
@@ -238,3 +238,11 @@ Had this been left at the default, verify_property and best_image_match would ha
 **Reason:** scripts/qwen3vl_baseline.py read the Phase 1 file-order manifest with split("\t") rather than the csv module, so the quoting the manifest writer had applied was never undone. The reader now uses csv.reader with a tab delimiter. scripts/check_manifest_queries.py is the control: across all 20985 rows of the three manifests, csv parsing reproduces the query text in the archived E7 records exactly, and the old parsing differs on exactly these four rows.
 
 **Effect on results:** None on any reported number. The four samples were re-run with the corrected prompt in job 33011, behind two controls that run on the CPU before the model is loaded: iou is re-derived from pred_xyxy and gt_xyxy, and parse_box with the D31 scaling is re-applied to the stored raw model text, over 399 existing records, and both must reproduce the stored values exactly. All four samples were hits before and after, at IoU 0.9869 to 0.9869, 0.6254 to 0.6254, 0.9702 to 0.9702 and 0.7375 to 0.7373. RefCOCOg overall accuracy, both subset accuracies and the unparsed count are unchanged at 88.74, 86.49, 90.01 and 11. The replacement records are archived as qwen3vl_refcocog_d32_rerun.jsonl and applied by scripts/apply_d32_patch.py, which records the patched indices in the summary. The pre-patch records and summary remain in git at commit af6c76b.
+## D33 - The no-program baseline takes the top detection unconditionally, and the modern programs are evaluated at 0.3
+**Paper / official configuration:** B0 runs find(full query) and returns the first match, falling back to the whole image when the detector returns nothing. Both stacks use one detection threshold per detector: GLIP at 0.2 (D8), SAM 3 at the transformers default of 0.3.
+
+**Used instead:** B0 returns the detector's top-scoring detection unconditionally. The program conditions keep the archived runs at the detector's existing threshold: GLIP 0.2, SAM 3 0.3.
+
+**Reason:** Measured. With the fallback, SAM 3 at 0.3 returned the whole image on 32.58, 32.36 percent of RefCOCO and RefCOCO+ testA against 2.32 and 2.79 for GLIP, which made the modern baseline appear level with the legacy one. Without it the modern baseline is 69.70, 58.35 and 71.12 against 53.28, 48.93 and 52.73 (E14). For the programs the threshold was tested in both directions: at 0.00 SAM 3 returns 200 candidates and the first program cell fell from mean IoU 0.3524 to 0.147 (E13, withdrawn); at 0.05, chosen to match GLIP's mean candidate-list length, three RefCOCOg cells fell by 2.78, 10.31 and 8.80 points with 0 to 7 timeouts (E16). 0.3 is the most favourable of the three settings measured for the programs, so it is kept.
+
+**Effect on results:** The baseline every program is compared against rises by up to 17.22 points on the modern stack and falls by at most 0.12 on the legacy stack. Every modern program-against-baseline comparison in E7 is superseded. The complementarity results are unaffected, since they compare programs against the Qwen3-VL baseline and B0 does not enter them. The program side of every comparison is evaluated at the threshold most favourable to it among those measured, so the gap to the baseline is a conservative figure.
