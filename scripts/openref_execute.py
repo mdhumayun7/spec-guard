@@ -22,6 +22,14 @@ sys.path.insert(0, str(REPO / "src"))
 STORE = os.path.expanduser("~/hpc-prog/humayun/vipergpt_store")
 DATA = STORE + "/data/openref"
 
+# E17 amendment 4, post hoc sensitivity only: Python builtins that generated programs use
+# and that the executor's allow-list does not carry. Added at run time when
+# --extra-builtins is given; the executor source and every default run are unchanged.
+EXTRA_BUILTINS = {"next": next, "iter": iter, "isinstance": isinstance, "hasattr": hasattr,
+                  "Exception": Exception, "IndexError": IndexError, "ValueError": ValueError,
+                  "KeyError": KeyError, "TypeError": TypeError, "AttributeError": AttributeError,
+                  "ZeroDivisionError": ZeroDivisionError, "StopIteration": StopIteration}
+
 
 def is_patch(x):
     return hasattr(x, "left") and hasattr(x, "upper") and hasattr(x, "right") and hasattr(x, "lower")
@@ -70,6 +78,8 @@ def main():
     ap.add_argument("--programs", required=True)
     ap.add_argument("--set", choices=["dev", "test"], required=True)
     ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--extra-builtins", action="store_true",
+                    help="post hoc sensitivity (E17 amendment 4): widen the executor allow-list")
     a = ap.parse_args()
 
     sel_path = REPO / "results/e17/selection.json"
@@ -85,7 +95,7 @@ def main():
         if m is None or m["expression"] != p["query"]:
             sys.exit(f"[FATAL] program {p['id']} does not join the {a.set} manifest")
     src = Path(a.programs)
-    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}.jsonl"))
+    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}{'_xb' if a.extra_builtins else ''}.jsonl"))
     have = done_ids(dest)
     todo = [p for p in progs if p["id"] not in have]
     print(f"programs={len(progs)} done={len(have)} todo={len(todo)} tau={tau} out={dest}", flush=True)
@@ -99,6 +109,10 @@ def main():
     from specguard.api.vision_bus import ModuleBus
     from specguard.eval.execute_refcoco import _D
     assert torch.cuda.is_available(), "no GPU"
+    if a.extra_builtins:
+        import specguard.api.executor as _executor
+        _executor._SAFE_BUILTINS.update(EXTRA_BUILTINS)
+        print(f"extra builtins enabled: {sorted(EXTRA_BUILTINS)}", flush=True)
 
     cfg = _D({
         "paths": {"pretrained_models": os.path.join(STORE, "pretrained_models")},
@@ -135,6 +149,7 @@ def main():
                 print(f"    {k+1}/{len(todo)}  {time.time()-t0:.0f}s  kinds {kinds}", flush=True)
     meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": "modern",
             "timeout_s": a.timeout, "return_kinds_this_run": kinds,
+            "extra_builtins": sorted(EXTRA_BUILTINS) if a.extra_builtins else [],
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             "elapsed_s_this_run": round(time.time() - t0, 1)}
     json.dump(meta, open(str(dest).replace(".jsonl", "_meta.json"), "w"), indent=1)

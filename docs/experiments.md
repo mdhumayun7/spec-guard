@@ -1234,3 +1234,25 @@ marker is caused by the C5-L edit; if both do, by the OpenRef queries. Generatio
 counts of programs carrying the marker are the outcome.
 H1 and H3 are evaluated on the pre-registered runs. The post hoc row is evidence about
 what the programs compute, not a replacement test of H1 or H3.
+
+### E17 amendment 4 (2026-11-13, before any of the runs it registers)
+Cause control (amendment 3c), jobs 33420 and 33421, DeepSeek on the same OpenRef dev
+queries: original C5 prompt 0 of 150 programs carry the ">>>" marker and 150 parse; C5-L
+104 of the first 104 carry it and none parse (final count in the research log). The marker
+is caused by the C5-L edit, which placed the added example before the "Examples:" heading,
+not by the OpenRef queries.
+Observation (job 33417): 33 of 195 Qwen2.5-Coder-7B ordinal programs fail with
+"NameError: name 'next' is not defined"; the executor allow-list (_SAFE_BUILTINS) lacks
+next, isinstance and the exception class names. Best-case bound with every errored ordinal
+program counted correct: S4 minus S1 = +6.67 (95% CI -1.54, +15.38). H1 is therefore not
+supported under any treatment of the errors; whether S4 is below S1 or only not above it
+is what remains open.
+Registered post hoc analyses, each labelled post hoc wherever reported, none replacing a
+pre-registered row:
+(A) Original C5 prompt (prompts/api_depth_desc.prompt, unchanged since Phase 1) on the E17
+test manifest, both generators, same generator code, executor and tau. C5 returns a single
+patch, so it is read on ordinal and single; multi is reported but C5 forbids a list.
+(B) Sandbox sensitivity: executions repeated with next, iter, isinstance, hasattr and the
+common exception classes added to the allow-list at run time (openref_execute.py
+--extra-builtins; executor source unchanged). Applied to the Qwen C5-L programs, the
+DeepSeek C5-L programs after the amendment 3 strip, and the C5 programs of (A).
