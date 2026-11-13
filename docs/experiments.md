@@ -1121,3 +1121,76 @@ H2 is untested at 0.05 and holds at 0.3: the best modern program condition,
 C5-DeepSeek, is 15.75, 9.87 and 17.22 points below the corrected baseline.
 H3 is unaffected, because the complementarity result never involved B0.
 Programs are therefore evaluated at 0.3 (D33).
+
+---
+
+## E17 - Programs on OpenRef ordinal and multi-target queries (pre-registered 2026-11-13)
+
+### Question
+Do generated programs ground ordinal and multi-target expressions better than a 2026 VLM
+(Qwen3-VL-8B) and than the program-free detector baseline, and is any advantage due to the
+LLM writing a program rather than to structure that a fixed hand-written rule supplies?
+
+### Data
+OpenRef (arXiv 2605.25706, Apache-2.0), Hugging Face Wuzj/OpenRef, revision
+e82876c9cbf3fd47ac55a1e0ec68822ba3c9ef85. SHA-256 of every file in
+vipergpt_store/data/openref/SHA256SUMS.txt. Version check: train 12,286 + val 1,760 +
+test 3,540 = 17,586, equal to the image count reported by the paper.
+
+| Set | Use | Ordinal | Multi | Single |
+|---|---|---|---|---|
+| test (test/*_test_labels.json) | Reported numbers only; run once on frozen code | 195 | 983 | 503 |
+| dev = train + val, filename prefix | Prompt design, debugging, threshold choice | 776 | per prefix | per prefix |
+
+Single is included as a control category where the VLM is known to be strong. None, Logo,
+Celebrity, Landmark and Polysemy are out of scope: they test recognition of named entities
+or rejection, not composition.
+
+Expressions are used verbatim, including the braces in ordinal templates ("{fifth}"), for
+every system.
+
+### Metric
+Per-sample F1 at IoU 0.5, averaged over samples, as defined in the OpenRef paper:
+F1_i = 2 TP_i / (2 TP_i + FP_i + FN_i). Matching is one-to-one, greedy by descending IoU,
+a match requiring IoU >= 0.5 (the paper does not specify the matching; this is our choice,
+stated). Boxes: GT [x, y, w, h] in percent of original size, converted to pixels. A system
+returning no box on a sample with targets scores 0 on that sample.
+Statistics: 95 percent bootstrap intervals and paired-difference intervals, resampling
+samples (each test image is unique), 10,000 draws, seed 4.
+
+### Systems
+- S1 Qwen3-VL-8B-Instruct direct: same weights as E9, prompt asking for all matching boxes
+  as a JSON list; coordinates normalised 0-1000 (D31).
+- S2 B0: SAM 3 with the full expression; returns every detection with score >= tau.
+  tau chosen on dev from {0.3, 0.4, 0.5, 0.6, 0.7} by mean F1 over the dev ordinal, multi
+  and single sets, then fixed. Top-1 variant also reported.
+- S3 Rule baseline (ordinal only): regex parse of the template (direction, ordinal,
+  row or column), SAM 3 "person" detections at tau, rows or columns formed by 1-D
+  clustering of box centres, index selected. Written and debugged on dev only.
+- S4 Programs: C5 prompt, modern stack, find() at tau, DeepSeek-Coder-V2-Lite and
+  Qwen2.5-Coder-7B. The prompt is amended so execute_command may return a list of patches
+  (C5-L); the amendment is committed before any dev run. Generation greedy, as in E7.
+
+Code, prompts and tau are frozen and tagged e17-frozen before the test run.
+
+### Control (must pass before any comparison enters a table)
+C-E17: S1 on test reproduces the paper's Qwen3-VL-8B F1 within 5 points on each of
+ordinal (27.7), multi (35.5) and single (74.7). If it does not, the scorer or prompt
+differs from the paper's; the paired comparisons below remain valid as internal
+comparisons, but no number is set beside the paper's, and the gap is recorded as a
+deviation.
+
+### Hypotheses and falsifiers
+- H1: on ordinal test, S4 (best generator) F1 > S1 F1; paired interval excludes 0.
+  Falsified if the interval includes 0 or lies below it.
+- H2: on ordinal test, S3 F1 > S1 F1. If H2 holds and S4 is not above S3, the gain is
+  attributed to explicit structure, not to program synthesis, and is reported as such.
+- H3: on multi test, S4 F1 > S2 F1; paired interval excludes 0.
+  Falsified if not; the E7 and E14 result (programs below their own detector) would then
+  extend to multi-target queries.
+- H4: on single test, S1 > S4. Expected; reported as the control that the VLM's strength
+  on plain grounding is reproduced.
+
+### Not concluded from this experiment
+Any claim about None (rejection), named-entity categories, or about Spec-Guard. E6
+(Qwen3-VL inside find()) is a separate experiment.
