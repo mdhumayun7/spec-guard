@@ -734,3 +734,50 @@ E14 continues, and its purpose has changed. It was the calibration G4 needed;
 it is now the corrected baseline the paper needs, because the claim that
 programs lose to their detector has to be made against an honest detector
 rather than one that returns the whole image on a third of samples.
+## 2026-11-11 to 2026-11-13 - corrected baseline complete, and the calibrated threshold falsified (jobs 33317-33320, 33376, 33383, 33388, 33389)
+
+The E14 test passes were interrupted twice before finishing. First by the disk
+quota, which is shared by six users on this account and reached its limit
+mid-run; about 23 GB was recovered by removing a COCO zip whose images were
+already extracted and a duplicate GLIP checkpoint, both within this project's
+own folders. Then the resume itself failed: a job killed by the quota leaves its
+last record half-written, and the reader raised JSONDecodeError on it. The
+reader now truncates at the first line that does not parse. A third failure was
+SAM 3's text encoder, which caps at 32 tokens and raised on a long RefCOCOg
+expression; the executor already scored such cases as misses, and the pass now
+does the same. It affects 2 of 9602 expressions, the same 2 the archived run
+recorded, which is too few to explain anything about the modern stack's
+RefCOCOg results, contrary to what I first suggested.
+
+The corrected baseline is now complete on all three test splits. Legacy 53.28,
+48.93, 52.73; modern 69.70, 58.35, 71.12. The modern detector leads by 16.42,
+9.42 and 18.39 points, where E7 had shown a near tie.
+
+E16 then tested the threshold E14 had calibrated for the programs, 0.05,
+chosen because it gives SAM 3 the same mean candidate count as GLIP at 0.2.
+Three RefCOCOg cells completed and all three fell against their runs at 0.3:
+C5-DeepSeek by 2.78, C2-DeepSeek by 10.31, C2-Qwen-7B by 8.80, with 0 to 7
+timeouts. The run was stopped there rather than spend three days confirming
+the direction on 36 more cells.
+
+The calibration rested on an assumption I did not test: that a candidate means
+the same thing under both detectors. SAM 3's low-scoring candidates are mostly
+spurious, so a longer list gives a program more wrong choices, not more right
+ones. The fall is smallest for C5, which asks for a descriptive phrase, and
+largest for C2, which asks for a bare noun, which is the argument-richness
+mechanism appearing again.
+
+The resulting protocol is D33. The baseline takes the top detection
+unconditionally; the programs keep their archived runs at 0.3, the most
+favourable of the three thresholds measured for them. On that footing the best
+modern program is 15.75, 9.87 and 17.22 points below its own detector, a
+conservative gap. The E7 defect was entirely on the baseline side, and the
+complementarity results, which compare against Qwen3-VL and not B0, stand
+unchanged.
+
+Phase 2A is complete with this entry. What it established, in order of
+weight: specification improves the pipeline on the samples a 2026 VLM gets
+wrong, on both stacks; the pipeline's loss to its own detector holds under
+2026 perception more clearly than under 2021; that loss is not recoverable by
+any decidable routing rule among those tested; and the mechanism is visible
+statically in what the programs ask for.
