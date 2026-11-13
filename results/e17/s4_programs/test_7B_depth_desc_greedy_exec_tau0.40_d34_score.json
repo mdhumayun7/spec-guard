@@ -1,0 +1,39 @@
+{
+  "manifest": "eval/sample_ids/openref_e17_test.jsonl",
+  "pred": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e17/s4_programs/test_7B_depth_desc_greedy_exec_tau0.40_d34.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {
+    "multi": {
+      "n": 983,
+      "f1": 26.559062073502165,
+      "ci95": [
+        24.916208226623244,
+        28.257904018832246
+      ],
+      "empty_pred": 97,
+      "mean_n_pred": 0.9918616480162767
+    },
+    "ordinal": {
+      "n": 195,
+      "f1": 13.846153846153847,
+      "ci95": [
+        9.230769230769232,
+        18.974358974358974
+      ],
+      "empty_pred": 30,
+      "mean_n_pred": 0.8461538461538461
+    },
+    "single": {
+      "n": 503,
+      "f1": 61.232604373757454,
+      "ci95": [
+        56.85884691848907,
+        65.4075546719682
+      ],
+      "empty_pred": 4,
+      "mean_n_pred": 0.9920477137176938
+    }
+  }
+}

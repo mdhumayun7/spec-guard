@@ -16,9 +16,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 PIXEL_API = ["verify_property", "best_text_match", "simple_query", "compute_depth",
              "best_image_match", "depth_order", "is_behind", "is_in_front_of",
-             "distance_3d", "is_between_3d", ".crop("]
+             "distance_3d", "is_between_3d", ".crop(",
+             # Crop pixels or crop shape read directly (found by E18 P1, jobs 33432, 33433).
+             "cropped_image", ".height", ".width"]
 # exists() calls find(), so on a non-root patch it reads crop pixels too (found by E18 P1).
-FIND_ON = re.compile(r"(\w+)\.(?:find|exists)\(")
+# Receivers may be indexed or called expressions, e.g. cars[0].find(...) (E18 P1).
+FIND_ON = re.compile(r"([\w\]\)]+)\.(?:find|exists)\(")
 ROOT = re.compile(r"(\w+)\s*=\s*ImagePatch\(")
 
 

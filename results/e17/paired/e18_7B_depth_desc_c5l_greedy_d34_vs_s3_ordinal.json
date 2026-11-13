@@ -1,0 +1,23 @@
+{
+ "category": "ordinal",
+ "n": 195,
+ "a": "S4-7B_depth_desc_c5l-d34",
+ "b": "S3",
+ "f1_a": 13.846153846153847,
+ "f1_b": 73.84615384615384,
+ "diff": -60.0,
+ "ci95": [
+  -67.6923076923077,
+  -51.7948717948718
+ ],
+ "only_a": 7,
+ "only_b": 124,
+ "both": 20,
+ "neither": 44,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e17/s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40_d34_score_per_sample.jsonl",
+  "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e17/s3_rule/test_score_per_sample.jsonl"
+ ]
+}

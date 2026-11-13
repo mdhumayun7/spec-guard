@@ -1,0 +1,17 @@
+{
+ "programs": "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_programs.jsonl",
+ "set": "test",
+ "tau": 0.4,
+ "stack": "modern",
+ "suffix": "_d34",
+ "timeout_s": 300,
+ "return_kinds_this_run": {
+  "patch": 134,
+  "list": 1501,
+  "error": 44,
+  "bool": 2
+ },
+ "extra_builtins": [],
+ "peak_mib": 11183,
+ "elapsed_s_this_run": 1351.8
+}
