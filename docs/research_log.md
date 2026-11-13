@@ -925,3 +925,40 @@ pixels. That check could not have caught this.
 
 Jobs 33427 (DeepSeek C5-L stripped, extra builtins) and 33428 (Qwen C5, extra builtins)
 started before the fix and ran the pre-D34 code. They are kept as pre-D34 sensitivity runs.
+## 2026-11-13 - E18 step 1: E17 programs re-executed after D34
+(jobs 33429, 33432, 33433, 33435; pre-D34 sensitivity runs 33427, 33428)
+
+P1 control. Programs that read no crop pixels must return identical output before and
+after D34. The first comparison flagged one program, then three more; each read crop
+pixels by a route the static audit missed: exists() on a child patch, cropped_image read
+directly, .height/.width (crop shape), and find on an indexed receiver (cars[0].find).
+The audit was extended each time, always towards counting more programs as
+crop-dependent, which can only shrink the control group. With the final audit P1 holds on
+all four runs: 1,383, 651, 1,430 and 1,274 control programs, 0 changed.
+
+The zero-size crashes were part of D34: boxes touching the bottom edge gave a negative
+row index, which the old slice wrapped. Zero-size errors pre/post: 23/0, 181/0, 30/1, 73/0.
+
+P2 (two-clause ordinal below 10 for every run): holds. Post-D34 two-clause F1: Qwen C5-L
+3.31, Qwen C5 3.31, DeepSeek C5-L stripped 5.76, DeepSeek C5 5.30.
+P3 (S4 minus S1 on ordinal not above zero): holds. Qwen C5-L -12.82 (-20.00, -5.64).
+Other runs: Qwen C5 -12.82, DeepSeek C5-L stripped -11.18, DeepSeek C5 -12.31.
+Against S3 on ordinal: -58.4 to -60.0 for all four. The E17 ordinal finding and the
+two-clause mechanism do not depend on D34.
+
+What D34 changed (post minus pre, paired): ordinal -0.51 to +1.54; multi +1.60 to +7.68;
+single +0.79 to +13.72. The largest gain is the run with the most crop-dependent programs
+(Qwen C5, 61 percent).
+
+H3 after D34 (S4 against S2 all>=tau on multi): Qwen C5-L, pre-registered, +2.21
+(+0.03, +4.44), was +0.61 (-1.50, +2.78) before D34. DeepSeek C5-L stripped, post hoc,
++5.32 (+3.06, +7.52). Read: once verify_property sees the object, filtering detections by
+attribute adds a small gain over returning every detection. Weak for the pre-registered
+run; one generator is post hoc.
+
+Observation: DeepSeek C5 single after D34 is not distinguishable from S1, -1.52
+(-5.77, +2.65); before D34 it was below.
+
+Implication for E18 steps 2 to 4: single-target gains of up to 13.7 points on crop-heavy
+programs mean the Phase 1 and Phase 2A program numbers can move substantially. Step 2
+(E7 modern C5 against corrected B0) decides whether the Phase 2A headline survives.
