@@ -1,0 +1,9 @@
+{
+ "set": "dev",
+ "keep_score": 0.1,
+ "rows": 6704,
+ "peak_mib": 3945,
+ "elapsed_s_this_run": 2912.5,
+ "query_errors": 0,
+ "ordinal_unparsed": 0
+}
