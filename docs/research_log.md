@@ -1,3 +1,4 @@
+
 ## 2026-09-26 — Phase 1: B0 full-split runs (jobs 31445, 31482)
 
 ### B0 RefCOCO testA full split (job 31445)
@@ -807,3 +808,18 @@ and replaced by the numeric test above, which covers every box rather than six.
 Scorer scripts/openref_score.py: per-sample F1 at IoU 0.5 as in the paper, one-to-one
 greedy matching (the paper does not specify; our choice, pre-registered in E17),
 boxes clipped to the image. 20 unit tests pass locally and on the cluster.
+## 2026-11-13 - E17 S1 on test and control C-E17 (job 33400)
+
+S1, Qwen3-VL-8B-Instruct direct, frozen at tag e17-s1-frozen, run once on the E17
+test manifest (1,681 samples). 4,190 s, peak 20,078 MiB, median latency 1.15 to
+1.54 s per sample. 1,680 of 1,681 answers parsed; 3 multi answers reached the
+1,536-token limit; 1 single answer empty.
+
+Control C-E17 (pre-registered: within 5 points of the paper on each category):
+ordinal 26.67 (95% CI 20.51 to 32.82) against 27.7; multi 38.22 (36.25 to 40.20)
+against 35.5; single 74.49 (70.64 to 78.20) against 74.7. Passed on all three.
+The scorer, box conversion and prompt reproduce the paper's evaluation closely
+enough for E17 numbers to be set beside the paper's.
+
+Observation, not a result: S1 returns 1.66 boxes per multi sample on average, while
+test multi samples have 2 to 50 targets.
