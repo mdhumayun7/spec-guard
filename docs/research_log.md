@@ -849,3 +849,50 @@ Reading: SAM 3 given the full ordinal expression scores 5.01; the same detector 
 template noun, with a fixed sort-and-index rule, scores 73.85. The failure on ordinal
 queries is composition, not detection. Whether LLM-written programs (S4) recover this is
 the open question; dev smoke programs did not form rows or columns for two-clause templates.
+## 2026-11-13 - E17 S4 on test: H1 and H3 not supported; programs fail on two-clause ordinals
+(jobs 33415, 33416, 33417, 33418, 33419, 33420, 33421, 33422)
+
+Pre-registered S4 runs, C5-L prompt, modern stack, tau 0.4 from dev, tag e17-s4-frozen.
+Qwen2.5-Coder-7B (gen 33415, exec 33417, 97 of 1,681 errors):
+  ordinal 12.31 (7.69, 16.92)  multi 57.03 (54.90, 59.19)  single 69.07 (65.26, 72.71)
+DeepSeek-Coder-V2-Lite (gen 33416, exec 33418, 1,653 of 1,681 errors):
+  ordinal 3.91 (1.59, 6.67)  multi 0.43 (0.10, 0.83)  single 0.10 (0.00, 0.30)
+
+Hypotheses, paired bootstrap on test, Qwen generator:
+  H1 (S4 > S1, ordinal): not supported. S4 - S1 = -14.36 (-21.54, -7.18).
+  S4 against S3 (ordinal): -61.54 (-69.23, -53.33). Gain of S3 is structure, not synthesis.
+  H3 (S4 > S2 all>=tau, multi): not supported. +0.61 (-1.50, +2.78).
+  H4 (S1 > S4, single): holds. S4 - S1 = -5.42 (-9.51, -1.32).
+DeepSeek pre-registered run: S4 - S1 ordinal -22.76 range; not interpretable as program
+quality because of the marker failure below.
+
+DeepSeek failure. 1,652 of 1,681 C5-L programs repeat the prompt's ">>> " marker on every
+body line and raise IndentationError. Archived DeepSeek C5 programs: 0 of 20,985 carry it.
+Cause control on dev, same 150 OpenRef queries: C5 0 of 150 marked, 150 parse; C5-L 128 of
+150 marked, 22 parse. The cause is the C5-L edit (added example placed before the
+"Examples:" heading), not the queries. My design error in the C5-L prompt; recorded as such.
+
+Post hoc (amendment 3), DeepSeek with markers stripped (exec 33419, 74 errors):
+  ordinal 16.00 (11.46, 20.98)  multi 59.73 (57.54, 61.93)  single 67.59 (63.99, 71.11)
+  against S1 ordinal -10.67 (-18.00, -3.29); against S3 ordinal -57.85; against S2 multi
+  +3.32 (+0.99, +5.60). Post hoc, not a test of H1 or H3.
+
+Post hoc (amendment 4B), sandbox sensitivity. 35 Qwen ordinal programs raised
+"NameError: next"; the executor allow-list lacks next. With next and exception names added
+(exec 33422): errors 41 -> 6, 29 programs now return None, F1 unchanged at 12.31; paired
+difference against the default run exactly 0.00. The programs' next(...) requires one
+object to satisfy two independent positions and finds none. The S4 < S1 result does not
+depend on the sandbox. The earlier best-case bound (+6.67, CI -1.54 to +15.38) is
+superseded by this measurement.
+
+Mechanism, ordinal test split by template shape (one clause n=41, two clauses n=151):
+  S3 rule             78.05 / 74.17
+  S1 Qwen3-VL-8B      43.90 / 21.85
+  S4 Qwen-7B          51.22 /  1.99
+  S4 DeepSeek (post hoc, stripped) 53.66 / 5.76
+Both generators write a correct sort-and-index for one clause and fail on two: they sort the
+whole set by y and by x separately and intersect the picks, instead of forming the row or
+column and counting within it. The specification "k-th in the j-th row" does not reach the
+program. Same detector and API give 74.17 when the structure is supplied by a fixed rule.
+DeepSeek pre-registered run is reported as measured; it is not interpretable as program
+quality because of the marker failure below.
