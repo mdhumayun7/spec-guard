@@ -43,6 +43,26 @@ def main():
         c = json.load(open(p))["categories"]
         ns = "/".join(str(c[k]["n"]) for k in CATS if k in c)
         lines.append(f"| {name} | {ns} | {cell(c, 'ordinal')} | {cell(c, 'multi')} | {cell(c, 'single')} |")
+    lines += ["", "## Post hoc analyses (amendments 3 and 4; not pre-registered rows)", "",
+              "| Analysis | n | Ordinal | Multi | Single |", "|---|---|---|---|---|"]
+    D, Q = "test_DeepSeek-Coder-V2-Lite", "test_7B"
+    POSTHOC = [
+        ("C5-L, DeepSeek, doctest markers stripped", f"{D}_depth_desc_c5l_greedy_dedoctest_exec_tau0.40_score.json"),
+        ("C5-L, DeepSeek, markers stripped, extra builtins", f"{D}_depth_desc_c5l_greedy_dedoctest_exec_tau0.40_xb_score.json"),
+        ("C5-L, Qwen2.5-Coder-7B, extra builtins", f"{Q}_depth_desc_c5l_greedy_exec_tau0.40_xb_score.json"),
+        ("C5 (original prompt), Qwen2.5-Coder-7B", f"{Q}_depth_desc_greedy_exec_tau0.40_score.json"),
+        ("C5 (original prompt), Qwen2.5-Coder-7B, extra builtins", f"{Q}_depth_desc_greedy_exec_tau0.40_xb_score.json"),
+        ("C5 (original prompt), DeepSeek", f"{D}_depth_desc_greedy_exec_tau0.40_score.json"),
+        ("C5 (original prompt), DeepSeek, extra builtins", f"{D}_depth_desc_greedy_exec_tau0.40_xb_score.json"),
+    ]
+    for name, rel in POSTHOC:
+        p = E / "s4_programs" / rel
+        if not p.exists():
+            lines.append(f"| {name} | - | not run | not run | not run |")
+            continue
+        c = json.load(open(p))["categories"]
+        ns = "/".join(str(c[k]["n"]) for k in CATS if k in c)
+        lines.append(f"| {name} | {ns} | {cell(c, 'ordinal')} | {cell(c, 'multi')} | {cell(c, 'single')} |")
     lines += ["", "## Paired comparisons", "",
               "| Category | A | B | A | B | A - B (95% CI) | only A | only B | both | neither |",
               "|---|---|---|---|---|---|---|---|---|---|"]

@@ -1,0 +1,23 @@
+{
+ "category": "ordinal",
+ "n": 195,
+ "a": "DS-stripped",
+ "b": "S1",
+ "f1_a": 15.99898270155743,
+ "f1_b": 26.666666666666668,
+ "diff": -10.667683965109237,
+ "ci95": [
+  -18.00101729844257,
+  -3.2919414280763797
+ ],
+ "only_a": 14,
+ "only_b": 42,
+ "both": 10,
+ "neither": 129,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40_score_per_sample.jsonl",
+  "results/e17/s1_qwen3vl/test_score_per_sample.jsonl"
+ ]
+}

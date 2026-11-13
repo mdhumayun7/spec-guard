@@ -1,0 +1,23 @@
+{
+ "category": "multi",
+ "n": 983,
+ "a": "S4-DS",
+ "b": "S2all",
+ "f1_a": 0.4291219970263714,
+ "f1_b": 56.41677274619799,
+ "diff": -55.98765074917163,
+ "ci95": [
+  -58.41057085155785,
+  -53.62561843917382
+ ],
+ "only_a": 2,
+ "only_b": 211,
+ "both": 0,
+ "neither": 770,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_exec_tau0.40_score_per_sample.jsonl",
+  "results/e17/s2_b0_all/test_score_per_sample.jsonl"
+ ]
+}

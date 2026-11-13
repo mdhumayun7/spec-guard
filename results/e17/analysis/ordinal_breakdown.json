@@ -34,6 +34,18 @@
    "two_clause": 1.9867549668874172,
    "unparsed": 0.0,
    "all": 12.307692307692308
+  },
+  "s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40": {
+   "one_clause": 53.65853658536585,
+   "two_clause": 5.760275674196678,
+   "unparsed": 16.666666666666668,
+   "all": 15.99898270155743
+  },
+  "s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_exec_tau0.40": {
+   "one_clause": 17.073170731707318,
+   "two_clause": 0.07837657208821922,
+   "unparsed": 16.666666666666668,
+   "all": 3.906845448129851
   }
  },
  "programs": {
@@ -54,6 +66,33 @@
      "NameError: name 'next' is not defined": 33,
      "AttributeError: 'Tensor' object has no attribute 'width'": 3,
      "NameError: name 'IndexError' is not defined": 2,
+     "IndexError: list index out of range": 2,
+     "ValueError: zero-size array to reduction operation maximum which has n": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "patch": 3
+    },
+    "errors": {}
+   }
+  },
+  "test_7B_depth_desc_c5l_greedy_exec_tau0.40_xb": {
+   "one_clause": {
+    "kinds": {
+     "patch": 41
+    },
+    "errors": {}
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 115,
+     "error": 6,
+     "list": 1,
+     "none": 29
+    },
+    "errors": {
+     "AttributeError: 'Tensor' object has no attribute 'width'": 3,
      "IndexError: list index out of range": 2,
      "ValueError: zero-size array to reduction operation maximum which has n": 1
     }
