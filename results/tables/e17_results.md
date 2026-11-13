@@ -19,7 +19,7 @@ intervals, 10,000 draws, seed 4. Paper reference values for Qwen3-VL-8B
 |---|---|---|---|---|
 | C5-L, DeepSeek, doctest markers stripped | 195/983/503 | 16.00 (11.46, 20.98) | 59.73 (57.54, 61.93) | 67.59 (63.99, 71.11) |
 | C5-L, DeepSeek, markers stripped, extra builtins | - | not run | not run | not run |
-| C5-L, Qwen2.5-Coder-7B, extra builtins | - | not run | not run | not run |
+| C5-L, Qwen2.5-Coder-7B, extra builtins | 195/983/503 | 12.31 (7.69, 16.92) | 57.03 (54.90, 59.19) | 69.07 (65.26, 72.71) |
 | C5 (original prompt), Qwen2.5-Coder-7B | - | not run | not run | not run |
 | C5 (original prompt), Qwen2.5-Coder-7B, extra builtins | - | not run | not run | not run |
 | C5 (original prompt), DeepSeek | - | not run | not run | not run |
@@ -37,6 +37,8 @@ intervals, 10,000 draws, seed 4. Paper reference values for Qwen3-VL-8B
 | multi (n=983) | S4-7B | S2all | 57.03 | 56.42 | +0.61 (-1.50, +2.78) | 20 | 60 | 151 | 752 |
 | multi (n=983) | S4-DS | S2all | 0.43 | 56.42 | -55.99 (-58.41, -53.63) | 2 | 211 | 0 | 770 |
 | single (n=503) | S4-7B | S1 | 69.07 | 74.49 | -5.42 (-9.51, -1.32) | 41 | 108 | 266 | 88 |
+| ordinal (n=195) | S4-7B-xb | S4-7B | 12.31 | 12.31 | +0.00 (+0.00, +0.00) | 0 | 0 | 24 | 171 |
+| ordinal (n=195) | S4-7B-xb | S1 | 12.31 | 26.67 | -14.36 (-21.54, -7.18) | 12 | 40 | 12 | 131 |
 | ordinal (n=195) | DS-stripped | S1 | 16.00 | 26.67 | -10.67 (-18.00, -3.29) | 14 | 42 | 10 | 129 |
 | multi (n=983) | DS-stripped | S2all | 59.73 | 56.42 | +3.32 (+0.99, +5.60) | 24 | 37 | 174 | 748 |
 | ordinal (n=195) | DS-stripped | S3 | 16.00 | 73.85 | -57.85 (-65.24, -50.24) | 3 | 123 | 21 | 48 |

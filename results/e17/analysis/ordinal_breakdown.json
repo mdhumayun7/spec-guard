@@ -35,6 +35,12 @@
    "unparsed": 0.0,
    "all": 12.307692307692308
   },
+  "s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40_xb": {
+   "one_clause": 51.21951219512195,
+   "two_clause": 1.9867549668874172,
+   "unparsed": 0.0,
+   "all": 12.307692307692308
+  },
   "s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40": {
    "one_clause": 53.65853658536585,
    "two_clause": 5.760275674196678,
