@@ -1,0 +1,29 @@
+{
+ "programs": "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_programs.jsonl",
+ "set": "test",
+ "tau": 0.4,
+ "stack": "modern",
+ "timeout_s": 300,
+ "return_kinds_this_run": {
+  "patch": 134,
+  "list": 1471,
+  "error": 74,
+  "bool": 2
+ },
+ "extra_builtins": [
+  "AttributeError",
+  "Exception",
+  "IndexError",
+  "KeyError",
+  "StopIteration",
+  "TypeError",
+  "ValueError",
+  "ZeroDivisionError",
+  "hasattr",
+  "isinstance",
+  "iter",
+  "next"
+ ],
+ "peak_mib": 11184,
+ "elapsed_s_this_run": 818.3
+}

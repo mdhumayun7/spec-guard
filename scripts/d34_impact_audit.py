@@ -17,7 +17,8 @@ REPO = Path(__file__).resolve().parents[1]
 PIXEL_API = ["verify_property", "best_text_match", "simple_query", "compute_depth",
              "best_image_match", "depth_order", "is_behind", "is_in_front_of",
              "distance_3d", "is_between_3d", ".crop("]
-FIND_ON = re.compile(r"(\w+)\.find\(")
+# exists() calls find(), so on a non-root patch it reads crop pixels too (found by E18 P1).
+FIND_ON = re.compile(r"(\w+)\.(?:find|exists)\(")
 ROOT = re.compile(r"(\w+)\s*=\s*ImagePatch\(")
 
 

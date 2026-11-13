@@ -1,11 +1,11 @@
 {
  "20260926T212118__nogit__m1_refcoco_testA_7B_base_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 3462,
-  "share": 0.6119851511401803,
+  "crop_dependent": 3464,
+  "share": 0.6123386954216016,
   "primitives": {
    "verify_property": 1061,
-   "nested_find": 235,
+   "nested_find": 244,
    "simple_query": 2288,
    "compute_depth": 271,
    ".crop(": 219,
@@ -27,11 +27,11 @@
  },
  "20260927T120142__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 2330,
-  "share": 0.41187908785575394,
+  "crop_dependent": 2341,
+  "share": 0.4138235814035708,
   "primitives": {
    "verify_property": 1719,
-   "nested_find": 77,
+   "nested_find": 103,
    "compute_depth": 268,
    "depth_order": 270,
    "is_between_3d": 19,
@@ -45,10 +45,10 @@
  },
  "20260927T152247__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 1641,
-  "share": 0.290083082906134,
+  "crop_dependent": 1643,
+  "share": 0.29043662718755525,
   "primitives": {
-   "nested_find": 270,
+   "nested_find": 279,
    "verify_property": 1014,
    "best_text_match": 514,
    "simple_query": 525,
@@ -59,11 +59,11 @@
  },
  "20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 1095,
-  "share": 0.19356549407813328,
+  "crop_dependent": 1099,
+  "share": 0.19427258264097577,
   "primitives": {
    "verify_property": 373,
-   "nested_find": 26,
+   "nested_find": 35,
    "compute_depth": 131,
    "is_between_3d": 10,
    "depth_order": 487,
@@ -84,18 +84,18 @@
    "best_text_match": 5716,
    "simple_query": 5716,
    "compute_depth": 5714,
-   "nested_find": 0,
+   "nested_find": 1,
    ".crop(": 2
   }
  },
  "20260928T073255__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 3491,
-  "share": 0.6096751659098847,
+  "crop_dependent": 3521,
+  "share": 0.6149144254278729,
   "primitives": {
    "verify_property": 2856,
    "depth_order": 275,
-   "nested_find": 77,
+   "nested_find": 147,
    "is_behind": 88,
    "compute_depth": 284,
    "distance_3d": 133,
@@ -108,12 +108,12 @@
  },
  "20260928T111049__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 2251,
-  "share": 0.39311910583304227,
+  "crop_dependent": 2261,
+  "share": 0.39486552567237165,
   "primitives": {
    "verify_property": 1520,
    "compute_depth": 1003,
-   "nested_find": 305,
+   "nested_find": 329,
    "best_text_match": 566,
    "simple_query": 596,
    ".crop(": 27,
@@ -122,12 +122,12 @@
  },
  "20260928T173301__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 1401,
-  "share": 0.2446734194900454,
+  "crop_dependent": 1414,
+  "share": 0.2469437652811736,
   "primitives": {
    "depth_order": 655,
    "is_behind": 63,
-   "nested_find": 31,
+   "nested_find": 51,
    "verify_property": 489,
    "compute_depth": 180,
    "is_in_front_of": 16,
@@ -141,12 +141,12 @@
  },
  "20260928T201357__nogit__m1_refcoco+_testA_7B_base_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 4314,
-  "share": 0.7534055186866923,
+  "crop_dependent": 4315,
+  "share": 0.7535801606706252,
   "primitives": {
    "verify_property": 1601,
    "best_text_match": 458,
-   "nested_find": 402,
+   "nested_find": 418,
    "simple_query": 2746,
    "compute_depth": 324,
    ".crop(": 86
@@ -154,11 +154,11 @@
  },
  "20260928T220534__nogit__m1_refcoco+_testA_7B_depth_cond_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 3777,
-  "share": 0.6596227733147049,
+  "crop_dependent": 3778,
+  "share": 0.6597974152986378,
   "primitives": {
    "verify_property": 3036,
-   "nested_find": 25,
+   "nested_find": 29,
    "is_behind": 84,
    "distance_3d": 64,
    "is_between_3d": 110,
@@ -173,11 +173,11 @@
  },
  "20260929T005642__nogit__m1_refcoco+_testA_7B_grounding_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 2181,
-  "share": 0.38089416695773665,
+  "crop_dependent": 2183,
+  "share": 0.3812434509256025,
   "primitives": {
    "verify_property": 1640,
-   "nested_find": 33,
+   "nested_find": 35,
    "simple_query": 224,
    "compute_depth": 271,
    ".crop(": 106,
@@ -186,11 +186,11 @@
  },
  "20260929T040025__nogit__m1_refcoco+_testA_7B_depth_desc_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 1823,
-  "share": 0.318372336709745,
+  "crop_dependent": 1827,
+  "share": 0.31907090464547677,
   "primitives": {
    "verify_property": 1228,
-   "nested_find": 22,
+   "nested_find": 30,
    "is_behind": 79,
    "depth_order": 372,
    "compute_depth": 102,
@@ -208,7 +208,7 @@
   "share": 0.44440516174650874,
   "primitives": {
    "verify_property": 1817,
-   "nested_find": 17,
+   "nested_find": 18,
    "compute_depth": 84,
    "is_in_front_of": 172,
    "is_between_3d": 72,
@@ -247,19 +247,19 @@
    "best_text_match": 5644,
    "simple_query": 5645,
    "compute_depth": 5645,
-   "nested_find": 0,
+   "nested_find": 1,
    ".crop(": 3,
    "best_image_match": 1
   }
  },
  "20260930T202730__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 3851,
-  "share": 0.6725462801257422,
+  "crop_dependent": 3868,
+  "share": 0.6755151938526022,
   "primitives": {
    "verify_property": 3266,
    "depth_order": 246,
-   "nested_find": 20,
+   "nested_find": 71,
    "is_behind": 174,
    "is_in_front_of": 144,
    "simple_query": 51,
@@ -272,11 +272,11 @@
  },
  "20261001T145144__nogit__m1_refcoco_testA_7B_depth_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 3071,
-  "share": 0.5428672441223263,
+  "crop_dependent": 3072,
+  "share": 0.543044016263037,
   "primitives": {
    "verify_property": 1444,
-   "nested_find": 34,
+   "nested_find": 39,
    "is_between_3d": 93,
    "depth_order": 1417,
    "is_behind": 133,
@@ -291,12 +291,12 @@
  },
  "20261007T104121__nogit__m1_refcoco+_testA_7B_depth_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 4165,
-  "share": 0.7273838630806846,
+  "crop_dependent": 4173,
+  "share": 0.7287809989521481,
   "primitives": {
    "depth_order": 1893,
    "is_between_3d": 193,
-   "nested_find": 41,
+   "nested_find": 56,
    "is_in_front_of": 283,
    "verify_property": 2278,
    "is_behind": 93,
@@ -309,11 +309,11 @@
  },
  "20261007T130656__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 2165,
-  "share": 0.38271168463850097,
+  "crop_dependent": 2179,
+  "share": 0.3851864946084497,
   "primitives": {
    "verify_property": 781,
-   "nested_find": 161,
+   "nested_find": 185,
    "compute_depth": 396,
    "best_text_match": 150,
    "is_in_front_of": 91,
@@ -328,11 +328,11 @@
  },
  "20261007T164044__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 2883,
-  "share": 0.5034928396786588,
+  "crop_dependent": 2907,
+  "share": 0.5076842472930493,
   "primitives": {
    "compute_depth": 473,
-   "nested_find": 143,
+   "nested_find": 209,
    "verify_property": 1326,
    "depth_order": 831,
    "is_behind": 101,
@@ -347,12 +347,12 @@
  },
  "20261013T100515__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_base_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 3440,
-  "share": 0.6007684247293049,
+  "crop_dependent": 3627,
+  "share": 0.6334264757247642,
   "primitives": {
    "verify_property": 1963,
    "simple_query": 1363,
-   "nested_find": 187,
+   "nested_find": 546,
    "compute_depth": 531,
    ".crop(": 91,
    "best_text_match": 19,
@@ -362,11 +362,11 @@
  },
  "20261013T145045__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 2984,
-  "share": 0.5211316800558854,
+  "crop_dependent": 3049,
+  "share": 0.5324834090115264,
   "primitives": {
    "verify_property": 2167,
-   "nested_find": 36,
+   "nested_find": 156,
    "compute_depth": 752,
    "simple_query": 189,
    ".crop(": 56,
@@ -376,12 +376,12 @@
  },
  "20261013T191606__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 3528,
-  "share": 0.6161369193154034,
+  "crop_dependent": 3568,
+  "share": 0.6231225986727209,
   "primitives": {
    "verify_property": 2356,
    "depth_order": 538,
-   "nested_find": 23,
+   "nested_find": 101,
    "is_behind": 164,
    "is_in_front_of": 452,
    "is_between_3d": 108,
@@ -395,11 +395,11 @@
  },
  "20261013T232032__nogit__m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 1957,
-  "share": 0.34177436255675864,
+  "crop_dependent": 1973,
+  "share": 0.34456863429968565,
   "primitives": {
    "depth_order": 745,
-   "nested_find": 27,
+   "nested_find": 64,
    "verify_property": 930,
    "is_behind": 148,
    "distance_3d": 72,
@@ -413,11 +413,11 @@
  },
  "20261015T094311__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 2713,
-  "share": 0.47958281774792294,
+  "crop_dependent": 2905,
+  "share": 0.5135230687643627,
   "primitives": {
    "verify_property": 1363,
-   "nested_find": 147,
+   "nested_find": 453,
    "simple_query": 1137,
    "compute_depth": 400,
    "best_image_match": 39,
@@ -428,11 +428,11 @@
  },
  "20261015T180444__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 2149,
-  "share": 0.379883330387131,
+  "crop_dependent": 2178,
+  "share": 0.38500972246773907,
   "primitives": {
    "verify_property": 1392,
-   "nested_find": 46,
+   "nested_find": 102,
    "compute_depth": 698,
    "simple_query": 123,
    ".crop(": 66,
@@ -442,11 +442,11 @@
  },
  "20261016T040421__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 2735,
-  "share": 0.4834718048435567,
+  "crop_dependent": 2758,
+  "share": 0.487537564079901,
   "primitives": {
    "verify_property": 1529,
-   "nested_find": 24,
+   "nested_find": 69,
    "depth_order": 775,
    "is_in_front_of": 383,
    ".crop(": 69,
@@ -460,11 +460,11 @@
  },
  "20261016T110038__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 2758,
-  "share": 0.487537564079901,
+  "crop_dependent": 2771,
+  "share": 0.4898356019091391,
   "primitives": {
    "verify_property": 2136,
-   "nested_find": 22,
+   "nested_find": 48,
    "is_behind": 161,
    "compute_depth": 289,
    "is_in_front_of": 152,
@@ -478,11 +478,11 @@
  },
  "20261016T224655__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 1438,
-  "share": 0.25419833834187733,
+  "crop_dependent": 1446,
+  "share": 0.2556125154675623,
   "primitives": {
    "depth_order": 618,
-   "nested_find": 23,
+   "nested_find": 39,
    "verify_property": 513,
    "is_in_front_of": 179,
    ".crop(": 39,
@@ -497,11 +497,11 @@
  },
  "20261025T130733__nogit__m1_refcocog_test_7B_grounding_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 4545,
-  "share": 0.47333888773172256,
+  "crop_dependent": 4548,
+  "share": 0.4736513226411164,
   "primitives": {
    "verify_property": 2900,
-   "nested_find": 157,
+   "nested_find": 172,
    "simple_query": 230,
    "compute_depth": 1428,
    ".crop(": 289,
@@ -511,10 +511,10 @@
  },
  "20261025T152424__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 4977,
-  "share": 0.5183295146844408,
+  "crop_dependent": 5002,
+  "share": 0.5209331389293897,
   "primitives": {
-   "nested_find": 808,
+   "nested_find": 885,
    "verify_property": 2908,
    "compute_depth": 1910,
    "simple_query": 436,
@@ -527,11 +527,11 @@
  },
  "20261025T180521__nogit__m1_refcocog_test_7B_depth_cond_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 7019,
-  "share": 0.7309935430118726,
+  "crop_dependent": 7026,
+  "share": 0.7317225578004583,
   "primitives": {
    "verify_property": 5090,
-   "nested_find": 140,
+   "nested_find": 157,
    "is_between_3d": 639,
    "distance_3d": 203,
    "is_in_front_of": 916,
@@ -546,13 +546,13 @@
  },
  "20261026T003145__nogit__m1_refcocog_test_7B_depth_desc_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 4435,
-  "share": 0.4618829410539471,
+  "crop_dependent": 4442,
+  "share": 0.4626119558425328,
   "primitives": {
    "verify_property": 2187,
    "depth_order": 559,
    "is_between_3d": 545,
-   "nested_find": 171,
+   "nested_find": 191,
    "is_behind": 497,
    "compute_depth": 411,
    "is_in_front_of": 803,
@@ -565,11 +565,11 @@
  },
  "20261026T085059__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 7386,
-  "share": 0.7692147469277234,
+  "crop_dependent": 7439,
+  "share": 0.7747344303270152,
   "primitives": {
    "verify_property": 5591,
-   "nested_find": 317,
+   "nested_find": 702,
    "depth_order": 459,
    "is_between_3d": 234,
    "compute_depth": 1263,
@@ -584,12 +584,12 @@
  },
  "20261026T192034__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 3229,
-  "share": 0.33628410747760884,
+  "crop_dependent": 3274,
+  "share": 0.340970631118517,
   "primitives": {
    "verify_property": 1503,
    "depth_order": 462,
-   "nested_find": 206,
+   "nested_find": 297,
    "is_between_3d": 144,
    "distance_3d": 219,
    "compute_depth": 838,
@@ -603,11 +603,11 @@
  },
  "test_7B_depth_desc_c5l_greedy_dedoctest_programs.jsonl": {
   "n": 1681,
-  "crop_dependent": 251,
-  "share": 0.14931588340273647,
+  "crop_dependent": 252,
+  "share": 0.14991076740035694,
   "primitives": {
    "depth_order": 14,
-   "nested_find": 2,
+   "nested_find": 4,
    "is_between_3d": 23,
    ".crop(": 2,
    "verify_property": 172,
@@ -620,11 +620,11 @@
  },
  "test_7B_depth_desc_c5l_greedy_programs.jsonl": {
   "n": 1681,
-  "crop_dependent": 251,
-  "share": 0.14931588340273647,
+  "crop_dependent": 252,
+  "share": 0.14991076740035694,
   "primitives": {
    "depth_order": 14,
-   "nested_find": 2,
+   "nested_find": 4,
    "is_between_3d": 23,
    ".crop(": 2,
    "verify_property": 172,
@@ -654,11 +654,11 @@
  },
  "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_programs.jsonl": {
   "n": 1681,
-  "crop_dependent": 247,
-  "share": 0.14693634741225461,
+  "crop_dependent": 249,
+  "share": 0.14812611540749554,
   "primitives": {
    "depth_order": 4,
-   "nested_find": 3,
+   "nested_find": 6,
    "is_between_3d": 7,
    "verify_property": 187,
    "distance_3d": 33,
@@ -671,11 +671,11 @@
  },
  "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_programs.jsonl": {
   "n": 1681,
-  "crop_dependent": 247,
-  "share": 0.14693634741225461,
+  "crop_dependent": 249,
+  "share": 0.14812611540749554,
   "primitives": {
    "depth_order": 4,
-   "nested_find": 3,
+   "nested_find": 6,
    "is_between_3d": 7,
    "verify_property": 187,
    "distance_3d": 33,
@@ -688,11 +688,11 @@
  },
  "test_DeepSeek-Coder-V2-Lite_depth_desc_greedy_programs.jsonl": {
   "n": 1681,
-  "crop_dependent": 404,
-  "share": 0.24033313503866746,
+  "crop_dependent": 406,
+  "share": 0.2415229030339084,
   "primitives": {
    "depth_order": 44,
-   "nested_find": 4,
+   "nested_find": 6,
    ".crop(": 12,
    "verify_property": 282,
    "compute_depth": 39,

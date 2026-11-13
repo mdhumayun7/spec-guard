@@ -1,0 +1,23 @@
+{
+ "category": "single",
+ "n": 503,
+ "a": "S4-7B-d34",
+ "b": "S4-7B-preD34",
+ "f1_a": 69.85933253381197,
+ "f1_b": 69.06789070857293,
+ "diff": 0.7914418252390418,
+ "ci95": [
+  -0.41086812458581856,
+  2.036353308719114
+ ],
+ "only_a": 5,
+ "only_b": 5,
+ "both": 302,
+ "neither": 191,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e17/s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40_d34_score_per_sample.jsonl",
+  "results/e17/s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40_score_per_sample.jsonl"
+ ]
+}

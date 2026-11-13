@@ -1,0 +1,39 @@
+{
+  "manifest": "eval/sample_ids/openref_e17_test.jsonl",
+  "pred": "results/e17/s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40_d34.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {
+    "multi": {
+      "n": 983,
+      "f1": 58.6301822132159,
+      "ci95": [
+        56.57153525329521,
+        60.71770337577098
+      ],
+      "empty_pred": 99,
+      "mean_n_pred": 6.593082400813835
+    },
+    "ordinal": {
+      "n": 195,
+      "f1": 13.846153846153847,
+      "ci95": [
+        9.230769230769232,
+        18.974358974358974
+      ],
+      "empty_pred": 40,
+      "mean_n_pred": 0.8871794871794871
+    },
+    "single": {
+      "n": 503,
+      "f1": 69.85933253381197,
+      "ci95": [
+        66.09961016626288,
+        73.41285619615641
+      ],
+      "empty_pred": 17,
+      "mean_n_pred": 1.3041749502982107
+    }
+  }
+}

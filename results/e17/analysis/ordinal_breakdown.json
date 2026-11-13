@@ -29,6 +29,12 @@
    "unparsed": 0.0,
    "all": 73.84615384615384
   },
+  "s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40_d34": {
+   "one_clause": 53.65853658536585,
+   "two_clause": 3.3112582781456954,
+   "unparsed": 0.0,
+   "all": 13.846153846153847
+  },
   "s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40": {
    "one_clause": 51.21951219512195,
    "two_clause": 1.9867549668874172,
@@ -95,6 +101,33 @@
     "errors": {}
    }
   },
+  "test_7B_depth_desc_c5l_greedy_exec_tau0.40_d34": {
+   "one_clause": {
+    "kinds": {
+     "patch": 41
+    },
+    "errors": {}
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 110,
+     "error": 40,
+     "list": 1
+    },
+    "errors": {
+     "NameError: name 'next' is not defined": 33,
+     "AttributeError: 'Tensor' object has no attribute 'width'": 3,
+     "NameError: name 'IndexError' is not defined": 2,
+     "IndexError: list index out of range": 2
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "patch": 3
+    },
+    "errors": {}
+   }
+  },
   "test_7B_depth_desc_c5l_greedy_exec_tau0.40_xb": {
    "one_clause": {
     "kinds": {
@@ -148,6 +181,58 @@
     "errors": {}
    }
   },
+  "test_7B_depth_desc_greedy_exec_tau0.40_d34": {
+   "one_clause": {
+    "kinds": {
+     "patch": 20
+    },
+    "errors": {}
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 86,
+     "error": 22
+    },
+    "errors": {
+     "NameError: name 'next' is not defined": 18,
+     "IndexError: list index out of range": 2,
+     "NameError: name 'IndexError' is not defined": 1,
+     "AttributeError: 'Tensor' object has no attribute 'width'": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "patch": 3
+    },
+    "errors": {}
+   }
+  },
+  "test_7B_depth_desc_greedy_exec_tau0.40_xb": {
+   "one_clause": {
+    "kinds": {
+     "patch": 41
+    },
+    "errors": {}
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 142,
+     "error": 7,
+     "none": 2
+    },
+    "errors": {
+     "AttributeError: 'Tensor' object has no attribute 'width'": 3,
+     "IndexError: list index out of range": 3,
+     "AttributeError: 'NoneType' object has no attribute 'horizontal_center'": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "patch": 3
+    },
+    "errors": {}
+   }
+  },
   "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40": {
    "one_clause": {
     "kinds": {
@@ -170,6 +255,33 @@
      "TypeError: execute_command() missing 2 required positional arguments: ": 1,
      "TypeError: 'ImagePatch' object is not subscriptable": 1,
      "AttributeError: 'ImagePatch' object has no attribute 'dimensions'": 1
+    }
+   },
+   "unparsed": {
+    "kinds": {
+     "list": 1,
+     "patch": 2
+    },
+    "errors": {}
+   }
+  },
+  "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40_d34": {
+   "one_clause": {
+    "kinds": {
+     "list": 16,
+     "patch": 6
+    },
+    "errors": {}
+   },
+   "two_clause": {
+    "kinds": {
+     "patch": 29,
+     "list": 84,
+     "error": 2
+    },
+    "errors": {
+     "AttributeError: 'ImagePatch' object has no attribute 'sort'": 1,
+     "TypeError: execute_command() missing 2 required positional arguments: ": 1
     }
    },
    "unparsed": {
