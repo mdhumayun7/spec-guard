@@ -1053,3 +1053,11 @@ C2-DeepSeek RefCOCO+, now scored with index 1430 documented:
 All modern C2, C4 and C5 cells are now final after D34 and every one is below the
 corrected B0. Submitted: step 3c, modern C3 and C1 (DeepSeek, Qwen) and Yi-Coder C2 and
 C1 on RefCOCO, ten cells (jobs 33502, 33503).
+## 2026-11-15 - E17 after D34: programs against Qwen3-VL-8B on multi-target
+
+Roadmap Phase 2B exit question (not one of the pre-registered E17 hypotheses H1 to H4).
+Paired sample bootstrap on the 983 multi-target test samples, post-D34 programs:
+  Qwen2.5-Coder-7B C5-L          58.63 vs S1 38.22  +20.41 (+18.13, +22.75)
+  DeepSeek C5-L stripped (post hoc) 61.74 vs S1 38.22  +23.51 (+21.08, +25.93)
+Programs are clearly ahead of the 2026 VLM on multi-target and clearly behind it on ordinal
+(-12.82, -20.00 to -5.64). Results: results/e17/paired/e18_*_vs_s1_multi.json.
