@@ -1,0 +1,23 @@
+{
+ "category": "multi",
+ "n": 983,
+ "a": "S4-DS-c5l-stripped-d34",
+ "b": "S1",
+ "f1_a": 61.735838525165214,
+ "f1_b": 38.223282459298524,
+ "diff": 23.512556065866583,
+ "ci95": [
+  21.0837514237796,
+  25.925415366700587
+ ],
+ "only_a": 172,
+ "only_b": 24,
+ "both": 34,
+ "neither": 753,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40_d34_score_per_sample.jsonl",
+  "results/e17/s1_qwen3vl/test_score_per_sample.jsonl"
+ ]
+}
