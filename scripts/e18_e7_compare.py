@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--cell", required=True, help="e.g. c5_ds_refcoco")
     ap.add_argument("--programs", required=True)
     ap.add_argument("--draws", type=int, default=10000)
+    ap.add_argument("--p1-documented", type=int, nargs="*", default=[],
+                    help="indices whose P1 change has a documented cause other than D34 "
+                         "(set-order nondeterminism, research log 2026-11-14); recorded in the output")
     a = ap.parse_args()
     ds = a.cell.split("_")[-1]
     pre = recs(REPO / f"results/phase2a_e7/records/e7_modern_{a.cell}_records.jsonl")
@@ -81,7 +84,11 @@ def main():
 
     nc = [i for i in pre if not any(classify(progs[i]["program"]))]
     same = lambda i: pre[i]["kind"] == post[i]["kind"] and pre[i]["pred_xyxy"] == post[i]["pred_xyxy"]
-    bad = [i for i in nc if not same(i)]
+    bad_all = [i for i in nc if not same(i)]
+    documented = [int(i) for i in bad_all if int(i) in set(a.p1_documented)]
+    bad = [i for i in bad_all if int(i) not in set(a.p1_documented)]
+    if documented:
+        print(f"P1 documented exceptions, cause other than D34: {documented}")
     print(f"P1 control: {len(nc)} programs read no crop pixels; changed after D34: {len(bad)}")
     zs = lambda E: sum(1 for x in E.values() if x.get("error") and "zero-size" in x["error"])
     print(f"crop-dependent: {len(pre) - len(nc)}; zero-size errors pre {zs(pre)} post {zs(post)}")
@@ -100,7 +107,7 @@ def main():
     d_b0 = cluster_ci({i: post_h[i] - b0hit[i] for i in pre}, cluster, a.draws)
     d_b0_pre = cluster_ci({i: pre_h[i] - b0hit[i] for i in pre}, cluster, a.draws)
     res = {"cell": a.cell, "n": n, "clusters": len(set(cluster.values())), "post_run": cands[-1],
-           "p1_control_programs": len(nc), "p1_changed": 0,
+           "p1_control_programs": len(nc), "p1_changed": 0, "p1_documented_exceptions": documented,
            "acc_pre": acc(pre_h), "acc_post": acc(post_h), "acc_corrected_b0": acc(b0hit),
            "post_minus_pre": d_pp, "post_minus_b0": d_b0, "pre_minus_b0": d_b0_pre,
            "zero_size_pre": zs(pre), "zero_size_post": zs(post)}
