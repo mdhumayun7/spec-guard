@@ -164,18 +164,37 @@ def main():
     ap.add_argument("--stack", required=True, choices=["legacy", "modern"])
     ap.add_argument("--dataset", required=True, choices=sorted(MANIFEST))
     ap.add_argument("--cells", nargs="*", default=None)
+    ap.add_argument("--records-dir", default=None, help="default results/phase2a_e7/records")
+    ap.add_argument("--prefix", default=None, help="record file prefix, default e7_<stack>_")
+    ap.add_argument("--b0", default="archived", choices=["archived", "corrected"],
+                    help="routing target: archived E7 B0, or corrected B0 from E14 (D33)")
+    ap.add_argument("--out-dir", default=None, help="default results/phase2b_offline")
     args = ap.parse_args()
 
-    pre, suf = f"e7_{args.stack}_", f"_{args.dataset}_records.jsonl"
-    avail = sorted(p.name[len(pre):-len(suf)] for p in E7.glob(f"{pre}*{suf}"))
+    RD = REPO / args.records_dir if args.records_dir else E7
+    pre = args.prefix or f"e7_{args.stack}_"
+    suf = f"_{args.dataset}_records.jsonl"
+    avail = sorted(p.name[len(pre):-len(suf)] for p in RD.glob(f"{pre}*{suf}"))
     cells = args.cells or [c for c in avail if c != "b0"]
 
-    b0 = {int(r["index"]): r for r in
-          (json.loads(l) for l in open(E7 / f"{pre}b0{suf}"))}
+    if args.b0 == "archived":
+        b0 = {int(r["index"]): r for r in
+              (json.loads(l) for l in open(E7 / f"e7_{args.stack}_b0{suf}"))}
+    else:
+        b0 = {}
+        for l in open(REPO / f"results/phase2a_e14/e14_{args.stack}_{args.dataset}_test.jsonl"):
+            r = json.loads(l)
+            tp = r["top1_pred"]
+            b0[int(r["index"])] = {"query": r["query"], "pred_xyxy": tp,
+                                   "iou": iou(tp, r["gt_xyxy"]) if tp else 0.0}
     sizes = image_sizes(args.dataset)
 
-    print(f"\n{args.stack} {args.dataset}   routing target: archived B0 "
-          f"(still falls back to the whole image, so these are lower bounds)")
+    if args.b0 == "archived":
+        print(f"\n{args.stack} {args.dataset}   routing target: archived B0 "
+              f"(still falls back to the whole image, so these are lower bounds)")
+    else:
+        print(f"\n{args.stack} {args.dataset}   routing target: corrected B0 (E14, D33)   "
+              f"records: {RD.relative_to(REPO)}/{pre}*")
     hdr = (f"{'cell':10s} {'n':>6s} {'prog':>7s} {'B0':>7s} {'G1%':>6s} {'G2%':>6s} "
            f"{'+G1':>7s} {'+G2':>7s} {'+both':>7s}")
     print(hdr)
@@ -187,6 +206,13 @@ def main():
                        "detection unconditionally, which the archived B0 does not "
                        "provide. G1 and G2 gains are lower bounds for the same reason."),
               "cells": {}}
+    if args.b0 == "corrected":
+        report["routing_target"] = ("corrected B0 of the same stack (E14, D33): "
+                                    "the detector's top detection, unconditionally")
+        report["note"] = ("G4 is not evaluated here. The routing target is the corrected "
+                          "B0, so G1 and G2 figures are not lower bounds.")
+    if args.records_dir or args.prefix:
+        report["records"] = f"{RD.relative_to(REPO)}/{pre}*"
 
     for cell in cells:
         pf = programs_for(cell, args.dataset)
@@ -194,9 +220,12 @@ def main():
             print(f"{cell:10s} no program file resolved")
             continue
         progs = [json.loads(l) for l in open(pf)]
-        recs = [json.loads(l) for l in open(E7 / f"{pre}{cell}{suf}")]
+        recs = [json.loads(l) for l in open(RD / f"{pre}{cell}{suf}")]
         if len(progs) != len(recs):
             print(f"{cell:10s} ABORT: {len(progs)} programs against {len(recs)} records")
+            continue
+        if args.b0 == "corrected" and any(r["query"] != b0[int(r["index"])]["query"] for r in recs):
+            print(f"{cell:10s} ABORT: corrected B0 queries do not match the records")
             continue
 
         n = len(recs)
@@ -266,8 +295,9 @@ def main():
             print(f"  {c:10s} program {e['g2_flagged_program_acc']:6.2f}  "
                   f"B0 {e['g2_flagged_b0_acc']:6.2f}  diff {d:+6.2f}")
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    dest = OUT / f"specguard_g1g2_{args.stack}_{args.dataset}.json"
+    OD = REPO / args.out_dir if args.out_dir else OUT
+    OD.mkdir(parents=True, exist_ok=True)
+    dest = OD / f"specguard_g1g2_{args.stack}_{args.dataset}.json"
     with open(dest, "w") as fh:
         json.dump(report, fh, indent=2)
     print(f"\nwritten to {dest.relative_to(REPO)}")

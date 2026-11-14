@@ -1,0 +1,131 @@
+{
+  "stack": "modern",
+  "dataset": "refcoco",
+  "routing_target": "corrected B0 of the same stack (E14, D33): the detector's top detection, unconditionally",
+  "note": "G4 is not evaluated here. The routing target is the corrected B0, so G1 and G2 figures are not lower bounds.",
+  "cells": {
+    "c2_ds": {
+      "n": 5657,
+      "program_acc": 38.22,
+      "b0_acc": 69.7,
+      "g1_fire_pct": 10.61,
+      "g2_fire_pct": 70.25,
+      "acc_with_g1": 44.97,
+      "acc_with_g2": 58.85,
+      "acc_with_both": 64.77,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 39.38,
+      "g2_flagged_b0_acc": 68.75,
+      "g1_reasons": {
+        "does not parse": 574,
+        "no execute_command": 26
+      },
+      "programs_file": "20260927T152247__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl"
+    },
+    "c2_q7": {
+      "n": 5657,
+      "program_acc": 42.48,
+      "b0_acc": 69.7,
+      "g1_fire_pct": 4.28,
+      "g2_fire_pct": 79.39,
+      "acc_with_g1": 45.11,
+      "acc_with_g2": 65.44,
+      "acc_with_both": 66.48,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 38.41,
+      "g2_flagged_b0_acc": 67.33,
+      "g1_reasons": {
+        "does not parse": 239,
+        "no return value": 3
+      },
+      "programs_file": "20260927T001529__nogit__m1_refcoco_testA_7B_grounding_greedy.jsonl"
+    },
+    "c4_ds": {
+      "n": 5657,
+      "program_acc": 50.19,
+      "b0_acc": 69.7,
+      "g1_fire_pct": 0.07,
+      "g2_fire_pct": 79.69,
+      "acc_with_g1": 50.22,
+      "acc_with_g2": 67.3,
+      "acc_with_both": 67.3,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 46.81,
+      "g2_flagged_b0_acc": 68.28,
+      "g1_reasons": {
+        "does not parse": 4
+      },
+      "programs_file": "20260927T120142__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl"
+    },
+    "c4_q7": {
+      "n": 5657,
+      "program_acc": 48.93,
+      "b0_acc": 69.7,
+      "g1_fire_pct": 0.18,
+      "g2_fire_pct": 82.57,
+      "acc_with_g1": 49.0,
+      "acc_with_g2": 67.4,
+      "acc_with_both": 67.4,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 45.19,
+      "g2_flagged_b0_acc": 67.57,
+      "g1_reasons": {
+        "does not parse": 9,
+        "no return value": 1
+      },
+      "programs_file": "20260929T090823__nogit__m1_refcoco_testA_7B_depth_cond_greedy.jsonl"
+    },
+    "c5_ds": {
+      "n": 5657,
+      "program_acc": 54.98,
+      "b0_acc": 69.7,
+      "g1_fire_pct": 0.0,
+      "g2_fire_pct": 62.58,
+      "acc_with_g1": 54.98,
+      "acc_with_g2": 65.18,
+      "acc_with_both": 65.18,
+      "g1_flagged_program_acc": null,
+      "g2_flagged_program_acc": 51.21,
+      "g2_flagged_b0_acc": 67.51,
+      "g1_reasons": {},
+      "programs_file": "20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl"
+    },
+    "c5_q7": {
+      "n": 5657,
+      "program_acc": 53.07,
+      "b0_acc": 69.7,
+      "g1_fire_pct": 0.11,
+      "g2_fire_pct": 67.72,
+      "acc_with_g1": 53.14,
+      "acc_with_g2": 66.43,
+      "acc_with_both": 66.48,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 45.78,
+      "g2_flagged_b0_acc": 65.52,
+      "g1_reasons": {
+        "does not parse": 6
+      },
+      "programs_file": "20260929T115549__nogit__m1_refcoco_testA_7B_depth_desc_greedy.jsonl"
+    },
+    "c5_yi": {
+      "n": 5657,
+      "program_acc": 52.98,
+      "b0_acc": 69.7,
+      "g1_fire_pct": 1.79,
+      "g2_fire_pct": 65.3,
+      "acc_with_g1": 53.6,
+      "acc_with_g2": 65.67,
+      "acc_with_both": 66.11,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 47.37,
+      "g2_flagged_b0_acc": 66.81,
+      "g1_reasons": {
+        "does not parse": 92,
+        "no execute_command": 8,
+        "every return is a non-patch literal": 1
+      },
+      "programs_file": "20261016T224655__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl"
+    }
+  },
+  "records": "results/e18_e7/records/e7_modern_d34_*"
+}
