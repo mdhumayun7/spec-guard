@@ -1,0 +1,7 @@
+# E18 step 3c: modern C3, C1 (Qwen2.5-Coder-7B) and Yi-Coder-9B C2, C1 after D34. Fields: dataset split programs_path tag
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_7B_depth_greedy.jsonl  d34_c3_q7_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_7B_depth_greedy.jsonl d34_c3_q7_refcocop
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl d34_c2_yi_refcoco
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_7B_base_greedy.jsonl   d34_c1_q7_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_7B_base_greedy.jsonl  d34_c1_q7_refcocop
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl d34_c1_yi_refcoco
