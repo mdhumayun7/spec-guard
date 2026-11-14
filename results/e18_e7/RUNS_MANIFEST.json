@@ -1,56 +1,56 @@
 {
-  "e7_modern_d34_c2_ds_refcoco": {
+  "e7_modern_d34_c4_ds_refcoco": {
     "git": "nogit",
     "n_records": 5657,
-    "records_sha256": "60ce8b4ed1bc5a3d769de85fe614474f8ac86e83e7c1e5d05d71f456269ee591",
-    "source_run_dir": "20261114T092849__nogit__m2_e7_modern_d34_c2_ds_refcoco",
-    "summary_sha256": "ea55991452cae646cc331e50b6fb650201778aae56bd63e2ba264c2d3c379054",
+    "records_sha256": "c628203b52aa09f857a9e11f5c91cc00374dad3bc1780e1892ce4e43c2fa3d71",
+    "source_run_dir": "20261114T172743__nogit__m2_e7_modern_d34_c4_ds_refcoco",
+    "summary_sha256": "0ab58032830f0ef9c64927a4e4783e78c89136ad2ddcc1ff3e03ad4c9d03a7e4",
     "superseded_runs": [],
-    "timestamp": "20261114T092849"
+    "timestamp": "20261114T172743"
   },
-  "e7_modern_d34_c2_ds_refcocog": {
+  "e7_modern_d34_c4_ds_refcocog": {
     "git": "nogit",
     "n_records": 9602,
-    "records_sha256": "60cc9015ff8f72f97a8f94edd9463438a3d9e19adb287f5e1d006b8e135e9448",
-    "source_run_dir": "20261114T110525__nogit__m2_e7_modern_d34_c2_ds_refcocog",
-    "summary_sha256": "1a0a6c09c691a678b89ffb6683d4d63979de9a7bec9bd549b9e444c4b96abb30",
+    "records_sha256": "3159f3566fc74c76d51fb98a2d060ebbad2c981b83f90fdd234652dc21f3f307",
+    "source_run_dir": "20261114T192140__nogit__m2_e7_modern_d34_c4_ds_refcocog",
+    "summary_sha256": "36a652c76989f6f5e2f131eab4ba019940f488805ad4fd3639d23e9c1b881086",
     "superseded_runs": [],
-    "timestamp": "20261114T110525"
+    "timestamp": "20261114T192140"
   },
-  "e7_modern_d34_c2_ds_refcocop": {
+  "e7_modern_d34_c4_ds_refcocop": {
     "git": "nogit",
     "n_records": 5726,
-    "records_sha256": "8c9bc9d6607af179f44b129e86057550714ea6bdbf34128768773c244e3e2533",
-    "source_run_dir": "20261114T101153__nogit__m2_e7_modern_d34_c2_ds_refcocop",
-    "summary_sha256": "be40ee19a4f4ede61f57029e583fda54e7cdd9385ffd345f1955517a6097dbb1",
+    "records_sha256": "5704118e48833b4377f0a8ef3fdbd42c8c5620574caa636126bdbefbb48f0d16",
+    "source_run_dir": "20261114T181823__nogit__m2_e7_modern_d34_c4_ds_refcocop",
+    "summary_sha256": "a612c8afa2ba88b47067276688e88a2f6648537da915c38f6e63a78a7d3cd7e2",
     "superseded_runs": [],
-    "timestamp": "20261114T101153"
+    "timestamp": "20261114T181823"
   },
-  "e7_modern_d34_c2_q7_refcoco": {
+  "e7_modern_d34_c4_q7_refcoco": {
     "git": "nogit",
     "n_records": 5657,
-    "records_sha256": "40be611d67423650fc751971969bac7f7bf6f2b992e69a0067a4650260527071",
-    "source_run_dir": "20261114T092820__nogit__m2_e7_modern_d34_c2_q7_refcoco",
-    "summary_sha256": "bc3edf87254243bdbcd4a3afde114c6ac55aa1bbc383191f68bd58a43a9589ed",
+    "records_sha256": "fc5c7ffc18f0ed77203f74e04900fdecc10d87181355c3d3a8c13d4770830698",
+    "source_run_dir": "20261114T175723__nogit__m2_e7_modern_d34_c4_q7_refcoco",
+    "summary_sha256": "63fe24399ed03a700f592914a4c4138bb9510d3ac378d47e39bab7b3dcbd32af",
     "superseded_runs": [],
-    "timestamp": "20261114T092820"
+    "timestamp": "20261114T175723"
   },
-  "e7_modern_d34_c2_q7_refcocog": {
+  "e7_modern_d34_c4_q7_refcocog": {
     "git": "nogit",
     "n_records": 9602,
-    "records_sha256": "3f315111900664017434a6948fa9d70a6da6114def52dfb141bb528dac7b805d",
-    "source_run_dir": "20261114T122158__nogit__m2_e7_modern_d34_c2_q7_refcocog",
-    "summary_sha256": "aa50ecde28c15574857eec766b9e6b10e3077829c4c98e4000f90bd6914e7afc",
+    "records_sha256": "761caa8ead7cadac5be046081bcae94f32776716f09f78c3845f05b07fc7a4e5",
+    "source_run_dir": "20261114T215616__nogit__m2_e7_modern_d34_c4_q7_refcocog",
+    "summary_sha256": "ff455315560ff6e1c884f700d4b2ac1f4b835c2c30d24630d096243ab6060a79",
     "superseded_runs": [],
-    "timestamp": "20261114T122158"
+    "timestamp": "20261114T215616"
   },
-  "e7_modern_d34_c2_q7_refcocop": {
+  "e7_modern_d34_c4_q7_refcocop": {
     "git": "nogit",
     "n_records": 5726,
-    "records_sha256": "884481cbca8db29090c2c5ce3796f65e6477ac0201898623230492b972234197",
-    "source_run_dir": "20261114T103329__nogit__m2_e7_modern_d34_c2_q7_refcocop",
-    "summary_sha256": "4955103faaa178f063a382b9791a55e44ad92b1c236c77b063ecf7caa23aabca",
+    "records_sha256": "0b8b63f62677aafb0ea3f1d3439a36a5305d85554f9f100efb739274d37b819d",
+    "source_run_dir": "20261114T195422__nogit__m2_e7_modern_d34_c4_q7_refcocop",
+    "summary_sha256": "a2cdf5211527fc3087342eefc40981efeba1299fb7f2a6faa3a66300c3b21953",
     "superseded_runs": [],
-    "timestamp": "20261114T103329"
+    "timestamp": "20261114T195422"
   }
 }
