@@ -1,0 +1,4 @@
+# E18 step 3: modern C2 after D34, DeepSeek. Fields: dataset split programs_path tag
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl   d34_c2_ds_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl  d34_c2_ds_refcocop
+refcocog test  results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl   d34_c2_ds_refcocog
