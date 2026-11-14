@@ -962,3 +962,32 @@ Observation: DeepSeek C5 single after D34 is not distinguishable from S1, -1.52
 Implication for E18 steps 2 to 4: single-target gains of up to 13.7 points on crop-heavy
 programs mean the Phase 1 and Phase 2A program numbers can move substantially. Step 2
 (E7 modern C5 against corrected B0) decides whether the Phase 2A headline survives.
+## 2026-11-14 - E18 step 2: modern C5 after D34; the Phase 2A headline holds (jobs 33438, 33439)
+
+Seven archived modern C5 cells re-executed with the D34 fix, same programs, SAM 3
+threshold 0.3 (D33), timeout 300 s. Compared with their pre-D34 records and with the
+corrected B0 of E14, paired, cluster bootstrap by ref_id, 10,000 draws, seed 4
+(scripts/e18_e7_compare.py; results/e18_e7/).
+
+P1 control holds on all seven: 3,745 to 6,266 programs per cell read no crop pixels and
+none changed. Consistency check: pre-D34 minus corrected B0 reproduces the archived Phase 2A
+gaps (C5-DeepSeek -15.75, -9.87, -17.23).
+
+Post-D34 accuracy (pre-D34), corrected B0, and post-D34 minus corrected B0:
+  C5-DeepSeek RefCOCO   54.98 (53.95)  69.70  -14.73 (-16.31, -13.17)
+  C5-DeepSeek RefCOCO+  49.53 (48.48)  58.35   -8.82 (-10.27,  -7.38)
+  C5-DeepSeek RefCOCOg  56.08 (53.90)  71.12  -15.04 (-16.13, -13.95)
+  C5-Qwen     RefCOCO   53.07 (52.06)  69.70  -16.63 (-18.13, -15.17)
+  C5-Qwen     RefCOCO+  47.29 (45.98)  58.35  -11.05 (-12.34,  -9.78)
+  C5-Qwen     RefCOCOg  48.68 (46.05)  71.12  -22.44 (-23.59, -21.30)
+  C5-Yi       RefCOCO   52.98 (51.71)  69.70  -16.72 (-18.26, -15.24)
+
+P4 holds on every dataset and generator. D34 raised C5 by 1.0 to 2.6 points (all intervals
+above zero), and the programs remain 8.8 to 22.4 points below their own detector. The
+mirrored crops depressed the programs slightly; they were not the reason the programs
+trail the baseline.
+
+Zero-size errors fell from 61-320 per cell to 0-14. The remainder is examined separately.
+
+Still provisional until E18 steps 3 and 4: C1 to C4 on the modern stack (complementarity
+depends on C2), and every legacy-stack program number.
