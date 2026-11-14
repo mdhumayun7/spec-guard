@@ -1,4 +1,5 @@
 
+
 ## 2026-09-26 — Phase 1: B0 full-split runs (jobs 31445, 31482)
 
 ### B0 RefCOCO testA full split (job 31445)
@@ -1021,3 +1022,34 @@ now exactly 0.00 and is reported as not excluding zero. The finding stands on th
 stack; the legacy stack is still provisional until E18 step 4.
 
 Running: modern C4 (jobs 33481, 33482).
+## 2026-11-15 - E18 step 3b: modern C4 after D34 (jobs 33481, 33482); RefCOCO+ DeepSeek cells completed
+
+Six archived modern C4 cells re-executed with the D34 fix; archived in results/e18_e7
+(commit 8304e95).
+
+P1 control: 0 changes in five cells. In c4_ds_refcocop the same index 1430 as in
+c2_ds_refcocop ("person other then boy and woman") changed; its C4 program also builds
+set(people) - set(boy) - set(woman) and returns list(...)[0], the set-order
+nondeterminism recorded on 2026-11-14. Not caused by D34.
+
+scripts/e18_e7_compare.py gained --p1-documented: only indices named on the command line
+are excluded from the P1 stop, and they are written to the output as
+p1_documented_exceptions. Control: c4_ds_refcoco re-run without the option gives
+identical numbers; the only change in its JSON is the new empty field.
+
+C4 after D34 (post minus pre; post minus corrected B0; 95% CI, ref_id clusters):
+  DeepSeek RefCOCO   48.31 -> 50.19  +1.87 (+1.16, +2.60)  -19.52 (-21.14, -17.95)
+  DeepSeek RefCOCO+  39.59 -> 42.86  +3.27 (+2.35, +4.19)  -15.49 (-17.02, -13.99)
+  DeepSeek RefCOCOg  45.54 -> 50.64  +5.09 (+4.35, +5.83)  -20.49 (-21.67, -19.27)
+  Qwen     RefCOCO   46.76 -> 48.93  +2.17 (+1.46, +2.92)  -20.77 (-22.38, -19.20)
+  Qwen     RefCOCO+  37.20 -> 40.17  +2.97 (+2.08, +3.86)  -18.18 (-19.66, -16.70)
+  Qwen     RefCOCOg  37.37 -> 41.52  +4.16 (+3.47, +4.85)  -29.60 (-30.84, -28.33)
+C4 gains most from the fix (1.9 to 5.1 points), consistent with its high share of
+crop-reading programs, and stays 15.5 to 29.6 points below the corrected baseline.
+
+C2-DeepSeek RefCOCO+, now scored with index 1430 documented:
+  29.88 -> 30.72  +0.84 (+0.31, +1.38)  -27.63 (-29.24, -26.05)
+
+All modern C2, C4 and C5 cells are now final after D34 and every one is below the
+corrected B0. Submitted: step 3c, modern C3 and C1 (DeepSeek, Qwen) and Yi-Coder C2 and
+C1 on RefCOCO, ten cells (jobs 33502, 33503).
