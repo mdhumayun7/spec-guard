@@ -1,0 +1,4 @@
+# E18 step 3b: modern C4 after D34, Qwen2.5-Coder-7B. Fields: dataset split programs_path tag
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_7B_depth_cond_greedy.jsonl  d34_c4_q7_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_7B_depth_cond_greedy.jsonl d34_c4_q7_refcocop
+refcocog test  results/phase1_programs/*m1_refcocog_test_7B_depth_cond_greedy.jsonl  d34_c4_q7_refcocog
