@@ -1061,3 +1061,26 @@ Paired sample bootstrap on the 983 multi-target test samples, post-D34 programs:
   DeepSeek C5-L stripped (post hoc) 61.74 vs S1 38.22  +23.51 (+21.08, +25.93)
 Programs are clearly ahead of the 2026 VLM on multi-target and clearly behind it on ordinal
 (-12.82, -20.00 to -5.64). Results: results/e17/paired/e18_*_vs_s1_multi.json.
+## 2026-11-15 - Spec-Guard G1/G2 offline evaluation repeated after D34 against the corrected baseline
+
+scripts/specguard_offline.py gained --records-dir, --prefix, --b0 {archived, corrected} and
+--out-dir. Control: the committed version (0a17d95) and the patched version with no new
+options give byte-identical output on modern refcoco, refcocop and refcocog.
+Correction: the Phase 2A offline figures (52.48 vs 53.40, 48.13 vs 49.00, 51.59 vs 52.73)
+are the legacy stack; only legacy outputs had been committed. Modern outputs on pre-D34
+records against the archived B0 were generated in the control run and committed as
+superseded.
+
+Modern stack, post-D34 records (results/e18_e7), corrected B0 (E14) as routing target,
+cells C2, C4, C5 (results/e18_specguard):
+  P1 holds on every cell: program accuracy on G1-flagged samples 0.00.
+  P2 holds on every cell: on G2-flagged samples B0 beats the program by +6.95 to +39.97.
+  Best guarded cell against corrected B0:
+    RefCOCO  67.40 (c4_q7)  vs 69.70  -2.30
+    RefCOCO+ 55.29 (c4_ds)  vs 58.35  -3.06
+    RefCOCOg 70.26 (c4_ds)  vs 71.12  -0.86
+  G2 fires on 35 to 95 percent of samples; the guarded cells approach B0 by routing to it.
+  G1 fires on 10.6 to 15.7 percent of C2-DeepSeek samples: +6.75 RefCOCO, +6.90 RefCOCO+,
+  +11.20 RefCOCOg; on C5 it fires on 0.0 to 1.8 percent.
+The Phase 2A conclusion holds after D34: the checks are sound, the layer does not reach the
+detector baseline. C1 and C3 to be added after E18 step 3c.
