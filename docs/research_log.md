@@ -991,3 +991,33 @@ Zero-size errors fell from 61-320 per cell to 0-14. The remainder is examined se
 
 Still provisional until E18 steps 3 and 4: C1 to C4 on the modern stack (complementarity
 depends on C2), and every legacy-stack program number.
+## 2026-11-14 - E18 step 3: modern C2 after D34; C5 minus C2 holds (jobs 33448, 33449)
+
+Six archived modern C2 cells re-executed with the D34 fix; archived in results/e18_e7.
+
+P1 control: 0 changes in five cells. In c2_ds_refcocop one control program (index 1430,
+"person other then boy and woman") returned a different box. The program builds
+set(person_patches) and returns list(other_persons)[0]; ImagePatch hashes by object
+identity, so the set's iteration order, and the patch picked, can differ between any two
+runs. This is execution nondeterminism unrelated to D34. E11's zero-variance result holds
+for programs that do not take an element from a set of patches; the share of archived
+programs that call set() is counted separately as an upper bound.
+
+C2 after D34 against corrected B0 (post minus B0, 95% CI, ref_id clusters):
+  C2-DeepSeek RefCOCO  -31.48  RefCOCO+ (P1 case above)  RefCOCOg -35.12
+  C2-Qwen     RefCOCO  -27.22  RefCOCO+ -28.20           RefCOCOg -39.99
+D34 raised C2 by 0.6 to 1.9 points.
+
+Principal finding, modern stack: C5 minus C2 rescue rate after D34 (pre-D34 in brackets):
+  DeepSeek RefCOCO  +4.55 (+0.00, +9.07)  [+5.61 (+1.39, +9.87)]
+  Qwen     RefCOCO  +5.88 (+2.31, +9.54)  [+5.35 (+1.61, +9.07)]
+  DeepSeek RefCOCO+ +3.95 (+0.42, +7.33)  [+3.77 (+0.19, +7.21)]
+  Qwen     RefCOCO+ +5.39 (+2.06, +8.78)  [+4.85 (+1.83, +7.97)]
+  DeepSeek RefCOCOg +5.37 (+2.55, +8.16)  [+4.81 (+2.06, +7.49)]
+  Qwen     RefCOCOg +3.89 (+1.19, +6.58)  [+1.94 (-0.64, +4.49)]
+Positive in 6 of 6 before and after D34. Intervals excluding zero: 5 of 6 before and after,
+but not the same five: Qwen RefCOCOg now excludes zero; DeepSeek RefCOCO's lower bound is
+now exactly 0.00 and is reported as not excluding zero. The finding stands on the modern
+stack; the legacy stack is still provisional until E18 step 4.
+
+Running: modern C4 (jobs 33481, 33482).
