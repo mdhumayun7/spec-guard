@@ -55,6 +55,9 @@ def main():
     ap.add_argument("--b", required=True, help="reference cell, e.g. b0")
     ap.add_argument("--n-boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=4)
+    ap.add_argument("--records-dir", default=str(E7),
+                    help="directory of e7_<stack>_<cell>_<dataset>_records.jsonl (E18: results/e18_e7/records)")
+    ap.add_argument("--out-dir", default=str(OUT))
     args = ap.parse_args()
 
     with open(REPO / MANIFEST[args.dataset], newline="") as fh:
@@ -63,8 +66,9 @@ def main():
 
     bidx, bhit = load_hits(QWEN / f"qwen3vl_{args.dataset}_records.jsonl")
     pre, suf = f"e7_{args.stack}_", f"_{args.dataset}_records.jsonl"
-    ai, ah = load_hits(E7 / f"{pre}{args.a}{suf}")
-    bi, bh = load_hits(E7 / f"{pre}{args.b}{suf}")
+    rdir = Path(args.records_dir)
+    ai, ah = load_hits(rdir / f"{pre}{args.a}{suf}")
+    bi, bh = load_hits(rdir / f"{pre}{args.b}{suf}")
     if not (np.array_equal(ai, bidx) and np.array_equal(bi, bidx)):
         raise SystemExit("ABORT: index sets differ")
 
@@ -102,8 +106,11 @@ def main():
               f"diff={pa-pb:+6.2f}  95% CI ({lo:+.2f}, {hi:+.2f})  "
               f"{'significant' if excl else 'not significant'}")
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    dest = OUT / f"paired_{args.stack}_{args.dataset}_{args.a}_vs_{args.b}.json"
+    out = Path(args.out_dir)
+    if not out.is_absolute():
+        out = REPO / out
+    out.mkdir(parents=True, exist_ok=True)
+    dest = out / f"paired_{args.stack}_{args.dataset}_{args.a}_vs_{args.b}.json"
     with open(dest, "w") as fh:
         json.dump(rep, fh, indent=2, sort_keys=True)
     print(f"\nwritten to {dest.relative_to(REPO)}")
