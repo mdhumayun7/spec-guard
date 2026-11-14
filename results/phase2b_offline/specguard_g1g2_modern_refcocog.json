@@ -1,0 +1,115 @@
+{
+  "stack": "modern",
+  "dataset": "refcocog",
+  "routing_target": "archived B0 of the same stack",
+  "note": "G4 is not evaluated here: its action is the detector's top detection unconditionally, which the archived B0 does not provide. G1 and G2 gains are lower bounds for the same reason.",
+  "cells": {
+    "c2_ds": {
+      "n": 9602,
+      "program_acc": 34.25,
+      "b0_acc": 55.91,
+      "g1_fire_pct": 15.68,
+      "g2_fire_pct": 88.42,
+      "acc_with_g1": 42.51,
+      "acc_with_g2": 52.5,
+      "acc_with_both": 54.8,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 33.95,
+      "g2_flagged_b0_acc": 54.58,
+      "g1_reasons": {
+        "does not parse": 1441,
+        "no execute_command": 63,
+        "no return value": 2
+      },
+      "programs_file": "20261025T152424__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl"
+    },
+    "c2_q7": {
+      "n": 9602,
+      "program_acc": 29.22,
+      "b0_acc": 55.91,
+      "g1_fire_pct": 6.13,
+      "g2_fire_pct": 94.15,
+      "acc_with_g1": 32.59,
+      "acc_with_g2": 54.14,
+      "acc_with_both": 54.77,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 28.56,
+      "g2_flagged_b0_acc": 55.03,
+      "g1_reasons": {
+        "does not parse": 583,
+        "no return value": 6
+      },
+      "programs_file": "20261025T130733__nogit__m1_refcocog_test_7B_grounding_greedy.jsonl"
+    },
+    "c4_ds": {
+      "n": 9602,
+      "program_acc": 45.54,
+      "b0_acc": 55.91,
+      "g1_fire_pct": 1.59,
+      "g2_fire_pct": 94.63,
+      "acc_with_g1": 46.14,
+      "acc_with_g2": 55.54,
+      "acc_with_both": 55.54,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 44.71,
+      "g2_flagged_b0_acc": 55.27,
+      "g1_reasons": {
+        "does not parse": 153
+      },
+      "programs_file": "20261026T085059__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl"
+    },
+    "c4_q7": {
+      "n": 9602,
+      "program_acc": 37.37,
+      "b0_acc": 55.91,
+      "g1_fire_pct": 1.33,
+      "g2_fire_pct": 95.18,
+      "acc_with_g1": 38.05,
+      "acc_with_g2": 55.03,
+      "acc_with_both": 55.13,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 36.69,
+      "g2_flagged_b0_acc": 55.25,
+      "g1_reasons": {
+        "no return value": 2,
+        "does not parse": 126
+      },
+      "programs_file": "20261025T180521__nogit__m1_refcocog_test_7B_depth_cond_greedy.jsonl"
+    },
+    "c5_ds": {
+      "n": 9602,
+      "program_acc": 53.9,
+      "b0_acc": 55.91,
+      "g1_fire_pct": 0.23,
+      "g2_fire_pct": 67.42,
+      "acc_with_g1": 53.95,
+      "acc_with_g2": 55.56,
+      "acc_with_both": 55.56,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 49.0,
+      "g2_flagged_b0_acc": 51.47,
+      "g1_reasons": {
+        "does not parse": 22
+      },
+      "programs_file": "20261026T192034__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl"
+    },
+    "c5_q7": {
+      "n": 9602,
+      "program_acc": 46.05,
+      "b0_acc": 55.91,
+      "g1_fire_pct": 0.78,
+      "g2_fire_pct": 77.7,
+      "acc_with_g1": 46.41,
+      "acc_with_g2": 55.5,
+      "acc_with_both": 55.53,
+      "g1_flagged_program_acc": 0.0,
+      "g2_flagged_program_acc": 40.66,
+      "g2_flagged_b0_acc": 52.82,
+      "g1_reasons": {
+        "does not parse": 74,
+        "no return value": 1
+      },
+      "programs_file": "20261026T003145__nogit__m1_refcocog_test_7B_depth_desc_greedy.jsonl"
+    }
+  }
+}
