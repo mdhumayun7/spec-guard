@@ -22,7 +22,7 @@ PIXEL_API = ["verify_property", "best_text_match", "simple_query", "compute_dept
 # exists() calls find(), so on a non-root patch it reads crop pixels too (found by E18 P1).
 # Receivers may be indexed or called expressions, e.g. cars[0].find(...) (E18 P1).
 FIND_ON = re.compile(r"([\w\]\)]+)\.(?:find|exists)\(")
-ROOT = re.compile(r"(\w+)\s*=\s*ImagePatch\(")
+ROOT = re.compile(r"(\w+)\s*=\s*ImagePatch\(\s*\w+\s*\)")  # whole image only; ImagePatch(img, left=...) is a crop
 
 
 def classify(prog):

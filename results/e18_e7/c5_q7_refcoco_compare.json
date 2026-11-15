@@ -5,6 +5,7 @@
  "post_run": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261113T221552__nogit__m2_e7_modern_d34_c5_q7_refcoco/records.jsonl",
  "p1_control_programs": 4205,
  "p1_changed": 0,
+ "p1_documented_exceptions": [],
  "acc_pre": 52.05939543927877,
  "acc_post": 53.066996641329325,
  "acc_corrected_b0": 69.70125508219904,

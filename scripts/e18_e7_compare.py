@@ -62,17 +62,18 @@ def main():
     ap.add_argument("--cell", required=True, help="e.g. c5_ds_refcoco")
     ap.add_argument("--programs", required=True)
     ap.add_argument("--draws", type=int, default=10000)
+    ap.add_argument("--stack", default="modern", choices=["modern", "legacy"])
     ap.add_argument("--p1-documented", type=int, nargs="*", default=[],
                     help="indices whose P1 change has a documented cause other than D34 "
                          "(set-order nondeterminism, research log 2026-11-14); recorded in the output")
     a = ap.parse_args()
     ds = a.cell.split("_")[-1]
-    pre = recs(REPO / f"results/phase2a_e7/records/e7_modern_{a.cell}_records.jsonl")
-    cands = sorted(glob.glob(str(REPO / f"outputs/runs/*__m2_e7_modern_d34_{a.cell}/records.jsonl")))
+    pre = recs(REPO / f"results/phase2a_e7/records/e7_{a.stack}_{a.cell}_records.jsonl")
+    cands = sorted(glob.glob(str(REPO / f"outputs/runs/*__m2_e7_{a.stack}_d34_{a.cell}/records.jsonl")))
     if not cands:
         sys.exit(f"[FATAL] no post-D34 run for {a.cell}")
     post = recs(cands[-1])
-    b0 = recs(REPO / f"results/phase2a_e14/e14_modern_{DS_KEY[ds]}_test.jsonl")
+    b0 = recs(REPO / f"results/phase2a_e14/e14_{a.stack}_{DS_KEY[ds]}_test.jsonl")
     progs = [json.loads(l) for l in open(a.programs)]
     if not (set(pre) == set(post) == set(b0) == set(range(len(progs)))):
         sys.exit(f"[FATAL] index sets differ: pre {len(pre)} post {len(post)} b0 {len(b0)} programs {len(progs)}")
@@ -113,7 +114,7 @@ def main():
            "zero_size_pre": zs(pre), "zero_size_post": zs(post)}
     out = REPO / "results/e18_e7"
     out.mkdir(parents=True, exist_ok=True)
-    json.dump(res, open(out / f"{a.cell}_compare.json", "w"), indent=1)
+    json.dump(res, open(out / (f"{a.cell}_compare.json" if a.stack == "modern" else f"legacy_{a.cell}_compare.json"), "w"), indent=1)
     f = lambda t: f"{t[0]:+.2f} ({t[1]:+.2f}, {t[2]:+.2f})"
     print(f"{a.cell}: acc pre {res['acc_pre']:.2f}  post {res['acc_post']:.2f}  corrected B0 {res['acc_corrected_b0']:.2f}")
     print(f"  post - pre           {f(d_pp)}")

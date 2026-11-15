@@ -1,0 +1,32 @@
+{
+  "tag": "e7_modern_d34_c1_ds_refcocop",
+  "programs": "results/phase1_programs/20260927T234228__nogit__m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl",
+  "n": 5726,
+  "mean_iou": 0.0,
+  "acc_iou50": 0.0,
+  "return_kinds": {
+    "error": 5725,
+    "str": 1
+  },
+  "errors": {
+    "SyntaxError": 5718,
+    "program did not define execute_command": 4,
+    "AttributeError": 1,
+    "TypeError": 1,
+    "ImportError": 1
+  },
+  "spatial": {
+    "n": 594,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "non_spatial": {
+    "n": 5132,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "elapsed_s": 13.9,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

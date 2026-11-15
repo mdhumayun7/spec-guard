@@ -5,7 +5,7 @@
   "share": 0.6377938836839314,
   "primitives": {
    "verify_property": 1061,
-   "nested_find": 259,
+   "nested_find": 261,
    "simple_query": 2288,
    ".width": 252,
    "compute_depth": 271,
@@ -168,12 +168,12 @@
  },
  "20260928T201357__nogit__m1_refcoco+_testA_7B_base_greedy.jsonl": {
   "n": 5726,
-  "crop_dependent": 4332,
-  "share": 0.7565490743974852,
+  "crop_dependent": 4333,
+  "share": 0.7567237163814181,
   "primitives": {
    "verify_property": 1601,
    "best_text_match": 458,
-   "nested_find": 440,
+   "nested_find": 441,
    "simple_query": 2746,
    "compute_depth": 324,
    ".height": 36,
@@ -364,11 +364,11 @@
  },
  "20261007T130656__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 2205,
-  "share": 0.3897825702669259,
+  "crop_dependent": 2206,
+  "share": 0.3899593424076366,
   "primitives": {
    "verify_property": 781,
-   "nested_find": 197,
+   "nested_find": 198,
    "compute_depth": 396,
    "best_text_match": 150,
    "is_in_front_of": 91,
@@ -413,7 +413,7 @@
   "primitives": {
    "verify_property": 1963,
    "simple_query": 1363,
-   "nested_find": 575,
+   "nested_find": 576,
    "compute_depth": 531,
    ".crop(": 91,
    ".height": 57,
@@ -486,11 +486,11 @@
  },
  "20261015T094311__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_base_greedy.jsonl": {
   "n": 5657,
-  "crop_dependent": 3074,
-  "share": 0.5433975605444582,
+  "crop_dependent": 3077,
+  "share": 0.5439278769665901,
   "primitives": {
    "verify_property": 1363,
-   "nested_find": 542,
+   "nested_find": 545,
    "simple_query": 1137,
    "cropped_image": 48,
    "compute_depth": 400,
@@ -585,11 +585,11 @@
  },
  "20261025T130733__nogit__m1_refcocog_test_7B_grounding_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 4945,
-  "share": 0.514996875650906,
+  "crop_dependent": 4946,
+  "share": 0.5151010206207041,
   "primitives": {
    "verify_property": 2900,
-   "nested_find": 199,
+   "nested_find": 200,
    "simple_query": 230,
    "compute_depth": 1428,
    ".height": 403,
@@ -602,10 +602,10 @@
  },
  "20261025T152424__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl": {
   "n": 9602,
-  "crop_dependent": 5195,
-  "share": 0.5410331181003958,
+  "crop_dependent": 5196,
+  "share": 0.5411372630701937,
   "primitives": {
-   "nested_find": 940,
+   "nested_find": 941,
    "verify_property": 2908,
    "compute_depth": 1910,
    "simple_query": 436,

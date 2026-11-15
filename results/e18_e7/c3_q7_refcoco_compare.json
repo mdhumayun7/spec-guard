@@ -1,0 +1,29 @@
+{
+ "cell": "c3_q7_refcoco",
+ "n": 5657,
+ "clusters": 1975,
+ "post_run": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261115T030931__nogit__m2_e7_modern_d34_c3_q7_refcoco/records.jsonl",
+ "p1_control_programs": 2400,
+ "p1_changed": 0,
+ "p1_documented_exceptions": [],
+ "acc_pre": 40.39243415237758,
+ "acc_post": 41.96570620470214,
+ "acc_corrected_b0": 69.70125508219904,
+ "post_minus_pre": [
+  1.5732720523245536,
+  0.7830574835379961,
+  2.3910733262486716
+ ],
+ "post_minus_b0": [
+  -27.735548877496907,
+  -29.449265096511425,
+  -26.097690001763358
+ ],
+ "pre_minus_b0": [
+  -29.30882092982146,
+  -30.98939929328622,
+  -27.645292351174707
+ ],
+ "zero_size_pre": 178,
+ "zero_size_post": 2
+}
