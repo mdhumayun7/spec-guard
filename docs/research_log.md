@@ -1084,3 +1084,36 @@ cells C2, C4, C5 (results/e18_specguard):
   +11.20 RefCOCOg; on C5 it fires on 0.0 to 1.8 percent.
 The Phase 2A conclusion holds after D34: the checks are sound, the layer does not reach the
 detector baseline. C1 and C3 to be added after E18 step 3c.
+## 2026-11-15 - E18 step 3c (jobs 33502, 33503); fifth audit gap; legacy step 4a in progress
+
+Step 3c: modern C3 and C1 (DeepSeek, Qwen) and Yi-Coder C2, C1 on RefCOCO re-executed with
+D34; archived in results/e18_e7. Post-D34 against corrected B0:
+  C3 DeepSeek RefCOCO 47.16 -22.54 (-24.17, -20.99); RefCOCO+ 38.95 -19.40 (-20.87, -17.89)
+  C3 Qwen     RefCOCO 41.97 -27.74 (-29.45, -26.10); RefCOCO+ 30.60 -27.75 (-29.31, -26.21)
+  C2 Yi       RefCOCO 49.41 -20.29 (-21.86, -18.75)
+  C1: DeepSeek and Qwen 0.00 before and after; Yi 5.30 -> 5.43.
+All modern C1 to C5 cells are now re-executed and final; every one is below corrected B0.
+
+Fifth audit gap: c1_yi_refcoco index 2639 ("guy behind the catcher") builds
+ImagePatch(image, left=..., lower=..., right=..., upper=...) and calls find() on it, which
+reads crop pixels. The audit's ROOT pattern counted any "x = ImagePatch(" as the whole image.
+Fixed: only ImagePatch(<one argument>) is a root. Every modern cell re-run under the fixed
+audit: P1 holds in 29 of 29, numbers unchanged, control-set counts change slightly.
+
+Principal finding on a third generator: Yi-Coder-9B, modern RefCOCO, C5 minus C2 rescue rate
++0.80 (-2.62, +4.31), positive but not significant (C2 rescue rate already 14.17).
+
+Spec-Guard offline (results/e18_specguard) re-run with C1 and C3: P1 and P2 hold on every
+cell. For C1, G1 routes 47.5 to 100 percent of samples to B0, so its guarded accuracy is
+mostly the detector's; the best guarded program cell (C2 to C5) is unchanged:
+67.40, 55.29, 70.26 against 69.70, 58.35, 71.12.
+
+Legacy step 4a (jobs 33510 done, 33511 running): compare script gained --stack; legacy output
+is written as legacy_<cell>_compare.json after a first run overwrote four modern compare
+files (restored from git). P1 holds in 9 of 10 finished legacy cells (index 1430 documented in
+c2_ds_refcocop). Legacy D34 effect is small: +0.19 to +0.86.
+legacy c5_ds_refcocop: 1917 of 4293 control programs changed (2953 of 5726 in all, spread
+over the whole file); same programs file in both runs; no other src change since
+2026-10-29 apart from D34; the modern run of the same programs passes P1. Not attributable to
+D34. Held, no number reported, until legacy c5_q7_refcocop from the same archived job
+(2026-10-29) is compared and, if needed, the cell is executed a second time.
