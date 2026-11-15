@@ -1,0 +1,8 @@
+# E18 step 4b: legacy C3, C4 and C1 after D34. Fields: dataset split programs_path tag
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl d34_c3_ds_refcocop
+refcoco testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_greedy.jsonl d34_c3_ds_refcoco
+refcocog test results/phase1_programs/*m1_refcocog_test_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl d34_c4_ds_refcocog
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl d34_c4_ds_refcocop
+refcoco testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_cond_greedy.jsonl d34_c4_ds_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl d34_c1_ds_refcocop
+refcoco testA results/phase1_programs/*m1_refcoco_testA_DeepSeek-Coder-V2-Lite_base_greedy.jsonl d34_c1_ds_refcoco
