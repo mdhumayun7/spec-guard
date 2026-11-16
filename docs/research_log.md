@@ -1117,3 +1117,29 @@ over the whole file); same programs file in both runs; no other src change since
 2026-10-29 apart from D34; the modern run of the same programs passes P1. Not attributable to
 D34. Held, no number reported, until legacy c5_q7_refcocop from the same archived job
 (2026-10-29) is compared and, if needed, the cell is executed a second time.
+## 2026-11-16 - E18 step 4: legacy stack after D34; held cell resolved; legacy principal finding
+
+Jobs 33510, 33511, 33531 (33530 cancelled externally after 6 min at 22.9 GB of 50.9 GB;
+resubmitted as 33531). Legacy C2 and C5 for DeepSeek and Qwen on all three datasets, Yi C2
+and C5 on RefCOCO, and DeepSeek C1, C3, C4: 20 of 21 cells pass P1 (index 1430 documented
+in c2_ds_refcocop). D34 changes legacy accuracy by +0.2 to +1.9 points; every cell stays below
+the corrected GLIP baseline (C5 by 3.1 to 15.8, C4 by 7.7 to 12.3, C2 by 7.3 to 26.8).
+
+Held cell legacy c5_ds_refcocop: executed a second time (tag d34rerun_, job 33531). The two
+post-D34 runs agree on 5726 of 5726 samples (47.05 both); each agrees with the archived run of
+2026-10-29 on 2773. Same programs file; no src change since 2026-10-29 except D34; the same
+programs pass P1 on the modern stack; legacy c5_q7_refcocop from the same night passes P1.
+Reported: 47.05, reproducible. Archived 43.26 (also the Phase 1 record) not reproducible,
+cause unknown. No D34 effect is reported for this cell.
+
+Archive gap: the seven legacy Yi-Coder cells of E12 were in outputs/runs but not in
+results/phase2a_e7; archived 2026-11-16; re-execution submitted as step 4c (job 33543).
+
+Legacy C5 minus C2 rescue rate after D34 (pre-D34 in brackets):
+  DeepSeek RefCOCO  +5.88 (+1.53, +10.36) [+6.95]; RefCOCO+ +4.49 (+0.76, +8.24) [+4.13];
+           RefCOCOg +4.16 (+1.65, +6.64)  [+4.35]
+  Qwen     RefCOCO  +3.21 (+0.00, +6.53)  [+2.94]; RefCOCO+ +3.23 (-0.19, +6.68) [+3.77];
+           RefCOCOg +3.61 (+1.22, +5.93)  [+3.70]
+  Yi       RefCOCO  +0.80 (-2.48, +4.02)
+Both stacks after D34: 12 of 12 DeepSeek and Qwen estimates positive; 9 of 12 intervals exclude
+zero (10 of 12 before). The finding is strongest for DeepSeek (5 of 6 significant).
