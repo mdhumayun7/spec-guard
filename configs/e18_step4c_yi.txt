@@ -1,0 +1,8 @@
+# E18 step 4c: legacy Yi-Coder-9B cells from E12 after D34. Fields: dataset split programs_path tag
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl d34_c5_yi_refcocop
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_grounding_greedy.jsonl  d34_c2_yi_refcocop
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl  d34_c4_yi_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl d34_c4_yi_refcocop
+refcoco  testA results/phase1_programs/*m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl       d34_c3_yi_refcoco
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl      d34_c3_yi_refcocop
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_base_greedy.jsonl       d34_c1_yi_refcocop
