@@ -1,0 +1,34 @@
+{
+  "tag": "e7_legacy_d34_c5_ds_refcoco",
+  "programs": "results/phase1_programs/20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl",
+  "n": 5657,
+  "mean_iou": 0.4913,
+  "acc_iou50": 50.15,
+  "return_kinds": {
+    "patch": 5596,
+    "error": 58,
+    "list": 3
+  },
+  "errors": {
+    "IndexError": 10,
+    "TypeError": 18,
+    "AttributeError": 22,
+    "NameError": 4,
+    "UnboundLocalError": 2,
+    "RuntimeError": 2
+  },
+  "spatial": {
+    "n": 3014,
+    "mean_iou": 0.4067,
+    "acc_iou50": 41.04
+  },
+  "non_spatial": {
+    "n": 2643,
+    "mean_iou": 0.5878,
+    "acc_iou50": 60.54
+  },
+  "elapsed_s": 2719.0,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

@@ -1,11 +1,11 @@
 {
-  "e7_modern_d34_c2_yi_refcoco": {
+  "e7_legacy_d34rerun_c5_ds_refcocop": {
     "git": "nogit",
-    "n_records": 5657,
-    "records_sha256": "faa1d312d846e84e995bc35f66f064d2f8ad092723d770417a8e4a367b4fdf39",
-    "source_run_dir": "20261115T052854__nogit__m2_e7_modern_d34_c2_yi_refcoco",
-    "summary_sha256": "177c1fbd7249e84bd9630d18943329728125c6bfc4b2f002bdcd8150b7c3e2fe",
+    "n_records": 5726,
+    "records_sha256": "4d7b9bbc5746e447017f216047747beb7dfc48a3ddab59723f10a75def1b04af",
+    "source_run_dir": "20261115T193917__nogit__m2_e7_legacy_d34rerun_c5_ds_refcocop",
+    "summary_sha256": "ec131ecbace0324ca2b1ba401713a40249cbe067f93a3af2dd9f3dfc06da80c0",
     "superseded_runs": [],
-    "timestamp": "20261115T052854"
+    "timestamp": "20261115T193917"
   }
 }

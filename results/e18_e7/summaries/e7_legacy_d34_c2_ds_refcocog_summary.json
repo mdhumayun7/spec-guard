@@ -1,0 +1,41 @@
+{
+  "tag": "e7_legacy_d34_c2_ds_refcocog",
+  "programs": "results/phase1_programs/20261025T152424__nogit__m1_refcocog_test_DeepSeek-Coder-V2-Lite_grounding_greedy.jsonl",
+  "n": 9602,
+  "mean_iou": 0.2791,
+  "acc_iou50": 27.02,
+  "return_kinds": {
+    "patch": 7046,
+    "error": 2144,
+    "none": 365,
+    "list": 42,
+    "bool": 3,
+    "str": 2
+  },
+  "errors": {
+    "SyntaxError": 1375,
+    "AttributeError": 160,
+    "IndentationError": 129,
+    "TypeError": 223,
+    "ValueError": 18,
+    "RuntimeError": 5,
+    "NameError": 208,
+    "IndexError": 20,
+    "UnboundLocalError": 5,
+    "timeout after 300s": 1
+  },
+  "spatial": {
+    "n": 3453,
+    "mean_iou": 0.2349,
+    "acc_iou50": 21.58
+  },
+  "non_spatial": {
+    "n": 6149,
+    "mean_iou": 0.3039,
+    "acc_iou50": 30.07
+  },
+  "elapsed_s": 8087.1,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

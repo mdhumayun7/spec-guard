@@ -1,0 +1,30 @@
+{
+  "a": "c5_q7",
+  "b": "c2_q7",
+  "cluster_unit": "ref_id",
+  "dataset": "refcoco",
+  "n_boot": 10000,
+  "n_clusters": 1975,
+  "rescue_rate": {
+    "a": 13.64,
+    "b": 10.43,
+    "ci95": [
+      0.0,
+      6.53
+    ],
+    "diff": 3.21,
+    "excludes_zero": false
+  },
+  "seed": 4,
+  "stack": "legacy_d34",
+  "union_gain": {
+    "a": 0.9,
+    "b": 0.69,
+    "ci95": [
+      0.0,
+      0.44
+    ],
+    "diff": 0.21,
+    "excludes_zero": false
+  }
+}
