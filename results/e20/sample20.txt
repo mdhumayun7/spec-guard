@@ -1,0 +1,353 @@
+===== 1/20  index 167  auto R  control ok
+QUERY: right person 160
+GT (top-left): [396.2, 89.7, 549.5, 338.4]  image 640x428
+B0: [394, 98, 549, 351]  IoU 0.905
+PROGRAM: pred [621.0, 70.0, 641.0, 182.0]  IoU 0.0  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    people = image_patch.find("person")
+    if not people: return image_patch
+    people.sort(key=lambda p: p.horizontal_center)
+    return people[-1]
+
+CALLS:
+  {"call": "find", "arg": "person", "root": true, "crop_hw": [428, 640], "n": 19, "scores": [0.981, 0.962, 0.955, 0.934, 0.933, 0.933, 0.917, 0.916, 0.915, 0.905, 0.898, 0.89, 0.847, 0.78, 0.73, 0.535, 0.441, 0.409, 0.341], "ious": [0.0, 0.931, 0.0, 0.013, 0.0, 0.0, 0.0, 0.0, 0.0, 0.041, 0.0, 0.038, 0.089, 0.0, 0.01, 0.0, 0.028, 0.011, 0.0]}
+
+===== 2/20  index 510  auto R  control ok
+QUERY: jeans behind dog
+GT (top-left): [394.9, 2.8, 640.0, 400.0]  image 640x501
+B0: [428, 16, 638, 262]  IoU 0.531
+PROGRAM: pred [0.0, 76.0, 73.0, 257.0]  IoU 0.0  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    jeans_patches = image_patch.find("jeans")
+    dog_patches = image_patch.find("dog")
+    if not jeans_patches or not dog_patches:
+        return image_patch
+    dog_depth = dog_patches[0].compute_depth()
+    behind = [j for j in jeans_patches if j.compute_depth() < dog_depth]
+    return behind[0] if behind else jeans_patches[0]
+
+CALLS:
+  {"call": "find", "arg": "jeans", "root": true, "crop_hw": [501, 640], "n": 3, "scores": [0.847, 0.603, 0.384], "ious": [0.581, 0.0, 0.132]}
+  {"call": "find", "arg": "dog", "root": true, "crop_hw": [501, 640], "n": 1, "scores": [0.95], "ious": [0.181]}
+  {"call": "compute_depth", "args": [[3, 497, 535]], "result": 0.005}
+  {"call": "compute_depth", "args": [[3, 247, 229]], "result": 0.0118}
+  {"call": "compute_depth", "args": [[3, 181, 73]], "result": 0.0049}
+  {"call": "compute_depth", "args": [[3, 279, 70]], "result": 0.0064}
+
+===== 3/20  index 603  auto R  control ok
+QUERY: white bowl in center
+GT (top-left): [242.2, 66.7, 482.1, 189.4]  image 640x480
+B0: [241, 68, 476, 187]  IoU 0.941
+PROGRAM: pred [-1.0, 74.0, 234.0, 234.0]  IoU 0.0  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    bowls = image_patch.find("white bowl")
+    if not bowls: return image_patch
+    bowls.sort(key=lambda b: b.horizontal_center)
+    return bowls[len(bowls) // 2]
+
+CALLS:
+  {"call": "find", "arg": "white bowl", "root": true, "crop_hw": [480, 640], "n": 3, "scores": [0.966, 0.954, 0.891], "ious": [0.0, 0.941, 0.0]}
+
+===== 4/20  index 873  auto F  control ok
+QUERY: right
+GT (top-left): [294.5, 144.6, 378.6, 370.1]  image 640x480
+B0: [292, 146, 379, 380]  IoU 0.921
+PROGRAM: pred [0.0, 0.0, 640.0, 480.0]  IoU 0.06174648958333332  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    objects = image_patch.find("object")
+    if not objects: return image_patch
+    objects.sort(key=lambda p: p.horizontal_center)
+    return objects[-1]
+
+CALLS:
+  {"call": "find", "arg": "object", "root": true, "crop_hw": [480, 640], "n": 0, "scores": [], "ious": []}
+
+===== 5/20  index 1021  auto R  control ok
+QUERY: second person from left
+GT (top-left): [30.2, 76.2, 211.4, 486.1]  image 640x640
+B0: [65, 63, 294, 490]  IoU 0.536
+PROGRAM: pred [9.0, 24.0, 19.0, 78.0]  IoU 0.0  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    people = image_patch.find("person")
+    if not people: return image_patch
+    people.sort(key=lambda p: p.horizontal_center)
+    return people[1]
+
+CALLS:
+  {"call": "find", "arg": "person", "root": true, "crop_hw": [640, 640], "n": 13, "scores": [0.949, 0.925, 0.897, 0.896, 0.835, 0.824, 0.805, 0.717, 0.703, 0.683, 0.678, 0.586, 0.346], "ious": [0.0, 0.036, 0.899, 0.537, 0.0, 0.0, 0.453, 0.164, 0.0, 0.0, 0.0, 0.0, 0.0]}
+
+===== 6/20  index 1039  auto R  control ok
+QUERY: right person
+GT (top-left): [473.5, 1.1, 640.0, 454.1]  image 640x480
+B0: [465, 0, 642, 478]  IoU 0.891
+PROGRAM: pred [609.0, 30.0, 641.0, 104.0]  IoU 0.03038816948238777  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    people = image_patch.find("person")
+    if not people: return image_patch
+    people.sort(key=lambda p: p.horizontal_center)
+    return people[-1]
+
+CALLS:
+  {"call": "find", "arg": "person", "root": true, "crop_hw": [480, 640], "n": 11, "scores": [0.963, 0.952, 0.937, 0.884, 0.873, 0.699, 0.629, 0.617, 0.556, 0.468, 0.37], "ious": [0.886, 0.0, 0.0, 0.025, 0.0, 0.01, 0.013, 0.018, 0.03, 0.03, 0.099]}
+
+===== 7/20  index 1516  auto F  control ok
+QUERY: center person
+GT (top-left): [280.0, 181.1, 371.9, 422.2]  image 640x480
+B0: [278, 184, 366, 416]  IoU 0.882
+PROGRAM: pred [0.0, 0.0, 640.0, 480.0]  IoU 0.07211211328125  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    center_people = image_patch.find("person centered")
+    if not center_people: return image_patch
+    return center_people[0]
+
+CALLS:
+  {"call": "find", "arg": "person centered", "root": true, "crop_hw": [480, 640], "n": 0, "scores": [], "ious": []}
+
+===== 8/20  index 1703  auto R  control ok
+QUERY: passenger
+GT (top-left): [392.1, 25.1, 640.0, 480.0]  image 640x480
+B0: [394, 29, 641, 480]  IoU 0.98
+PROGRAM: pred [0.0, 273.0, 196.0, 479.0]  IoU 0.0  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    passengers = image_patch.find("passenger")
+    if not passengers: return image_patch
+    return depth_order(passengers)[0]
+
+CALLS:
+  {"call": "find", "arg": "passenger", "root": true, "crop_hw": [480, 640], "n": 2, "scores": [0.932, 0.841], "ious": [0.98, 0.0]}
+  {"call": "compute_depth", "args": [[3, 451, 246]], "result": 0.0241}
+  {"call": "compute_depth", "args": [[3, 206, 196]], "result": 0.0022}
+
+===== 9/20  index 2113  auto F  control ok
+QUERY: right sitting girl
+GT (top-left): [221.9, 312.2, 386.8, 513.4]  image 425x640
+B0: [223, 310, 387, 518]  IoU 0.959
+PROGRAM: pred [0.0, 0.0, 425.0, 640.0]  IoU 0.12196123529411769  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    girls = image_patch.find("girl sitting on the right")
+    if not girls: return image_patch
+    return girls[0]
+
+CALLS:
+  {"call": "find", "arg": "girl sitting on the right", "root": true, "crop_hw": [640, 425], "n": 0, "scores": [], "ious": []}
+
+===== 10/20  index 2224  auto W  control ok
+QUERY: second man in from left with white hair
+GT (top-left): [109.4, 26.3, 237.7, 225.1]  image 640x426
+B0: [114, 27, 237, 231]  IoU 0.929
+PROGRAM: pred [0.0, 15.0, 171.0, 256.0]  IoU 0.22483859366076167  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    men = image_patch.find("man")
+    if not men: return image_patch
+    men.sort(key=lambda p: p.horizontal_center)
+    second_man = men[1]
+    white_haired = [m for m in men if m.verify_property("man", "white hair")]
+    if white_haired:
+        return white_haired[0]
+    return second_man
+
+CALLS:
+  {"call": "find", "arg": "man", "root": true, "crop_hw": [426, 640], "n": 6, "scores": [0.77, 0.661, 0.453, 0.35, 0.316, 0.306], "ious": [0.225, 0.0, 0.146, 0.0, 0.0, 0.0]}
+  {"call": "verify_property", "args": [[3, 241, 171], "man", "white hair"], "result": true}
+  {"call": "verify_property", "args": [[3, 86, 111], "man", "white hair"], "result": true}
+  {"call": "verify_property", "args": [[3, 404, 211], "man", "white hair"], "result": true}
+  {"call": "verify_property", "args": [[3, 182, 88], "man", "white hair"], "result": true}
+  {"call": "verify_property", "args": [[3, 323, 112], "man", "white hair"], "result": false}
+  {"call": "verify_property", "args": [[3, 188, 59], "man", "white hair"], "result": false}
+
+===== 11/20  index 2597  auto F  control ok
+QUERY: piece of meat being cut
+GT (top-left): [158.2, 286.0, 484.4, 399.4]  image 640x480
+B0: [159, 289, 479, 399]  IoU 0.951
+PROGRAM: pred [0.0, 0.0, 640.0, 480.0]  IoU 0.12046353125  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    meat_patches = image_patch.find("piece of meat being cut")
+    if not meat_patches: return image_patch
+    return meat_patches[0]
+
+CALLS:
+  {"call": "find", "arg": "piece of meat being cut", "root": true, "crop_hw": [480, 640], "n": 0, "scores": [], "ious": []}
+
+===== 12/20  index 2675  auto R  control ok
+QUERY: person in very white shirt holding plastic bag
+GT (top-left): [248.1, 149.4, 337.5, 363.3]  image 640x424
+B0: [245, 147, 333, 362]  IoU 0.903
+PROGRAM: pred [293.0, 255.0, 335.0, 306.0]  IoU 0.11206384562938446  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    people = image_patch.find("person holding a plastic bag")
+    if not people: return image_patch
+    white_shirt = [p for p in people if p.verify_property("person", "very white shirt")]
+    return white_shirt[0] if white_shirt else people[0]
+
+CALLS:
+  {"call": "find", "arg": "person holding a plastic bag", "root": true, "crop_hw": [424, 640], "n": 10, "scores": [0.925, 0.845, 0.838, 0.758, 0.748, 0.519, 0.477, 0.374, 0.361, 0.358], "ious": [0.0, 0.0, 0.909, 0.0, 0.0, 0.049, 0.0, 0.0, 0.112, 0.0]}
+  {"call": "verify_property", "args": [[3, 291, 95], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 314, 117], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 216, 87], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 74, 26], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 151, 60], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 107, 33], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 84, 41], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 95, 29], "person", "very white shirt"], "result": false}
+  {"call": "verify_property", "args": [[3, 51, 42], "person", "very white shirt"], "result": true}
+  {"call": "verify_property", "args": [[3, 80, 35], "person", "very white shirt"], "result": true}
+
+===== 13/20  index 2787  auto R  control ok
+QUERY: person on left
+GT (top-left): [93.5, 64.1, 205.3, 423.7]  image 640x428
+B0: [95, 62, 209, 428]  IoU 0.939
+PROGRAM: pred [63.0, 141.0, 82.0, 180.0]  IoU 0.0  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    people = image_patch.find("person")
+    if not people: return image_patch
+    people.sort(key=lambda p: p.horizontal_center)
+    return people[0]
+
+CALLS:
+  {"call": "find", "arg": "person", "root": true, "crop_hw": [428, 640], "n": 7, "scores": [0.982, 0.982, 0.978, 0.76, 0.738, 0.678, 0.488], "ious": [0.0, 0.0, 0.939, 0.0, 0.0, 0.0, 0.0]}
+
+===== 14/20  index 3254  auto R  control ok
+QUERY: middle guy
+GT (top-left): [215.5, 153.3, 327.2, 567.8]  image 480x640
+B0: [215, 156, 326, 565]  IoU 0.972
+PROGRAM: pred [299.0, 182.0, 331.0, 223.0]  IoU 0.024911785126644586  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    men = image_patch.find("man")
+    if not men: return image_patch
+    men.sort(key=lambda p: p.horizontal_center)
+    middle_index = len(men) // 2
+    return men[middle_index]
+
+CALLS:
+  {"call": "find", "arg": "man", "root": true, "crop_hw": [640, 480], "n": 5, "scores": [0.981, 0.978, 0.815, 0.701, 0.477], "ious": [0.147, 0.972, 0.0, 0.025, 0.0]}
+
+===== 15/20  index 3626  auto F  control ok
+QUERY: girl
+GT (top-left): [153.8, 127.0, 264.6, 425.0]  image 640x425
+B0: [156, 129, 264, 425]  IoU 0.968
+PROGRAM: pred [0.0, 0.0, 640.0, 425.0]  IoU 0.1213720742647059  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    girls = image_patch.find("girl")
+    if not girls: return image_patch
+    return girls[0]
+
+CALLS:
+  {"call": "find", "arg": "girl", "root": true, "crop_hw": [425, 640], "n": 0, "scores": [], "ious": []}
+
+===== 16/20  index 3658  auto R  control ok
+QUERY: person upper left
+GT (top-left): [0.0, 0.0, 86.9, 331.9]  image 426x640
+B0: [0, -1, 75, 305]  IoU 0.791
+PROGRAM: pred [381.0, 65.0, 420.0, 130.0]  IoU 0.0  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    people = image_patch.find("person")
+    if not people: return image_patch
+    people.sort(key=lambda p: (p.upper, p.left))
+    return people[0]
+
+CALLS:
+  {"call": "find", "arg": "person", "root": true, "crop_hw": [640, 426], "n": 7, "scores": [0.985, 0.835, 0.773, 0.698, 0.465, 0.444, 0.354], "ious": [0.106, 0.853, 0.481, 0.0, 0.0, 0.0, 0.0]}
+
+===== 17/20  index 4383  auto R  control ok
+QUERY: girl in back of bike
+GT (top-left): [437.5, 30.5, 544.3, 345.9]  image 640x426
+B0: [429, 32, 542, 345]  IoU 0.9
+PROGRAM: pred [149.0, 179.0, 546.0, 410.0]  IoU 0.16567548997153053  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    bike_patches = image_patch.find("bike")
+    if not bike_patches: return image_patch
+    bike_depth = bike_patches[0].compute_depth()
+    behind_bike = [p for p in image_patch.find("girl") if p.compute_depth() < bike_depth]
+    return behind_bike[0] if behind_bike else bike_patches[0]
+
+CALLS:
+  {"call": "find", "arg": "bike", "root": true, "crop_hw": [426, 640], "n": 1, "scores": [0.85], "ious": [0.166]}
+  {"call": "compute_depth", "args": [[3, 231, 397]], "result": 0.0036}
+  {"call": "find", "arg": "girl", "root": true, "crop_hw": [426, 640], "n": 5, "scores": [0.893, 0.606, 0.436, 0.407, 0.308], "ious": [0.0, 0.0, 0.0, 0.888, 0.0]}
+  {"call": "compute_depth", "args": [[3, 161, 44]], "result": 0.007}
+  {"call": "compute_depth", "args": [[3, 144, 11]], "result": 0.0057}
+  {"call": "compute_depth", "args": [[3, 33, 9]], "result": 0.0058}
+  {"call": "compute_depth", "args": [[3, 312, 112]], "result": 0.0041}
+  {"call": "compute_depth", "args": [[3, 95, 24]], "result": 0.0065}
+
+===== 18/20  index 4733  auto F  control ok
+QUERY: right
+GT (top-left): [329.3, 2.1, 636.0, 297.0]  image 640x480
+B0: [320, 0, 639, 300]  IoU 0.945
+PROGRAM: pred [0.0, 0.0, 640.0, 480.0]  IoU 0.29442923437499996  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    objects = image_patch.find("object")
+    if not objects: return image_patch
+    objects.sort(key=lambda p: p.horizontal_center)
+    return objects[-1]
+
+CALLS:
+  {"call": "find", "arg": "object", "root": true, "crop_hw": [480, 640], "n": 0, "scores": [], "ious": []}
+
+===== 19/20  index 4888  auto F  control ok
+QUERY: guy jumpin higher
+GT (top-left): [218.9, 79.5, 324.8, 530.2]  image 425x640
+B0: [219, 81, 325, 530]  IoU 0.994
+PROGRAM: pred [0.0, 0.0, 425.0, 640.0]  IoU 0.1754620658088235  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    jumpers = image_patch.find("guy jumping high")
+    if not jumpers: return image_patch
+    return depth_order(jumpers)[0]
+
+CALLS:
+  {"call": "find", "arg": "guy jumping high", "root": true, "crop_hw": [640, 425], "n": 0, "scores": [], "ious": []}
+
+===== 20/20  index 5002  auto R  control ok
+QUERY: girl on right
+GT (top-left): [362.4, 167.2, 535.0, 456.3]  image 640x480
+B0: [361, 167, 534, 479]  IoU 0.914
+PROGRAM: pred [446.0, 31.0, 582.0, 169.0]  IoU 0.0023520694834192305  error None
+
+def execute_command(image) -> ImagePatch:
+    image_patch = ImagePatch(image)
+    girls = image_patch.find("girl")
+    if not girls: return image_patch
+    girls.sort(key=lambda g: g.horizontal_center)
+    return girls[-1]
+
+CALLS:
+  {"call": "find", "arg": "girl", "root": true, "crop_hw": [480, 640], "n": 2, "scores": [0.916, 0.738], "ious": [0.917, 0.002]}
+

@@ -1,0 +1,32 @@
+{
+ "test_lim20_7B_depth_desc_greedy": {
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "prompt": "prompts/api_depth_desc.prompt",
+  "batch_size": 1,
+  "n_programs": 60,
+  "warmup_excluded": 5,
+  "n_timed": 55,
+  "mean_s": 1.406,
+  "median_s": 1.365,
+  "p90_s": 1.38,
+  "max_s": 6.034,
+  "new_tokens_mean": 79.4,
+  "s_per_new_token": 0.0177,
+  "peak_mib": 15164
+ },
+ "test_lim20_DeepSeek-Coder-V2-Lite_depth_desc_greedy": {
+  "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+  "prompt": "prompts/api_depth_desc.prompt",
+  "batch_size": 1,
+  "n_programs": 60,
+  "warmup_excluded": 5,
+  "n_timed": 55,
+  "mean_s": 2.081,
+  "median_s": 1.975,
+  "p90_s": 2.645,
+  "max_s": 3.6,
+  "new_tokens_mean": 72.5,
+  "s_per_new_token": 0.0287,
+  "peak_mib": 30697
+ }
+}
