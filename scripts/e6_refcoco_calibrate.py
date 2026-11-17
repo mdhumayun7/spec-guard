@@ -21,8 +21,20 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "eval"))
-from bare_noun import ast_args  # noqa: E402
+
+
+def _load_ast_args():
+    """eval/bare_noun.py runs its command line at import (no __main__ guard), so the
+    function is taken from its source by AST and executed alone, unchanged."""
+    import ast as _ast
+    tree = _ast.parse((REPO / "eval" / "bare_noun.py").read_text())
+    fn = next(n for n in tree.body if isinstance(n, _ast.FunctionDef) and n.name == "ast_args")
+    ns = {"ast": _ast}
+    exec(compile(_ast.Module(body=[fn], type_ignores=[]), "bare_noun.py", "exec"), ns)
+    return ns["ast_args"]
+
+
+ast_args = _load_ast_args()
 
 
 def pct(x):
