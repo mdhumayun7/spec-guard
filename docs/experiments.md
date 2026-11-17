@@ -1435,3 +1435,32 @@ re-executed on the modern stack after the D35 patch, reproduce the archived post
 outputs (kind, boxes, error) on every sample; programs that select from a set() of
 patches are listed separately (E18).
 A failure of either stops E6 until it is explained.
+## E20 pre-registration (2026-11-17) - why a program loses to its own detector
+
+Question. Programs trail their own detector on every cell (E14, E18). The static evidence
+(find() argument richness, Phase 2A) suggests a mechanism; E20 traces it behaviourally.
+
+Population. Modern stack after D34, C5-DeepSeek-Coder-V2-Lite, RefCOCO testA
+(results/e18_e7/records): every sample with program IoU < 0.5 and corrected-B0 IoU >= 0.5 (E14).
+
+Trace. Each program is re-executed on the modern stack with every module call recorded: find()
+arguments and candidates (IoU to the ground truth for calls on the full image), attribute and
+depth calls with their answers, and the final box. Control: the final box equals the archived
+post-D34 prediction; samples where it does not are reported and excluded from the codes.
+
+Automatic codes, whole population, first applicable:
+  X  error or non-patch return
+  F  the whole image is returned
+  W  the referent (IoU >= 0.5) is in no full-image find() candidate list, or the program makes
+     no full-image find() call
+  R  the referent was among the candidates (needs reading)
+Manual codes, 20 samples drawn with seed 4 from the whole population, first applicable: X, F, W
+as above; V an attribute call (verify_property, best_text_match, best_image_match) removed or
+out-ranked the referent; S a spatial or depth ordering, or an index, selected another
+candidate; O other, described. Codes are proposed by an AI assistant from the trace and
+confirmed by the student (as in E19 amendment 4); images are not inspected, so annotation
+ambiguity is not coded.
+
+Prediction, recorded before any trace exists: W is the largest automatic code, because the
+program's find() argument is shorter than the expression B0 receives; among R samples, S
+exceeds V.
