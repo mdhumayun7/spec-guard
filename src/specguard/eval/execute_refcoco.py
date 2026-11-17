@@ -139,6 +139,8 @@ def main():
         "max_detections": int(os.environ.get("MAX_DET", "0")),
         "find_nms_iou": float(os.environ.get("FIND_NMS", "0")),
     })
+    if cfg["stack"] == "vlm":   # E6 (D35): shared find() answer cache for the vlm stack
+        cfg["vlm_find_cache"] = os.environ.get("VLM_CACHE", "results/e6/vlm_find_cache.jsonl")
     if cfg["max_detections"] or cfg["find_nms_iou"]:
         logger.info("D12 candidate cap active: max_detections=%s find_nms_iou=%s",
                     cfg["max_detections"], cfg["find_nms_iou"])

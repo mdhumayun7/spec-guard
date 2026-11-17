@@ -17,7 +17,7 @@ export SAM3_THR="${3:-0.3}"
 module load anaconda3-2024.2
 module load cuda-12.8
 source "$(conda info --base)/etc/profile.d/conda.sh"
-if [ "$STACK" = "modern" ]; then ENV=specguard; else ENV=glip_env; conda activate glip_env || true; fi
+if [ "$STACK" = "modern" ] || [ "$STACK" = "vlm" ]; then ENV=specguard; else ENV=glip_env; conda activate glip_env || true; fi
 export PATH="/home/mazaveri/.conda/envs/${ENV}/bin:$PATH"
 export PYTHONNOUSERSITE=1
 cd /home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard
