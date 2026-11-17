@@ -1,0 +1,3 @@
+# E21: fresh C5-DeepSeek val programs, modern stack after D34, SAM 3 at 0.3 (D33)
+refcoco  val outputs/runs/*m1_refcoco_val_DeepSeek-Coder-V2-Lite_depth_desc_greedy/programs.jsonl  e21_c5_ds_refcoco_val
+refcoco+ val outputs/runs/*m1_refcoco+_val_DeepSeek-Coder-V2-Lite_depth_desc_greedy/programs.jsonl e21_c5_ds_refcocop_val

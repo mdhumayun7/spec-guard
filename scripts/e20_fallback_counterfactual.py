@@ -13,6 +13,8 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from specguard.eval.execute_refcoco import iou_xyxy  # noqa: E402
 
+STACK = sys.argv[1] if len(sys.argv) > 1 else "modern"   # modern (default) or legacy
+
 
 def jl(p):
     return [json.loads(l) for l in open(p) if l.strip()]
@@ -33,10 +35,10 @@ def cluster_ci(diff, cl, draws=10000, seed=4):
 
 
 out = {}
-for f in sorted(glob.glob(str(REPO / "results/e18_e7/records/e7_modern_d34_*_records.jsonl"))):
-    cell = os.path.basename(f)[len("e7_modern_d34_"):-len("_records.jsonl")]
+for f in sorted(glob.glob(str(REPO / f"results/e18_e7/records/e7_{STACK}_d34_*_records.jsonl"))):
+    cell = os.path.basename(f)[len(f"e7_{STACK}_d34_"):-len("_records.jsonl")]
     ds = cell.split("_")[-1]
-    b0f = REPO / f"results/phase2a_e14/e14_modern_{ds}_test.jsonl"
+    b0f = REPO / f"results/phase2a_e14/e14_{STACK}_{ds}_test.jsonl"
     if not b0f.exists():
         continue
     recs, b0 = jl(f), {r["index"]: r for r in jl(b0f)}
@@ -62,4 +64,4 @@ for f in sorted(glob.glob(str(REPO / "results/e18_e7/records/e7_modern_d34_*_rec
                  "cf_minus_program": cluster_ci(d_cf_p, cl),
                  "cf_minus_b0": cluster_ci(d_cf_b, cl)}
     print(cell, out[cell], flush=True)
-json.dump(out, open(REPO / "results/e20/fallback_counterfactual.json", "w"), indent=1)
+json.dump(out, open(REPO / f"results/e20/fallback_counterfactual{'' if STACK == 'modern' else '_' + STACK}.json", "w"), indent=1)
