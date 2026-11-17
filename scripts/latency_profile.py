@@ -30,7 +30,18 @@ def main():
         sys.exit(f"[FATAL] environment STACK={os.environ.get('STACK')} but --stack {a.stack}")
 
     times, first = [], {}
-    orig = ER.execute_program
+    import importlib
+    targets = []
+    for name in ("specguard.api.executor", "specguard.pipeline.executor", "specguard.eval.execute_refcoco"):
+        try:
+            m = importlib.import_module(name)
+        except ImportError:
+            continue
+        if hasattr(m, "execute_program"):
+            targets.append(m)
+    if not targets:
+        sys.exit("[FATAL] execute_program not found in any candidate module")
+    orig = targets[0].execute_program
 
     def timed(*args, **kw):
         if "t" not in first:
@@ -42,7 +53,9 @@ def main():
         times.append(time.perf_counter() - t)
         return r
 
-    ER.execute_program = timed
+    for m in targets:
+        m.execute_program = timed
+    print("[latency] timing execute_program in:", [m.__name__ for m in targets], flush=True)
     torch.cuda.reset_peak_memory_stats()
     sys.argv = ["execute_refcoco", "--programs", a.programs, "--version", "refcoco",
                 "--split", "testA", "--max-samples", str(a.n), "--timeout", "300",
