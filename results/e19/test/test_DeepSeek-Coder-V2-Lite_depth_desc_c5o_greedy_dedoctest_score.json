@@ -1,0 +1,39 @@
+{
+  "manifest": "eval/sample_ids/openref_e17_test.jsonl",
+  "pred": "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5o_greedy_dedoctest_exec_tau0.40.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {
+    "multi": {
+      "n": 983,
+      "f1": 61.45024047504823,
+      "ci95": [
+        59.41195163882473,
+        63.50878759943795
+      ],
+      "empty_pred": 120,
+      "mean_n_pred": 6.728382502543235
+    },
+    "ordinal": {
+      "n": 195,
+      "f1": 18.46153846153846,
+      "ci95": [
+        13.333333333333334,
+        24.102564102564102
+      ],
+      "empty_pred": 20,
+      "mean_n_pred": 0.8974358974358975
+    },
+    "single": {
+      "n": 503,
+      "f1": 68.67633029660867,
+      "ci95": [
+        65.09241255762132,
+        72.11522076333213
+      ],
+      "empty_pred": 62,
+      "mean_n_pred": 1.3976143141153081
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "programs": "results/e17/s4_programs/test_7B_depth_desc_c5o_greedy_programs.jsonl",
+ "set": "test",
+ "tau": 0.4,
+ "stack": "modern",
+ "suffix": "",
+ "timeout_s": 300,
+ "return_kinds_this_run": {
+  "patch": 382,
+  "error": 93,
+  "list": 1206
+ },
+ "extra_builtins": [],
+ "peak_mib": 10580,
+ "elapsed_s_this_run": 1256.2
+}

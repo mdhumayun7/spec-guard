@@ -1,0 +1,23 @@
+{
+ "category": "ordinal",
+ "n": 195,
+ "a": "C5O-7B",
+ "b": "C5L",
+ "f1_a": 19.487179487179485,
+ "f1_b": 13.846153846153847,
+ "diff": 5.641025641025641,
+ "ci95": [
+  1.0256410256410255,
+  10.256410256410255
+ ],
+ "only_a": 17,
+ "only_b": 6,
+ "both": 21,
+ "neither": 151,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e19/test/test_7B_depth_desc_c5o_greedy_score_per_sample.jsonl",
+  "results/e17/s4_programs/test_7B_depth_desc_c5l_greedy_exec_tau0.40_d34_score_per_sample.jsonl"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "category": "ordinal",
+ "n": 195,
+ "a": "C5O-DS",
+ "b": "S3",
+ "f1_a": 18.46153846153846,
+ "f1_b": 73.84615384615384,
+ "diff": -55.38461538461539,
+ "ci95": [
+  -63.07692307692307,
+  -47.179487179487175
+ ],
+ "only_a": 7,
+ "only_b": 115,
+ "both": 29,
+ "neither": 44,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e19/test/test_DeepSeek-Coder-V2-Lite_depth_desc_c5o_greedy_dedoctest_score_per_sample.jsonl",
+  "results/e17/s3_rule/test_score_per_sample.jsonl"
+ ]
+}

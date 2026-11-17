@@ -1,0 +1,23 @@
+{
+ "category": "multi",
+ "n": 983,
+ "a": "C5O-7B",
+ "b": "S1",
+ "f1_a": 59.40351093837491,
+ "f1_b": 38.223282459298524,
+ "diff": 21.180228479076295,
+ "ci95": [
+  18.88515030469635,
+  23.564239459627142
+ ],
+ "only_a": 164,
+ "only_b": 28,
+ "both": 30,
+ "neither": 761,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e19/test/test_7B_depth_desc_c5o_greedy_score_per_sample.jsonl",
+  "results/e17/s1_qwen3vl/test_score_per_sample.jsonl"
+ ]
+}

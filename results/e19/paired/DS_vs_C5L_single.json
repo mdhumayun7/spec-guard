@@ -1,0 +1,23 @@
+{
+ "category": "single",
+ "n": 503,
+ "a": "C5O-DS",
+ "b": "C5L",
+ "f1_a": 68.67633029660867,
+ "f1_b": 68.71388275960842,
+ "diff": -0.03755246299977919,
+ "ci95": [
+  -0.8327810912303955,
+  0.720123702231058
+ ],
+ "only_a": 10,
+ "only_b": 10,
+ "both": 269,
+ "neither": 214,
+ "draws": 10000,
+ "seed": 4,
+ "files": [
+  "results/e19/test/test_DeepSeek-Coder-V2-Lite_depth_desc_c5o_greedy_dedoctest_score_per_sample.jsonl",
+  "results/e17/s4_programs/test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy_dedoctest_exec_tau0.40_d34_score_per_sample.jsonl"
+ ]
+}

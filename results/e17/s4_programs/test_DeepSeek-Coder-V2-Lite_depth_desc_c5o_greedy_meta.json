@@ -1,0 +1,11 @@
+{
+ "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+ "prompt": "prompts/api_depth_desc_c5o.prompt",
+ "set": "test",
+ "tag": "test_DeepSeek-Coder-V2-Lite_depth_desc_c5o_greedy",
+ "max_new_tokens": 320,
+ "batch_size": 2,
+ "decoding": "greedy",
+ "peak_mib": 31607,
+ "elapsed_s_this_run": 2887.6
+}

@@ -4,5 +4,36 @@
   "iou_thr": 0.5,
   "matching": "one-to-one greedy by IoU",
   "missing_predictions": 0,
-  "categories": {}
+  "categories": {
+    "multi": {
+      "n": 50,
+      "f1": 83.90823098470156,
+      "ci95": [
+        78.15755943403003,
+        88.95555555555555
+      ],
+      "empty_pred": 0,
+      "mean_n_pred": 4.0
+    },
+    "ordinal": {
+      "n": 50,
+      "f1": 46.0,
+      "ci95": [
+        32.0,
+        60.0
+      ],
+      "empty_pred": 2,
+      "mean_n_pred": 0.96
+    },
+    "single": {
+      "n": 50,
+      "f1": 60.889186891539836,
+      "ci95": [
+        49.174918414918416,
+        72.4676923076923
+      ],
+      "empty_pred": 8,
+      "mean_n_pred": 4.62
+    }
+  }
 }
