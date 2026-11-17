@@ -1371,3 +1371,9 @@ within the column against the template direction (D), but carry E or G as primar
 primary code and its order are unchanged. In addition, the note field lists every other
 applicable code as also:<codes>, for all 80 programs, including those already coded. Counts of
 secondary codes are reported as post hoc.
+### E19 amendment 4 (2026-11-17, after test results, during coding)
+Deviation from amendment 2: the codes were proposed by an AI assistant reading each program
+against its template and the error field, and were checked and confirmed by the student. No
+independent second coding was done; agreement is not reported. The sample is dominated by one
+noun (Qwen: peach 32 of 40, car 4, mango 2, person 2), so the 40 programs are not 40
+independent images; the number of distinct images is reported with the counts.
