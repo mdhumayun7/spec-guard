@@ -82,6 +82,10 @@ def main():
                     help="appended to the output name, e.g. _d34 for runs after deviation D34")
     ap.add_argument("--extra-builtins", action="store_true",
                     help="post hoc sensitivity (E17 amendment 4): widen the executor allow-list")
+    ap.add_argument("--stack", choices=["modern", "vlm"], default="modern",
+                    help="E6 (D35): vlm answers find() with Qwen3-VL-8B; the default is unchanged")
+    ap.add_argument("--vlm-cache", default=str(REPO / "results/e6/vlm_find_cache.jsonl"),
+                    help="shared find() answer cache for --stack vlm")
     a = ap.parse_args()
 
     sel_path = REPO / "results/e17/selection.json"
@@ -97,7 +101,7 @@ def main():
         if m is None or m["expression"] != p["query"]:
             sys.exit(f"[FATAL] program {p['id']} does not join the {a.set} manifest")
     src = Path(a.programs)
-    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}{'_xb' if a.extra_builtins else ''}{a.suffix}.jsonl"))
+    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}{'_xb' if a.extra_builtins else ''}{'_vlm' if a.stack == 'vlm' else ''}{a.suffix}.jsonl"))
     have = done_ids(dest)
     todo = [p for p in progs if p["id"] not in have]
     print(f"programs={len(progs)} done={len(have)} todo={len(todo)} tau={tau} out={dest}", flush=True)
@@ -116,10 +120,10 @@ def main():
         _executor._SAFE_BUILTINS.update(EXTRA_BUILTINS)
         print(f"extra builtins enabled: {sorted(EXTRA_BUILTINS)}", flush=True)
 
-    cfg = _D({
+    cfg_d = {
         "paths": {"pretrained_models": os.path.join(STORE, "pretrained_models")},
         "detect_thresholds": {"glip": 0.2, "sam3": tau},
-        "stack": "modern",
+        "stack": a.stack,
         "load_models": {"glip": True, "clip": True, "depth": True,
                         "xvlm": False, "blip2": False, "llm_qa": False},
         "crop_larger_margin": False,
@@ -127,7 +131,10 @@ def main():
         "device": "cuda:0",
         "max_detections": 0,
         "find_nms_iou": 0.0,
-    })
+    }
+    if a.stack == "vlm":
+        cfg_d["vlm_find_cache"] = a.vlm_cache
+    cfg = _D(cfg_d)
     bus = ModuleBus(cfg=cfg, mock=False)
     torch.cuda.reset_peak_memory_stats()
 
@@ -149,11 +156,13 @@ def main():
             fh.flush()
             if (k + 1) % 100 == 0:
                 print(f"    {k+1}/{len(todo)}  {time.time()-t0:.0f}s  kinds {kinds}", flush=True)
-    meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": "modern", "suffix": a.suffix,
+    meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": a.stack, "suffix": a.suffix,
             "timeout_s": a.timeout, "return_kinds_this_run": kinds,
             "extra_builtins": sorted(EXTRA_BUILTINS) if a.extra_builtins else [],
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             "elapsed_s_this_run": round(time.time() - t0, 1)}
+    if a.stack == "vlm":
+        meta["vlm_find"] = bus._loaded["qwen3vl_find"].stats()
     json.dump(meta, open(str(dest).replace(".jsonl", "_meta.json"), "w"), indent=1)
     print(json.dumps(meta, indent=1))
     print(f"executed {len(todo)} skipped {len(have)} failed {kinds.get('error', 0)}", flush=True)

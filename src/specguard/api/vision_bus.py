@@ -129,6 +129,8 @@ class ModuleBus:
         stack = self.cfg.get("stack", "legacy")
         if stack == "modern":
             self._register_modern()
+        elif stack == "vlm":
+            self._register_vlm()
         else:
             self._register_legacy()
         self._register_d10_fallbacks()
@@ -172,6 +174,22 @@ class ModuleBus:
             self.register("compute_depth", z.compute_depth)
             self._loaded["depth"] = z
         logger.info("Modern stack registered: %s", sorted(self._loaded))
+
+    def _register_vlm(self):
+        """E6 (D35): the modern stack with find() and exists() answered by
+        Qwen3-VL-8B-Instruct instead of SAM 3. SigLIP 2 and Depth Anything are
+        registered exactly as in the modern stack. SAM 3 is constructed there but
+        never called, so it never loads (lazy load)."""
+        from specguard.tools.modern.qwen3vl_find import Qwen3VLFind
+
+        self._register_modern()
+        if self.cfg.load_models.get("glip", False):
+            f = Qwen3VLFind(self.cfg)
+            self.register("find", f.find)
+            self.register("exists", f.exists)
+            self._loaded.pop("sam3", None)
+            self._loaded["qwen3vl_find"] = f
+        logger.info("VLM stack registered: %s", sorted(self._loaded))
 
     def _register_legacy(self):
         """Lazily wire the 2021-22 models based on cfg.load_models. Imported on
