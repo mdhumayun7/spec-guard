@@ -1,0 +1,21 @@
+index	code	note
+167	S	x-sort, rightmost is a partial person at the frame edge; referent IoU 0.93 in list
+510	S	depth filter '< dog_depth' removed the referent (first candidate, IoU 0.58)
+603	S	'center' read as median candidate by x; referent IoU 0.94 in list
+873	F	find('object') empty at 0.3
+1021	S	x-sort, a 10x54 px detection on the left took second place; referent IoU 0.90 in list
+1039	S	x-sort, rightmost is a 32x74 px partial box; referent first in list, IoU 0.89
+1516	F	find('person centered') empty at 0.3
+1703	S	no spatial word in query; depth_order chose the other candidate; referent top score, IoU 0.98
+2113	F	find('girl sitting on the right') empty at 0.3
+2224	W	find('man'): best candidate IoU 0.225
+2597	F	find(full expression) empty at 0.3; B0 on the same text IoU 0.95
+2675	V	verify_property('very white shirt') false on the referent (IoU 0.91), true on a small box
+2787	S	x-sort, leftmost is a 19x39 px detection; referent IoU 0.94 in list
+3254	S	median index of 5 lands on a small box; referent IoU 0.97 in list
+3626	F	find('girl') empty at 0.3; the query is 'girl' and B0 on it IoU 0.97
+3658	S	sort by (upper, left) ascending selects the lowest person under bottom-left origin
+4383	S	depth filter '< bike_depth' removed the referent (0.0041 > 0.0036); bike returned
+4733	F	find('object') empty at 0.3
+4888	F	find('guy jumping high') empty at 0.3; B0 IoU 0.99
+5002	S	x-sort, another detection lies right of the referent (referent first in list, IoU 0.92)

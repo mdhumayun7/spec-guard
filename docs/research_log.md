@@ -1292,3 +1292,12 @@ batch size, not single-request latency. Max 320 new tokens, greedy.
 With execution (job 33589: 0.516 s legacy, 0.770 s modern) a query costs about 2.0 to 2.6 s,
 against a median of 1.15 to 1.54 s for Qwen3-VL-8B directly (E17 S1). The halves were measured
 on different datasets, so the sum is an estimate. Single-request latency (demo) not measured.
+### Addendum 2026-11-17: E20 manual codes, 20 samples (seed 4)
+Codes proposed by an AI assistant from the trace and confirmed by the student (as in E19
+amendment 4); results/e20/sample20_codes.tsv. F 7, S 11, V 1, W 1, X 0. Registered prediction
+"among R samples S exceeds V" holds (11 against 1). Within S (descriptive): a small or partial
+detection taking the extreme or middle position 5, depth logic 3, "center" read as the median
+candidate 1, direction under the bottom-left origin 1, another real object in the requested
+position 1. In 2 of the 7 F samples the program passed find() the same text B0 received; the
+only difference was the 0.3 threshold.
+
