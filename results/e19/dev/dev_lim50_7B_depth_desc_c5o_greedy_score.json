@@ -1,0 +1,39 @@
+{
+  "manifest": "results/e19/dev/dev_lim50_7B_depth_desc_c5o_greedy_manifest.jsonl",
+  "pred": "results/e17/s4_programs/dev_lim50_7B_depth_desc_c5o_greedy_exec_tau0.40.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {
+    "multi": {
+      "n": 50,
+      "f1": 81.07489765136823,
+      "ci95": [
+        74.37111254758314,
+        86.85790418731591
+      ],
+      "empty_pred": 0,
+      "mean_n_pred": 3.88
+    },
+    "ordinal": {
+      "n": 50,
+      "f1": 46.0,
+      "ci95": [
+        32.0,
+        60.0
+      ],
+      "empty_pred": 5,
+      "mean_n_pred": 0.9
+    },
+    "single": {
+      "n": 50,
+      "f1": 54.09697909933204,
+      "ci95": [
+        41.662383107088985,
+        66.35441499676794
+      ],
+      "empty_pred": 9,
+      "mean_n_pred": 4.46
+    }
+  }
+}

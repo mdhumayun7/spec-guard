@@ -1,0 +1,8 @@
+{
+  "manifest": "results/e19/dev/dev_lim50_DeepSeek-Coder-V2-Lite_depth_desc_c5o_greedy_dedoctest_manifest.jsonl",
+  "pred": "results/e17/s4_programs/dev_lim50_DeepSeek-Coder-V2-Lite_depth_desc_c5o_greedy_dedoctest_exec_tau0.40.jsonl",
+  "iou_thr": 0.5,
+  "matching": "one-to-one greedy by IoU",
+  "missing_predictions": 0,
+  "categories": {}
+}
