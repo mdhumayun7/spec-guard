@@ -108,7 +108,7 @@ class Qwen3VLFind:
         p = self.cache_path
         if not p or not os.path.exists(p):
             return cache
-        good = []
+        good, n_bad = [], 0
         with open(p) as fh:
             for line in fh:
                 if not line.strip():
@@ -116,10 +116,12 @@ class Qwen3VLFind:
                 try:
                     r = json.loads(line)
                 except json.JSONDecodeError:
-                    logger.warning("vlm_find cache: dropping partial last line")
-                    break
+                    n_bad += 1      # a line cut by a killed job; the rest is kept
+                    continue
                 cache[r["key"]] = r
                 good.append(line if line.endswith("\n") else line + "\n")
+        if n_bad:
+            logger.warning("vlm_find cache: dropped %d unreadable line(s)", n_bad)
         with open(p, "w") as fh:
             fh.writelines(good)
         logger.info("vlm_find cache: %d entries from %s", len(cache), p)

@@ -1421,3 +1421,17 @@ Hypotheses, OpenRef test, F1 at IoU 0.5, paired bootstrap over samples, 10,000 d
 
 Order of work: OpenRef calibration, OpenRef test, then the RefCOCO calibration on 100 RefCOCO
 testA samples as registered above, then its two cells.
+### E6 amendment 3 (2026-11-17, before any vlm output exists): controls
+
+C-E6 (wrapper). On the dev samples of the S1 smoke run (results/e17/s1_qwen3vl,
+dev_lim20, the first 20 per category, a subset of the calibration's first 50),
+find(full expression) through the vlm stack returns the same boxes as S1 (same count,
+every coordinate within 1 px after clipping S1 to the image) on at least 80 percent of
+samples, and its mean F1 differs from S1 by at most 2 points in every category. Same
+prompt, pixels and greedy decoding; the 80 percent allows for the run-to-run variation
+measured in D28.
+C-mod (modern path). The first 100 archived Qwen2.5-Coder-7B C5-L test programs,
+re-executed on the modern stack after the D35 patch, reproduce the archived post-D34
+outputs (kind, boxes, error) on every sample; programs that select from a set() of
+patches are listed separately (E18).
+A failure of either stops E6 until it is explained.
