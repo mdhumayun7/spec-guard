@@ -1166,3 +1166,14 @@ Yi legacy RefCOCO+ C5 minus C2 rescue rate after D34: +4.13 (+0.35, +7.94), sign
 
 Final principal finding after D34: DeepSeek and Qwen 12 of 12 positive, 9 of 12 significant
 (10 of 12 before); DeepSeek 5 of 6 significant; Yi 3 of 3 positive, 1 significant.
+## 2026-11-17 - Latency and peak GPU memory, both stacks (job 33589)
+
+scripts/latency_profile.py times every execute_program call of the unmodified executor with
+CUDA synchronisation; RefCOCO testA first 105 samples, archived C5-DeepSeek programs, first 5
+calls excluded; NVIDIA H100 NVL on a shared node; execution only, no code generation.
+  legacy  mean 0.516 s  median 0.451 s  p90 0.656 s  first call 146.8 s  peak 5374 MiB
+  modern  mean 0.770 s  median 0.585 s  p90 1.141 s  first call 9.3 s    peak 9614 MiB
+Peak is torch.cuda.max_memory_allocated (excludes CUDA context and allocator cache); the
+job's nvidia-smi log is archived in results/latency/gpumem_33589.txt. First call includes
+lazy model loading. A first attempt (job 33588) failed because execute_program is imported
+inside execute_refcoco.main; the profiler now patches specguard.api.executor.
