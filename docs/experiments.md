@@ -1381,3 +1381,43 @@ Correction to amendment 4 (2026-11-17, after counting): each sample comes from 4
 images (results/e17/s2_b0_all/test_manifest.jsonl), so the statement that the 40 programs
 are not 40 independent images is withdrawn. Distinct program texts: Qwen 33, DeepSeek 31.
 Noun composition, DeepSeek: peach 33, mango 3, car 2, drinks 1, person 1.
+### E6 amendment 2 (2026-11-17, before any run): OpenRef arm and order of work
+
+The RefCOCO design above is kept unchanged, with H1 to H3. A second arm is added on OpenRef
+(E17 manifests). The E19 taxonomy attributed no failed two-clause program to the detections
+(P = 0 of 80); that claim can be tested behaviourally only by changing the perception module
+under the same programs.
+
+Perception module (both arms, D35). find(x) and exists(x) are answered by
+Qwen3-VL-8B-Instruct with the S1 prompt, checkpoint, dtype, greedy decoding, token limit and
+box parser (scripts/openref_qwen3vl.py, tag e17-s1-frozen), the find() argument x in place of
+the full expression. Boxes are scaled by the size of the image passed to find() (a crop for
+nested calls), clipped to it, boxes under one pixel dropped, and returned in the model's
+output order. SigLIP 2 and Depth Anything are unchanged from the modern stack. Each
+(image, argument) answer is generated once and cached on disk, so every condition sees
+identical detections.
+
+OpenRef conditions:
+  P-L     Qwen2.5-Coder-7B C5-L test programs (E17), archived, re-executed with VLM find.
+  P-O     Qwen2.5-Coder-7B C5-O test programs (E19), archived, re-executed with VLM find.
+  S3-vlm  the E17 fixed rule (alpha and NMS as frozen in results/e17/selection.json) on
+          VLM find(template noun); perception control.
+  DeepSeek C5-L and C5-O, stripped: post hoc, labelled.
+
+Calibration on OpenRef dev, 50 per category, before any test run, reported whatever it shows:
+boxes per call; share of calls returning one box; parse failures and token-limit hits; recall
+of ground-truth boxes at IoU 0.5 by find(template noun) on ordinal, against SAM 3 at tau 0.4
+on the same samples; on single, how often the first returned box matches the target when any
+box does. Stop rule as registered above: if most calls return one box, this arm stops at
+calibration.
+
+Hypotheses, OpenRef test, F1 at IoU 0.5, paired bootstrap over samples, 10,000 draws, seed 4:
+  H4 (control) S3-vlm two-clause ordinal F1 is at least 60. If H4 fails, H5 and H6 are not
+               interpreted.
+  H5 P-L and P-O two-clause ordinal F1 are each below 10 under VLM find.
+  H6 For P-L and P-O, two-clause F1 under VLM find minus under SAM 3 has a point estimate
+     within -5 to +5 and a 95 percent interval within -10 to +10.
+  One-clause, multi and single: no direction predicted; reported with intervals.
+
+Order of work: OpenRef calibration, OpenRef test, then the RefCOCO calibration on 100 RefCOCO
+testA samples as registered above, then its two cells.

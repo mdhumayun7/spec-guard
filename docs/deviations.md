@@ -281,3 +281,16 @@ coordinates unchanged. Same code serves experiments and the demo.
 **Also observed.** "zero-size array" crashes in verify_property (8,422 of 238,204 archived
 modern records). Whether these persist after D34 is measured on the re-executed runs before
 any further change.
+## D35 - E6: find() answered by Qwen3-VL-8B (stack "vlm"), and an OpenRef arm (2026-11-17)
+
+What. A third stack value, "vlm", registers the modern stack and replaces find() and
+exists() with Qwen3-VL-8B-Instruct (src/specguard/tools/modern/qwen3vl_find.py). E6 gains an
+OpenRef arm (docs/experiments.md, E6 amendment 2).
+Why. E6 as registered requires a VLM-backed find(); the OpenRef arm tests the E19 taxonomy
+finding that no failure lies in the detections.
+Differences from SAM 3 find(). No confidence: the model's output order is the rank and
+1/(1+i) the score of the i-th box; boxes are clipped to the image, reversed corners are
+ordered, boxes under one pixel are dropped. Prompt, parser and decoding are imported from the
+frozen S1 script, not copied.
+Scope. Only runs with stack "vlm". The legacy and modern paths are unchanged and the default
+stack stays legacy; a control re-executes archived modern programs and must reproduce them.
