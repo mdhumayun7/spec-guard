@@ -1,0 +1,19 @@
+{
+ "set": "dev",
+ "tag": "dev_lim50",
+ "rows": 150,
+ "vlm_find": {
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "calls": 200,
+  "cache_hits": 0,
+  "generated": 200,
+  "unparsed": 0,
+  "hit_max_new": 0,
+  "cache_entries": 200,
+  "cache": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e6/vlm_find_cache.jsonl"
+ },
+ "peak_mib": 21860,
+ "elapsed_s_this_run": 1230.7,
+ "query_errors": 0,
+ "ordinal_unparsed": 0
+}

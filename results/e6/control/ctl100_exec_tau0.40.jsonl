@@ -1,0 +1,100 @@
+{"id": "test:ordinal:00000", "category": "ordinal", "kind": "patch", "boxes": [[459.0, 167.0, 529.0, 427.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 7.237}
+{"id": "test:ordinal:00001", "category": "ordinal", "kind": "patch", "boxes": [[414.0, 300.0, 430.0, 412.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.232}
+{"id": "test:ordinal:00002", "category": "ordinal", "kind": "patch", "boxes": [[139.0, 246.0, 194.0, 458.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.234}
+{"id": "test:ordinal:00003", "category": "ordinal", "kind": "patch", "boxes": [[1557.0, 1319.0, 1653.0, 1643.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.262}
+{"id": "test:ordinal:00004", "category": "ordinal", "kind": "patch", "boxes": [[877.0, 182.0, 1183.0, 446.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.237}
+{"id": "test:ordinal:00005", "category": "ordinal", "kind": "patch", "boxes": [[51.0, 111.0, 568.0, 206.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.69}
+{"id": "test:ordinal:00006", "category": "ordinal", "kind": "patch", "boxes": [[639.0, 394.0, 1181.0, 722.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.238}
+{"id": "test:ordinal:00007", "category": "ordinal", "kind": "patch", "boxes": [[411.0, 303.0, 800.0, 393.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.229}
+{"id": "test:ordinal:00008", "category": "ordinal", "kind": "patch", "boxes": [[335.0, 1366.0, 832.0, 1673.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.297}
+{"id": "test:ordinal:00009", "category": "ordinal", "kind": "patch", "boxes": [[360.0, 11.0, 570.0, 386.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.232}
+{"id": "test:ordinal:00010", "category": "ordinal", "kind": "patch", "boxes": [[143.0, 141.0, 269.0, 179.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.23}
+{"id": "test:ordinal:00011", "category": "ordinal", "kind": "patch", "boxes": [[220.0, 169.0, 277.0, 218.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.23}
+{"id": "test:ordinal:00012", "category": "ordinal", "kind": "patch", "boxes": [[0.0, 64.0, 137.0, 145.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.23}
+{"id": "test:ordinal:00013", "category": "ordinal", "kind": "patch", "boxes": [[941.0, 191.0, 1202.0, 632.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.234}
+{"id": "test:ordinal:00014", "category": "ordinal", "kind": "patch", "boxes": [[1.0, 233.0, 899.0, 426.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.232}
+{"id": "test:ordinal:00015", "category": "ordinal", "kind": "patch", "boxes": [[103.0, 157.0, 508.0, 251.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.23}
+{"id": "test:ordinal:00016", "category": "ordinal", "kind": "patch", "boxes": [[120.0, 93.0, 165.0, 289.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.23}
+{"id": "test:ordinal:00017", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "AttributeError: 'Tensor' object has no attribute 'width'", "tau": 0.4, "exec_latency_s": 0.233}
+{"id": "test:ordinal:00018", "category": "ordinal", "kind": "patch", "boxes": [[13.0, 118.0, 24.0, 135.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.231}
+{"id": "test:ordinal:00019", "category": "ordinal", "kind": "patch", "boxes": [[138.0, 445.0, 229.0, 629.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.233}
+{"id": "test:ordinal:00020", "category": "ordinal", "kind": "patch", "boxes": [[420.0, 124.0, 656.0, 189.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.23}
+{"id": "test:ordinal:00021", "category": "ordinal", "kind": "patch", "boxes": [[264.0, 109.0, 447.0, 232.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.23}
+{"id": "test:ordinal:00022", "category": "ordinal", "kind": "patch", "boxes": [[523.0, 218.0, 641.0, 243.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.3}
+{"id": "test:ordinal:00023", "category": "ordinal", "kind": "patch", "boxes": [[394.0, 319.0, 531.0, 543.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.232}
+{"id": "test:ordinal:00024", "category": "ordinal", "kind": "list", "boxes": [[44.0, 287.0, 60.0, 343.0], [133.0, 178.0, 151.0, 243.0], [151.0, 176.0, 169.0, 241.0], [180.0, 169.0, 200.0, 240.0], [196.0, 170.0, 214.0, 238.0], [210.0, 160.0, 233.0, 235.0], [269.0, 148.0, 290.0, 234.0], [290.0, 144.0, 314.0, 233.0], [314.0, 137.0, 343.0, 231.0], [342.0, 134.0, 369.0, 228.0], [367.0, 129.0, 395.0, 225.0], [393.0, 112.0, 421.0, 224.0], [422.0, 105.0, 453.0, 222.0], [454.0, 100.0, 487.0, 218.0], [486.0, 89.0, 523.0, 215.0], [523.0, 78.0, 562.0, 211.0], [555.0, 70.0, 601.0, 207.0], [596.0, 53.0, 649.0, 201.0], [645.0, 42.0, 698.0, 194.0]], "n_items": 19, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.232}
+{"id": "test:ordinal:00025", "category": "ordinal", "kind": "patch", "boxes": [[-6.0, 941.0, 42.0, 1028.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00026", "category": "ordinal", "kind": "patch", "boxes": [[86.0, 858.0, 299.0, 1070.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.239}
+{"id": "test:ordinal:00027", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.237}
+{"id": "test:ordinal:00028", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00029", "category": "ordinal", "kind": "patch", "boxes": [[107.0, 476.0, 284.0, 662.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00030", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00031", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00032", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00033", "category": "ordinal", "kind": "patch", "boxes": [[646.0, 764.0, 874.0, 997.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00034", "category": "ordinal", "kind": "patch", "boxes": [[0.0, 0.0, 1536.0, 1094.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00035", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00036", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00037", "category": "ordinal", "kind": "patch", "boxes": [[175.0, 794.0, 360.0, 985.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00038", "category": "ordinal", "kind": "patch", "boxes": [[920.0, 218.0, 1120.0, 416.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00039", "category": "ordinal", "kind": "patch", "boxes": [[497.0, 849.0, 656.0, 1018.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00040", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.238}
+{"id": "test:ordinal:00041", "category": "ordinal", "kind": "patch", "boxes": [[147.0, 540.0, 344.0, 747.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00042", "category": "ordinal", "kind": "patch", "boxes": [[266.0, 257.0, 439.0, 433.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00043", "category": "ordinal", "kind": "patch", "boxes": [[1157.0, 787.0, 1447.0, 1081.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00044", "category": "ordinal", "kind": "patch", "boxes": [[387.0, 545.0, 559.0, 716.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.237}
+{"id": "test:ordinal:00045", "category": "ordinal", "kind": "patch", "boxes": [[0.0, 0.0, 1536.0, 1094.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00046", "category": "ordinal", "kind": "patch", "boxes": [[102.0, 761.0, 287.0, 943.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00047", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.235}
+{"id": "test:ordinal:00048", "category": "ordinal", "kind": "patch", "boxes": [[1221.0, 41.0, 1452.0, 291.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00049", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00050", "category": "ordinal", "kind": "patch", "boxes": [[937.0, 864.0, 1168.0, 1094.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.237}
+{"id": "test:ordinal:00051", "category": "ordinal", "kind": "patch", "boxes": [[703.0, 763.0, 971.0, 1030.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00052", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00053", "category": "ordinal", "kind": "patch", "boxes": [[916.0, 781.0, 1104.0, 974.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00054", "category": "ordinal", "kind": "patch", "boxes": [[293.0, 952.0, 557.0, 1213.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.237}
+{"id": "test:ordinal:00055", "category": "ordinal", "kind": "patch", "boxes": [[297.0, 403.0, 483.0, 584.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00056", "category": "ordinal", "kind": "patch", "boxes": [[474.0, 1213.0, 694.0, 1421.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.237}
+{"id": "test:ordinal:00057", "category": "ordinal", "kind": "patch", "boxes": [[117.0, 910.0, 421.0, 1211.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.238}
+{"id": "test:ordinal:00058", "category": "ordinal", "kind": "patch", "boxes": [[231.0, 242.0, 477.0, 495.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.238}
+{"id": "test:ordinal:00059", "category": "ordinal", "kind": "patch", "boxes": [[469.0, 895.0, 730.0, 1142.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00060", "category": "ordinal", "kind": "patch", "boxes": [[109.0, 898.0, 200.0, 1124.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.237}
+{"id": "test:ordinal:00061", "category": "ordinal", "kind": "patch", "boxes": [[157.0, 757.0, 454.0, 1053.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.236}
+{"id": "test:ordinal:00062", "category": "ordinal", "kind": "patch", "boxes": [[140.0, 946.0, 424.0, 1238.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 2.195}
+{"id": "test:ordinal:00063", "category": "ordinal", "kind": "patch", "boxes": [[419.0, 490.0, 617.0, 711.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 3.423}
+{"id": "test:ordinal:00064", "category": "ordinal", "kind": "patch", "boxes": [[191.0, 392.0, 430.0, 628.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 2.571}
+{"id": "test:ordinal:00065", "category": "ordinal", "kind": "patch", "boxes": [[60.0, 422.0, 381.0, 725.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 2.21}
+{"id": "test:ordinal:00066", "category": "ordinal", "kind": "patch", "boxes": [[103.0, 697.0, 428.0, 1014.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.25}
+{"id": "test:ordinal:00067", "category": "ordinal", "kind": "patch", "boxes": [[290.0, 362.0, 577.0, 634.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.247}
+{"id": "test:ordinal:00068", "category": "ordinal", "kind": "patch", "boxes": [[36.0, 128.0, 115.0, 332.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.262}
+{"id": "test:ordinal:00069", "category": "ordinal", "kind": "patch", "boxes": [[452.0, 1166.0, 696.0, 1414.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.244}
+{"id": "test:ordinal:00070", "category": "ordinal", "kind": "patch", "boxes": [[376.0, 655.0, 602.0, 856.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.245}
+{"id": "test:ordinal:00071", "category": "ordinal", "kind": "patch", "boxes": [[136.0, 922.0, 438.0, 1218.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.253}
+{"id": "test:ordinal:00072", "category": "ordinal", "kind": "patch", "boxes": [[436.0, 947.0, 696.0, 1192.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.252}
+{"id": "test:ordinal:00073", "category": "ordinal", "kind": "patch", "boxes": [[137.0, 969.0, 373.0, 1213.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 2.649}
+{"id": "test:ordinal:00074", "category": "ordinal", "kind": "patch", "boxes": [[641.0, 127.0, 853.0, 362.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.261}
+{"id": "test:ordinal:00075", "category": "ordinal", "kind": "patch", "boxes": [[213.0, 992.0, 450.0, 1228.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.26}
+{"id": "test:ordinal:00076", "category": "ordinal", "kind": "patch", "boxes": [[402.0, 577.0, 650.0, 822.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.248}
+{"id": "test:ordinal:00077", "category": "ordinal", "kind": "patch", "boxes": [[307.0, 496.0, 536.0, 720.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.273}
+{"id": "test:ordinal:00078", "category": "ordinal", "kind": "patch", "boxes": [[687.0, 500.0, 896.0, 695.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.27}
+{"id": "test:ordinal:00079", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.245}
+{"id": "test:ordinal:00080", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.257}
+{"id": "test:ordinal:00081", "category": "ordinal", "kind": "patch", "boxes": [[115.0, 727.0, 353.0, 968.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.251}
+{"id": "test:ordinal:00082", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'IndexError' is not defined", "tau": 0.4, "exec_latency_s": 0.272}
+{"id": "test:ordinal:00083", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.27}
+{"id": "test:ordinal:00084", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.245}
+{"id": "test:ordinal:00085", "category": "ordinal", "kind": "patch", "boxes": [[64.0, 760.0, 355.0, 1061.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.257}
+{"id": "test:ordinal:00086", "category": "ordinal", "kind": "patch", "boxes": [[0.0, 0.0, 1536.0, 1094.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.249}
+{"id": "test:ordinal:00087", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.286}
+{"id": "test:ordinal:00088", "category": "ordinal", "kind": "patch", "boxes": [[1265.0, 767.0, 1518.0, 1015.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.25}
+{"id": "test:ordinal:00089", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.255}
+{"id": "test:ordinal:00090", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.26}
+{"id": "test:ordinal:00091", "category": "ordinal", "kind": "patch", "boxes": [[254.0, 510.0, 514.0, 768.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.258}
+{"id": "test:ordinal:00092", "category": "ordinal", "kind": "patch", "boxes": [[464.0, 175.0, 668.0, 359.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.256}
+{"id": "test:ordinal:00093", "category": "ordinal", "kind": "patch", "boxes": [[183.0, 823.0, 393.0, 1022.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.248}
+{"id": "test:ordinal:00094", "category": "ordinal", "kind": "error", "boxes": [], "n_items": 0, "n_dropped": 0, "error": "NameError: name 'next' is not defined", "tau": 0.4, "exec_latency_s": 0.254}
+{"id": "test:ordinal:00095", "category": "ordinal", "kind": "patch", "boxes": [[422.0, 123.0, 626.0, 327.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.257}
+{"id": "test:ordinal:00096", "category": "ordinal", "kind": "patch", "boxes": [[238.0, 291.0, 413.0, 448.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.261}
+{"id": "test:ordinal:00097", "category": "ordinal", "kind": "patch", "boxes": [[190.0, 193.0, 415.0, 396.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.264}
+{"id": "test:ordinal:00098", "category": "ordinal", "kind": "patch", "boxes": [[218.0, 381.0, 436.0, 596.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.263}
+{"id": "test:ordinal:00099", "category": "ordinal", "kind": "patch", "boxes": [[565.0, 110.0, 819.0, 358.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.254}
