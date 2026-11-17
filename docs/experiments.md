@@ -1328,3 +1328,15 @@ C-E19: on dev, at least 99 percent of DeepSeek C5-O programs parse and none carr
 
 ### Not concluded
 Any RefCOCO effect (C5-O is not run there), or any claim about trained synthesizers.
+### E19 amendment 1 (2026-11-17, after the dev control, before any test run)
+C-E19 failed on dev: 137 of 150 DeepSeek-Coder-V2-Lite C5-O programs carry ">>>" and 13
+parse. Cause: C5-O is a strict superset of C5-L, which already contains the multi-target
+example placed before the "Examples:" heading that E17 amendment 4 identified as the
+cause of the marker. The two new examples, placed inside the Examples section, are not
+the cause, but the design inherited it.
+Decision, to avoid a further prompt variant: (a) Qwen2.5-Coder-7B is the primary
+generator for H1, H2 and H4; its control is the original one (at least 99 percent parse,
+no marker). (b) DeepSeek is reported with the E17 strip rule (scripts/e17_strip_doctest.py)
+applied to both C5-L and C5-O, labelled post hoc; its control is at least 99 percent parse
+after stripping. No test run has been made.
+
