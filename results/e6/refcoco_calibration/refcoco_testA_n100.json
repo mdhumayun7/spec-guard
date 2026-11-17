@@ -1,0 +1,77 @@
+{
+ "version": "refcoco",
+ "split": "testA",
+ "n_samples": 100,
+ "programs": "results/phase1_programs/20260927T210649__nogit__m1_refcoco_testA_DeepSeek-Coder-V2-Lite_depth_desc_greedy.jsonl",
+ "programs_without_constant_find_args": 0,
+ "note": "nested finds on crops are run on the full image; referent recall is meaningful mainly for the first find() call of each program",
+ "all_calls": {
+  "vlm": {
+   "calls": 103,
+   "errors": 0,
+   "mean_boxes": 1,
+   "median_boxes": 1,
+   "max_boxes": 1,
+   "one_box_pct": 100.0,
+   "zero_box_pct": 0.0,
+   "referent_among_candidates_pct": 69.9,
+   "rank_calls": 0,
+   "best_is_first_pct": null,
+   "mean_latency_s": 1.622
+  },
+  "sam3": {
+   "calls": 103,
+   "errors": 0,
+   "mean_boxes": 3.883,
+   "median_boxes": 2,
+   "max_boxes": 50,
+   "one_box_pct": 16.5,
+   "zero_box_pct": 16.5,
+   "referent_among_candidates_pct": 76.7,
+   "rank_calls": 64,
+   "best_is_first_pct": 56.25,
+   "mean_latency_s": 0.247
+  }
+ },
+ "first_call": {
+  "vlm": {
+   "calls": 100,
+   "errors": 0,
+   "mean_boxes": 1,
+   "median_boxes": 1.0,
+   "max_boxes": 1,
+   "one_box_pct": 100.0,
+   "zero_box_pct": 0.0,
+   "referent_among_candidates_pct": 71.0,
+   "rank_calls": 0,
+   "best_is_first_pct": null,
+   "mean_latency_s": 1.64
+  },
+  "sam3": {
+   "calls": 100,
+   "errors": 0,
+   "mean_boxes": 3.85,
+   "median_boxes": 2.0,
+   "max_boxes": 50,
+   "one_box_pct": 17.0,
+   "zero_box_pct": 17.0,
+   "referent_among_candidates_pct": 78.0,
+   "rank_calls": 63,
+   "best_is_first_pct": 55.56,
+   "mean_latency_s": 0.247
+  }
+ },
+ "vlm_find": {
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "calls": 103,
+  "cache_hits": 24,
+  "generated": 79,
+  "unparsed": 0,
+  "hit_max_new": 0,
+  "cache_entries": 279,
+  "cache": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e6/vlm_find_cache.jsonl"
+ },
+ "peak_mib": 20668,
+ "elapsed_s": 192.8,
+ "stop_rule_most_calls_one_box": true
+}

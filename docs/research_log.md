@@ -1256,3 +1256,26 @@ used as find(), Qwen3-VL returns the few instances it judges relevant rather tha
 the class, so a program over it loses the candidates its sort and index need. A strong 2026
 grounding model is not a drop-in detector for programs; this is measured, not assumed.
 Next: the RefCOCO arm calibration as registered (100 RefCOCO testA samples).
+## 2026-11-17 - E6 RefCOCO arm: stop rule triggered; E6 closes at calibration (jobs 33619, 33620)
+
+Job 33619 exited before loading any model: eval/bare_noun.py runs its command line at import.
+The calibration now takes ast_args from that file by AST, unchanged; job 33620 ran it.
+
+Calibration as registered: RefCOCO testA, first 100 samples in codegen order, archived
+C5-DeepSeek programs, 103 string-constant find() arguments, each run on the full image (nested
+calls approximated on the full image), with Qwen3-VL find() (D35) and with SAM 3 at 0.3 (D33).
+Results in results/e6/refcoco_calibration/.
+  Qwen3-VL: one box on 103 of 103 calls (mean 1.00), no parse failures, 1.6 s per call.
+  SAM 3: mean 3.88 boxes, one box on 16.5 percent, none on 16.5, 0.25 s per call.
+  Referent among the candidates, first call of each program: Qwen3-VL 71.0, SAM 3 78.0.
+  Rank: not measurable for Qwen3-VL (no call returned two boxes); for SAM 3 the best box is
+  first on 55.56 percent of 63 calls.
+
+Registered stop rule (one box on most calls) triggered at 100 percent. E6 stops at calibration on
+both arms; H1 to H6 are not tested and no accuracy is reported.
+
+Reading: asked for every instance of a noun, Qwen3-VL-8B returns the one it judges most salient,
+on every RefCOCO program call; on OpenRef ordinal it lists 3.6 where SAM 3 lists 16.6. A program
+over it degenerates to find(noun)[0] and discards the expression the same model grounds directly
+(E9). A 2026 grounding VLM is not a drop-in detector for visual programs; programs need an
+enumerating detector, and composition stays with the program.
