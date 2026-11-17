@@ -1,0 +1,2 @@
+# E18: second execution of legacy c4_yi_refcocop (367 control programs changed against the archived E12 run). Fields: dataset split programs_path tag
+refcoco+ testA results/phase1_programs/*m1_refcoco+_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl d34rerun_c4_yi_refcocop
