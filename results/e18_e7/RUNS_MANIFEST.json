@@ -1,4 +1,13 @@
 {
+  "e7_legacy_d34rerun_c4_yi_refcocop": {
+    "git": "nogit",
+    "n_records": 5726,
+    "records_sha256": "b0862343703c90b53dacba2c53dd208b6f33d5e3977ec7928283392f499efb0b",
+    "source_run_dir": "20261117T094806__nogit__m2_e7_legacy_d34rerun_c4_yi_refcocop",
+    "summary_sha256": "bb0017b8047d90b5edc64ec5a5e79f69340f7f7c492b6b1d5a5c47530afa9b84",
+    "superseded_runs": [],
+    "timestamp": "20261117T094806"
+  },
   "e7_legacy_d34rerun_c5_ds_refcocop": {
     "git": "nogit",
     "n_records": 5726,

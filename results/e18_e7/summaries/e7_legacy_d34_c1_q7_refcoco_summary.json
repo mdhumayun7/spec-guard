@@ -1,0 +1,36 @@
+{
+  "tag": "e7_legacy_d34_c1_q7_refcoco",
+  "programs": "results/phase1_programs/20260926T212118__nogit__m1_refcoco_testA_7B_base_greedy.jsonl",
+  "n": 5657,
+  "mean_iou": 0.0,
+  "acc_iou50": 0.0,
+  "return_kinds": {
+    "str": 3775,
+    "error": 1881,
+    "bool": 1
+  },
+  "errors": {
+    "program did not define execute_command": 1648,
+    "NameError": 13,
+    "AttributeError": 147,
+    "IndexError": 9,
+    "TypeError": 49,
+    "ValueError": 6,
+    "SyntaxError": 8,
+    "RuntimeError": 1
+  },
+  "spatial": {
+    "n": 3014,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "non_spatial": {
+    "n": 2643,
+    "mean_iou": 0.0,
+    "acc_iou50": 0.0
+  },
+  "elapsed_s": 1804.2,
+  "git_sha": "nogit",
+  "max_detections": 0,
+  "find_nms_iou": 0.0
+}

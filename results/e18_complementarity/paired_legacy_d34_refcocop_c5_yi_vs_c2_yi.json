@@ -1,0 +1,30 @@
+{
+  "a": "c5_yi",
+  "b": "c2_yi",
+  "cluster_unit": "ref_id",
+  "dataset": "refcocop",
+  "n_boot": 10000,
+  "n_clusters": 1975,
+  "rescue_rate": {
+    "a": 14.72,
+    "b": 10.59,
+    "ci95": [
+      0.35,
+      7.94
+    ],
+    "diff": 4.13,
+    "excludes_zero": true
+  },
+  "seed": 4,
+  "stack": "legacy_d34",
+  "union_gain": {
+    "a": 1.43,
+    "b": 1.03,
+    "ci95": [
+      0.03,
+      0.77
+    ],
+    "diff": 0.4,
+    "excludes_zero": true
+  }
+}
