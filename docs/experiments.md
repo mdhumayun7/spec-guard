@@ -1340,3 +1340,34 @@ no marker). (b) DeepSeek is reported with the E17 strip rule (scripts/e17_strip_
 applied to both C5-L and C5-O, labelled post hoc; its control is at least 99 percent parse
 after stripping. No test run has been made.
 
+### E19 amendment 2 (2026-11-17, after the dev design check, before any test result)
+Dev design check (not reported as a result): Qwen and DeepSeek (stripped) C5-O, 50 dev samples
+per category: ordinal one-clause F1 70.00 (n=30), two-clause 10.00 (n=20) for both. All 20
+two-clause programs build row or column groups; failures seen in three programs were swapped
+ordinal binding, sort direction inconsistent with the bottom-left origin, and a wrong grouping
+criterion. The prompt is frozen unchanged (tag e19-frozen).
+
+Error taxonomy, registered before test results, applied to failed two-clause test programs
+(F1 = 0): a seeded random sample of 40 per generator (seed 4; all if fewer than 40). Each
+program is assigned the first applicable code, in this order:
+  E  runtime error (the executor's error field is set)
+  N  no grouping: no rows or columns are built
+  A  wrong axis: groups rows when the template names columns, or the reverse
+  G  wrong grouping criterion: compares edges or uses a gap test that cannot separate lines
+  D  wrong direction: sort order inconsistent with the template direction under the
+     bottom-left origin (larger vertical_center is higher)
+  B  wrong binding: an ordinal is applied to the wrong clause, or an index is off by one
+  P  logic correct as read; the failure lies in the detections (missing or extra objects)
+Coding is done by reading the program against its template, by the student, with the
+records not consulted except for the error field. Counts per code are reported per generator.
+Note (added at commit, 2026-11-17): this amendment was saved at 12:37:43 IST (file modification
+time) and committed only after the test results (commit 6d28077). Execution jobs 33614 and 33615
+ended at <END>; the first test score file was written at 18:33:10. Git does not record the order;
+the file time and the job end times are the evidence.
+### E19 amendment 3 (2026-11-17, after test results, after 12 of 40 Qwen programs were coded)
+First-applicable coding hides co-occurring errors. In the first 12 Qwen programs, 7 of the 8
+column templates whose two ordinals differ apply them to the wrong clauses (B), and 6 of 8 sort
+within the column against the template direction (D), but carry E or G as primary code. The
+primary code and its order are unchanged. In addition, the note field lists every other
+applicable code as also:<codes>, for all 80 programs, including those already coded. Counts of
+secondary codes are reported as post hoc.
