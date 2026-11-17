@@ -1492,3 +1492,28 @@ the execution outcome" in that entry is too broad and is withdrawn.
 Single-request generation latency (batch 1, C5 prompt, 60 OpenRef test queries, first 5
 excluded): Qwen2.5-Coder-7B mean 1.41 s (median 1.37, p90 1.38), 15.2 GB; DeepSeek-Coder-V2-Lite
 mean 2.08 s (median 1.98, p90 2.65), 30.7 GB (jobs 33622, 33623).
+## E22 pre-registration (2026-11-17) - a PropTest-style baseline on the E21 val programs
+
+Baseline. PropTest (Koo et al., Findings of EMNLP 2024): an LLM writes a property test for the
+query; if the program or its test fails, the query goes to a fallback detector. Reimplemented
+here, labelled as such (D36): the test generator is DeepSeek-Coder-V2-Lite (the program
+generator), with the PropTest instruction "Only answer with a function starting with def
+execute_test" and 10 in-context examples written by us before reading any val query (the
+paper's examples are not published); tests may call exists, verify_property and
+best_text_match on the returned patch (no simple_query in this stack, D10); the fallback is the
+corrected B0 (E14), the analogue of the paper's GLIP fallback.
+
+Data. The fresh C5-DeepSeek programs and modern-stack executions of E21, RefCOCO val and
+RefCOCO+ val. The test runs on the patch the program returned, rebuilt from its box. A program
+error or non-patch return, or a test that fails (syntax, runtime, assertion, 60 s timeout),
+sends the sample to B0.
+
+Conditions: program; program + PropTest; program + E21 rule; program + both; B0.
+Statistics: ref_id cluster bootstrap, 10,000 draws, seed 4.
+
+H1. PropTest raises program accuracy on both splits; interval excludes zero.
+H2. Most whole-image returns pass their property test (more than 50 percent), because a whole
+    image contains the queried object; this is the mechanism behind H3.
+H3. The E21 rule recovers more than PropTest on both splits; the paired difference
+    (rule minus PropTest) has an interval excluding zero.
+Smoke run on 20 RefCOCO testA samples only; val is not read before the full run.

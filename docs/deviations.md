@@ -294,3 +294,12 @@ ordered, boxes under one pixel are dropped. Prompt, parser and decoding are impo
 frozen S1 script, not copied.
 Scope. Only runs with stack "vlm". The legacy and modern paths are unchanged and the default
 stack stays legacy; a control re-executes archived modern programs and must reproduce them.
+## D36 - PropTest reimplemented with a restricted test API and our own in-context examples (2026-11-17)
+
+What. E22 reimplements PropTest (Koo et al., Findings of EMNLP 2024). Test generator:
+DeepSeek-Coder-V2-Lite instead of CodeLlama or Llama 3. Test API: exists, verify_property,
+best_text_match; simple_query is not available in this stack (D10). In-context examples: 10
+written by us (prompts/proptest_refcoco.prompt), since the paper does not publish its own.
+Fallback: corrected B0 (E14) instead of GLIP.
+Why. To compare a published test-and-fallback method with the E21 rule on the same programs.
+Effect. Numbers are a PropTest-style baseline, not a reproduction of the paper's figures.

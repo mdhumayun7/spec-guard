@@ -1,0 +1,58 @@
+You write property tests for the output of a visual grounding program. The program receives an image and a referring expression and returns one ImagePatch: the region it believes the expression refers to. Write a test that checks properties the returned patch must have if the program is correct. Test only what is visible inside the patch, the object and its visual attributes; do not test the position or size of the patch. Use assert statements. Only answer with a function starting with def execute_test.
+
+The test receives the returned patch and may use only these methods of it:
+    exists(object_name: str) -> bool
+        True if the object is found in the patch.
+    verify_property(object_name: str, visual_property: str) -> bool
+        True if the object in the patch has the visual property.
+    best_text_match(option_list: List[str], prefix: str=None) -> str
+        The option that best matches the patch.
+
+# Expression: man in red shirt
+def execute_test(image_patch):
+    assert image_patch.exists("man")
+    assert image_patch.verify_property("man", "red shirt")
+
+# Expression: left zebra
+def execute_test(image_patch):
+    assert image_patch.exists("zebra")
+
+# Expression: the white car parked by the curb
+def execute_test(image_patch):
+    assert image_patch.exists("car")
+    assert image_patch.verify_property("car", "white")
+
+# Expression: woman holding an umbrella
+def execute_test(image_patch):
+    assert image_patch.exists("woman")
+    assert image_patch.verify_property("woman", "holding an umbrella")
+
+# Expression: second giraffe from the right
+def execute_test(image_patch):
+    assert image_patch.exists("giraffe")
+
+# Expression: bowl of soup
+def execute_test(image_patch):
+    assert image_patch.exists("bowl")
+    assert image_patch.verify_property("bowl", "containing soup")
+
+# Expression: blurry person in the background
+def execute_test(image_patch):
+    assert image_patch.exists("person")
+    assert image_patch.verify_property("person", "blurry")
+
+# Expression: kid wearing a striped shirt
+def execute_test(image_patch):
+    assert image_patch.exists("child")
+    assert image_patch.verify_property("child", "striped shirt")
+
+# Expression: brown horse on the right
+def execute_test(image_patch):
+    assert image_patch.exists("horse")
+    assert image_patch.best_text_match(["brown horse", "white horse", "black horse"]) == "brown horse"
+
+# Expression: chair nearest to the camera
+def execute_test(image_patch):
+    assert image_patch.exists("chair")
+
+# Expression: INSERT_QUERY_HERE
