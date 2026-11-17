@@ -1226,3 +1226,33 @@ Housekeeping: commit 726338e appended a second full copy of the research log (a 
 "docs/research_log.md]"); removed in 1cb7ef2, the E19 entry kept once. Commit 6404a2d carries
 amendment 2, its timing note and amendment 3 together although its message names amendment 3
 only. Spec-Guard C1 and C3 offline outputs of 2026-11-15 committed in 040f8cc.
+## 2026-11-17 - E6 OpenRef arm: calibration, controls, and the arm stops (jobs 33616, 33617)
+
+vlm stack (D35, commit 01d882e): find() and exists() by Qwen3-VL-8B with the frozen S1 prompt,
+parser and decoding; SigLIP 2 and Depth Anything unchanged; shared find() cache.
+
+C-mod passed: the first 100 archived Qwen C5-L test programs re-executed on the modern stack
+after the D35 patch reproduce the archived post-D34 outputs on 100 of 100 samples.
+
+C-E6 failed as registered: find(full expression) matched S1 boxes within 1 px on 66.67 percent
+of the 60 S1 smoke samples (criterion 80); mean F1 identical in every category (difference 0.00).
+Diagnosis, keyed by the finder's own cache key: pixels identical on 60 of 60; generated text
+identical on 28; boxes within 3/1000 of S1 on 30 more; 2 differ (one coordinate by 6/1000, one a
+different object). The wrapper is correct; the residual is bf16 run-to-run variation in Qwen3-VL
+coordinates, as in D28 for code generation. The 1 px criterion was set too tight; it was not
+changed after the result. A first diagnostic keyed the cache by image size and expression and
+mixed images of equal size; it was discarded and is not reported.
+
+Calibration, OpenRef dev, first 50 per category (results/e6/calibration_dev.json):
+one-box calls 76.5 percent of all calls, so the registered stop rule is triggered. By call type:
+full ordinal 100 and full single 98 percent one box (one referent, correct); full multi 58
+(mean 1.98 boxes for 2 to 50 targets); noun ordinal 50 (mean 3.64 boxes, SAM 3 at tau 0.4 16.62).
+Target among the find(template noun) candidates: vlm 48 percent, SAM 3 90.
+Dev preview, not a test: S3 two-clause F1 30.0 on vlm detections, 60.0 on SAM 3.
+Single: the first box carries the target whenever any box does (42 of 42).
+
+Decision: the OpenRef arm stops at calibration as registered; H4 to H6 are not tested. Reading:
+used as find(), Qwen3-VL returns the few instances it judges relevant rather than enumerating
+the class, so a program over it loses the candidates its sort and index need. A strong 2026
+grounding model is not a drop-in detector for programs; this is measured, not assumed.
+Next: the RefCOCO arm calibration as registered (100 RefCOCO testA samples).
