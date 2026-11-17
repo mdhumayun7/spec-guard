@@ -1,41 +1,41 @@
 id	code	note
-test:ordinal:00016		
-test:ordinal:00019		
-test:ordinal:00030		
-test:ordinal:00034		
-test:ordinal:00036		
-test:ordinal:00040		
-test:ordinal:00042		
-test:ordinal:00043		
-test:ordinal:00046		
-test:ordinal:00047		
-test:ordinal:00053		
-test:ordinal:00054		
-test:ordinal:00058		
-test:ordinal:00061		
-test:ordinal:00065		
-test:ordinal:00066		
-test:ordinal:00070		
-test:ordinal:00080		
-test:ordinal:00084		
-test:ordinal:00094		
-test:ordinal:00100		
-test:ordinal:00103		
-test:ordinal:00106		
-test:ordinal:00108		
-test:ordinal:00119		
-test:ordinal:00120		
-test:ordinal:00128		
-test:ordinal:00130		
-test:ordinal:00131		
-test:ordinal:00135		
-test:ordinal:00138		
-test:ordinal:00139		
-test:ordinal:00149		
-test:ordinal:00153		
-test:ordinal:00156		
-test:ordinal:00161		
-test:ordinal:00163		
-test:ordinal:00175		
-test:ordinal:00187		
-test:ordinal:00191		
+test:ordinal:00016	D	rows[-1] is top row; index 8 correct
+test:ordinal:00019	D	same template as 00016; rows[-1] is top row
+test:ordinal:00030	E	AttributeError .top; also:B,G inverted gap test; columns[2] and index 4 swapped
+test:ordinal:00034	E	IndexError; also:B,D,G edge-gap test; columns[3] and index 4 swapped
+test:ordinal:00036	G	inverted gap test; also:B,D columns[1] and index 4 swapped
+test:ordinal:00040	G	inverted gap test; also:B,D columns[2] and index 3 swapped
+test:ordinal:00042	D	rows[-1] is top row; index 2 correct
+test:ordinal:00043	D	same template as 00042
+test:ordinal:00046	E	IndexError; also:G,D edge-gap test; B not testable (equal ordinals)
+test:ordinal:00047	E	IndexError; also:B,D,G columns[2] and index 4 swapped
+test:ordinal:00053	E	AttributeError .top; also:B,G columns[3] and index 0 swapped
+test:ordinal:00054	E	IndexError; also:B,D,G columns[3] and index 1 swapped
+test:ordinal:00058	E	IndexError; also:G columns by equal-count split; binding and direction correct
+test:ordinal:00061	E	AttributeError .top; also:B,G same program as 00053
+test:ordinal:00065	G	inverted gap test; also:B,D columns[2] and index 1 swapped
+test:ordinal:00066	G	edge-gap test; also:B columns[3] and index 1 swapped; direction correct
+test:ordinal:00070	G	inverted gap test; also:B,D columns[5] and index 1 swapped
+test:ordinal:00080	G	inverted gap test; also:B,D columns[2] and index 4 swapped
+test:ordinal:00084	G	inverted gap test; also:B,D columns[2] and index 3 swapped
+test:ordinal:00094	G	inverted gap test; also:B,D columns[1] and index 6 swapped
+test:ordinal:00100	G	edge comparison; also:B,D columns[1] and index 0 swapped
+test:ordinal:00103	G	inverted gap test; also:B,D columns[2] and index 4 swapped
+test:ordinal:00106	G	inverted gap test; also:B,D columns[3] and index 5 swapped
+test:ordinal:00108	E	AttributeError .top; also:B,G columns[1] and index 5 swapped
+test:ordinal:00119	E	IndexError; also:B,D,G columns[3] and index 1 swapped
+test:ordinal:00120	A	column slice taken from a list re-sorted vertically, so rows are built; also:G,B top row then 4th from left
+test:ordinal:00128	G	inverted gap test; also:B columns[0] and index 3 swapped; direction correct
+test:ordinal:00130	N	no grouping; sort by (x, y) and index 3
+test:ordinal:00131	E	IndexError; also:B,D,G gap test always negative, one column; columns[1] and index 3 swapped
+test:ordinal:00135	E	IndexError; also:B,D,G columns[5] and index 1 swapped
+test:ordinal:00138	D	rows[-1] is top row; right sort and index 7 correct
+test:ordinal:00139	G	inverted gap test; also:B,D columns built from left for a right template; columns[3] and index 0 swapped
+test:ordinal:00149	G	inverted gap test; also:B,D columns[2] and index 1 swapped
+test:ordinal:00153	E	IndexError; also:B,D,G gap test always negative; columns[3] and index 1 swapped
+test:ordinal:00156	D	rows[-1] is top row; index 2 correct
+test:ordinal:00161	E	IndexError; also:B,D,G columns[3] and index 1 swapped
+test:ordinal:00163	G	inverted gap test; also:D B not testable (equal ordinals)
+test:ordinal:00175	D	rows[-1] is top row; also:B row ordinal 5 used as within-row index 4
+test:ordinal:00187	G	columns by equal-count split; binding and direction correct (same program as 00058)
+test:ordinal:00191	E	AttributeError .top; also:B,G columns[1] and index 3 swapped
