@@ -1143,3 +1143,26 @@ Legacy C5 minus C2 rescue rate after D34 (pre-D34 in brackets):
   Yi       RefCOCO  +0.80 (-2.48, +4.02)
 Both stacks after D34: 12 of 12 DeepSeek and Qwen estimates positive; 9 of 12 intervals exclude
 zero (10 of 12 before). The finding is strongest for DeepSeek (5 of 6 significant).
+## 2026-11-17 - E18 complete: all program cells re-executed after D34 on both stacks
+
+Jobs 33532 (legacy Qwen C3, C4, C1; Yi C1 RefCOCO) and 33543 (seven legacy Yi cells from
+E12, archived on 2026-11-16). With these, every archived program cell has been re-executed:
+29 modern and 36 legacy cells, plus second executions of two legacy cells.
+
+P1 control: modern 29 of 29 pass; legacy 34 of 36 pass (index 1430 documented in
+c2_ds_refcocop). D34 changes legacy accuracy by -0.03 to +2.09 points and modern accuracy by
++0.6 to +5.1. Every cell on both stacks remains below its corrected detector baseline.
+
+Second held cell, legacy c4_yi_refcocop: 367 control programs changed against the archived
+E12 run (2267 of 5726 in all, spread over the file). Executed a second time (job 33577): the
+two post-D34 runs agree on 5722 of 5726 (43.73 both); the four differing samples all use
+set()-based selection. Each agrees with the archived run on about 3460. Archived 41.49 equals
+the Phase 1 record, as did 43.26 for c5_ds_refcocop. Same conclusion as c5_ds_refcocop:
+post-D34 value reproducible, archived value not reproducible, cause unknown, no D34 effect
+reported. Both such cells are legacy RefCOCO+.
+
+Yi legacy RefCOCO+ C5 minus C2 rescue rate after D34: +4.13 (+0.35, +7.94), significant
+(C2 10.59, C5 14.72). Yi is positive in all three cells measured, significant in one.
+
+Final principal finding after D34: DeepSeek and Qwen 12 of 12 positive, 9 of 12 significant
+(10 of 12 before); DeepSeek 5 of 6 significant; Yi 3 of 3 positive, 1 significant.
