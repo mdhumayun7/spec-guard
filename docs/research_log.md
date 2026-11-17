@@ -1279,3 +1279,16 @@ on every RefCOCO program call; on OpenRef ordinal it lists 3.6 where SAM 3 lists
 over it degenerates to find(noun)[0] and discards the expression the same model grounds directly
 (E9). A 2026 grounding VLM is not a drop-in detector for visual programs; programs need an
 enumerating detector, and composition stays with the program.
+## 2026-11-17 - Code-generation latency from archived generations (no new run)
+
+scripts/codegen_latency_summary.py reads gen_latency_s from the archived OpenRef test
+generations (jobs 33415, 33416, 33598, 33600; 1,681 programs each). gen_latency_s is the wall
+time of one generate() call divided by the programs in its batch: a per-program cost at that
+batch size, not single-request latency. Max 320 new tokens, greedy.
+  Qwen2.5-Coder-7B, batch 8:  C5-L mean 1.476 s (median 1.215, p90 2.506), peak 19,598 MiB;
+                              C5-O mean 1.448 s (median 1.355, p90 2.336), peak 20,067 MiB.
+  DeepSeek-Coder-V2-Lite, batch 2: C5-L mean 1.863 s (median 1.551, p90 2.992), peak 31,450 MiB;
+                              C5-O mean 1.703 s (median 1.334, p90 2.945), peak 31,607 MiB.
+With execution (job 33589: 0.516 s legacy, 0.770 s modern) a query costs about 2.0 to 2.6 s,
+against a median of 1.15 to 1.54 s for Qwen3-VL-8B directly (E17 S1). The halves were measured
+on different datasets, so the sum is an estimate. Single-request latency (demo) not measured.

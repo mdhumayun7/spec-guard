@@ -1,0 +1,62 @@
+{
+ "test_7B_depth_desc_c5l_greedy": {
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "prompt": "prompts/api_depth_desc_c5l.prompt",
+  "batch_size": 8,
+  "max_new_tokens": 320,
+  "peak_mib": 19598,
+  "elapsed_s_job": 2490.4,
+  "n_programs": 1681,
+  "n_with_latency": 1681,
+  "per_program_s_mean": 1.476,
+  "per_program_s_median": 1.215,
+  "per_program_s_p90": 2.506,
+  "new_tokens_mean": 75.6,
+  "hit_max_new": 1
+ },
+ "test_DeepSeek-Coder-V2-Lite_depth_desc_c5l_greedy": {
+  "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+  "prompt": "prompts/api_depth_desc_c5l.prompt",
+  "batch_size": 2,
+  "max_new_tokens": 320,
+  "peak_mib": 31450,
+  "elapsed_s_job": 3154.7,
+  "n_programs": 1681,
+  "n_with_latency": 1681,
+  "per_program_s_mean": 1.863,
+  "per_program_s_median": 1.551,
+  "per_program_s_p90": 2.992,
+  "new_tokens_mean": 90.3,
+  "hit_max_new": 2
+ },
+ "test_7B_depth_desc_c5o_greedy": {
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "prompt": "prompts/api_depth_desc_c5o.prompt",
+  "batch_size": 8,
+  "max_new_tokens": 320,
+  "peak_mib": 20067,
+  "elapsed_s_job": 2442.2,
+  "n_programs": 1681,
+  "n_with_latency": 1681,
+  "per_program_s_mean": 1.448,
+  "per_program_s_median": 1.355,
+  "per_program_s_p90": 2.336,
+  "new_tokens_mean": 77.6,
+  "hit_max_new": 1
+ },
+ "test_DeepSeek-Coder-V2-Lite_depth_desc_c5o_greedy": {
+  "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+  "prompt": "prompts/api_depth_desc_c5o.prompt",
+  "batch_size": 2,
+  "max_new_tokens": 320,
+  "peak_mib": 31607,
+  "elapsed_s_job": 2887.6,
+  "n_programs": 1681,
+  "n_with_latency": 1681,
+  "per_program_s_mean": 1.703,
+  "per_program_s_median": 1.334,
+  "per_program_s_p90": 2.945,
+  "new_tokens_mean": 93.4,
+  "hit_max_new": 5
+ }
+}
