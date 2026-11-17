@@ -1,41 +1,41 @@
 id	code	note
-test:ordinal:00003		
-test:ordinal:00017		
-test:ordinal:00028		
-test:ordinal:00031		
-test:ordinal:00033		
-test:ordinal:00035		
-test:ordinal:00040		
-test:ordinal:00041		
-test:ordinal:00042		
-test:ordinal:00044		
-test:ordinal:00047		
-test:ordinal:00048		
-test:ordinal:00054		
-test:ordinal:00055		
-test:ordinal:00057		
-test:ordinal:00060		
-test:ordinal:00063		
-test:ordinal:00067		
-test:ordinal:00073		
-test:ordinal:00083		
-test:ordinal:00087		
-test:ordinal:00103		
-test:ordinal:00106		
-test:ordinal:00109		
-test:ordinal:00111		
-test:ordinal:00115		
-test:ordinal:00122		
-test:ordinal:00123		
-test:ordinal:00129		
-test:ordinal:00131		
-test:ordinal:00132		
-test:ordinal:00134		
-test:ordinal:00136		
-test:ordinal:00138		
-test:ordinal:00155		
-test:ordinal:00158		
-test:ordinal:00159		
-test:ordinal:00175		
-test:ordinal:00187		
-test:ordinal:00191		
+test:ordinal:00003	G	gap test never splits after a descending sort; no return statement, returns None; also:D
+test:ordinal:00017	A	half split taken as a row for a column template; also:G,D bottom half taken as first row; row reading equivalent for top-first in a grid
+test:ordinal:00028	E	TypeError; also:N,B no grouping; crops part of one peach
+test:ordinal:00031	A	row of the 3rd peach for a column template; also:G,D ascending sort; fixed 10 px band; k-th object not k-th row
+test:ordinal:00033	G	left half by x taken as top row; also:B index 4 applied within the group
+test:ordinal:00035	G	middle third by count; also:B fraction
+test:ordinal:00040	G	same program as 00035; also:B fraction
+test:ordinal:00041	D	rows[-1] is top row; index 1 correct
+test:ordinal:00042	D	rows[-1] is top row; index 2 correct
+test:ordinal:00044	G	first sixth by count; also:B fraction; direction correct
+test:ordinal:00047	G	middle third by count, index 4; also:B fraction
+test:ordinal:00048	D	rows[-1] is top row; index 2 correct
+test:ordinal:00054	N	slice peaches[:max(4,n)] keeps all; also:B index 1 applied to top; direction correct
+test:ordinal:00055	E	AttributeError sort on a single patch; also:N,B fraction index n//6*5
+test:ordinal:00057	G	pivot at n//3, narrow 0.2-width band; also:B,D fraction
+test:ordinal:00060	G	centre gap below 0.1 width, too tight; also:B,D columns[4] and index 0 swapped
+test:ordinal:00063	G	middle third by count, no vertical sort; also:B fraction
+test:ordinal:00067	N	same program as 00054; also:B
+test:ordinal:00073	G	first fifth by count; also:B fraction
+test:ordinal:00083	G	column clause replaced by left half; top index correct
+test:ordinal:00087	G	middle third by count, index 3; also:B fraction
+test:ordinal:00103	G	same program as 00047; also:B fraction
+test:ordinal:00106	G	column clause replaced by left half; top index correct
+test:ordinal:00109	G	same program as 00106
+test:ordinal:00111	N	second by x and first by ascending vc, one cropped by the other; also:D
+test:ordinal:00115	G	10 px centre gap; columns ranked by vertical sum; also:B 5th column, element 0
+test:ordinal:00122	N	vertical threshold filter removes the top peaches; also:D
+test:ordinal:00123	E	TypeError crop arguments; also:N fraction 2/3 to 3/3 of one peach width
+test:ordinal:00129	G	first quarter by count; also:B fraction, fourth used for column and third for top
+test:ordinal:00131	N	two sorts, no grouping; also:B index 3 applied to top
+test:ordinal:00132	G	same program as 00129; also:B fraction
+test:ordinal:00134	N	same program as 00054; also:B
+test:ordinal:00136	G	left half by x; also:B index 5 applied to top
+test:ordinal:00138	G	first eighth by count as a row; also:B,D fraction; descending sort labelled bottom to top
+test:ordinal:00155	D	rows[0] after descending sort is top row; example structure copied unchanged
+test:ordinal:00158	N	second by x and fifth by ascending vc, crop combination; also:D
+test:ordinal:00159	N	same pattern as 00158; also:D
+test:ordinal:00175	G	rows by count slices, rows[-2] taken; also:B fraction; right sort and index 5 correct
+test:ordinal:00187	G	same program as 00129; also:B fraction
+test:ordinal:00191	N	third by x only, top clause dropped; also:B index 2 matches neither ordinal
