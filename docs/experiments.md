@@ -1377,3 +1377,7 @@ against its template and the error field, and were checked and confirmed by the 
 independent second coding was done; agreement is not reported. The sample is dominated by one
 noun (Qwen: peach 32 of 40, car 4, mango 2, person 2), so the 40 programs are not 40
 independent images; the number of distinct images is reported with the counts.
+Correction to amendment 4 (2026-11-17, after counting): each sample comes from 40 distinct
+images (results/e17/s2_b0_all/test_manifest.jsonl), so the statement that the 40 programs
+are not 40 independent images is withdrawn. Distinct program texts: Qwen 33, DeepSeek 31.
+Noun composition, DeepSeek: peach 33, mango 3, car 2, drinks 1, person 1.

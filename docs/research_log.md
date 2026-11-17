@@ -1195,3 +1195,34 @@ Reading: worked examples repair single orderings (one-clause +22 for Qwen) but n
 two-clause stays at 4.6 to 6.6 against 73.85 for a fixed rule on the same detections.
 Taxonomy samples (amendment 2): 40 of 144 failed two-clause Qwen programs and 40 of 141
 DeepSeek, seed 4, in results/e19/taxonomy/.
+## 2026-11-17 - E19 error taxonomy of failed two-clause programs (amendments 2 to 4)
+
+Coding per amendment 2: first applicable code in the order E N A G D B P, 40 failed two-clause
+test programs per generator (seed 4; 144 Qwen and 141 DeepSeek failed in all). Each sample
+covers 40 distinct images; distinct program texts 33 (Qwen) and 31 (DeepSeek). Codes proposed
+by an AI assistant from the program text and error field and confirmed by the student
+(amendment 4); no independent second coding. Files: results/e19/taxonomy/7B_codes.tsv,
+DS_codes.tsv (commits 8020488, 10d2d26).
+
+Primary codes, Qwen / DeepSeek: G 16 / 22, E 15 / 3, D 7 / 4, N 1 / 9, A 1 / 2, B 0 / 0,
+P 0 / 0. No failure in either sample is attributed to the detections.
+
+Co-occurring codes (amendment 3, post hoc):
+- Qwen row templates (7): all reuse the example's row grouping and take rows[-1], the top row,
+  for "from bottom".
+- Qwen column templates (33): grouping wrong in 32, absent in 1; ordinals bound to the wrong
+  clauses in 27 of 30 with distinct ordinals; all 15 runtime errors follow from too few groups
+  (IndexError) or a non-existent attribute (.top).
+- DeepSeek: ordinal word read as a fraction ("third" as one third of the list) in 16 of 40;
+  no grouping in 9.
+- Both generators write near-identical programs for "from bottom first row" templates, with the
+  same rows[-1] error; the cause is the prompt example, not the generator.
+
+Reading: the worked example's row structure is reused but not transferred to columns (Qwen) or
+is replaced by count-based slicing (DeepSeek). The mechanism differs by generator; two-clause
+F1 does not (4.64 and 6.62).
+
+Housekeeping: commit 726338e appended a second full copy of the research log (a nano save to
+"docs/research_log.md]"); removed in 1cb7ef2, the E19 entry kept once. Commit 6404a2d carries
+amendment 2, its timing note and amendment 3 together although its message names amendment 3
+only. Spec-Guard C1 and C3 offline outputs of 2026-11-15 committed in 040f8cc.
