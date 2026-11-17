@@ -88,7 +88,7 @@ from pathlib import Path
 s = Path('prompts/$PROMPT').stem.replace('api_','').replace('api','base')
 print(s)")
     EXPECT="outputs/runs/*m1_${DS}_${SPLIT}_${SHORT}_${TAG}_greedy"
-    case "$DS/$SPLIT" in refcoco/testA) WANT=5657;; refcoco+/testA) WANT=5726;; refcocog/test) WANT=9602;; *) echo "no expected count for $DS/$SPLIT"; exit 2;; esac
+    case "$DS/$SPLIT" in refcoco/testA) WANT=5657;; refcoco+/testA) WANT=5726;; refcocog/test) WANT=9602;; refcoco/val) WANT=10834;; refcoco+/val) WANT=10758;; *) echo "no expected count for $DS/$SPLIT"; exit 2;; esac
     COMPLETE=0
     for f in $EXPECT/programs.jsonl; do
       if [ -f "$f" ] && [ "$(wc -l < "$f")" -eq "$WANT" ]; then COMPLETE=1; fi

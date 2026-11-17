@@ -1464,3 +1464,31 @@ ambiguity is not coded.
 Prediction, recorded before any trace exists: W is the largest automatic code, because the
 program's find() argument is shorter than the expression B0 receives; among R samples, S
 exceeds V.
+## 2026-11-17 - E20: why programs lose to their detector; the whole-image fallback (job 33621)
+
+Trace of every C5-DeepSeek loss to the corrected baseline on modern RefCOCO testA (program IoU
+< 0.5, B0 IoU >= 0.5): 1,264 samples, control 0 mismatches against the archived post-D34
+predictions. Automatic codes: F whole image returned 601 (47.55 percent), R referent among the
+candidates 590 (46.68), W referent in no candidate list 43 (3.40), X error 30 (2.37). The
+registered prediction (W largest) is falsified. Of the 601 F samples, 580 follow a full-image
+find() that returned nothing at threshold 0.3; the program's prompt-taught fallback
+(return image_patch) then returns the whole image. Manual codes for the first 3 of 20: S, S, S.
+
+Post hoc counterfactual (scripts/e20_fallback_counterfactual.py, results/e20/
+fallback_counterfactual.json): replacing each whole-image prediction with the corrected B0
+prediction raises every modern program cell, +3.7 to +15.6 points. C5-DeepSeek: RefCOCO 54.98 to
+65.23 (B0 69.70, gap -4.47), RefCOCO+ 49.53 to 60.32 (B0 58.35, +1.97, +0.96 to +2.99), RefCOCOg
+56.08 to 65.94 (B0 71.12, -5.18). About 70 percent of the C5-DeepSeek RefCOCO gap to the
+detector is this fallback. Found on test, so it is registered as E21 and tested on val.
+
+E14 removed the same artefact from the baseline ("the whole image is an artefact of the harness,
+not a property of the baseline") but not from the programs.
+
+Correction of scope (entry of 2026-11-02, E15): E15's nine features included "the recorded
+return kind is a patch", which does not distinguish a whole-image patch. The E15 result holds
+for its features; the wording "any statically decidable property of the program, the query or
+the execution outcome" in that entry is too broad and is withdrawn.
+
+Single-request generation latency (batch 1, C5 prompt, 60 OpenRef test queries, first 5
+excluded): Qwen2.5-Coder-7B mean 1.41 s (median 1.37, p90 1.38), 15.2 GB; DeepSeek-Coder-V2-Lite
+mean 2.08 s (median 1.98, p90 2.65), 30.7 GB (jobs 33622, 33623).
