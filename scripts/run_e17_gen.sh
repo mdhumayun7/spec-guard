@@ -17,6 +17,8 @@ case "$KEY" in
   deepseek) MODEL=deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct ; BATCH=2 ;;
   *) echo "unknown model key: $KEY"; exit 2 ;;
 esac
+BATCH=${5:-$BATCH}                        # optional override (single-request latency)
+OUTDIR=${6:-results/e17/s4_programs}      # same as the script default
 
 module load anaconda3-2024.2
 module load cuda-12.8
@@ -47,5 +49,5 @@ PY
 [ -f "$PROMPT" ] || { echo "[FATAL] $PROMPT missing"; exit 1; }
 
 python scripts/openref_codegen.py --model "$MODEL" --prompt "$PROMPT" --set "$SET" \
-    --limit-per-cat "$LIMIT" --batch-size "$BATCH" --max-new-tokens 320
+    --limit-per-cat "$LIMIT" --batch-size "$BATCH" --max-new-tokens 320 --outdir "$OUTDIR"
 echo "exit=$?"
