@@ -1289,3 +1289,42 @@ B0, corrected B0, S1, S3 and E9 do not read crop pixels and are not re-run.
 Every re-executed cell is reported pre-D34 and post-D34 side by side, with the
 paired difference. Post-D34 numbers replace pre-D34 numbers in every forward-facing table;
 the research log keeps both.
+---
+
+## E19 - Ordinal specification: worked examples of ordering within rows and columns (pre-registered 2026-11-17)
+
+### Question
+E17 found that programs fail on two-clause ordinal expressions (F1 3.3 to 5.8 after D34)
+while a fixed rule over the same detections reaches 73.85. Is this a specification failure
+that a pure prompt change repairs, without a new API primitive?
+
+### Condition
+C5-O: prompts/api_depth_desc_c5o.prompt, built by script as a strict superset of C5-L, with
+two worked examples added after the "Examples:" heading (the placement that caused the
+DeepSeek doctest markers in E17 is avoided): one one-clause ordinal and one two-clause
+ordinal (group detections into rows or columns by centre, sort, index). Objects and wording
+are written by hand and are not copied from test. Pure Python over find() results.
+C5 and C5-L are unchanged.
+
+### Design discipline
+Prompt checked on OpenRef dev only (50 samples per category: parse rate, doctest markers,
+return kinds). Code, prompt and tau (0.4, from E17) frozen and tagged e19-frozen before the
+single test run. Same executor and post-D34 code as E18.
+
+### Systems on test
+S4-O: Qwen2.5-Coder-7B and DeepSeek-Coder-V2-Lite with C5-O; compared with E17 S1, S2, S3
+and S4 (C5-L) on the same 1,681 samples.
+
+### Control (must pass before any comparison)
+C-E19: on dev, at least 99 percent of DeepSeek C5-O programs parse and none carries ">>>".
+
+### Hypotheses and falsifiers
+- H1: two-clause ordinal F1 (n=151) of the better generator exceeds 20. Falsified if not.
+- H2: ordinal F1 of S4-O minus S1 (26.67) is positive with the paired interval excluding 0.
+  Falsified otherwise.
+- H3: S4-O stays below S3 (73.85) on ordinal. Expected; reported.
+- H4: multi-target and single-target F1 of S4-O are not more than 2 points below C5-L of the
+  same generator. Falsified if either falls further.
+
+### Not concluded
+Any RefCOCO effect (C5-O is not run there), or any claim about trained synthesizers.
