@@ -1,0 +1,50 @@
+{
+ "refcoco": {
+  "n": 10834,
+  "g4_fires_pct": 19.69,
+  "reasons": {
+   "whole image": 1954,
+   "result kind error": 172,
+   "result kind none": 1,
+   "result kind list": 6
+  },
+  "acc_program": 52.21,
+  "acc_g4": 61.69,
+  "acc_b0": 68.52,
+  "g4_minus_program": [
+   9.48,
+   8.87,
+   10.11
+  ],
+  "g4_minus_b0": [
+   -6.83,
+   -7.79,
+   -5.87
+  ]
+ },
+ "refcoco+": {
+  "n": 10758,
+  "g4_fires_pct": 25.15,
+  "reasons": {
+   "whole image": 2513,
+   "result kind error": 177,
+   "result kind list": 11,
+   "result kind none": 3,
+   "result kind bool": 1,
+   "result kind float": 1
+  },
+  "acc_program": 44.51,
+  "acc_g4": 54.12,
+  "acc_b0": 53.46,
+  "g4_minus_program": [
+   9.61,
+   8.97,
+   10.26
+  ],
+  "g4_minus_b0": [
+   0.66,
+   -0.15,
+   1.45
+  ]
+ }
+}

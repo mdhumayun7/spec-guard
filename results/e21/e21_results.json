@@ -1,0 +1,43 @@
+{
+ "refcoco": {
+  "run": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261118T105421__nogit__m2_e7_modern_e21_c5_ds_refcoco_val/records.jsonl",
+  "n": 10834,
+  "whole_image_returns": 1954,
+  "whole_image_pct": 18.04,
+  "acc_program": 52.21,
+  "acc_routed": 60.94,
+  "acc_b0": 68.52,
+  "routed_minus_program": [
+   8.73,
+   8.13,
+   9.34
+  ],
+  "routed_minus_b0": [
+   -7.58,
+   -8.56,
+   -6.6
+  ]
+ },
+ "refcoco+": {
+  "run": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261118T060033__nogit__m2_e7_modern_e21_c5_ds_refcocop_val/records.jsonl",
+  "n": 10758,
+  "whole_image_returns": 2513,
+  "whole_image_pct": 23.36,
+  "acc_program": 44.51,
+  "acc_routed": 53.48,
+  "acc_b0": 53.46,
+  "routed_minus_program": [
+   8.97,
+   8.34,
+   9.6
+  ],
+  "routed_minus_b0": [
+   0.02,
+   -0.8,
+   0.83
+  ]
+ },
+ "H1_rule_raises_both": true,
+ "H2_refcocop_routed_above_b0": false,
+ "H3_refcoco_routed_below_b0": true
+}

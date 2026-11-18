@@ -1369,3 +1369,24 @@ the operational definition (within 1 px) before G4 as a whole is computed on val
 src/specguard/guard/checks.py now holds G1, G2 (copied unchanged) and G4; the equivalence test
 (scripts/test_guard_equivalence.py) gives identical G1 and G2 decisions to the offline script on
 every archived program. Experiments and the demo use this package from now on.
+
+## 2026-11-18 - E21 result: the whole-image fallback on unseen val splits (jobs 33643, 33653)
+
+Registered rule (G4's whole-image clause) on fresh C5-DeepSeek programs, modern stack after D34,
+SAM 3 at 0.3; results/e21/e21_results.json. Ref_id cluster bootstrap, 10,000 draws, seed 4.
+  RefCOCO val (10,834): program 52.21, rule 60.94, corrected B0 68.52; whole-image returns 18.04
+    percent. Rule - program +8.73 (+8.13, +9.34); rule - B0 -7.58 (-8.56, -6.60).
+  RefCOCO+ val (10,758): program 44.51, rule 53.48, corrected B0 53.46; whole-image returns 23.36
+    percent. Rule - program +8.97 (+8.34, +9.60); rule - B0 +0.02 (-0.80, +0.83).
+H1 (rule raises accuracy on both splits) holds. H2 (RefCOCO+ routed program above B0) is
+falsified: it equals B0; the +1.97 on test did not replicate. H3 (RefCOCO routed program below
+B0) holds. One RefCOCO val sample was scored InvalidPatch under D37.
+
+G4 as specified (also routing errors and non-patch returns; results/e21/g4full.json,
+pre-specified, descriptive): fires on 19.69 and 25.15 percent; accuracy 61.69 and 54.12;
+G4 - program +9.48 and +9.61; G4 - B0 -6.83 (-7.79, -5.87) and +0.66 (-0.15, +1.45).
+
+Reading: the gain from G4 replicates on unseen data at about 9 points, close to the +9.9 to +10.8
+seen on test. With G4 the programs reach their detector on RefCOCO+ and stay 6.8 to 7.6 points
+below it on RefCOCO; they do not exceed it on either split. This answers the Week 8 gate
+question "does Spec-Guard reach or beat B0": only through fallback, and not on RefCOCO.
