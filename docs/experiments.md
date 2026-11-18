@@ -1550,3 +1550,44 @@ H2. On RefCOCO+ val the routed program is above corrected B0; interval excludes 
 H3. On RefCOCO val the routed program stays below corrected B0; interval excludes zero
     (test: -4.47).
 Reported whatever the outcome; no other rule, threshold or cell is tried on val.
+
+## E23 - PropTest-style check and whole-image rule on testA, on the samples of E9, E14 and E20 (registered 2026-11-18, before any E23 job)
+
+Purpose. (a) Complete the roadmap Section 18 comparison on one sample set: Qwen3-VL-8B end to end
+(E9), corrected B0 (E14), C5-DeepSeek programs (E18), the whole-image rule (E20, E21) and the
+PropTest-style check (E22 design). (b) Replicate E22 on a second pair of splits.
+
+Design. Identical to E22 (D36): prompts/proptest_refcoco.prompt, DeepSeek-Coder-V2-Lite-Instruct,
+greedy, batch 2, max_new_tokens 192, written by scripts/proptest_gen.py to
+results/e22/tests_<version>_testA.jsonl. Tests run on the archived E18 modern C5-DeepSeek programs,
+the post-D34 runs named as post_run in results/e18_e7/c5_ds_refcoco_compare.json and
+c5_ds_refcocop_compare.json; the records are copied to results/e23/records with SHA-256 before any
+analysis. Fallback to corrected B0 (E14 modern testA) on program failure, missing test, test error
+or failed assert; non-numeric bounds are errors (D37). Whole-image rule exactly as E21 (returned
+box equals the whole image within 1 px). Conditions on the same samples: program; PropTest; rule;
+both; B0. Splits: RefCOCO testA (5,657), RefCOCO+ testA (5,726). Intervals: 95 percent ref_id
+cluster bootstrap, 10,000 draws, seed 4.
+
+Control C-E23. Before any hypothesis is evaluated: program accuracy recomputed from the copied
+records equals acc_post in the E18 compare files; B0 equals corrected_b0_acc_iou50 in the E14
+modern testA summaries; rule accuracy equals acc_counterfactual for c5_ds in
+results/e20/fallback_counterfactual.json; all within 0.01. If any control fails, H1 to H4 are not
+evaluated and the failure is reported.
+
+Hypotheses.
+H1. PropTest - program > 0 on both splits; interval excludes zero (replication of E22 H1).
+H2. On RefCOCO testA, rule - PropTest < 0; interval excludes zero (E22 gave -4.55 on val).
+H3. On RefCOCO+ testA, both - B0 > 0; interval excludes zero (E22 gave +1.44 on val, descriptive).
+H4. On RefCOCO testA, both - B0 < 0; interval excludes zero (E22 gave -1.45 on val).
+
+Limitation stated in advance. The whole-image rule was found on these test splits (E20), so H3
+and H4 are not independent confirmations of the rule; the PropTest component and the combination
+have not been evaluated on these splits. RefCOCO and RefCOCO+ testB, never used (D23), would be
+the independent test.
+
+Stop rule. If no test is extracted for more than 5 percent of samples on a split, H1 to H4 are
+not evaluated on that split and the extraction failure is reported.
+
+Pre-specified, descriptive. PropTest - B0; share of whole-image returns that pass their test;
+share of samples routed to B0 by each check. The Section 18 comparison table reports E9
+Qwen3-VL-8B accuracy on the same samples beside these conditions, without a registered test.
