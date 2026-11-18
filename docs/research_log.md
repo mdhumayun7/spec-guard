@@ -1415,3 +1415,13 @@ route over half of all samples to B0. The rule's advantage is cost (no second ge
 accuracy. Neither method exceeds B0 on RefCOCO. The combination is the first condition in the
 project with an interval above B0 (RefCOCO+ only); it carries no hypothesis and is reported as
 descriptive. The gate reading of E21 is unchanged.
+
+## 2026-11-18 - E22 test-generation cost (from archived metadata)
+
+results/e22/tests_refcoco_val_meta.json and tests_refcoco+_val_meta.json, DeepSeek-Coder-V2-Lite,
+batch 2, max_new_tokens 192, peak 30,268 MiB. elapsed_s_this_run 10,287.5 s for 10,834 queries and
+14,063.0 s for 10,758: 0.95 and 1.31 s per query. Program generation for the same model and batch is
+1.70 to 1.86 s per query (OpenRef, latency entry), so the tests add about 51 to 77 percent to
+generation time; the whole-image rule adds no model call. Caveats: the field covers the last run only
+if a job was resumed; different datasets; shared GPU. This supports stating the rule's advantage as
+cost, with these caveats.

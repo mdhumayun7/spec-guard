@@ -184,3 +184,9 @@ Phase 3 can start on the paper's analysis sections now. The framing should be co
 **Tags in this phase:** `e17-s2s3-frozen`, `e17-s4-frozen`, `d34-fixed`, `e18-registered`, `e19-frozen`; `phase2b-final` to be created.
 
 **Professor-facing report:** Claude Doc, updated 2026-11-18 (B.4d E21, B.4e E22, status, gate).
+
+---
+
+## Addendum, 2026-11-18: cost of the PropTest-style check
+
+Open item 2 is answered from `results/e22/tests_{refcoco,refcoco+}_val_meta.json`. Writing the tests with DeepSeek-Coder-V2-Lite at batch 2 took 10,287.5 s for 10,834 RefCOCO val queries and 14,063.0 s for 10,758 RefCOCO+ val queries: 0.95 and 1.31 s per query, peak 30,268 MiB. Generating the program itself takes 1.70 to 1.86 s per query at batch 2 (OpenRef, B.4b), so the tests add about 51 to 77 percent to generation time; the whole-image rule adds no model call. Caveats: the field is `elapsed_s_this_run`, so a resumed job would undercount; the two timings come from different datasets; the GPU is shared. Research log: 2026-11-18 entry on E22 test-generation cost.
