@@ -1517,3 +1517,36 @@ H2. Most whole-image returns pass their property test (more than 50 percent), be
 H3. The E21 rule recovers more than PropTest on both splits; the paired difference
     (rule minus PropTest) has an interval excluding zero.
 Smoke run on 20 RefCOCO testA samples only; val is not read before the full run.
+
+## E21 pre-registration (2026-11-17) - the whole-image fallback, tested on unseen splits
+
+Note added 2026-11-18. This text was written on 2026-11-17 and meant to be committed with the
+E21 jobs; it did not reach this file. It is added unchanged on 2026-11-18, after the RefCOCO+
+val result had been seen. Evidence that the rule and hypotheses were fixed before any val
+execution: commit 24936b6 (2026-11-17, before the execution job 33643 started at 05:51 on
+2026-11-18) contains scripts/e21_analyze.py with this rule and H1 to H3 in code, and
+configs/e21_cells.txt.
+
+Origin, stated plainly. E20 found that 47.55 percent of C5-DeepSeek's losses to the corrected
+baseline on RefCOCO testA return the whole image, 580 of 601 after a full-image find() at
+threshold 0.3 returned nothing. A post hoc counterfactual on test (results/e20/
+fallback_counterfactual.json) replaced each whole-image prediction with the corrected B0
+prediction and raised every modern program cell, by +3.7 to +15.6 points. Because the rule was
+found on test, it is tested here on splits no program has been generated for.
+
+Rule, fixed now. A program prediction equal to the whole image (every coordinate within 1 px)
+is replaced by the corrected B0 prediction for the same sample (E14: the detector's top
+detection for the full expression, unconditionally). Nothing else changes. The rule is
+decidable at run time without the answer and costs one detector call.
+
+Data. RefCOCO val (10,834) and RefCOCO+ val (10,758). Programs: DeepSeek-Coder-V2-Lite, C5
+prompt (api_depth_desc.prompt), greedy, 320 new tokens, batch 2, generated fresh. Execution:
+modern stack after D34, SAM 3 at 0.3 (D33), as for the test cells. B0: E14 val records.
+Statistics: ref_id cluster bootstrap, 10,000 draws, seed 4.
+
+H1. The rule raises program accuracy on both splits; interval excludes zero.
+H2. On RefCOCO+ val the routed program is above corrected B0; interval excludes zero
+    (test: +1.97, +0.96 to +2.99).
+H3. On RefCOCO val the routed program stays below corrected B0; interval excludes zero
+    (test: -4.47).
+Reported whatever the outcome; no other rule, threshold or cell is tried on val.
