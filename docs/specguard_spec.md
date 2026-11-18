@@ -156,3 +156,24 @@ Scope of the negative result, stated so it is not overread: it falsifies a
 simple decidable gate over the nine registered features. A learned router over
 richer signals, such as detector score margins or program embeddings, is not
 excluded. G3 is still unevaluated and requires execution.
+
+## Amendment, 2026-11-18: G4 operationalised, P4 tested, E21 as G4's whole-image clause
+
+The specification above is unchanged. Three things are recorded.
+
+1. "A patch covering substantially all of the image" is operationalised as every coordinate of
+the returned box within 1 px of the image box. This is the definition E21 used; no other value
+is tried. It is fixed here before G4 as a whole is computed on any val split.
+
+2. P4 is tested. On test, replacing each whole-image program return with the corrected
+baseline's top detection (results/e20/fallback_counterfactual.json and _legacy.json) gains +9.9
+to +10.8 points on modern C5 cells and +0.12 to +1.75 on legacy C5 cells; whole-image returns
+are 17.4 to 25.7 percent of samples on modern and 1.4 to 5.0 on legacy. P4 holds: the legacy
+gain is below the modern one. The computation was made on 2026-11-17 and 2026-11-18, after the
+E20 trace; the prediction dates from 2026-11-02.
+
+3. E21 (docs/experiments.md) evaluates G4's whole-image clause on RefCOCO and RefCOCO+ val with
+freshly generated programs. G4 as a whole also routes errors and non-patch returns; it is
+reported on the same val records as a pre-specified, descriptive result once E21 is complete.
+The checks are implemented in src/specguard/guard/checks.py (G1 and G2 shown identical to the
+offline evaluation by scripts/test_guard_equivalence.py; G3 not implemented).

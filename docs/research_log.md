@@ -1355,3 +1355,17 @@ was committed with the registration, and on a crop a position test mostly fails 
 sample to the stronger B0, so the behaviour can only favour PropTest here. Full generation for
 RefCOCO+ val submitted (job 33654). The results files were committed in 20eef0b, whose message
 names this entry; the entry itself is committed separately.
+
+## 2026-11-18 - Spec-Guard G4 was specified on 2026-11-02; P4 holds; guard package and G4
+
+docs/specguard_spec.md (2026-11-02) already specified G4: when the result is absent, an error,
+not a patch, or covers substantially all of the image, return the perception module's top
+detection for the full query. The E20 whole-image finding and the E21 rule are therefore G4's
+whole-image clause, specified before any result; only the counterfactual's timing is post hoc.
+Its prediction P4 (larger gain on modern than on legacy) holds on the test counterfactuals:
+modern C5 +9.9 to +10.8, legacy C5 +0.12 to +1.75. Specification amendment of this date fixes
+the operational definition (within 1 px) before G4 as a whole is computed on val.
+
+src/specguard/guard/checks.py now holds G1, G2 (copied unchanged) and G4; the equivalence test
+(scripts/test_guard_equivalence.py) gives identical G1 and G2 decisions to the offline script on
+every archived program. Experiments and the demo use this package from now on.
