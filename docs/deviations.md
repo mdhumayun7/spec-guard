@@ -303,3 +303,12 @@ written by us (prompts/proptest_refcoco.prompt), since the paper does not publis
 Fallback: corrected B0 (E14) instead of GLIP.
 Why. To compare a published test-and-fallback method with the E21 rule on the same programs.
 Effect. Numbers are a PropTest-style baseline, not a reproduction of the paper's figures.
+## D37 - execute_refcoco scores a returned object with non-numeric bounds as an error (2026-11-18)
+
+What. A program may return an object that has left and upper attributes, so classify() calls it
+a patch, while one of its bounds is None. Converting it to a box raised TypeError and stopped the
+whole cell: E21 RefCOCO val (job 33643) died on one sample. The conversion is now guarded: such
+a return is scored as kind "error" with error "InvalidPatch", IoU 0.
+Effect. Only samples that previously crashed the harness change. Every archived run completed,
+so none of them ever reached this path and no reported number changes. E21 RefCOCO+ val ran
+before the patch and completed; RefCOCO val is re-run with it.

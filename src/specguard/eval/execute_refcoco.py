@@ -198,7 +198,8 @@ def main():
             bus.oracle_H = H
             bus.last_patch_box = None
         res = execute_program(p["program"], chw, bus, timeout_s=args.timeout)
-        kind = "error" if res.error else classify(res.result)
+        err = res.error
+        kind = "error" if err else classify(res.result)
         kinds[kind] = kinds.get(kind, 0) + 1
         if res.error:
             key = res.error.split(":")[0]
@@ -209,13 +210,19 @@ def main():
         if kind == "patch":
             r = res.result
             # ImagePatch is bottom-left origin; undo the flip for COCO comparison.
-            pred = (r.left, H - r.upper, r.right, H - r.lower)
-            iou = iou_xyxy(pred, g["gt_xyxy"])
+            try:
+                pred = (r.left, H - r.upper, r.right, H - r.lower)
+                iou = iou_xyxy(pred, g["gt_xyxy"])
+            except TypeError as e:   # D37: a returned object whose bounds are not numbers
+                kinds["patch"] -= 1
+                kinds["error"] = kinds.get("error", 0) + 1
+                errors["InvalidPatch"] = errors.get("InvalidPatch", 0) + 1
+                kind, err, pred, iou = "error", f"InvalidPatch: {e}", None, 0.0
         ious.append(iou)   # non-patch returns score 0 — that is the point
 
         recs.append({
             "index": i, "query": p["query"], "is_spatial": p.get("is_spatial"),
-            "kind": kind, "error": res.error, "pred_xyxy": pred,
+            "kind": kind, "error": err, "pred_xyxy": pred,
             "gt_xyxy": g["gt_xyxy"], "iou": iou,
         })
         if (i + 1) % 10 == 0:
