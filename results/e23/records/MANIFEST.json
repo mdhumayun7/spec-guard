@@ -1,0 +1,14 @@
+{
+ "refcoco": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261113T221620__nogit__m2_e7_modern_d34_c5_ds_refcoco/records.jsonl",
+  "copy": "results/e23/records/e23_c5_ds_refcoco_testA_records.jsonl",
+  "sha256": "e686bd867bb5a13f6d92ed87f4586803175694198ab7db5756d3e9f95fed7af8",
+  "lines": 5657
+ },
+ "refcocop": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261113T225549__nogit__m2_e7_modern_d34_c5_ds_refcocop/records.jsonl",
+  "copy": "results/e23/records/e23_c5_ds_refcocop_testA_records.jsonl",
+  "sha256": "cd28e6686872061b31113e2624ace29fa5f134fba261efc075df25288c58c704",
+  "lines": 5726
+ }
+}
