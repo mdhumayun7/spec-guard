@@ -58,3 +58,52 @@ Basis: Yi was the only Phase 1 generator with a non-zero C1 on testA and had the
 Decision: in the shared hf_cache, remove only models belonging to this project. OpenCoder-8B-Instruct was removed (15 GB); models not in the Phase 1 inventory are left untouched regardless of apparent relevance.
 Basis: the cache is shared with another student on the same account. OpenCoder was never run in Phase 1 and is required by no remaining phase. Yi-Coder, CLIP ViT-L/14 and MiDaS are retained until E7 is archived, since E7 is itself the legacy-stack run.
 
+## 2026-11-18 - Note on missing entries
+Decisions taken between 29 October and 17 November were recorded in the research log, the deviation
+register and the Phase 2A handover, but were not copied here at the time. The Phase 2B decisions are
+copied below at the close of the phase. Earlier entries are unchanged.
+
+## 2026-11-18 - Phase 2B decisions (recorded at phase close)
+- Crop defect fixed to match the reference implementation and all archived programs re-executed rather
+  than regenerated (D34, E18). Basis: generation is nondeterministic; re-execution isolates the fix.
+- Spec-Guard evaluated offline against the corrected baseline before any online build (B0 per D33).
+- OpenRef chosen for compositional queries, restricted to ordinal, multi-target and single-target; S1
+  reproduced within 5 points before any comparison (E17 control).
+- E6 run with Qwen3-VL-8B behind find() and exists() and closed at calibration when its stop rule
+  triggered on both arms (D35).
+- G4's whole-image clause operationalised at 1 px tolerance (spec amendment 2026-11-18) and tested on
+  unseen val splits with the rule and hypotheses fixed before execution (E21, commit 24936b6). Basis:
+  the rule was found post hoc on test in E20.
+- PropTest-style baseline implemented as a labelled reimplementation with the same fallback to
+  corrected B0 (E22, D36). Returned objects with non-numeric bounds are scored as errors (D37).
+- Dropped for Paper 1: G3, G2's regeneration action, a learned router, the perception-model ablation
+  and Qwen3.6-27B. Basis: none can change the gate outcome, or the model does not fit the quota.
+
+## 2026-11-18 - Week 8 gate
+Question (roadmap Section 10): does Spec-Guard reach or beat B0 on RefCOCO and RefCOCO+, and do
+programs beat Qwen3-VL-8B on ordinal and multi-target queries?
+Evidence, unseen val splits (E21 and E22, registered; results/tables/phase2b_val.md):
+- Program alone is below B0 on both splits: 52.21 against 68.52, 44.51 against 53.46.
+- G4 whole-image rule - B0: -7.58 (-8.56, -6.60) on RefCOCO, +0.02 (-0.80, +0.83) on RefCOCO+.
+  Full G4 - B0: -6.83 (-7.79, -5.87) and +0.66 (-0.15, +1.45).
+- PropTest-style with the same fallback - B0: -3.03 (-3.69, -2.36) and -0.11 (-0.71, +0.49).
+  Rule and PropTest combined (descriptive): -1.45 (-2.06, -0.83) and +1.44 (+0.91, +1.98).
+- OpenRef test (E17): programs beat Qwen3-VL-8B on multi-target by +20.41 (+18.13, +22.75) and
+  trail it on ordinal by -12.82 (-20.00, -5.64); specification did not repair two-clause ordinal
+  queries (E19).
+Outcome against the roadmap table: the primary row is not met. On RefCOCO+ the middle row's first
+condition holds (B0 is reached only through fallback); on RefCOCO the backup row holds (below B0
+under every check). On compositional queries programs win on multi-target and lose on ordinal.
+Decision (proposed): Paper 1 is a diagnostic paper with a compositional result. Its claims: programs
+lose to the detector they call; on the modern stack most of that loss is the whole-image fallback,
+which a one-line rule or a PropTest-style test recovers by about 9 to 13 points without exceeding
+the detector on RefCOCO; specification helps where a 2026 VLM fails; programs win on multi-target
+and fail on ordinal composition; a 2026 VLM is not a drop-in find(). The roadmap Section 8 headline
+"Spec-Guard fixes this" is not supported and will not be claimed.
+Status: proposed; supervisor confirmation pending.
+
+## 2026-11-18 - Superseded entries of 2026-10-28
+The entries "Modern detector: SAM 3.1 rather than SAM 3" and "Modern depth model: Depth Anything 3
+Mono Large" were superseded by deviations D25 and D26: the models used in every run are
+facebook/sam3 and Depth Anything V2 Large (docs/deviations.md). The original entries are kept
+unchanged. Papers and reports use the D25 and D26 names.
