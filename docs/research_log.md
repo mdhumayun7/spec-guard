@@ -1390,3 +1390,28 @@ Reading: the gain from G4 replicates on unseen data at about 9 points, close to 
 seen on test. With G4 the programs reach their detector on RefCOCO+ and stay 6.8 to 7.6 points
 below it on RefCOCO; they do not exceed it on either split. This answers the Week 8 gate
 question "does Spec-Guard reach or beat B0": only through fallback, and not on RefCOCO.
+
+## 2026-11-18 - E22 result: PropTest-style baseline against the whole-image rule (jobs 33676, 33677)
+
+Registered design (D36): DeepSeek-written property tests run on the E21 C5-DeepSeek programs; a
+sample falls back to corrected B0 on program failure, missing test, test error or failed assert.
+results/e22/e22_results.json; ref_id cluster bootstrap as E21. Exec records 10,834 and 10,758.
+Test outcomes, RefCOCO val: pass 4,879, assert_fail 5,731, program_fail 179, test_error 43,
+no_test 2. RefCOCO+ val: pass 4,285, assert_fail 6,267, program_fail 193, test_error 7, no_test 6.
+  RefCOCO val: program 52.21, PropTest 65.49, E21 rule 60.94, both 67.07, B0 68.52.
+  RefCOCO+ val: program 44.51, PropTest 53.35, E21 rule 53.48, both 54.90, B0 53.46.
+H1 (PropTest raises accuracy on both splits) holds: +13.28 (+12.38, +14.18) and +8.84 (+7.99, +9.68).
+H2 (more than 50 percent of whole-image returns pass their test) is falsified: 15.40 and 19.58
+percent pass; the generated tests catch most whole-image returns.
+H3 (rule beats PropTest on both splits) is falsified: -4.55 (-5.35, -3.77) on RefCOCO,
++0.13 (-0.55, +0.81) on RefCOCO+.
+PropTest - B0: -3.03 (-3.69, -2.36) and -0.11 (-0.71, +0.49).
+Program + both (a pre-registered condition with no hypothesis attached; descriptive):
+both - B0 -1.45 (-2.06, -0.83) on RefCOCO and +1.44 (+0.91, +1.98) on RefCOCO+.
+
+Reading: a published-style test check with the same fallback recovers more than the whole-image
+rule on RefCOCO and the same on RefCOCO+, because its tests reject most whole-image returns and
+route over half of all samples to B0. The rule's advantage is cost (no second generation), not
+accuracy. Neither method exceeds B0 on RefCOCO. The combination is the first condition in the
+project with an interval above B0 (RefCOCO+ only); it carries no hypothesis and is reported as
+descriptive. The gate reading of E21 is unchanged.
