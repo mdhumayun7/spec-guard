@@ -1,0 +1,10 @@
+{
+ "tag": "refcoco_testA_lim20",
+ "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+ "prompt": "prompts/proptest_refcoco.prompt",
+ "batch_size": 2,
+ "max_new_tokens": 192,
+ "n": 20,
+ "peak_mib": 30265,
+ "elapsed_s_this_run": 30.4
+}
