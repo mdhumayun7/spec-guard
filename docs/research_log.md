@@ -1301,3 +1301,57 @@ candidate 1, direction under the bottom-left origin 1, another real object in th
 position 1. In 2 of the 7 F samples the program passed find() the same text B0 received; the
 only difference was the 0.3 threshold.
 
+## 2026-11-18 - E20: why programs lose to their detector (work of 2026-11-17, job 33621; entry omitted earlier)
+
+This entry was meant to be written on 2026-11-17 with the E21 pre-registration and was not; the
+addendum above, with the manual codes, refers to it.
+
+Trace of every C5-DeepSeek loss to the corrected baseline on modern RefCOCO testA (program IoU
+< 0.5, B0 IoU >= 0.5): 1,264 samples, control 0 mismatches against the archived post-D34
+predictions. Automatic codes: F whole image returned 601 (47.55 percent), R referent among the
+candidates 590 (46.68), W referent in no candidate list 43 (3.40), X error 30 (2.37). The
+registered prediction (W largest) is falsified. Of the 601 F samples, 580 follow a full-image
+find() that returned nothing at threshold 0.3; the program's prompt-taught fallback
+(return image_patch) then returns the whole image.
+
+Post hoc counterfactual (scripts/e20_fallback_counterfactual.py, results/e20/
+fallback_counterfactual.json): replacing each whole-image prediction with the corrected B0
+prediction raises every modern program cell, +3.7 to +15.6 points. C5-DeepSeek: RefCOCO 54.98 to
+65.23 (B0 69.70, gap -4.47), RefCOCO+ 49.53 to 60.32 (B0 58.35, +1.97, +0.96 to +2.99), RefCOCOg
+56.08 to 65.94 (B0 71.12, -5.18). About 70 percent of the C5-DeepSeek RefCOCO gap to the
+detector is this fallback. Found on test, so it was registered as E21 and tested on val.
+E14 removed the same artefact from the baseline but not from the programs.
+
+Correction of scope (entry of 2026-11-02, E15): E15's nine features included "the recorded
+return kind is a patch", which does not distinguish a whole-image patch. The E15 result holds
+for its features; the wording "any statically decidable property of the program, the query or
+the execution outcome" in that entry is too broad and is withdrawn.
+
+Single-request generation latency (batch 1, C5 prompt, 60 OpenRef test queries, first 5
+excluded; jobs 33622, 33623): Qwen2.5-Coder-7B mean 1.41 s (median 1.37, p90 1.38), 15.2 GB;
+DeepSeek-Coder-V2-Lite mean 2.08 s (median 1.98, p90 2.65), 30.7 GB.
+
+## 2026-11-18 - Fallback counterfactual on the legacy stack; E21 RefCOCO val crash (D37); E22 smoke
+
+Legacy stack, post hoc, same procedure as the modern counterfactual
+(results/e20/fallback_counterfactual_legacy.json). Modern output re-run after the script gained
+its stack argument: byte-identical. Whole-image returns are rare on legacy (GLIP at 0.2): C5
+1.41 to 4.96 percent of samples, against 17.4 to 25.7 on modern (SAM 3 at 0.3). The rule gains
++0.12 to +1.75 points on legacy C5 cells (DeepSeek RefCOCO +0.12, RefCOCO+ +0.16, RefCOCOg
++0.56) against +9.9 to +10.8 on modern. After the rule, legacy C5 stays below its corrected B0 by
+1.73 to 14.00 points. Reading: the whole-image loss is produced by the SAM 3 threshold together
+with the prompt-taught fallback; it is not a property of the programs. The legacy gap is the
+programs' own.
+
+E21 execution (job 33643): RefCOCO+ val completed; RefCOCO val stopped on one sample whose
+returned object had left and upper attributes but a None bound (TypeError in the box
+conversion). D37 guards the conversion; RefCOCO val is re-run (job 33653). E21 results are
+recorded together once both splits exist.
+
+E22 smoke (job 33644, 20 RefCOCO testA queries): 20 of 20 outputs contain a def execute_test
+function. 8 of 20 tests check position with best_text_match (for example "left person" against
+"right person") although the prompt says not to. The prompt is not changed after the smoke: it
+was committed with the registration, and on a crop a position test mostly fails and sends the
+sample to the stronger B0, so the behaviour can only favour PropTest here. Full generation for
+RefCOCO+ val submitted (job 33654). The results files were committed in 20eef0b, whose message
+names this entry; the entry itself is committed separately.
