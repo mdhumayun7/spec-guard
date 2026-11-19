@@ -1,0 +1,19 @@
+\begin{tabular}{lllrrrrl}
+\toprule
+Component & Model or programs & Batch & Mean s & Median s & p90 s & Peak GB & Source \\
+\midrule
+Program execution, legacy stack & C5-DeepSeek programs, RefCOCO testA & 1 & 0.52 & 0.45 & 0.66 & 5.2 & \texttt{latency/latency\_legacy.json} \\
+Program execution, modern stack & C5-DeepSeek programs, RefCOCO testA & 1 & 0.77 & 0.58 & 1.14 & 9.4 & \texttt{latency/latency\_modern.json} \\
+Code generation, C5-L prompt, OpenRef test & Qwen2.5-Coder-7B-Instruct & 8 & 1.48 & 1.22 & 2.51 & 19.1 & \texttt{latency/codegen\_latency\_archived.json} \\
+Code generation, C5-L prompt, OpenRef test & DeepSeek-Coder-V2-Lite-Instruct & 2 & 1.86 & 1.55 & 2.99 & 30.7 & \texttt{latency/codegen\_latency\_archived.json} \\
+Code generation, C5-O prompt, OpenRef test & Qwen2.5-Coder-7B-Instruct & 8 & 1.45 & 1.35 & 2.34 & 19.6 & \texttt{latency/codegen\_latency\_archived.json} \\
+Code generation, C5-O prompt, OpenRef test & DeepSeek-Coder-V2-Lite-Instruct & 2 & 1.70 & 1.33 & 2.94 & 30.9 & \texttt{latency/codegen\_latency\_archived.json} \\
+Code generation, single request & Qwen2.5-Coder-7B-Instruct & 1 & 1.41 & 1.36 & 1.38 & 14.8 & \texttt{latency/codegen\_b1/summary.json} \\
+Code generation, single request & DeepSeek-Coder-V2-Lite-Instruct & 1 & 2.08 & 1.98 & 2.65 & 30.0 & \texttt{latency/codegen\_b1/summary.json} \\
+Property-test generation (E22), RefCOCO val & DeepSeek-Coder-V2-Lite-Instruct & 2 & 0.95 & - & - & 29.6 & \texttt{e22/tests\_refcoco\_val\_meta.json} \\
+Property-test generation (E22), RefCOCO+ val & DeepSeek-Coder-V2-Lite-Instruct & 2 & 1.31 & - & - & 29.6 & \texttt{e22/tests\_refcoco+\_val\_meta.json} \\
+Qwen3-VL-8B end to end (E9), RefCOCO testA & Qwen3-VL-8B-Instruct & 1 & 1.09 & - & - & - & \texttt{phase2a\_qwen3vl/qwen3vl\_refcoco\_summary.json} \\
+Qwen3-VL-8B end to end (E9), RefCOCO+ testA & Qwen3-VL-8B-Instruct & 1 & 1.06 & - & - & - & \texttt{phase2a\_qwen3vl/qwen3vl\_refcocop\_summary.json} \\
+Qwen3-VL-8B end to end (E9), RefCOCOg test & Qwen3-VL-8B-Instruct & 1 & 1.18 & - & - & - & \texttt{phase2a\_qwen3vl/qwen3vl\_refcocog\_summary.json} \\
+\bottomrule
+\end{tabular}

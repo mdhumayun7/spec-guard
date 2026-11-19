@@ -190,3 +190,11 @@ Phase 3 can start on the paper's analysis sections now. The framing should be co
 ## Addendum, 2026-11-18: cost of the PropTest-style check
 
 Open item 2 is answered from `results/e22/tests_{refcoco,refcoco+}_val_meta.json`. Writing the tests with DeepSeek-Coder-V2-Lite at batch 2 took 10,287.5 s for 10,834 RefCOCO val queries and 14,063.0 s for 10,758 RefCOCO+ val queries: 0.95 and 1.31 s per query, peak 30,268 MiB. Generating the program itself takes 1.70 to 1.86 s per query at batch 2 (OpenRef, B.4b), so the tests add about 51 to 77 percent to generation time; the whole-image rule adds no model call. Caveats: the field is `elapsed_s_this_run`, so a resumed job would undercount; the two timings come from different datasets; the GPU is shared. Research log: 2026-11-18 entry on E22 test-generation cost.
+
+---
+
+## Addendum, 2026-11-19: E23 and the comparison with 2026 systems
+
+E23 (registered 2026-11-18, tag `e23-registered`; result tag `e23-final`, commit 0635589) applied the E22 design to the archived E18 C5-DeepSeek programs on RefCOCO testA (5,657) and RefCOCO+ testA (5,726), the samples of E9, E14 and E20. Control C-E23 passed on both splits; no sample lacked a test. All four hypotheses hold: PropTest - program +11.72 (+10.50, +12.99) and +8.66 (+7.51, +9.82); RefCOCO rule - PropTest -1.47 (-2.55, -0.39); RefCOCO+ both - B0 +2.17 (+1.50, +2.84); RefCOCO both - B0 -0.83 (-1.63, -0.04). The rule was found on testA (E20), as stated at registration, so H3 is a replication with that limitation. The roadmap Section 18 table is `results/tables/phase2b_t7.{md,tex}`: Qwen3-VL-8B end to end is 24.52 to 40.74 points above every program condition on the same samples (the research log's first statement of this range was corrected on 2026-11-19). Gate reading unchanged.
+
+New open items: qualitative figure from archived records with a pre-specified selection rule; independent second coding of the E19 taxonomy by the student, with agreement reported; figures and the study-overview figure committed after the student's visual check.
