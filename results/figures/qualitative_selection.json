@@ -1,0 +1,27 @@
+{
+ "rule": "random.Random(4).sample(sorted eligible indices, 2) per category; see module docstring",
+ "eligible": {
+  "a": 601,
+  "b": 61,
+  "c": 231,
+  "d": 790
+ },
+ "picked": {
+  "a": [
+   2412,
+   3030
+  ],
+  "b": [
+   654,
+   4175
+  ],
+  "c": [
+   2623,
+   3078
+  ],
+  "d": [
+   744,
+   1145
+  ]
+ }
+}

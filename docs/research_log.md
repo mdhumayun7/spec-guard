@@ -1458,3 +1458,25 @@ The E23 reading states that Qwen3-VL-8B end to end is "21 to 32 points above eve
 Computed from results/e23/e23_results.json, the gap is 24.52 to 40.74 points across the four
 program conditions and both splits (smallest: RefCOCO testA, rule and check; largest: RefCOCO+ testA,
 program alone). The earlier sentence is left unchanged above; this entry supersedes its numbers.
+
+## 2026-11-19 - Qualitative figure (fig_qualitative)
+
+Selection rule fixed in scripts/make_qualitative_figure.py and committed before the script was run
+(commit 7cbbbc2): RefCOCO testA, modern C5-DeepSeek records (E23 copy); four categories; two samples
+per category drawn with random.Random(4) from the sorted eligible indices; no other filter.
+Convention control before drawing: program 54.98, B0 69.70 and Qwen3-VL-8B 93.39 recomputed from the
+records equal the archived summaries, so box keys and coordinates are correct.
+Eligible: (a) whole image returned, program wrong, B0 right 601; (b) program right, Qwen3-VL-8B wrong 61;
+(c) program right, property test fails, B0 wrong 231; (d) program and B0 wrong without a whole-image
+return 790. Category (a) equals the E20 count of code F (601), found by a different script.
+Picked: a 2412, 3030; b 654, 4175; c 2623, 3078; d 744, 1145. Each pick was checked against its
+category conditions and every box lies inside its image. Sample 4175 is near the threshold (program
+IoU 0.53, Qwen3-VL-8B 0.47); kept, because the rule was fixed. In 654 and 1145 the program box equals
+the B0 box (the descriptive phrase passed to find(), C5). Queries are shown verbatim, including the
+dataset's own spelling ("girl in wite").
+Caption draft: Examples from RefCOCO testA, two per category, drawn at random (seed 4) by a rule fixed
+before viewing. Dashed black: ground truth; blue: C5-DeepSeek program; orange: B0, SAM 3 top-1 for the
+full expression; green: Qwen3-VL-8B. (a) The program returns the whole image; G4 routes the sample to
+B0. (b) The program is right where Qwen3-VL-8B is wrong; the second example lies near the IoU 0.5
+threshold. (c) A correct program fails its generated property test and is routed to a wrong B0 box.
+(d) The program and B0 are both wrong.
