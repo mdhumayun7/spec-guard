@@ -1425,3 +1425,29 @@ batch 2, max_new_tokens 192, peak 30,268 MiB. elapsed_s_this_run 10,287.5 s for 
 generation time; the whole-image rule adds no model call. Caveats: the field covers the last run only
 if a job was resumed; different datasets; shared GPU. This supports stating the rule's advantage as
 cost, with these caveats.
+
+## 2026-11-19 - E23 result: PropTest-style check and whole-image rule on testA (jobs 33685, 33686, 33691, 33692)
+
+Registered 2026-11-18 (tag e23-registered) before any E23 job; records archived with SHA-256 before
+analysis (commit ca31a75). Test extraction: no sample without a test on either split (stop rule not
+triggered). Control C-E23 passed on both splits: record SHA-256 matches the manifest; program 54.98 and
+49.53 equal E18; B0 69.70 and 58.35 equal E14; rule 65.23 and 60.32 equal E20.
+results/e23/e23_results.json; ref_id cluster bootstrap, 10,000 draws, seed 4.
+  RefCOCO testA (5,657): program 54.98, PropTest 66.70, rule 65.23, both 68.87, B0 69.70;
+    Qwen3-VL-8B end to end 93.39 (E9, same samples).
+  RefCOCO+ testA (5,726): program 49.53, PropTest 58.19, rule 60.32, both 60.51, B0 58.35;
+    Qwen3-VL-8B end to end 90.27.
+H1 (PropTest raises accuracy on both) holds: +11.72 (+10.50, +12.99) and +8.66 (+7.51, +9.82).
+H2 (RefCOCO, rule below PropTest) holds: -1.47 (-2.55, -0.39).
+H3 (RefCOCO+, both above B0) holds: +2.17 (+1.50, +2.84).
+H4 (RefCOCO, both below B0) holds: -0.83 (-1.63, -0.04); the upper bound is close to zero.
+Descriptive, pre-specified: PropTest - B0 -3.01 (-3.91, -2.10) and -0.16 (-0.98, +0.68); PropTest
+routes 52.02 and 56.11 percent of samples to B0, the rule 20.58 and 25.69 percent; 19.59 and 22.84
+percent of whole-image returns pass their test. Not hypothesised: on RefCOCO+ testA the rule exceeds
+PropTest, +2.13 (+1.27, +3.00), where val gave a tie.
+
+Reading: E22 replicates on testA. The combination of the rule and the PropTest-style check is above B0
+on RefCOCO+ on two splits (val, descriptive; testA, registered), with the limitation stated at
+registration that the rule was found on testA, so the testA result is not an independent confirmation
+of the rule. On RefCOCO no check reaches B0. Qwen3-VL-8B end to end is 21 to 32 points above every
+program condition on the same samples (results/tables/phase2b_t7.md). The gate reading is unchanged.

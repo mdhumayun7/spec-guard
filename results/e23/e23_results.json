@@ -1,0 +1,131 @@
+{
+ "refcoco": {
+  "n": 5657,
+  "test_outcomes": {
+   "pass": 2714,
+   "assert_fail": 2862,
+   "program_fail": 68,
+   "test_error": 13
+  },
+  "acc": {
+   "program": 54.98,
+   "proptest": 66.7,
+   "rule": 65.23,
+   "both": 68.87,
+   "b0": 69.7,
+   "qwen3vl_8b_e9": 93.39
+  },
+  "proptest_minus_program": [
+   11.72,
+   10.5,
+   12.99
+  ],
+  "rule_minus_proptest": [
+   -1.47,
+   -2.55,
+   -0.39
+  ],
+  "both_minus_b0": [
+   -0.83,
+   -1.63,
+   -0.04
+  ],
+  "proptest_minus_b0": [
+   -3.01,
+   -3.91,
+   -2.1
+  ],
+  "routed_to_b0_pct": {
+   "proptest": 52.02,
+   "rule": 20.58
+  },
+  "whole_image_returns": 1164,
+  "whole_image_pass_pct": 19.59
+ },
+ "refcoco+": {
+  "n": 5726,
+  "test_outcomes": {
+   "assert_fail": 3146,
+   "pass": 2513,
+   "program_fail": 65,
+   "test_error": 2
+  },
+  "acc": {
+   "program": 49.53,
+   "proptest": 58.19,
+   "rule": 60.32,
+   "both": 60.51,
+   "b0": 58.35,
+   "qwen3vl_8b_e9": 90.27
+  },
+  "proptest_minus_program": [
+   8.66,
+   7.51,
+   9.82
+  ],
+  "rule_minus_proptest": [
+   2.13,
+   1.27,
+   3.0
+  ],
+  "both_minus_b0": [
+   2.17,
+   1.5,
+   2.84
+  ],
+  "proptest_minus_b0": [
+   -0.16,
+   -0.98,
+   0.68
+  ],
+  "routed_to_b0_pct": {
+   "proptest": 56.11,
+   "rule": 25.69
+  },
+  "whole_image_returns": 1471,
+  "whole_image_pass_pct": 22.84
+ },
+ "control": {
+  "refcoco": {
+   "sha256_matches_manifest": true,
+   "program_vs_e18": [
+    54.98,
+    54.98
+   ],
+   "b0_vs_e14": [
+    69.7,
+    69.7
+   ],
+   "rule_vs_e20": [
+    65.23,
+    65.23
+   ],
+   "passed": true,
+   "no_test_pct": 0.0,
+   "stop_rule_triggered": false
+  },
+  "refcoco+": {
+   "sha256_matches_manifest": true,
+   "program_vs_e18": [
+    49.53,
+    49.53
+   ],
+   "b0_vs_e14": [
+    58.35,
+    58.35
+   ],
+   "rule_vs_e20": [
+    60.32,
+    60.32
+   ],
+   "passed": true,
+   "no_test_pct": 0.0,
+   "stop_rule_triggered": false
+  }
+ },
+ "control_passed": true,
+ "H1_proptest_raises_both": true,
+ "H2_refcoco_rule_below_proptest": true,
+ "H3_refcocop_both_above_b0": true,
+ "H4_refcoco_both_below_b0": true
+}
