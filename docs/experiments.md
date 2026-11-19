@@ -1602,3 +1602,13 @@ matrix, and both coders' counts (scripts/e19_agreement.py). The recorded codes a
 the second coding; disagreements are reported, not adjudicated. Independence: the student confirmed
 the recorded codes (amendment 4), so a coder who has not seen them is preferred. Who coded, and
 whether that person had seen the recorded codes, is stated with the result.
+
+### E19 amendment 6 (2026-11-19, after the second coding, before agreement is computed)
+Who coded. The second coding was done by the assistant that proposed the recorded codes
+(amendment 4), working from the blind package only (reading.txt and definitions.txt). It did not
+open results/e19/taxonomy/*_codes.tsv or key.json before the sheet was complete. Because the coder
+is the same, the result is reported as intra-coder (test-retest) reliability, not as inter-coder
+agreement, and it does not establish that the taxonomy is reproducible by an independent coder.
+An independent second coder remains an open item. The analysis (scripts/e19_agreement.py) is
+unchanged.
+

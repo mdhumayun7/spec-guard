@@ -1,81 +1,81 @@
 item	code	also	note
-1			
-2			
-3			
-4			
-5			
-6			
-7			
-8			
-9			
-10			
-11			
-12			
-13			
-14			
-15			
-16			
-17			
-18			
-19			
-20			
-21			
-22			
-23			
-24			
-25			
-26			
-27			
-28			
-29			
-30			
-31			
-32			
-33			
-34			
-35			
-36			
-37			
-38			
-39			
-40			
-41			
-42			
-43			
-44			
-45			
-46			
-47			
-48			
-49			
-50			
-51			
-52			
-53			
-54			
-55			
-56			
-57			
-58			
-59			
-60			
-61			
-62			
-63			
-64			
-65			
-66			
-67			
-68			
-69			
-70			
-71			
-72			
-73			
-74			
-75			
-76			
-77			
-78			
-79			
-80			
+1	N	D	single objects sorted, no columns; ascending sort for top
+2	E	G,D,B	edge test; clauses swapped; ascending for top
+3	E	G,D,B	edge test; clauses swapped; ascending for top
+4	E	G,B	edge test; clauses swapped; no attribute top
+5	E	G,D,B	edge test; clauses swapped; ascending for top
+6	D		rows[-1] after ascending sort is the top row
+7	N	D,B	count slice, no rows; descending sort called bottom
+8	D		rows[-1] after ascending sort is the top row
+9	E	G,B	edge test; clauses swapped; no attribute top
+10	G		columns partitioned by count
+11	D		rows[0] after descending sort is the top row
+12	N	B	single index, no columns
+13	N	B	count slice; ordinals swapped
+14	E	G,D	edge test; ascending for top
+15	G	B,D	edge test; columns[3] for right first; ascending for top
+16	N	B	count slice; ordinals swapped
+17	G	B,D	edge test; clauses swapped; ascending for top
+18	N		count slice, no columns
+19	G	B	difference negative after descending sort, one row only; rows[-1]; no return value
+20	G	B,D	edge test; clauses swapped; ascending for top
+21	D		rows[-1] after ascending sort is the top row
+22	N	B	count slice; index 5 for top first
+23	G	B,D	edge test; clauses swapped; ascending for top
+24	G	B,D	edge test; clauses swapped; ascending for top
+25	E	G,B,D	edge test; clauses swapped; ascending for top
+26	G	D,B	rows partitioned by count; rows[-2] for fifth from bottom
+27	N	B	count slice, no vertical sort
+28	N	B	count slice, no vertical sort
+29	D		rows[-1] after ascending sort is the top row
+30	E	N	crop of one peach, no columns
+31	E	N	single index, no columns
+32	N		count slice, no columns
+33	A	D	row built for a column template; ascending for top
+34	G	B,D	edge test; clauses swapped; ascending for top
+35	N	B	count slice, no vertical sort
+36	E	G,B	edge test; columns[3] for first; no attribute top
+37	G	B,D	edge test; clauses swapped; ascending for top
+38	N	B	count slice, no vertical sort
+39	N		count slice, no columns
+40	E	G,B,D	difference never positive, one column; clauses swapped; ascending for top
+41	N	D	single objects sorted, no columns; ascending sort for top
+42	N		lexicographic sort, no columns
+43	N	B	slice keeps all; index 1 for top fourth
+44	D		rows[-1] after ascending sort is the top row
+45	N	B	count slice; index 1 for top fifth
+46	G	B	edge test; clauses swapped
+47	D		rows[-1] after ascending sort is the top row
+48	D	B	seed column chosen by count index; ascending for top
+49	N	B	count slice, no vertical sort
+50	E	G,B,D	edge test; clauses swapped; ascending for top
+51	E	G,B,D	edge test; columns[5] for second; ascending for top
+52	N	D	single objects sorted, no columns; ascending sort for top
+53	D		rows[-1] after ascending sort is the top row
+54	D	B	columns[4] for first column; ascending for top
+55	G	B,D	edge test; clauses swapped; ascending for top
+56	E	G	columns partitioned by count
+57	E	G,B	edge test; clauses swapped; no attribute top
+58	G	D	edge test; ascending for top
+59	D		rows[-1] after ascending sort is the top row
+60	G	B,D	edge test; clauses swapped; ascending for top
+61	N	B	slice keeps all; index 1 for top fourth
+62	G	B,D	edge overlap test; columns[1] for first; ascending for top
+63	N		count slice, no columns
+64	N	B	count slice; ordinals swapped
+65	D		rows[-1] after ascending sort is the top row
+66	N	D	half slice by ascending vertical, bottom half; top clause unused
+67	N	B	slice keeps all; index 1 for top fourth
+68	N	B	no columns; index 3 for top second
+69	E	G,B	edge test; columns[3] for first; no attribute top
+70	E	G,B,D	difference never positive, one column; clauses swapped; ascending for top
+71	G	B,D	edge test; clauses swapped; ascending for top
+72	D	B	rows[-1] is the top row; index 4 for right sixth
+73	E	N	crop of one peach, no columns
+74	N	B	count slice; index 4 for top first
+75	N	B	count slice, no vertical sort
+76	A	G,B	count bounds applied to a vertical sort; rows grouped for a column template; rows[0] for fourth
+77	B		columns ordered by vertical sum, [4] for left first; first member returned for top fifth
+78	G	B	edge test; clauses swapped
+79	N	D	filter drops the highest peaches; no columns
+80	G	B,D	edge test; clauses swapped; ascending for top
