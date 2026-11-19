@@ -198,3 +198,25 @@ Open item 2 is answered from `results/e22/tests_{refcoco,refcoco+}_val_meta.json
 E23 (registered 2026-11-18, tag `e23-registered`; result tag `e23-final`, commit 0635589) applied the E22 design to the archived E18 C5-DeepSeek programs on RefCOCO testA (5,657) and RefCOCO+ testA (5,726), the samples of E9, E14 and E20. Control C-E23 passed on both splits; no sample lacked a test. All four hypotheses hold: PropTest - program +11.72 (+10.50, +12.99) and +8.66 (+7.51, +9.82); RefCOCO rule - PropTest -1.47 (-2.55, -0.39); RefCOCO+ both - B0 +2.17 (+1.50, +2.84); RefCOCO both - B0 -0.83 (-1.63, -0.04). The rule was found on testA (E20), as stated at registration, so H3 is a replication with that limitation. The roadmap Section 18 table is `results/tables/phase2b_t7.{md,tex}`: Qwen3-VL-8B end to end is 24.52 to 40.74 points above every program condition on the same samples (the research log's first statement of this range was corrected on 2026-11-19). Gate reading unchanged.
 
 New open items: qualitative figure from archived records with a pre-specified selection rule; independent second coding of the E19 taxonomy by the student, with agreement reported; figures and the study-overview figure committed after the student's visual check.
+
+---
+
+## Addendum, 2026-11-19: E19 second coding and the open items
+
+E19 second coding (amendments 5 and 6; commits 7261e08, ad34676). The assistant that proposed the recorded codes re-coded the 80 coded programs from the blind package. It did not open the recorded codes or the key. This is intra-coder reliability, not inter-coder agreement. Agreement, raw / Cohen's kappa (95 percent bootstrap interval):
+
+- All 80: 73.75 / 0.661 (0.542, 0.776).
+- Qwen: 100.0 / 1.0.
+- DeepSeek: 47.5 / 0.343 (0.182, 0.506).
+
+All 21 disagreements are DeepSeek. In 17 of them, the recorded code G became N; all 17 are count-slice programs. The disagreement is systematic at the N/G boundary: the definitions do not say whether a single count-based slice is N or G.
+
+Consequence for Paper 1: report N and G jointly for DeepSeek, and state the ambiguity. The finding that DeepSeek replaces grouping by count-based slicing holds under both codings. The recorded codes are unchanged (amendment 5). Research log: 2026-11-19 entry on E19 second coding.
+
+Status of the open items added on 2026-11-19:
+
+- Qualitative figure: committed (selection rule 7cbbbc2, figure d16c4aa).
+- Paper figures, study-overview figure and latency table: committed (8bd4e50).
+- E19 second coding: done, as an intra-coder check.
+
+Still open: an independent second coder for E19, to be decided with the supervisor. Also open: the supervisor's confirmation of the Week 8 gate, the submission date and the venue.
