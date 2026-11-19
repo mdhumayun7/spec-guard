@@ -1591,3 +1591,14 @@ not evaluated on that split and the extraction failure is reported.
 Pre-specified, descriptive. PropTest - B0; share of whole-image returns that pass their test;
 share of samples routed to B0 by each check. The Section 18 comparison table reports E9
 Qwen3-VL-8B accuracy on the same samples beside these conditions, without a registered test.
+
+### E19 amendment 5 (2026-11-19, before any second coding)
+Inter-coder agreement. The 80 coded programs are re-coded by a second coder from a blind package
+(scripts/e19_second_coder_sheet.py: items pooled across both generators, shuffled with seed 19,
+generator hidden, no recorded code shown; the package script never reads the *_codes.tsv files).
+Only primary codes are compared. Reported: raw agreement and Cohen's kappa, overall and per
+generator, with a 95 percent bootstrap interval over items (10,000 draws, seed 4), the confusion
+matrix, and both coders' counts (scripts/e19_agreement.py). The recorded codes are not changed by
+the second coding; disagreements are reported, not adjudicated. Independence: the student confirmed
+the recorded codes (amendment 4), so a coder who has not seen them is preferred. Who coded, and
+whether that person had seen the recorded codes, is stated with the result.

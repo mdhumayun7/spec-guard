@@ -1,0 +1,322 @@
+{
+ "1": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00159"
+ },
+ "2": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00047"
+ },
+ "3": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00161"
+ },
+ "4": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00108"
+ },
+ "5": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00054"
+ },
+ "6": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00138"
+ },
+ "7": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00138"
+ },
+ "8": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00048"
+ },
+ "9": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00030"
+ },
+ "10": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00187"
+ },
+ "11": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00155"
+ },
+ "12": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00191"
+ },
+ "13": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00187"
+ },
+ "14": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00046"
+ },
+ "15": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00139"
+ },
+ "16": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00132"
+ },
+ "17": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00070"
+ },
+ "18": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00106"
+ },
+ "19": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00003"
+ },
+ "20": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00103"
+ },
+ "21": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00016"
+ },
+ "22": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00136"
+ },
+ "23": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00106"
+ },
+ "24": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00080"
+ },
+ "25": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00034"
+ },
+ "26": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00175"
+ },
+ "27": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00103"
+ },
+ "28": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00063"
+ },
+ "29": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00041"
+ },
+ "30": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00028"
+ },
+ "31": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00055"
+ },
+ "32": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00109"
+ },
+ "33": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00031"
+ },
+ "34": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00065"
+ },
+ "35": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00035"
+ },
+ "36": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00053"
+ },
+ "37": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00149"
+ },
+ "38": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00087"
+ },
+ "39": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00083"
+ },
+ "40": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00131"
+ },
+ "41": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00158"
+ },
+ "42": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00130"
+ },
+ "43": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00134"
+ },
+ "44": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00042"
+ },
+ "45": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00073"
+ },
+ "46": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00128"
+ },
+ "47": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00042"
+ },
+ "48": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00057"
+ },
+ "49": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00040"
+ },
+ "50": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00119"
+ },
+ "51": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00135"
+ },
+ "52": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00111"
+ },
+ "53": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00043"
+ },
+ "54": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00060"
+ },
+ "55": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00036"
+ },
+ "56": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00058"
+ },
+ "57": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00191"
+ },
+ "58": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00163"
+ },
+ "59": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00019"
+ },
+ "60": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00094"
+ },
+ "61": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00067"
+ },
+ "62": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00100"
+ },
+ "63": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00044"
+ },
+ "64": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00129"
+ },
+ "65": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00156"
+ },
+ "66": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00017"
+ },
+ "67": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00054"
+ },
+ "68": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00131"
+ },
+ "69": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00061"
+ },
+ "70": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00153"
+ },
+ "71": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00084"
+ },
+ "72": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00175"
+ },
+ "73": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00123"
+ },
+ "74": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00033"
+ },
+ "75": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00047"
+ },
+ "76": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00120"
+ },
+ "77": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00115"
+ },
+ "78": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00066"
+ },
+ "79": {
+  "generator": "DS",
+  "sample_id": "test:ordinal:00122"
+ },
+ "80": {
+  "generator": "7B",
+  "sample_id": "test:ordinal:00040"
+ }
+}

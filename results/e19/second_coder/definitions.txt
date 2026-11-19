@@ -1,0 +1,18 @@
+Error taxonomy, registered before test results, applied to failed two-clause test programs
+(F1 = 0): a seeded random sample of 40 per generator (seed 4; all if fewer than 40). Each
+program is assigned the first applicable code, in this order:
+  E  runtime error (the executor's error field is set)
+  N  no grouping: no rows or columns are built
+  A  wrong axis: groups rows when the template names columns, or the reverse
+  G  wrong grouping criterion: compares edges or uses a gap test that cannot separate lines
+  D  wrong direction: sort order inconsistent with the template direction under the
+     bottom-left origin (larger vertical_center is higher)
+  B  wrong binding: an ordinal is applied to the wrong clause, or an index is off by one
+  P  logic correct as read; the failure lies in the detections (missing or extra objects)
+
+Instructions
+- Read each item's program against its expression. Give the FIRST applicable code in the
+  order E, N, A, G, D, B, P in the 'code' column.
+- In 'also', list every other applicable code, comma separated (E19 amendment 3); leave empty if none.
+- Use the error field; do not run programs or look at any other file.
+- Do not open results/e19/taxonomy/*_codes.tsv or key.json until coding is complete.
