@@ -1480,3 +1480,29 @@ full expression; green: Qwen3-VL-8B. (a) The program returns the whole image; G4
 B0. (b) The program is right where Qwen3-VL-8B is wrong; the second example lies near the IoU 0.5
 threshold. (c) A correct program fails its generated property test and is routed to a wrong B0 box.
 (d) The program and B0 are both wrong.
+
+## 2026-11-19 - E19 second coding: intra-coder reliability (amendments 5 and 6)
+
+Second coding of the 80 E19 programs from the blind package (items pooled and shuffled, seed 19;
+generator and recorded codes hidden). Coder: the AI assistant that proposed the recorded codes,
+so the result is intra-coder (test-retest) reliability, not inter-coder agreement (amendment 6).
+The coder did not open the *_codes.tsv files or key.json before the sheet was complete
+(sheet sha256 d5bff2a1...). Script: scripts/e19_agreement.py, unchanged; output
+results/e19/second_coder/agreement.json (commit 7261e08). Primary codes only.
+
+Agreement, raw / Cohen's kappa (95 percent bootstrap interval over items, 10,000 draws, seed 4):
+all 80: 73.75 / 0.661 (0.542, 0.776); Qwen 40: 100.0 / 1.0; DeepSeek 40: 47.5 / 0.343
+(0.182, 0.506).
+
+Disagreements: 21, all DeepSeek. 17 are recorded G re-coded N, all count-slice programs (ordinal
+read as a fraction of the sorted list). The other 4: G to D 2, G to B 1, A to N 1. E, N and D
+agree in every item in both samples. DeepSeek primary counts, second coding: N 27, D 6, E 3, G 2,
+A 1, B 1.
+
+Reading: the disagreement is systematic, at the N/G boundary. The definitions do not say whether a
+single count-based slice is "no grouping" (N) or "a criterion that cannot separate lines" (G).
+The DeepSeek split between N and G is therefore not reliable. The finding that DeepSeek
+replaces grouping by count-based slicing holds under both codings. Qwen's perfect agreement is weak
+evidence, because its programs are near-identical templates and the coder is the same. Recorded codes
+are not changed and disagreements are not adjudicated (amendment 5). For the paper: report N and G
+jointly for DeepSeek, state the boundary ambiguity, and keep an independent coder as an open item.
