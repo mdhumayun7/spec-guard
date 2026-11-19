@@ -1,0 +1,7 @@
+# E24: fresh testB programs, modern stack after D34, SAM 3 at 0.3 (D33). Spec-Guard cell first.
+refcoco  testB outputs/runs/*m1_refcoco_testB_DeepSeek-Coder-V2-Lite_depth_desc_greedy/programs.jsonl  e24_c5_ds_refcoco_testB
+refcoco+ testB outputs/runs/*m1_refcoco+_testB_DeepSeek-Coder-V2-Lite_depth_desc_greedy/programs.jsonl e24_c5_ds_refcocop_testB
+refcoco  testB outputs/runs/*m1_refcoco_testB_DeepSeek-Coder-V2-Lite_base_greedy/programs.jsonl        e24_c1_ds_refcoco_testB
+refcoco+ testB outputs/runs/*m1_refcoco+_testB_DeepSeek-Coder-V2-Lite_base_greedy/programs.jsonl       e24_c1_ds_refcocop_testB
+refcoco  testB outputs/runs/*m1_refcoco_testB_7B_depth_desc_greedy/programs.jsonl                      e24_c5_q7_refcoco_testB
+refcoco+ testB outputs/runs/*m1_refcoco+_testB_7B_depth_desc_greedy/programs.jsonl                     e24_c5_q7_refcocop_testB

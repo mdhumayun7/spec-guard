@@ -1612,3 +1612,94 @@ agreement, and it does not establish that the taxonomy is reproducible by an ind
 An independent second coder remains an open item. The analysis (scripts/e19_agreement.py) is
 unchanged.
 
+## E24 - Spec-Guard confirmed on untouched testB splits, with a component ablation and a second generator (registered 2026-11-19, before any E24 job)
+
+Purpose. The whole-image rule was found on testA (E20). It and the PropTest-style check were then
+tested on val (E21, E22) and testA (E23). The combination of the two was above the PropTest-style
+check on all four of those splits, but that comparison was never registered, and the rule was
+derived from testA. E24 tests the method claim once, on RefCOCO testB (5,095 expressions, 1,810
+referents) and RefCOCO+ testB (4,889 expressions, 1,798 referents). No earlier experiment has used
+either split (D23; lifted for E24 only, D38).
+
+Method under test. Spec-Guard is the C5 program (DeepSeek-Coder-V2-Lite, prompts/
+api_depth_desc.prompt), the whole-image rule (E21: returned box equal to the whole image within
+1 px) and the PropTest-style test (E22 design, D36). A sample goes to corrected B0 when the program
+fails, its test does not pass, or it returns the whole image. Nothing is tuned on testB: the
+prompts, models, decoding, thresholds, test prompt and rule are those of E21 to E23.
+
+Cells.
+- c5_ds: the Spec-Guard programs.
+- c1_ds: DeepSeek with prompts/api.prompt; the specification ablation.
+- c5_q7: Qwen2.5-Coder-7B-Instruct with the C5 prompt; the replication with a second generator.
+
+Pipeline.
+- Generation: greedy, 320 new tokens, batch 2 for DeepSeek and 8 for Qwen
+  (scripts/run_grid_gen_v4.sh, SPLIT=testB).
+- Execution: modern stack after D34, SAM 3 at 0.3 (D33), scripts/run_e7.sh with
+  configs/e24_cells.txt.
+- Tests: DeepSeek, prompts/proptest_refcoco.prompt, greedy, 192 new tokens, batch 2
+  (scripts/run_e22_gen.sh). There is one test per query, shared by all cells; each test is run on
+  each cell's returned patch (scripts/run_e24_testexec.sh).
+- B0: corrected B0, the SAM 3 top-1 detection for the full expression
+  (scripts/e14_detector_pass.py --splits testB), after that script's control on the first 300
+  RefCOCO testA samples.
+- Archiving: programs and execution records are copied with SHA-256
+  (scripts/e24_archive_records.py) before any analysis.
+
+Conditions per cell, on the same samples: program; rule; PropTest; both. "Both" for c5_ds is
+Spec-Guard. Statistics: 95 percent ref_id cluster bootstrap, 10,000 draws, seed 4. Analysis:
+scripts/e24_analyze.py, committed with this registration.
+
+Control C-E24. It runs before any hypothesis is evaluated; if any part fails, none is evaluated.
+(a) The analysis core, applied to the E22 inputs, reproduces every accuracy in
+    results/e22/e22_results.json within 0.01 and every interval exactly. This was checked on
+    2026-11-19 before registration: all accuracies and intervals were reproduced.
+(b) Every archived testB record file matches its MANIFEST SHA-256 and has the split's count.
+(c) Records, test outcomes and B0 rows cover the same indices, and every index carries the same
+    query in the records and the B0 rows.
+(d) B0 accuracy recomputed by the analysis equals corrected_b0_acc_iou50 in the E14 testB
+    summary, within 0.01.
+
+Stop rule. A cell-split with no test for more than 5 percent of its samples is not evaluated.
+Hypotheses that need it are not evaluated, and the failure is reported.
+
+Primary hypotheses (c5_ds).
+H1. Spec-Guard - PropTest > 0 on both splits; the interval excludes zero. (Descriptive so far:
+    val +1.58 and +1.55, testA +2.17 and +2.32, from the archived tables.)
+H2. Spec-Guard - program > 0 on both splits; the interval excludes zero.
+H3. On RefCOCO+ testB, Spec-Guard - B0 > 0; the interval excludes zero.
+H4. On RefCOCO testB, Spec-Guard - B0 < 0; the interval excludes zero. (Predicted from val and
+    testA.)
+
+Secondary hypotheses.
+H5. Specification helps under the full guard: c5_ds both - c1_ds both > 0 on both splits.
+H6. H1 holds for Qwen2.5-Coder-7B: c5_q7 both - c5_q7 PropTest > 0 on both splits.
+H7 (selective prediction, called E26 in planning). On the samples Spec-Guard accepts (not routed
+    to B0), program accuracy minus program accuracy on all samples > 0 on both splits.
+H8 (selective prediction). On RefCOCO+ testB, on the samples Spec-Guard accepts, program - B0 > 0
+    (paired). Basis: on the E23 testA records, computed on 2026-11-19 while preparing this
+    registration and descriptive only, the accepted programs were above B0 on RefCOCO+ testA
+    (75.56 against 69.87) and below it on RefCOCO testA (79.24 against 81.13). No hypothesis is
+    made for RefCOCO.
+
+Multiplicity. H1 to H4 are primary and are each judged at 95 percent; H5 to H8 are secondary. No
+correction is applied; every hypothesis is reported, whatever the outcome.
+
+Decision rule for Paper 1. If H1 holds on both splits, Paper 1 is proposed as diagnosis plus
+method (roadmap Section 10). If H1 fails on either split, no advantage of Spec-Guard over the
+PropTest-style check is claimed, and Paper 1 stays the diagnostic paper with a compositional
+result (decisions.md, 2026-11-18). Either way, the decision is recorded in docs/decisions.md.
+
+Not done. No other rule, threshold, prompt or cell is tried on testB. There is no smoke run on
+testB; the pipeline is unchanged except for split support (D38). The execution logs print one
+program accuracy per cell; no check or comparison is computed before scripts/e24_analyze.py runs.
+
+Descriptive, pre-specified:
+- every cell under every check;
+- B0;
+- routed shares;
+- whole-image returns and their test pass share;
+- the accepted share, with program and B0 accuracy on the accepted samples;
+- the risk-coverage curve and its area for B0 ranked by detector score.
+
+Estimated compute: about 19 GPU-hours.

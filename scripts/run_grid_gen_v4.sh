@@ -7,6 +7,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=UNLIMITED
 
+# v5: expected counts for testB, refcoco 5095, refcoco+ 4889 (E24, D38).
 # v4: SPLIT env (default testA); expected counts refcoco/testA 5657, refcoco+/testA 5726, refcocog/test 9602.
 # v3: adds key yicoder, optional 3rd arg (prompt file list), MAXNEW env (default 320), gpumem log.
 # v2: a cell is skipped only if programs.jsonl has the full testA count (5657 / 5726).
@@ -88,7 +89,7 @@ from pathlib import Path
 s = Path('prompts/$PROMPT').stem.replace('api_','').replace('api','base')
 print(s)")
     EXPECT="outputs/runs/*m1_${DS}_${SPLIT}_${SHORT}_${TAG}_greedy"
-    case "$DS/$SPLIT" in refcoco/testA) WANT=5657;; refcoco+/testA) WANT=5726;; refcocog/test) WANT=9602;; refcoco/val) WANT=10834;; refcoco+/val) WANT=10758;; *) echo "no expected count for $DS/$SPLIT"; exit 2;; esac
+    case "$DS/$SPLIT" in refcoco/testA) WANT=5657;; refcoco+/testA) WANT=5726;; refcocog/test) WANT=9602;; refcoco/val) WANT=10834;; refcoco+/val) WANT=10758;; refcoco/testB) WANT=5095;; refcoco+/testB) WANT=4889;; *) echo "no expected count for $DS/$SPLIT"; exit 2;; esac
     COMPLETE=0
     for f in $EXPECT/programs.jsonl; do
       if [ -f "$f" ] && [ "$(wc -l < "$f")" -eq "$WANT" ]; then COMPLETE=1; fi

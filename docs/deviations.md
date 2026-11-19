@@ -312,3 +312,16 @@ a return is scored as kind "error" with error "InvalidPatch", IoU 0.
 Effect. Only samples that previously crashed the harness change. Every archived run completed,
 so none of them ever reached this path and no reported number changes. E21 RefCOCO+ val ran
 before the patch and completed; RefCOCO val is re-run with it.
+## D38 - testB used once, as the E24 confirmation split (2026-11-19)
+
+What. D23 omitted RefCOCO and RefCOCO+ testB. E24 uses both testB splits for the first time, for
+the confirmation of Spec-Guard only. It runs corrected B0, three program cells (C5 DeepSeek, C1
+DeepSeek, C5 Qwen2.5-Coder-7B) and the PropTest-style tests.
+Why. The whole-image rule was found on testA (E20), and the combination of rule and test was
+examined on val and testA. An untouched split is the only independent test (E23 registration).
+Code changes, split support only. scripts/e14_detector_pass.py accepts --splits testB, writes the
+testB file-order manifest, and labels each summary with its split. scripts/run_grid_gen_v4.sh knows
+the testB counts (RefCOCO 5095, RefCOCO+ 4889). scripts/proptest_exec.py takes --outdir; its
+default is unchanged.
+Effect. No earlier number changes. testB numbers are reported only for the E24 cells; D23
+otherwise stands.

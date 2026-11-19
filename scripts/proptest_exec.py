@@ -5,7 +5,7 @@ The patch is rebuilt from the program's archived box (top-left xyxy -> bottom-le
 left, lower, right, upper) on the modern stack (SigLIP 2 for verify_property and
 best_text_match, SAM 3 at 0.3 for exists), with the executor's builtins and a 60 s alarm.
 Outcomes: program_fail (error or non-patch return; no test run), no_test, test_error,
-assert_fail, pass. Output: results/e22/test_exec_<name>.jsonl. Runs in the specguard env.
+assert_fail, pass. Output: <outdir, default results/e22>/test_exec_<name>.jsonl. Runs in the specguard env.
 
   python scripts/proptest_exec.py --records R.jsonl --tests T.jsonl --version refcoco --split val --name refcoco_val
 """
@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--split", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--timeout", type=int, default=60)
+    ap.add_argument("--outdir", default="results/e22")
     a = ap.parse_args()
 
     import numpy as np
@@ -83,7 +84,7 @@ def main():
               "device": "cuda:0", "max_detections": 0, "find_nms_iou": 0.0})
     bus = ModuleBus(cfg=cfg, mock=False)
     safe = dict(_SAFE_BUILTINS)
-    dest = REPO / f"results/e22/test_exec_{a.name}.jsonl"
+    dest = REPO / a.outdir / f"test_exec_{a.name}.jsonl"
     dest.parent.mkdir(parents=True, exist_ok=True)
     counts, t0 = {}, time.time()
     with open(dest, "w") as fh:

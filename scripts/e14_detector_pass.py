@@ -23,6 +23,7 @@ Those samples are counted, not treated as mismatches.
 Usage:
   python scripts/e14_detector_pass.py --stack legacy --control-n 300
   python scripts/e14_detector_pass.py --stack legacy --control-n 300 --pass
+  python scripts/e14_detector_pass.py --stack modern --control-n 300 --pass --splits testB   (E24, D38)
 """
 import argparse
 import csv
@@ -50,8 +51,8 @@ IDS = REPO / "eval" / "sample_ids"
 GRID = [0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50]
 E7_THR = {"legacy": 0.2, "modern": 0.3}
 SETS = {
-    "refcoco":  ("refcoco",  "refs(unc).p", {"val": "val", "test": "testA"}),
-    "refcocop": ("refcoco+", "refs(unc).p", {"val": "val", "test": "testA"}),
+    "refcoco":  ("refcoco",  "refs(unc).p", {"val": "val", "test": "testA", "testB": "testB"}),
+    "refcocop": ("refcoco+", "refs(unc).p", {"val": "val", "test": "testA", "testB": "testB"}),
     "refcocog": ("refcocog", "refs(umd).p", {"test": "test"}),
 }
 
@@ -193,8 +194,8 @@ def run_pass(det, stack, which):
         split = splits[which]
         rows = rows_for(vdir, refs_file, split)
 
-        if which == "val":
-            man = IDS / f"{ds}_val_full_fileorder.tsv"
+        if which in ("val", "testB"):
+            man = IDS / f"{ds}_{which}_full_fileorder.tsv"
             if not man.exists():
                 with open(man, "w", newline="") as fh:
                     w = csv.writer(fh, delimiter="\t")
@@ -271,7 +272,7 @@ def summarise(stack, ds, recs):
         rows.append({"threshold": t, "mean_candidates": round(mean_len, 2),
                      "empty_pct": round(100 * empty / n, 2),
                      "old_b0_acc": round(100 * hit / n, 2)})
-    rep = {"stack": stack, "dataset": ds, "split": "val", "n": n,
+    rep = {"stack": stack, "dataset": ds, "split": ds.rsplit("_", 1)[-1], "n": n,
            "corrected_b0_acc_iou50": round(corrected, 2),
            "note": ("corrected_b0 takes the top detection unconditionally, so it does "
                     "not depend on the threshold; old_b0_acc keeps the whole-image "
@@ -279,7 +280,7 @@ def summarise(stack, ds, recs):
            "grid": rows}
     with open(OUT / f"e14_{stack}_{ds}_summary.json", "w") as fh:
         json.dump(rep, fh, indent=2)
-    print(f"\n  {stack} {ds} val, n={n}")
+    print(f"\n  {stack} {ds}, n={n}")
     print(f"  corrected B0 (top-1 unconditional): {corrected:.2f}")
     print(f"  {'thr':>5s} {'mean cands':>11s} {'empty%':>8s} {'old B0':>8s}")
     for d in rows:
@@ -293,7 +294,7 @@ def main():
     ap.add_argument("--stack", required=True, choices=["legacy", "modern"])
     ap.add_argument("--control-n", type=int, default=300)
     ap.add_argument("--pass", dest="do_pass", action="store_true")
-    ap.add_argument("--splits", default="val", choices=["val", "test"])
+    ap.add_argument("--splits", default="val", choices=["val", "test", "testB"])
     args = ap.parse_args()
     det = build_detector(args.stack)
     control(det, args.stack, args.control_n)
