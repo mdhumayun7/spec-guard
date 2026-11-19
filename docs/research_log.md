@@ -1451,3 +1451,10 @@ on RefCOCO+ on two splits (val, descriptive; testA, registered), with the limita
 registration that the rule was found on testA, so the testA result is not an independent confirmation
 of the rule. On RefCOCO no check reaches B0. Qwen3-VL-8B end to end is 21 to 32 points above every
 program condition on the same samples (results/tables/phase2b_t7.md). The gate reading is unchanged.
+
+## 2026-11-19 - Correction to the E23 result entry
+
+The E23 reading states that Qwen3-VL-8B end to end is "21 to 32 points above every program condition".
+Computed from results/e23/e23_results.json, the gap is 24.52 to 40.74 points across the four
+program conditions and both splits (smallest: RefCOCO testA, rule and check; largest: RefCOCO+ testA,
+program alone). The earlier sentence is left unchanged above; this entry supersedes its numbers.
