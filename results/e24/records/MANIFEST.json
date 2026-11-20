@@ -1,0 +1,56 @@
+{
+ "e24_c5_ds_refcoco_testB": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T164957__nogit__m2_e7_modern_e24_c5_ds_refcoco_testB/records.jsonl",
+  "copy": "results/e24/records/e24_c5_ds_refcoco_testB_records.jsonl",
+  "sha256": "e7505bed38d1427fac2b3d264646cc8fffeeaddcc1bb091acb100ffdb0ff4412",
+  "lines": 5095,
+  "programs_source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261119T201008__nogit__m1_refcoco_testB_DeepSeek-Coder-V2-Lite_depth_desc_greedy/programs.jsonl",
+  "programs_copy": "results/e24/programs/e24_c5_ds_refcoco_testB_programs.jsonl",
+  "programs_sha256": "576cdd59fb733d5ada06b0d99c21a8192d72f6a66f51e1bd92f45e6ed06c5858"
+ },
+ "e24_c5_ds_refcocop_testB": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T174131__nogit__m2_e7_modern_e24_c5_ds_refcocop_testB/records.jsonl",
+  "copy": "results/e24/records/e24_c5_ds_refcocop_testB_records.jsonl",
+  "sha256": "69e8df345024f14323893bc69a2385a08dc1c46851bc1b6e8c0dd2ebe98ec831",
+  "lines": 4889,
+  "programs_source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T061753__nogit__m1_refcoco+_testB_DeepSeek-Coder-V2-Lite_depth_desc_greedy/programs.jsonl",
+  "programs_copy": "results/e24/programs/e24_c5_ds_refcocop_testB_programs.jsonl",
+  "programs_sha256": "3edb021f8f9745077f957c76ff413cfd995209e7cf8964174c3d72a2460c1e2d"
+ },
+ "e24_c1_ds_refcoco_testB": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T183040__nogit__m2_e7_modern_e24_c1_ds_refcoco_testB/records.jsonl",
+  "copy": "results/e24/records/e24_c1_ds_refcoco_testB_records.jsonl",
+  "sha256": "2c87b438147d86f37ce976c2ba9e92503f469ad099120879f44faef61f7821b6",
+  "lines": 5095,
+  "programs_source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261119T223518__nogit__m1_refcoco_testB_DeepSeek-Coder-V2-Lite_base_greedy/programs.jsonl",
+  "programs_copy": "results/e24/programs/e24_c1_ds_refcoco_testB_programs.jsonl",
+  "programs_sha256": "fdb6e1bbcdcf554fbb5f91c00b5642792417f1208d73113b769de9ef2d676318"
+ },
+ "e24_c1_ds_refcocop_testB": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T183106__nogit__m2_e7_modern_e24_c1_ds_refcocop_testB/records.jsonl",
+  "copy": "results/e24/records/e24_c1_ds_refcocop_testB_records.jsonl",
+  "sha256": "ebdd9b9d691c866a63e2f98ca2a2faf521f6999f3bcb630a02b881922e1038e3",
+  "lines": 4889,
+  "programs_source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T103157__nogit__m1_refcoco+_testB_DeepSeek-Coder-V2-Lite_base_greedy/programs.jsonl",
+  "programs_copy": "results/e24/programs/e24_c1_ds_refcocop_testB_programs.jsonl",
+  "programs_sha256": "dcb6c6964850240a89fcda8549796e60ec26209a85eaa33d7605ca76725cbc2e"
+ },
+ "e24_c5_q7_refcoco_testB": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T201926__nogit__m2_e7_modern_e24_c5_q7_refcoco_testB/records.jsonl",
+  "copy": "results/e24/records/e24_c5_q7_refcoco_testB_records.jsonl",
+  "sha256": "b01745ea3253136918d4399f4122c6ff62b7d83a62978814ba020a2c209b1a74",
+  "lines": 5095,
+  "programs_source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T162418__nogit__m1_refcoco_testB_7B_depth_desc_greedy/programs.jsonl",
+  "programs_copy": "results/e24/programs/e24_c5_q7_refcoco_testB_programs.jsonl",
+  "programs_sha256": "100d622b716ffbf91c5a8b113896b3abe1c70f0be3359219a37ec6d31875e9fa"
+ },
+ "e24_c5_q7_refcocop_testB": {
+  "source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T211325__nogit__m2_e7_modern_e24_c5_q7_refcocop_testB/records.jsonl",
+  "copy": "results/e24/records/e24_c5_q7_refcocop_testB_records.jsonl",
+  "sha256": "eaf351727e8feb908d9cafe8cc0526460faff0131cf504d20c51eda2ad004ff3",
+  "lines": 4889,
+  "programs_source": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/outputs/runs/20261120T175825__nogit__m1_refcoco+_testB_7B_depth_desc_greedy/programs.jsonl",
+  "programs_copy": "results/e24/programs/e24_c5_q7_refcocop_testB_programs.jsonl",
+  "programs_sha256": "336bc9519f13c848057cf4e5009960c1a496322cf375bf84d165a4085c7db2eb"
+ }
+}
