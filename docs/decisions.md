@@ -107,3 +107,29 @@ The entries "Modern detector: SAM 3.1 rather than SAM 3" and "Modern depth model
 Mono Large" were superseded by deviations D25 and D26: the models used in every run are
 facebook/sam3 and Depth Anything V2 Large (docs/deviations.md). The original entries are kept
 unchanged. Papers and reports use the D25 and D26 names.
+
+## 2026-11-21 - Week 8 gate, updated after E24
+Question: does the method claim hold on data the whole-image rule was not derived from?
+Evidence, from E24 (registered 2026-11-19 before any job; untouched RefCOCO and RefCOCO+ testB;
+results/tables/phase2b_e24.md). Control C-E24 passed.
+- Spec-Guard - PropTest-style check: +0.94 (0.66, 1.25) and +0.78 (0.51, 1.07) with DeepSeek, and
+  +0.77 (0.49, 1.06) and +0.90 (0.59, 1.21) with Qwen2.5-Coder-7B (H1, H6).
+- Spec-Guard - program alone: +16.00 and +10.21 (H2).
+- Spec-Guard - B0: -3.24 (-4.13, -2.38) on RefCOCO (H4) and +0.22 (-0.60, +1.07) on RefCOCO+ (H3
+  falsified).
+- The checks select better programs: accepted minus all programs, +21.96 and +19.39 (H7). On the
+  accepted samples, the program does not beat B0 (H8 falsified).
+- E24 gives no ablation of the specification: DeepSeek C1 produced no correct program (H5 degenerate).
+Decision (proposed): Paper 1 is diagnosis plus method. It makes four claims:
+1. Programs lose to the detector they call.
+2. On the modern stack, most of that loss is the whole-image fallback.
+3. Spec-Guard (C5 program, whole-image rule and PropTest-style test, with fallback to corrected B0)
+   adds a small, consistent gain over the PropTest-style check on untouched data, with two
+   generators, and reaches B0 on RefCOCO+.
+4. Programs win on multi-target and fail on ordinal composition.
+Not claimed:
+- that Spec-Guard beats the detector or Qwen3-VL-8B (24.52 to 40.74 points behind on testA, T7);
+- that the specification's effect is measured by E24;
+- that the method's gain is large.
+This entry updates the Paper 1 framing of 2026-11-18, which stays unchanged.
+Status: proposed; supervisor confirmation pending.

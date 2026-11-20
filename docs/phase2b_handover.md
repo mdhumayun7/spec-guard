@@ -220,3 +220,40 @@ Status of the open items added on 2026-11-19:
 - E19 second coding: done, as an intra-coder check.
 
 Still open: an independent second coder for E19, to be decided with the supervisor. Also open: the supervisor's confirmation of the Week 8 gate, the submission date and the venue.
+
+---
+
+## Addendum, 2026-11-21: E24, the confirmation on untouched testB
+
+E24 was registered on 2026-11-19 (commit b022387, tag e24-registered) before any job. It used RefCOCO testB (5,095) and RefCOCO+ testB (4,889), which no earlier experiment had used (D38). The pipeline was frozen. Three program cells were each scored under four checks. Control C-E24 passed in full. Result: tag e24-final (commit 5a5f4d0). Table: results/tables/phase2b_e24.{md,tex}.
+
+| Condition (C5 DeepSeek) | RefCOCO testB | RefCOCO+ testB |
+|---|---|---|
+| Program alone | 48.62 | 39.68 |
+| Whole-image rule | 55.13 | 46.64 |
+| PropTest-style check | 63.67 | 49.11 |
+| Spec-Guard (rule and check) | 64.61 | 49.89 |
+| Corrected B0 | 67.85 | 49.66 |
+
+Hypotheses:
+
+- H1 (Spec-Guard above PropTest) holds: +0.94 (0.66, 1.25) and +0.78 (0.51, 1.07).
+- H2 (above program alone) holds.
+- H3 (RefCOCO+ above B0) is falsified: +0.22 (-0.60, +1.07).
+- H4 (RefCOCO below B0) holds: -3.24.
+- H6 (H1 with Qwen2.5-Coder-7B) holds: +0.77 and +0.90.
+- H7 (accepted programs above all programs) holds: +21.96 and +19.39.
+- H8 (accepted program above B0 on RefCOCO+) is falsified.
+- H5 is degenerate. DeepSeek C1 produced no correct program (D19), so E24 gives no ablation of the specification. This should have been caught when the design was written.
+
+Reading. The method claim holds once, on untouched data, with two generators. The gain over the PropTest-style check is small: 0.8 to 0.9 points. Spec-Guard reaches B0 on RefCOCO+ and does not beat the detector anywhere. Under the registered decision rule, Paper 1 is proposed as diagnosis plus method (docs/decisions.md, 2026-11-21; supervisor confirmation pending).
+
+Operational. Root cancelled jobs 33779, 33783 and 33793 (Qwen generation, 25 shards, each at programs 729 to 736) and job 33821 (execution). The watcher (scripts/e24_watch.sh, v3 at 51 shards, commit bb137bc) reran them without any change in content. The cause is to be asked of the HPC administrators.
+
+Open after E24:
+
+- E25, the grouping primitive for ordinal composition, is drafted and not registered. It would give the paper a second method contribution.
+- An independent second coder for E19.
+- Supervisor decisions: gate, venue (ACL 2027 ARR proposed against the roadmap's workshop or ICVGIP), date and topic.
+- Deployment D1.
+- The Section 18 literature check, including arXiv 2606.13156, read before citing.

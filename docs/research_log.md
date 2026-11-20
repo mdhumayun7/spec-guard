@@ -1506,3 +1506,55 @@ replaces grouping by count-based slicing holds under both codings. Qwen's perfec
 evidence, because its programs are near-identical templates and the coder is the same. Recorded codes
 are not changed and disagreements are not adjudicated (amendment 5). For the paper: report N and G
 jointly for DeepSeek, state the boundary ambiguity, and keep an independent coder as an open item.
+
+## 2026-11-21 - E24: Spec-Guard on untouched testB (jobs 33757, 33758, 33768, 33778, 33817, 33818, 33822, 33836, 33837)
+
+Registered 2026-11-19 (commit b022387, tag e24-registered) before any job. Inputs archived before the
+analysis: B0 (cfc91fa), tests (c51bc63), programs and records with SHA-256 MANIFEST (aced1e6).
+Analysis scripts/e24_analyze.py, unchanged, run by the watcher 2026-11-21 00:39 to 00:43.
+Output results/e24/e24_results.json, committed in 5a5f4d0 (tag e24-final). That commit's message names
+a research-log entry it does not contain: the first patch for this entry stopped at an assert (it
+expected 4889 C1 program failures on RefCOCO+; there are 4888 and one assert_fail), so this entry was
+committed separately. Intervals: 95 percent ref_id cluster bootstrap, 10,000 draws, seed 4.
+
+Control C-E24 passed in full. (a) The E22 val accuracies and intervals were reproduced on both splits.
+(b) to (d) For all six cells: SHA-256 matches the MANIFEST, counts 5095 and 4889, 0 query mismatches,
+B0 equals the E14 summary (67.85, 49.66). No test was missing for more than 0.08 percent of samples,
+so the stop rule was not triggered.
+
+Accuracy, c5_ds (DeepSeek, C5), RefCOCO testB / RefCOCO+ testB: program 48.62 / 39.68; rule 55.13 /
+46.64; PropTest-style 63.67 / 49.11; Spec-Guard (both) 64.61 / 49.89; B0 67.85 / 49.66.
+
+H1 holds. Spec-Guard - PropTest: +0.94 (0.66, 1.25) and +0.78 (0.51, 1.07).
+H2 holds. Spec-Guard - program: +16.00 (14.62, 17.40) and +10.21 (8.90, 11.54).
+H3 is falsified. RefCOCO+, Spec-Guard - B0: +0.22 (-0.60, +1.07); the interval includes zero.
+H4 holds. RefCOCO, Spec-Guard - B0: -3.24 (-4.13, -2.38).
+H6 holds. Qwen2.5-Coder-7B, both - PropTest: +0.77 (0.49, 1.06) and +0.90 (0.59, 1.21).
+H7 holds. Accepted minus all programs: +21.96 (20.09, 23.83) and +19.39 (17.18, 21.57). The accepted
+shares are 40.29 and 33.48 percent.
+H8 is falsified. RefCOCO+, accepted program - B0: +0.67 (-1.79, +3.26).
+Not hypothesised: on RefCOCO, accepted program 70.58 against B0 78.62 on the same samples.
+
+H5 is reported as registered (False), but it is degenerate. DeepSeek with the C1 prompt produced no
+correct program on either split (accuracy 0.00). program_fail occurred on 5095 of 5095 samples and
+on 4888 of 4889; the one remaining RefCOCO+ program ran and failed its test. Every sample was routed
+to B0, so "c5_ds both - c1_ds both" equals Spec-Guard - B0. This is the known C1 behaviour
+(2026-09-30 entries, D19: the ImagePatch class is redefined inside a markdown fence and
+execute_command is not defined). DeepSeek C1 had been excluded from the Phase 1 tables for this
+reason, and the E24 design did not take it into account. E24 therefore gives no ablation of the
+specification.
+
+Reading. The method claim holds once on untouched data, with two generators and two splits. The
+margin is small: 0.8 to 0.9 points, against +2.17 and +2.32 on testA. The PropTest-style test alone
+already rejects most whole-image returns; 11.83 and 10.78 percent of them pass, for DeepSeek and
+Qwen on RefCOCO. Spec-Guard equals B0 on RefCOCO+ and stays below it on RefCOCO. The checks select
+better programs (H7), but on the accepted samples the program does not beat the detector. Decision
+rule as registered: H1 holds on both splits, so Paper 1 is proposed as diagnosis plus method, with
+the method's gain stated as small and consistent, not as beating the detector.
+
+Operational notes. Qwen generation jobs 33779, 33783 and 33793 were each cancelled by root (uid 0)
+at programs 729 to 736 under 25 shards. After a move to 51 shards (watcher v3, bb137bc), 33817 ran
+to completion. Execution job 33821 was cancelled by root after 21 minutes, and the watcher
+resubmitted it as 33822. No run was changed in content: batch, decoding and the executor are as
+registered. The cause of the root cancellations is not established; it is to be asked of the HPC
+administrators.

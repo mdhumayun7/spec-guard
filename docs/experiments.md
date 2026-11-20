@@ -1703,3 +1703,17 @@ Descriptive, pre-specified:
 - the risk-coverage curve and its area for B0 ranked by detector score.
 
 Estimated compute: about 19 GPU-hours.
+
+### E24 result (2026-11-21)
+Status: done. Jobs 33757 (B0), 33758 and 33817 (generation), 33768 and 33778 (tests), 33818 and 33822
+(execution), 33836 and 33837 (test execution). Jobs 33779, 33783, 33793 and 33821 were cancelled by root
+and rerun without change in content. Analysis output: results/e24/e24_results.json (tag e24-final).
+Table: results/tables/phase2b_e24.md. Research log: 2026-11-21 entry on E24.
+Control C-E24 passed in full; the stop rule was not triggered.
+Primary hypotheses: H1, H2 and H4 hold; H3 is falsified (RefCOCO+ Spec-Guard - B0 +0.22, -0.60 to
++1.07).
+Secondary hypotheses: H6 and H7 hold; H8 is falsified. H5 is reported as registered (False) but is
+degenerate. DeepSeek C1 produced no correct program (accuracy 0.00, D19), so H5 compares Spec-Guard
+with B0, and E24 gives no ablation of the specification.
+Decision rule: H1 holds on both splits, so Paper 1 is proposed as diagnosis plus method
+(docs/decisions.md, 2026-11-21).

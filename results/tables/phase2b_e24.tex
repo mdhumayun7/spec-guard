@@ -1,0 +1,32 @@
+% E24 accuracy
+\begin{tabular}{llrrrr}
+\toprule
+Generator & Condition & RefCOCO testB & RefCOCO+ testB & RefCOCO testB, minus B0 (95\% CI) & RefCOCO+ testB, minus B0 (95\% CI) \\
+\midrule
+- & Corrected B0 (SAM 3 top-1) & 67.85 & 49.66 & - & - \\
+DeepSeek-Coder-V2-Lite, C5 & Program alone & 48.62 & 39.68 & - & - \\
+DeepSeek-Coder-V2-Lite, C5 & Program + whole-image rule & 55.13 & 46.64 & - & - \\
+DeepSeek-Coder-V2-Lite, C5 & Program + PropTest-style check & 63.67 & 49.11 & - & - \\
+DeepSeek-Coder-V2-Lite, C5 & Spec-Guard (rule and check) & 64.61 & 49.89 & -3.24 (-4.13, -2.38) & +0.22 (-0.60, +1.07) \\
+Qwen2.5-Coder-7B, C5 & Program alone & 44.32 & 35.61 & - & - \\
+Qwen2.5-Coder-7B, C5 & Program + whole-image rule & 50.89 & 42.56 & - & - \\
+Qwen2.5-Coder-7B, C5 & Program + PropTest-style check & 62.85 & 48.64 & - & - \\
+Qwen2.5-Coder-7B, C5 & Spec-Guard (rule and check) & 63.61 & 49.54 & -4.24 (-5.15, -3.31) & -0.12 (-0.98, +0.74) \\
+\bottomrule
+\end{tabular}
+
+% E24 hypotheses
+\begin{tabular}{llllr}
+\toprule
+ID & Registered statement & RefCOCO testB & RefCOCO+ testB & Verdict \\
+\midrule
+H1 & Spec-Guard minus PropTest-style check above zero, both splits & +0.94 (+0.66, +1.25) & +0.78 (+0.51, +1.07) & holds \\
+H2 & Spec-Guard minus program alone above zero, both splits & +16.00 (+14.62, +17.40) & +10.21 (+8.90, +11.54) & holds \\
+H3 & RefCOCO+: Spec-Guard minus B0 above zero & - & +0.22 (-0.60, +1.07) & does not hold \\
+H4 & RefCOCO: Spec-Guard minus B0 below zero & -3.24 (-4.13, -2.38) & - & holds \\
+H5 & C5 minus C1 under the full guard above zero (degenerate: C1 accuracy 0.00) & -3.24 (-4.13, -2.38) & +0.22 (-0.60, +1.07) & does not hold; not informative \\
+H6 & H1 for Qwen2.5-Coder-7B & +0.77 (+0.49, +1.06) & +0.90 (+0.59, +1.21) & holds \\
+H7 & Accepted programs minus all programs above zero, both splits & +21.96 (+20.09, +23.83) & +19.39 (+17.18, +21.57) & holds \\
+H8 & RefCOCO+: on accepted samples, program minus B0 above zero & - & +0.67 (-1.79, +3.26) & does not hold \\
+\bottomrule
+\end{tabular}
