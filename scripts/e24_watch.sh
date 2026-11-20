@@ -1,8 +1,11 @@
 #!/bin/bash
 # E24 watcher (login node). Every 5 minutes: submits the next E24 stage whose inputs are complete,
 # keeping at most 2 jobs of this user in the queue (cluster limit). Stops on the first stage that
-# leaves the queue without its output (FAILED, needs a person). At the end it archives the records
-# and runs the registered analysis. It never changes a script, a registration or an archived file.
+# leaves the queue without its output (FAILED, needs a person), except that a job ended from outside
+# (sacct state CANCELLED, NODE_FAIL or PREEMPTED) is resubmitted, at most twice per stage; its marker
+# is kept as <stage>.job.<state>_<jobid>. At the end it archives the records and runs the registered
+# analysis. It never changes a script, a registration or an archived file.
+# v2 (2026-11-20): automatic resubmission after an external cancellation (job 33779 was cancelled).
 #   nohup bash scripts/e24_watch.sh > outputs/e24_watch.log 2>&1 &
 # Status: tail outputs/e24_watch.log ; one-line summary in ~/e24_status.txt
 cd /home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard || exit 1
@@ -60,9 +63,17 @@ while true; do
     if "done_$s"; then status="$status $s:done"; continue; fi
     if echo "$queued" | grep -qx "hum_e24_$s"; then status="$status $s:queued"; continue; fi
     if [ -f "$M/$s.job" ]; then
-      echo "$(date '+%F %T') FAILED: $s (job $(cat "$M/$s.job")) left the queue without its output; watcher stops"
-      echo "$(date '+%F %T') FAILED $s job $(cat "$M/$s.job")" > ~/e24_status.txt
-      exit 1
+      jid=$(cat "$M/$s.job")
+      st=$(sacct -j "$jid" -X -n -o State%30 2>/dev/null | head -1 | awk '{print $1}')
+      tries=$(ls "$M/$s.job."* 2>/dev/null | wc -l)
+      if [[ "$st" =~ ^(CANCELLED|NODE_FAIL|PREEMPTED)$ ]] && [ "$tries" -lt 2 ]; then
+        mv "$M/$s.job" "$M/$s.job.${st}_${jid}"
+        echo "$(date '+%F %T') $s: job $jid ended as $st (external, not an error); resubmitting (retry $((tries + 1)) of 2)"
+      else
+        echo "$(date '+%F %T') FAILED: $s (job $jid, sacct state '${st:-unknown}', earlier retries $tries) left the queue without its output; watcher stops"
+        echo "$(date '+%F %T') FAILED $s job $jid state ${st:-unknown}" > ~/e24_status.txt
+        exit 1
+      fi
     fi
     if [ "$free" -gt 0 ] && "${PRE[$s]}"; then
       jid=$("cmd_$s")
