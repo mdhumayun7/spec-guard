@@ -1717,3 +1717,94 @@ degenerate. DeepSeek C1 produced no correct program (accuracy 0.00, D19), so H5 
 with B0, and E24 gives no ablation of the specification.
 Decision rule: H1 holds on both splits, so Paper 1 is proposed as diagnosis plus method
 (docs/decisions.md, 2026-11-21).
+
+## E25 - A grouping primitive for ordinal composition (registered 2026-11-21, before any E25 job)
+
+Question. E19 showed that worked examples repair one-clause ordinal expressions but not two-clause
+ones: two-clause F1 stays at 4.64 (Qwen2.5-Coder-7B) and 6.62 (DeepSeek-Coder-V2-Lite), against
+73.85 on all ordinals for the E17 rule baseline S3 over the same detections. In the E19 taxonomy,
+the failures are construction errors: no grouping (N), a wrong grouping criterion (G) or a sort
+against the bottom-left origin (D). None is attributed to the detections (P = 0 of 80). E25 asks
+whether moving that geometry into the API repairs composition. The program would keep only the
+language part: which line, counted from which side, then which member, counted from which side.
+
+Position in current work. Tool and skill libraries for visual programs are now induced or evolved
+from experience:
+- VADAR, CVPR 2025: agents write new API functions.
+- Transductive Visual Programming, ICLR 2026: recurring program patterns become tools.
+- EvoSpatial, arXiv 2610.16679: skills and tools are evolved with execution feedback.
+- VSPS, arXiv 2603.15997: a trained synthesizer over a set-operation DSL; it documents no ordinal
+  or line operator.
+E25 asks a narrower, causal question with a registered comparison. Does adding one primitive,
+chosen from a measured error taxonomy and nothing else, remove the failure on held-out data?
+
+Intervention (one change, three parts, all fixed by this registration):
+1. Primitives (src/specguard/api/grouping.py). order_from(patches, side) returns the patches
+   ordered from "left", "right", "top" or "bottom". group_lines(patches, from_side) returns rows
+   (from_side "top" or "bottom") or columns ("left" or "right"), numbered from that side. Both hide
+   the bottom-left origin and merge near-duplicate detections. They implement S3's grouping with
+   the settings chosen on dev in E17: alpha 0.3 and duplicate suppression at IoU 0.5
+   (results/e17/selection.json). Nothing is tuned for E25.
+2. Prompt C5-G (prompts/api_depth_desc_c5g.prompt, built by scripts/make_c5g_prompt.py from C5-O,
+   sha256 prefix 99679822490b). The two C5-O ordinal examples are rewritten to call the
+   primitives, with the same queries, objects and indices. The two functions are documented
+   beside the depth functions; the group_lines docstring shows one column call. Nothing else
+   changes; the build script asserts this.
+3. Executor. scripts/openref_execute.py --primitives grouping adds the two names to the program
+   namespace. The default is unchanged, so every archived run is unaffected.
+Everything else is as in E19: generators, greedy decoding, 320 new tokens, batch, the modern stack
+after D34, tau 0.40 and the 300 s timeout. Qwen is primary. DeepSeek is secondary, under the E17
+strip rule (the E19 amendment 1 regime), because C5-O, and so C5-G, inherits the C5-L example
+that makes DeepSeek emit doctest markers.
+
+Data. OpenRef test, the E17 manifest (1,681 samples: ordinal 195, of which two-clause 151,
+one-clause 41 and 3 unparsed; multi 983; single 503), run once on frozen code. Dev: 50 samples
+per category, for the control only.
+
+Comparisons, paired on the same samples (E17 metric: per-sample F1 at IoU 0.5; bootstrap over
+samples, 10,000 draws, seed 4): C5-G against archived E19 C5-O (same generator), S1 (Qwen3-VL-8B
+direct, E17) and S3 (E17).
+
+Control C-E25. If any part fails for a generator, no hypothesis of that generator is evaluated.
+(a) A reference program written only with the two primitives reproduces S3 exactly on every
+    OpenRef dev ordinal sample (scripts/test_e25_grouping.py). Checked on 2026-11-21 before
+    registration: 776 of 776 (one-clause 317, two-clause 459), plus 9 unit checks.
+(b) The analysis reproduces E19 Qwen C5-O: ordinal 19.49, two-clause 4.64 (n 151), and C5-O
+    minus S1 exactly as archived. Checked before registration on the archived files.
+(c) Generation. On dev and on test, Qwen C5-G parses on at least 99 percent of samples with no
+    marker. DeepSeek parses on at least 99 percent after stripping. The dev check
+    (scripts/e25_dev_check.py) computes no F1. If it fails, the test run waits for an amendment.
+(d) Execution. One record per manifest sample, tau 0.40, primitives "grouping", modern stack.
+
+Primary hypotheses (Qwen):
+H1. Two-clause ordinal F1, C5-G minus C5-O, above zero (lower bound above zero).
+H2. Two-clause ordinal F1 of C5-G above 20, the E19 H1 threshold that C5-O failed.
+H3. Ordinal F1 (n 195), C5-G minus S1, above zero (lower bound above zero). This would reverse
+    the E17 and E19 result that programs trail Qwen3-VL-8B on ordinal queries.
+H4. Multi and single F1, C5-G minus C5-O, not below -2 points (point estimate; the E19 H4 rule).
+
+Expected, reported: H5. Ordinal F1 of C5-G below S3 (upper bound below zero).
+Secondary: H6. H1 for DeepSeek under the strip rule.
+Descriptive, pre-specified:
+- one-clause F1;
+- the share of two-clause programs that call group_lines;
+- the share whose first group_lines side matches the template's first clause;
+- execution errors;
+- the share of the C5-O to S3 ordinal gap that C5-G closes.
+
+Multiplicity. H1 to H4 are primary and are each judged at 95 percent. H5 and H6 are reported
+whatever the outcome. No correction is applied.
+
+What a result means. If H1 and H3 hold, the paper can claim that a diagnosis-derived primitive
+repairs ordinal composition and that programs then beat a 2026 VLM on ordinal and multi-target
+queries. If H1 holds and H3 does not, the repair is partial. If H1 fails, missing API vocabulary
+is not the cause; the failure lies in binding language to the primitives. The taxonomy codes B and
+A would then dominate, and that is reported as such.
+
+Not done. No other primitive, prompt variant or setting is tried on test. RefCOCO is not run.
+No retraining or fine-tuning.
+
+Jobs. scripts/run_e25.sh runs generation and then execution, one job per generator. First on
+dev, 50 per category, then the dev control. Then the freeze, tag e25-frozen. Then test, once.
+Analysis: scripts/e25_analyze.py, committed with this registration. Estimated compute: about 3
+GPU-hours.

@@ -6,6 +6,8 @@ Same executor, ModuleBus and cfg as execute_refcoco (E7), with stack "modern", t
 results/e17/selection.json, so programs and the B0 baseline see the same detector
 setting. Programs are joined to the manifest by id, with a query-equality check.
 
+E25 (--primitives grouping): group_lines and order_from are added to the program namespace.
+
 Return handling (pre-registered as C5-L):
   ImagePatch            -> one box
   list/tuple of patches -> one box per patch; non-patch items are dropped and counted
@@ -86,6 +88,9 @@ def main():
                     help="E6 (D35): vlm answers find() with Qwen3-VL-8B; the default is unchanged")
     ap.add_argument("--vlm-cache", default=str(REPO / "results/e6/vlm_find_cache.jsonl"),
                     help="shared find() answer cache for --stack vlm")
+    ap.add_argument("--primitives", choices=["none", "grouping"], default="none",
+                    help="E25: expose group_lines and order_from (src/specguard/api/grouping.py) "
+                         "to programs; the default is unchanged")
     a = ap.parse_args()
 
     sel_path = REPO / "results/e17/selection.json"
@@ -101,7 +106,7 @@ def main():
         if m is None or m["expression"] != p["query"]:
             sys.exit(f"[FATAL] program {p['id']} does not join the {a.set} manifest")
     src = Path(a.programs)
-    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}{'_xb' if a.extra_builtins else ''}{'_vlm' if a.stack == 'vlm' else ''}{a.suffix}.jsonl"))
+    dest = src.with_name(src.name.replace("_programs.jsonl", f"_exec_tau{tau:.2f}{'_xb' if a.extra_builtins else ''}{'_vlm' if a.stack == 'vlm' else ''}{'_grp' if a.primitives == 'grouping' else ''}{a.suffix}.jsonl"))
     have = done_ids(dest)
     todo = [p for p in progs if p["id"] not in have]
     print(f"programs={len(progs)} done={len(have)} todo={len(todo)} tau={tau} out={dest}", flush=True)
@@ -119,6 +124,18 @@ def main():
         import specguard.api.executor as _executor
         _executor._SAFE_BUILTINS.update(EXTRA_BUILTINS)
         print(f"extra builtins enabled: {sorted(EXTRA_BUILTINS)}", flush=True)
+    if a.primitives == "grouping":
+        import specguard.api.executor as _executor
+        from specguard.api import grouping as _grouping
+        _base_ns = _executor.build_namespace
+
+        def _ns_with_grouping(bus):
+            ns = _base_ns(bus)
+            ns["group_lines"] = _grouping.group_lines
+            ns["order_from"] = _grouping.order_from
+            return ns
+        _executor.build_namespace = _ns_with_grouping
+        print("E25 primitives enabled: group_lines, order_from", flush=True)
 
     cfg_d = {
         "paths": {"pretrained_models": os.path.join(STORE, "pretrained_models")},
@@ -159,6 +176,7 @@ def main():
     meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": a.stack, "suffix": a.suffix,
             "timeout_s": a.timeout, "return_kinds_this_run": kinds,
             "extra_builtins": sorted(EXTRA_BUILTINS) if a.extra_builtins else [],
+            "primitives": a.primitives,
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             "elapsed_s_this_run": round(time.time() - t0, 1)}
     if a.stack == "vlm":
