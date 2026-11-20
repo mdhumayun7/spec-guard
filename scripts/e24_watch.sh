@@ -6,6 +6,9 @@
 # is kept as <stage>.job.<state>_<jobid>. At the end it archives the records and runs the registered
 # analysis. It never changes a script, a registration or an archived file.
 # v2 (2026-11-20): automatic resubmission after an external cancellation (job 33779 was cancelled).
+# v3 (2026-11-20): every stage requests 51 shards. Jobs 33779, 33783 and 33793 (Qwen generation,
+#   shard:25) were each cancelled by root at the same batch (programs 729-736). Batch sizes and
+#   decoding are unchanged.
 #   nohup bash scripts/e24_watch.sh > outputs/e24_watch.log 2>&1 &
 # Status: tail outputs/e24_watch.log ; one-line summary in ~/e24_status.txt
 cd /home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard || exit 1
@@ -39,15 +42,15 @@ pre_exec_q7() { done_gen_q7; }
 pre_tx_rc()   { done_archive && done_tgen_rc; }
 pre_tx_rcp()  { done_archive && done_tgen_rcp; }
 
-cmd_b0()       { sbatch --parsable --gres=shard:20 scripts/run_e24_b0.sh; }
-cmd_gen_ds()   { SPLIT=testB sbatch --parsable --gres=shard:45 --job-name=hum_e24_gen_ds scripts/run_grid_gen_v4.sh deepseek "refcoco refcoco+" "api_depth_desc.prompt api.prompt"; }
-cmd_tgen_rc()  { sbatch --parsable --gres=shard:45 --job-name=hum_e24_tgen_rc scripts/run_e22_gen.sh refcoco testB; }
-cmd_tgen_rcp() { sbatch --parsable --gres=shard:45 --job-name=hum_e24_tgen_rcp scripts/run_e22_gen.sh refcoco+ testB; }
-cmd_gen_q7()   { SPLIT=testB sbatch --parsable --gres=shard:25 --job-name=hum_e24_gen_q7 scripts/run_grid_gen_v4.sh qwen7b "refcoco refcoco+" "api_depth_desc.prompt"; }
-cmd_exec_ds()  { sbatch --parsable --gres=shard:50 --job-name=hum_e24_exec_ds scripts/run_e7.sh modern "$M/cells_ds.txt"; }
-cmd_exec_q7()  { sbatch --parsable --gres=shard:50 --job-name=hum_e24_exec_q7 scripts/run_e7.sh modern "$M/cells_q7.txt"; }
-cmd_tx_rc()    { sbatch --parsable --gres=shard:40 --job-name=hum_e24_tx_rc scripts/run_e24_testexec.sh refcoco; }
-cmd_tx_rcp()   { sbatch --parsable --gres=shard:40 --job-name=hum_e24_tx_rcp scripts/run_e24_testexec.sh refcoco+; }
+cmd_b0()       { sbatch --parsable --gres=shard:51 scripts/run_e24_b0.sh; }
+cmd_gen_ds()   { SPLIT=testB sbatch --parsable --gres=shard:51 --job-name=hum_e24_gen_ds scripts/run_grid_gen_v4.sh deepseek "refcoco refcoco+" "api_depth_desc.prompt api.prompt"; }
+cmd_tgen_rc()  { sbatch --parsable --gres=shard:51 --job-name=hum_e24_tgen_rc scripts/run_e22_gen.sh refcoco testB; }
+cmd_tgen_rcp() { sbatch --parsable --gres=shard:51 --job-name=hum_e24_tgen_rcp scripts/run_e22_gen.sh refcoco+ testB; }
+cmd_gen_q7()   { SPLIT=testB sbatch --parsable --gres=shard:51 --job-name=hum_e24_gen_q7 scripts/run_grid_gen_v4.sh qwen7b "refcoco refcoco+" "api_depth_desc.prompt"; }
+cmd_exec_ds()  { sbatch --parsable --gres=shard:51 --job-name=hum_e24_exec_ds scripts/run_e7.sh modern "$M/cells_ds.txt"; }
+cmd_exec_q7()  { sbatch --parsable --gres=shard:51 --job-name=hum_e24_exec_q7 scripts/run_e7.sh modern "$M/cells_q7.txt"; }
+cmd_tx_rc()    { sbatch --parsable --gres=shard:51 --job-name=hum_e24_tx_rc scripts/run_e24_testexec.sh refcoco; }
+cmd_tx_rcp()   { sbatch --parsable --gres=shard:51 --job-name=hum_e24_tx_rcp scripts/run_e24_testexec.sh refcoco+; }
 
 # Priority order. Prerequisite of each stage in PRE.
 STAGES="b0 gen_ds tgen_rc tgen_rcp gen_q7 exec_q7 exec_ds tx_rc tx_rcp"
