@@ -1,0 +1,17 @@
+{
+ "programs": "results/e25/programs/dev_lim50_7B_depth_desc_c5g_greedy_programs.jsonl",
+ "set": "dev",
+ "tau": 0.4,
+ "stack": "modern",
+ "suffix": "",
+ "timeout_s": 300,
+ "return_kinds_this_run": {
+  "list": 93,
+  "patch": 56,
+  "error": 1
+ },
+ "extra_builtins": [],
+ "primitives": "grouping",
+ "peak_mib": 9613,
+ "elapsed_s_this_run": 243.6
+}

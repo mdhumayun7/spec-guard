@@ -1,0 +1,3 @@
+7B: programs 150, parse 150, marker 0, two-clause 20, call group_lines 20, first side matches 12, kinds {'list': 93, 'patch': 56, 'error': 1}, control passed
+DeepSeek-Coder-V2-Lite: programs 150, parse 150, marker 98, two-clause 20, call group_lines 20, first side matches 20, kinds {'list': 105, 'patch': 44, 'error': 1}, control passed
+E25 dev control passed
