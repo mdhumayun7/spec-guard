@@ -418,3 +418,6 @@ html.present .status .txt{display:none}
 .chip:hover{border-color:var(--ink-3)}
 .chip b{font-weight:600;font-size:14.5px;color:var(--ink)}
 .chip span{font-size:12.5px;color:var(--ink-3)}
+.ov .cand rect.box{stroke:var(--warn);stroke-dasharray:calc(3px / var(--z,1)) calc(3px / var(--z,1));stroke-width:calc(2px / var(--z,1))}
+.ov .cand text{fill:var(--warn);stroke:var(--surface)}
+.layer.cand i{border-color:var(--warn);border-top-style:dotted}

@@ -159,13 +159,13 @@ function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels 
   } else inner.append(h("div", { class: "empty" }, "The image is not stored on this machine. Boxes are drawn at their true positions."));
   const fs = Math.max(W, H) / 40;
   const ov = h("svg", { class: "ov", viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
-  const layer = (cls, boxes, name) => {
+  const layer = (cls, boxes, name, perBox) => {
     const g = h("g", { class: cls });
     boxes.forEach((b, i) => {
       const [x0, y0, x1, y1] = b;
       if (cls === "gt") g.append(h("rect", { class: "halo", x: x0, y: y0, width: x1 - x0, height: y1 - y0 }));
       g.append(h("rect", { class: "box", x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0) }));
-      const label = boxes.length > 1 ? `${name} ${i + 1}` : name;
+      const label = perBox ? perBox[i] : boxes.length > 1 ? `${name} ${i + 1}` : name;
       const t = h("text", { x: x0 + 2 }, label);
       t._place = f => { t.setAttribute("y", cls === "gt" ? Math.min(H - 4, y1 + f * 1.05) : (cls === "vl" || cls === "b0") ? Math.min(H - 4, y1 - f * .35) : Math.max(f, y0 - f * .35));
         t.style.fontSize = `${f}px`; t.style.strokeWidth = `${f / 5}px`; };
@@ -177,10 +177,10 @@ function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels 
   const layers = [];
   if (gt.length) layers.push(["gt", gt, labels.gt || "Ground truth"]);
   if (vl.length || labels.forceVl) layers.push(["vl", vl, labels.vl || "Qwen3-VL-8B"]);
-  for (const x of extra) layers.push([x.cls, (x.boxes || []).filter(Boolean), x.name, x.off]);
+  for (const x of extra) layers.push([x.cls, (x.boxes || []).filter(Boolean), x.name, x.off, x.labels]);
   if (!labels.noSg) layers.push(["sg", sgBoxes, labels.sg || "Spec-Guard"]);
   const groups = {};
-  for (const [cls, boxes, name] of layers) { groups[cls] = layer(cls, boxes, name); ov.append(groups[cls]); }
+  for (const [cls, boxes, name, , perBox] of layers) { groups[cls] = layer(cls, boxes, name, perBox); ov.append(groups[cls]); }
   inner.append(ov);
   wrap.append(inner);
   const toggles = h("div", { class: "layers", role: "group", "aria-label": "Show or hide boxes" });
@@ -488,7 +488,9 @@ function renderRunRefcoco(run, animate) {
   const st = stage({ W, H, src: run.src, gt: r.example ? r.example.gt : [], sgBoxes: r.answer_boxes, vl: r.vlm ? r.vlm.boxes : [],
     labels: { forceVl: !!r.vlm, sg: "Spec-Guard answer" },
     extra: [{ cls: "pg", name: "Program", boxes: r.program_box ? [r.program_box] : [], off: !r.routed },
-            { cls: "b0", name: "Detector only", boxes: r.b0_box ? [r.b0_box] : [], off: r.routed }] });
+            { cls: "b0", name: "Detector only", boxes: r.b0_box ? [r.b0_box] : [], off: r.routed },
+            { cls: "cand", name: "Detector candidates", boxes: (r.b0_candidates || []).map(c => c.box), off: true,
+              labels: (r.b0_candidates || []).map((c, k) => `#${k + 1}${c.score != null ? " " + c.score.toFixed(2) : ""}`) }] });
   const dec = h("div", { class: `decision ${r.routed ? "fb" : ""}` },
     r.routed ? `Spec-Guard replaced the program’s answer with the detector’s top box because ${r.route_reasons.join(" and ")}.`
       : "Every check passed, so Spec-Guard kept the program’s answer.");
@@ -498,6 +500,11 @@ function renderRunRefcoco(run, animate) {
       r.execution.error ? chk("warn", "Execution", r.execution.error) : null,
       h("p", { class: "note" }, "The registered system on RefCOCO (E24) acts on the whole-image rule and the property test. G1 and G2 are shown for reference."))],
     ["Program", () => codeBlock("Program that ran", r.program, r.program_source)],
+    ["Detector candidates", () => (r.b0_candidates || []).length ? h("div", {},
+      h("p", { class: "small muted", style: "margin-bottom:10px" }, "The detector’s five best boxes for the full expression, with SAM 3 scores. The fallback answer is candidate 1. Shown to explain the answer; it is not part of the method. Switch on “Detector candidates” under the image to draw them."),
+      h("table", { class: "tbl" }, h("thead", {}, h("tr", {}, h("th", {}, "Rank"), h("th", { class: "n" }, "Score"), h("th", {}, "Box (x0, y0, x1, y1)"))),
+        h("tbody", {}, ...r.b0_candidates.map((c, k) => h("tr", {}, h("td", {}, `#${k + 1}`), h("td", { class: "n" }, c.score != null ? c.score.toFixed(3) : "n/a"),
+          h("td", { class: "num" }, c.box.map(v => Math.round(v)).join(", "))))))) : h("p", { class: "muted" }, "No candidates recorded.")],
     ["Property test", () => r.property_test.code ? codeBlock("Property test", r.property_test.code, `Written by DeepSeek-Coder-V2-Lite from the expression alone; outcome: ${r.property_test.outcome}${r.property_test.detail ? `, ${r.property_test.detail}` : ""}.`)
       : h("p", { class: "muted" }, r.property_test.generated ? "No test could be extracted from the model output." : "Not run in this session.")],
     ["Timing", () => timingPanel(r)],

@@ -386,6 +386,11 @@ class Pipeline:
         det = self._with_threshold(0.0, lambda: self.bus.call("find", chw, query))
         b0 = [[float(l), float(H - u), float(r), float(H - lo)] for (l, lo, r, u) in det[:1]]
         rec["b0_box"] = b0[0] if b0 else None
+        # Diagnostic only (not part of the method): the detector's five best candidates and scores,
+        # so a wrong detector answer can be read off the screen.
+        sc = list(getattr(self._sam3(), "last_scores", []) or [])
+        rec["b0_candidates"] = [{"box": [float(l), float(H - u), float(r), float(H - lo)], "score": float(sc[k]) if k < len(sc) else None}
+                                for k, (l, lo, r, u) in enumerate(det[:5])]
         rec["stages_ms"]["detector only"] = round(1000 * (time.time() - t), 1)
 
         routes = {"program_fail", "no_test", "test_error", "assert_fail"}
