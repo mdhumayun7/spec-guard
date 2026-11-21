@@ -1631,3 +1631,21 @@ run once after the commit in the background (stdout archived). Control C-E29 pas
 DeepSeek router 63.71 against 63.45 for the Qwen router on all template rows (+0.25, -1.14 to
 +1.61), although DeepSeek alone is 26 points lower on ordinals. Details in docs/experiments.md
 (E29 result). Next: deployment D1 (roadmap Section 16.7), then the literature check.
+
+## 2026-11-21 - D1: live demo service (roadmap Section 16)
+
+FastAPI service with its own interface (deploy/, configs/deploy.yaml; branch d1-ui, merged by
+fast-forward into main). Installed into the specguard environment with its own interpreter: nine
+new packages (fastapi 0.162.5, the last release for Python 3.10), no existing package changed;
+torch 2.11.0+cu128 and transformers 5.17.0 unchanged. Offline start-up control: 77 of 77 archived
+accuracies recomputed from the row records (14 Spec-Guard values of E23 and E24, 63 E18 post-D34
+program records); all five RefCOCO-family splits joined to COCO images with no query mismatch.
+RefCOCO parity control (job 33913, 50 testB rows, seed 4, code d0b0ab7): archived E24 programs
+executed by the demo 50 of 50, detector-only answer against E14 50 of 50; regenerated programs
+38 of 50 and live decisions 47 of 50 reported (D28); latency 7.05 s mean, 4.64 s median; peak GPU
+54,255 MiB with Qwen2.5-Coder-7B and DeepSeek-Coder-V2-Lite. Job 33915 (duplicate) cancelled by
+hand. Model names in the demo corrected to the checkpoints run (facebook/sam3, Depth Anything V2
+Large). Live use on a group photograph: "the old man" fails on SAM 3 (no detection at 0.40;
+top-1 at 0.0 is another person), while ordinal queries succeed; the interface explains such
+failures and shows the detector's top five candidates. Next: OpenRef bench (deploy/run_d1_bench.sh,
+with the demo stopped), push and tag d1-live, then the literature check.
