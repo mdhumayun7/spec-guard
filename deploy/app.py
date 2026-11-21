@@ -31,6 +31,7 @@ images are processed in memory and not stored.
 """
 import argparse
 import io
+import json
 import platform
 import socket
 import sys
@@ -269,6 +270,14 @@ def refcoco_controls(rc):
             if v.get("evaluable"):
                 checks.append((split, f"{cell}_specguard", v["acc"]["both"], f"E24 {split} {cell}"))
                 checks.append((split, f"{cell}_program", v["acc"]["program"], f"E24 {split} {cell} program"))
+    # E18 re-run records read from outputs/runs: their accuracy must equal acc_post of the archived compare file.
+    for split in ("refcoco_testA", "refcocop_testA", "refcocog_test"):
+        for e in rc.load(split)["systems"]:
+            if e.get("exp") == "E18" and e.get("_compare"):
+                ref = round(json.load(open(e["_compare"]))["acc_post"], 2)
+                d = rc.load(split)
+                got = round(100 * sum(((rc.answer(e, i) or {}).get("iou") or 0) >= 0.5 for i in d["rows"]) / len(d["rows"]), 2)
+                out.append({"check": f"E18 {split} {e['id']} (post-D34 record)", "archived": ref, "recomputed": got, "passed": abs(got - ref) <= 0.01})
     for split, sid, ref, name in checks:
         d = rc.load(split)
         e = next((x for x in d["systems"] if x["id"] == sid), None)

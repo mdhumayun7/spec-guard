@@ -113,7 +113,7 @@ class RefcocoReplay:
                             if pr and Path(pr).exists():
                                 post = Path(pr)
                         out.append({"id": f"{stack}_{c}_{g}", "label": f"{CODERS[g]}, {c.upper()} ({stack} stack)",
-                                    "kind": "program", "stack": stack, "cond": c, "coder": g,
+                                    "kind": "program", "stack": stack, "cond": c, "coder": g, "compare": cmp_ if cmp_.exists() else None,
                                     "file": post or rec, "source": "post-D34 re-run (E18)" if post else "E7 record, before the D34 fix",
                                     "programs": prog, "exp": "E18" if post else "E7"})
             q = REPO / f"results/phase2a_qwen3vl/qwen3vl_{short}_records.jsonl"
@@ -180,10 +180,14 @@ class RefcocoReplay:
                 if "refcocog" in str(s["file"]) and rr.exists():
                     rows.update(_lines(rr))
             rel = str(Path(s["file"]).relative_to(REPO)) if str(s["file"]).startswith(str(REPO)) else str(s["file"])
-            self.integrity[rel] = ("verified" if shas.get(rel) == _sha(s["file"]) else "MISMATCH") if rel in shas else \
-                ("outside the repository (outputs/runs), no archived checksum" if not str(s["file"]).startswith(str(REPO))
-                 else "no archived checksum list")
-            ent = {k: v for k, v in s.items() if k not in ("file", "programs", "tests", "texec", "b0")}
+            if rel in shas:
+                self.integrity[rel] = "verified" if shas.get(rel) == _sha(s["file"]) else "MISMATCH"
+            elif "/outputs/runs/" in str(s["file"]):
+                self.integrity[rel] = "post-D34 run record (outputs/runs); checked against its E18 compare file"
+            else:
+                self.integrity[rel] = "no archived checksum list"
+            ent = {k: v for k, v in s.items() if k not in ("file", "programs", "tests", "texec", "b0", "compare")}
+            ent["_compare"] = s.get("compare")
             ent["rows"] = rows
             if s["kind"] == "b0":
                 b0[s.get("stack", "modern")] = rows

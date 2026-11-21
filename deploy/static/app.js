@@ -949,7 +949,7 @@ function refcocoResults(rc, controls) {
           ...["c1", "c2", "c3", "c4", "c5"].map(k => h("td", { class: "n" }, r[k] == null ? "not run" : r[k] === best ? h("b", {}, f2(r[k])) : f2(r[k]))), h("td", { class: "n" }, f2(r.b0)));
       })))),
     h("p", { class: "note" }, "C1 API only, C2 grounding notes, C3 depth API, C4 conditional depth, C5 full specification. Best condition per row in bold. Accuracy at IoU 0.5 after the D34 execution fix."));
-  const ctl = controls && controls.length ? h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Control: the explorer reproduces the archived Spec-Guard accuracies"), h("span", { class: "src" }, "computed at start-up")),
+  const ctl = controls && controls.length ? h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Control: the explorer reproduces the archived accuracies (Spec-Guard E23, E24; post-D34 program records E18)"), h("span", { class: "src" }, "computed at start-up")),
     h("div", { class: "scroll" }, h("table", { class: "tbl" }, h("thead", {}, h("tr", {}, h("th", {}, "Check"), h("th", { class: "n" }, "Archived"), h("th", { class: "n" }, "Recomputed from rows"), h("th", {}, "Result"))),
       h("tbody", {}, ...controls.map(c => h("tr", {}, h("td", {}, c.check), h("td", { class: "n" }, f2(c.archived)), h("td", { class: "n" }, f2(c.recomputed)),
         h("td", {}, h("span", { class: `tag ${c.passed ? "ok" : "warn"}` }, c.passed ? "reproduced" : "differs")))))))) : null;
