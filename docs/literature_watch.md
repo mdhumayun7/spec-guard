@@ -46,5 +46,7 @@ Relevance: closest 2026 match to the program-or-fallback structure of Spec-Guard
 Finding: evidential head on frozen CLIP patches; grounding map, uncertainty map and an absence score that allows abstention. The abstract names no dataset and no number.
 Relevance: abstention rather than fallback; no program. Not compared.
 
-### Not read: arXiv 2611.22625, VLM-guided Grounding Expert for Generalised Referring Expression Comprehension.
-The page could not be fetched on 2026-11-22 (rate limit). Likely overlaps the OpenRef no-target and multi-target setting; to be read before paper submission.
+### Zhu, Xu, Lin, Duan, Liang, Qi, Chen, Li, Wan, Wang, Wang, Gao. VLM-guided Grounding Expert for Generalised Referring Expression Comprehension (VGE). arXiv 2611.22625 (18 November 2026). Venue not stated.
+Read from the abstract only (arXiv pages rate-limited on 2026-11-22; abstract via arxivsignals.io).
+Finding: a frozen VLM guides a trainable grounding expert through layerwise joint attention and text-conditioned instance scoring; boxes for zero, one or many targets. Highest averaged F1 of the evaluated methods on five test splits of three datasets, at most 1.2 points spread across instruction phrasings per split, best F1 on no-, single- and multi-target cases of a robotic-scene dataset, 5.3 to 13.0 times faster than a same-VLM baseline. Datasets and VLM not named in the abstract.
+Relevance: closest 2026 work in task to OpenRef and E27 (phrasing robustness); trained and end to end, no program or check. Candidate 2026 baseline for Table M6 once the full paper is read.
