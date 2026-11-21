@@ -172,7 +172,9 @@ def main():
             W, H = ImageOps.exif_transpose(Image.open(src)).size
             rel = f"img/rec/{safe(ph['key'])}.jpg"
             reduce(src, d / rel, 1280, quality=85, exif=True)
-            recorded["images"][ph["key"]] = {"kind": "photo", "title": ph["title"], "static_img": f"data/{rel}", "width": W, "height": H}
+            import hashlib
+            recorded["images"][ph["key"]] = {"kind": "photo", "title": ph["title"], "static_img": f"data/{rel}", "width": W, "height": H,
+                                             "sha256": hashlib.sha256(src.read_bytes()).hexdigest()}   # lets the page recognise an upload of the same file
         for x in idx["runs"]:
             if x["error"] or (x["image_kind"] == "photo" and x["image"] not in recorded["images"]):
                 continue
