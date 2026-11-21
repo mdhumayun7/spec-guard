@@ -141,7 +141,7 @@ function rail(state = {}) {
 }
 
 /* ------------------------------------------------------------------ image stage with box layers */
-function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels = {} }) {
+function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels = {}, extra = [] }) {
   const wrap = h("div", { class: "stage", style: `aspect-ratio:${W}/${H};max-width:min(100%, calc(64vh * ${W} / ${H}))` });
   const inner = h("div", { class: "zoom" });
   if (src) {
@@ -159,7 +159,7 @@ function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels 
       g.append(h("rect", { class: "box", x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0) }));
       const label = boxes.length > 1 ? `${name} ${i + 1}` : name;
       const t = h("text", { x: x0 + 2 }, label);
-      t._place = f => { t.setAttribute("y", cls === "gt" ? Math.min(H - 4, y1 + f * 1.05) : cls === "vl" ? Math.min(H - 4, y1 - f * .35) : Math.max(f, y0 - f * .35));
+      t._place = f => { t.setAttribute("y", cls === "gt" ? Math.min(H - 4, y1 + f * 1.05) : (cls === "vl" || cls === "b0") ? Math.min(H - 4, y1 - f * .35) : Math.max(f, y0 - f * .35));
         t.style.fontSize = `${f}px`; t.style.strokeWidth = `${f / 5}px`; };
       t._place(fs);
       g.append(t);
@@ -169,15 +169,16 @@ function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels 
   const layers = [];
   if (gt.length) layers.push(["gt", gt, labels.gt || "Ground truth"]);
   if (vl.length || labels.forceVl) layers.push(["vl", vl, labels.vl || "Qwen3-VL-8B"]);
-  layers.push(["sg", sgBoxes, labels.sg || "Spec-Guard"]);
+  for (const x of extra) layers.push([x.cls, (x.boxes || []).filter(Boolean), x.name, x.off]);
+  if (!labels.noSg) layers.push(["sg", sgBoxes, labels.sg || "Spec-Guard"]);
   const groups = {};
   for (const [cls, boxes, name] of layers) { groups[cls] = layer(cls, boxes, name); ov.append(groups[cls]); }
   inner.append(ov);
   wrap.append(inner);
   const toggles = h("div", { class: "layers", role: "group", "aria-label": "Show or hide boxes" });
-  for (const [cls, boxes, name] of [...layers].reverse()) {
+  for (const [cls, boxes, name, off] of [...layers].reverse()) {
     const b = h("button", { type: "button", class: `layer ${cls}`, "aria-pressed": "true" }, h("i"), `${name} (${boxes.length})`);
-    if (cls === "vl" && !vlOn) { b.setAttribute("aria-pressed", "false"); groups.vl.classList.add("hide"); }
+    if ((cls === "vl" && !vlOn) || off) { b.setAttribute("aria-pressed", "false"); groups[cls].classList.add("hide"); }
     b.addEventListener("click", () => {
       const onNow = b.getAttribute("aria-pressed") === "true";
       b.setAttribute("aria-pressed", String(!onNow)); groups[cls].classList.toggle("hide", onNow);
@@ -265,6 +266,16 @@ async function initOverview() {
 }
 function renderEvidence(sum) {
   const hd = sum.headline; if (!hd) return;
+  const rcs = (sum.refcoco && sum.refcoco.specguard || []).filter(x => x.exp === "E24" && x.generator.endsWith("Lite, C5"));
+  if (rcs.length && !$("#ov-rc")) {
+    $("#ov-evidence").after(h("div", { class: "panel pad", id: "ov-rc", style: "margin-top:28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;align-items:center" },
+      h("div", {}, h("h3", { style: "font:600 24px/1.2 var(--cond)" }, "On RefCOCO, Spec-Guard decides when to trust the program"),
+        h("p", { class: "muted", style: "margin-top:8px" }, "For single-object expressions a property test and the whole-image rule check each program answer, and a rejected answer falls back to the detector. ",
+          "On RefCOCO testB the detector alone is still ahead; on RefCOCO+ testB the two are level. ",
+          h("a", { href: "#explorer?ds=refcoco" }, "Browse every RefCOCO row"), ".")),
+      h("table", { class: "tbl" }, h("thead", {}, h("tr", {}, ...["Confirmation split (E24)", "Program", "Spec-Guard", "Detector only"].map((x, i) => h("th", { class: i ? "n" : "" }, x)))),
+        h("tbody", {}, ...rcs.map(r => h("tr", {}, h("td", {}, r.split), h("td", { class: "n" }, f2(r.program)), h("td", { class: "n" }, f2(r.both)), h("td", { class: "n" }, f2(r.b0))))))));
+  }
   const d = hd.router_minus_s1_all;
   $("#ov-evidence").replaceChildren(
     h("div", {}, h("div", { class: "fig num" }, f2(hd.router_all), h("small", {}, "F1")),
@@ -277,7 +288,11 @@ function renderEvidence(sum) {
 }
 
 /* ------------------------------------------------------------------ live */
-const L = { sel: null, runs: [], timer: null };
+const L = { sel: null, runs: [], timer: null, mode: "openref" };
+const MODE_NOTE = {
+  openref: "The registered E28 router: normaliser, decidable route, template program or generated program (C5-G), sandboxed execution. Answers may be several boxes.",
+  refcoco: "The registered E24 Spec-Guard: a generated program, the whole-image rule and a property test; when a check fails, the answer falls back to the detector’s top box for the full expression. One box."
+};
 async function initLive() {
   if (S.inited.live) return;
   S.inited.live = true;
@@ -285,31 +300,21 @@ async function initLive() {
   if (off) {
     $("#live-off").append(h("div", { class: "notice", style: "margin-bottom:20px" },
       h("b", {}, "This instance has no GPU attached, so live queries are switched off. "),
-      "The explorer replays every archived test row, and Results and Architecture are complete. ",
+      "The explorer replays every archived test row of OpenRef and the RefCOCO family, and Results and Architecture are complete. ",
       h("a", { href: "#explorer" }, "Open the explorer")));
     $("#run").disabled = true;
   }
   const vlmOk = S.health && S.health.vlm;
   $("#opt-vlm").disabled = !vlmOk;
   if (!vlmOk) $("#vlm-note").textContent = "Not loaded in this session. Start the service with --with-vlm to enable it.";
-  renderLiveIdle();
-  // examples
-  try {
-    S.examples = await api("/api/examples");
-    const box = $("#examples");
-    for (const ex of S.examples) {
-      const img = ex.has_image ? h("img", { src: `/api/image/${encodeURIComponent(ex.id)}`, alt: "" }) : h("span", { class: "ph" });
-      const b = h("button", { type: "button", class: "ex", "aria-pressed": "false" }, img, h("span", { class: "ext" }, h("b", {}, ex.note || ex.category), h("span", {}, ex.expression)));
-      if (!ex.has_image) { b.disabled = true; b.title = "Image not stored on this machine"; }
-      b.addEventListener("click", () => {
-        $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
-        L.sel = { kind: "example", id: ex.id, W: ex.width, H: ex.height, src: `/api/image/${encodeURIComponent(ex.id)}` };
-        $("#query").value = ex.expression; qcount(); showThumb(L.sel.src);
-      });
-      box.append(b);
-    }
-  } catch { /* examples are optional */ }
-  // upload
+  S.version = S.version || await api("/api/version");
+  const loaded = new Set(S.version.coders_loaded || []);
+  $("#opt-writer").replaceChildren(...Object.entries(S.version.coders).map(([k, v]) =>
+    h("option", { value: k, disabled: loaded.has(k) ? null : true }, loaded.has(k) ? v : `${v} (not loaded)`)));
+  if (!loaded.has("deepseek")) $("#pt-note").textContent = "Needs DeepSeek-Coder-V2-Lite, which is not loaded in this session. Without it only the whole-image rule applies (E21).";
+  $$("#live-mode button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.v)));
+  try { S.examples = await api("/api/examples"); } catch { S.examples = { openref: [], refcoco: [] }; }
+  setMode("openref");
   const drop = $("#drop"), file = $("#file");
   drop.addEventListener("click", () => file.click());
   drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
@@ -325,6 +330,34 @@ async function initLive() {
   $("#query").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("#live-form").requestSubmit(); } });
   $("#live-form").addEventListener("submit", e => { e.preventDefault(); runLive(); });
 }
+function setMode(m) {
+  L.mode = m;
+  $$("#live-mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === m)));
+  $("#mode-note").textContent = MODE_NOTE[m];
+  $("#cond-wrap").hidden = m !== "refcoco";
+  $("#pt-wrap").hidden = m !== "refcoco";
+  $("#fb-wrap").hidden = m !== "openref";
+  const loaded = new Set(S.version.coders_loaded || []);
+  const want = m === "openref" ? "qwen" : (loaded.has("deepseek") ? "deepseek" : "qwen");
+  $("#opt-writer").value = want;
+  $("#query").placeholder = m === "openref" ? "the topmost peach of the fifth column from the left" : "man in the red shirt on the left";
+  const box = $("#examples"); box.replaceChildren();
+  const list = m === "openref" ? S.examples.openref : S.examples.refcoco;
+  for (const ex of list) {
+    const src = m === "openref" ? `/api/image/${encodeURIComponent(ex.id)}` : `/api/refcoco/image/${ex.split}/${ex.index}`;
+    const img = ex.has_image ? h("img", { src, alt: "" }) : h("span", { class: "ph" });
+    const b = h("button", { type: "button", class: "ex", "aria-pressed": "false" }, img, h("span", { class: "ext" }, h("b", {}, ex.note || ex.category), h("span", {}, ex.expression)));
+    if (!ex.has_image) { b.disabled = true; b.title = "Image not stored on this machine"; }
+    b.addEventListener("click", () => {
+      $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
+      L.sel = m === "openref" ? { kind: "example", id: ex.id, src } : { kind: "rcexample", split: ex.split, index: ex.index, src };
+      $("#query").value = ex.expression; qcount(); showThumb(src);
+    });
+    box.append(b);
+  }
+  if (L.sel && (L.sel.kind === "example" || L.sel.kind === "rcexample")) { L.sel = null; $("#drop-inner").replaceChildren("Drop an image here, or click to choose a file", h("br"), h("span", { class: "small muted" }, "JPEG or PNG, up to 4096 px per side")); }
+  renderLiveIdle();
+}
 function qcount() { $("#qcount").textContent = `${$("#query").value.length} / 200`; }
 function showThumb(src) {
   $("#drop-inner").replaceChildren(h("img", { class: "thumb", src, alt: "Selected image" }), h("span", { class: "small" }, "Click or drop to replace"));
@@ -338,10 +371,10 @@ function useFile(f) {
 }
 function liveError(msg) { $("#live-err").replaceChildren(msg ? h("div", { class: "notice err" }, msg) : ""); }
 function renderLiveIdle() {
-  $("#live-rail").replaceChildren(rail({}));
+  $("#live-rail").replaceChildren(L.mode === "openref" ? rail({}) : rail2({}));
   $("#live-body").replaceChildren(h("div", { class: "placeholder" }, h("div", {},
     h("h3", {}, "No query yet"),
-    h("p", { style: "margin-top:6px" }, "Choose an example on the left, or upload an image and type an expression. The answer, the route, the program that ran and every check will appear here."))));
+    h("p", { style: "margin-top:6px" }, "Choose an example on the left, or upload an image and type an expression. The answer, the program that ran and every check will appear here."))));
 }
 async function runLive() {
   liveError("");
@@ -350,12 +383,18 @@ async function runLive() {
   if (!q) return liveError("Type a referring expression.");
   const fd = new FormData();
   fd.append("query", q);
-  if (L.sel.kind === "example") fd.append("example_id", L.sel.id); else fd.append("image", L.sel.file);
+  fd.append("mode", L.mode);
+  fd.append("writer", $("#opt-writer").value);
+  if (L.sel.kind === "example") fd.append("example_id", L.sel.id);
+  else if (L.sel.kind === "rcexample") { fd.append("example_split", L.sel.split); fd.append("example_index", L.sel.index); }
+  else fd.append("image", L.sel.file);
   fd.append("vlm", $("#opt-vlm").checked ? "true" : "false");
   fd.append("fallback", $("#opt-fb").checked ? "true" : "false");
+  fd.append("condition", $("#opt-cond").value);
+  fd.append("proptest", $("#opt-pt").checked ? "true" : "false");
   const btn = $("#run"); btn.disabled = true;
   const t0 = performance.now();
-  $("#live-rail").replaceChildren(rail({ busy: true }));
+  $("#live-rail").replaceChildren(L.mode === "openref" ? rail({ busy: true }) : rail2({ busy: true }));
   const counter = h("span", { class: "num" }, "0.0 s");
   $("#live-body").replaceChildren(h("div", { class: "placeholder" }, h("div", {}, h("span", { class: "spin" }), " Running on the GPU ", counter)));
   L.timer = setInterval(() => (counter.textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"), 100);
@@ -374,14 +413,15 @@ async function runLive() {
 function renderHistory() {
   $("#hist-wrap").hidden = L.runs.length < 2;
   $("#history").replaceChildren(...L.runs.map(r => {
-    const b = h("button", { type: "button" }, h("span", {}, r.query.length > 48 ? r.query.slice(0, 46) + "…" : r.query),
-      h("span", {}, `route ${r.rec.route}, ${(r.rec.total_ms / 1000).toFixed(1)} s`));
+    const b = h("button", { type: "button" }, h("span", {}, r.query.length > 44 ? r.query.slice(0, 42) + "…" : r.query),
+      h("span", {}, `${r.rec.mode === "refcoco" ? "RefCOCO" : "OpenRef"}, ${(r.rec.total_ms / 1000).toFixed(1)} s`));
     b.addEventListener("click", () => renderRun(r, false));
     return b;
   }));
 }
 function renderRun(run, animate) {
   const r = run.rec;
+  if (r.mode === "refcoco") return renderRunRefcoco(run, animate);
   const fired = Object.entries(r.spec_guard).filter(([, v]) => v.fires).map(([k]) => k.split(" ")[0]);
   $("#live-rail").replaceChildren(rail({ route: r.route, guard: fired.length ? "warn" : "ok", animate }));
   const [W, H] = r.image_size;
@@ -402,6 +442,71 @@ function renderRun(run, animate) {
     ["Record", () => recordPanel(r)]
   ];
   $("#live-body").replaceChildren(h("p", { class: "qecho" }, `“${r.query}”`), head, st, tabset(tabs));
+}
+function renderRunRefcoco(run, animate) {
+  const r = run.rec;
+  const fired = Object.entries(r.spec_guard).filter(([, v]) => v.fires).map(([k]) => k.split(" (")[0]);
+  $("#live-rail").replaceChildren(rail2({ routed: r.routed, guard: r.routed ? "warn" : "ok", animate, writer: S.version.coders[r.writer], cond: r.condition }));
+  const [W, H] = r.image_size;
+  const head = h("div", { class: "result-head" },
+    h("span", { class: "big" }, r.routed ? "Detector answer" : "Program answer"),
+    h("span", { class: `tag ${r.routed ? "warn" : "ok"}` }, r.routed ? "Spec-Guard fell back" : "Spec-Guard accepted the program"),
+    h("span", { class: "tag p" }, `${S.version.coders[r.writer]}, ${r.condition.toUpperCase()}`),
+    h("span", { class: "stat" }, "Total ", h("b", { class: "num" }, `${(r.total_ms / 1000).toFixed(2)} s`)),
+    h("span", { class: "stat" }, "Peak GPU ", h("b", { class: "num" }, r.peak_gpu_mib ? `${r.peak_gpu_mib.toLocaleString("en")} MiB` : "n/a")));
+  const st = stage({ W, H, src: run.src, gt: r.example ? r.example.gt : [], sgBoxes: r.answer_boxes, vl: r.vlm ? r.vlm.boxes : [],
+    labels: { forceVl: !!r.vlm, sg: "Spec-Guard answer" },
+    extra: [{ cls: "pg", name: "Program", boxes: r.program_box ? [r.program_box] : [], off: !r.routed },
+            { cls: "b0", name: "Detector only", boxes: r.b0_box ? [r.b0_box] : [], off: r.routed }] });
+  const dec = h("div", { class: `decision ${r.routed ? "fb" : ""}` },
+    r.routed ? `Spec-Guard replaced the program’s answer with the detector’s top box because ${r.route_reasons.join(" and ")}.`
+      : "Every check passed, so Spec-Guard kept the program’s answer.");
+  const tabs = [
+    ["Checks", () => h("div", {}, ...Object.entries(r.spec_guard).map(([k, v]) =>
+      chk(/not applicable/.test(v.reason) ? "na" : v.fires ? "warn" : "ok", k, v.reason === "passed" ? "Passed." : v.reason)),
+      r.execution.error ? chk("warn", "Execution", r.execution.error) : null,
+      h("p", { class: "note" }, "The registered system on RefCOCO (E24) acts on the whole-image rule and the property test. G1 and G2 are shown for reference."))],
+    ["Program", () => codeBlock("Program that ran", r.program, r.program_source)],
+    ["Property test", () => r.property_test.code ? codeBlock("Property test", r.property_test.code, `Written by DeepSeek-Coder-V2-Lite from the expression alone; outcome: ${r.property_test.outcome}${r.property_test.detail ? `, ${r.property_test.detail}` : ""}.`)
+      : h("p", { class: "muted" }, r.property_test.generated ? "No test could be extracted from the model output." : "Not run in this session.")],
+    ["Timing", () => timingPanel(r)],
+    ["Perception calls", () => tracePanel(r)],
+    ["Record", () => recordPanel(r)]
+  ];
+  $("#live-body").replaceChildren(h("p", { class: "qecho" }, `“${r.query}”`), head, dec, st, tabset(tabs));
+}
+function rail2(state = {}) {
+  // RefCOCO Spec-Guard: program, execution, checks, then a switch between the program's answer and the detector's.
+  const { routed = null, busy = false, guard = null, animate = false, writer = "Program writer", cond = "" } = state;
+  const s = h("svg", { class: "rail", viewBox: "0 0 760 166", role: "img",
+    "aria-label": routed === null ? "Pipeline: program, execution, checks, answer or detector fallback" : routed ? "The detector fallback was used" : "The program's answer was kept" });
+  const P = { a: "M92 83 H108", b: "M232 83 H246", c: "M354 83 H368", s1: "M500 83 H520",
+    t: "M526 83 C 540 83, 540 32, 556 32", p: "M526 83 C 540 83, 540 134, 556 134" };
+  const cls = k => routed === null ? "trk" : k === "t" ? (!routed ? "trk on-t" : "trk dim") : k === "p" ? (routed ? "trk on-p" : "trk dim") : "trk on";
+  for (const [k, d] of Object.entries(P)) s.append(h("path", { d, class: cls(k) }));
+  const node = (x, y, w, t1, t2, c) => h("g", { class: `node ${c}` }, h("rect", { x, y, width: w, height: 52, rx: 8 }),
+    h("text", { x: x + 11, y: y + 22 }, t1), h("text", { x: x + 11, y: y + 40, class: "s" }, t2));
+  const on = routed === null ? "" : "on";
+  s.append(node(0, 57, 92, "Input", "image, text", on));
+  const short = { "Qwen2.5-Coder-7B": "Qwen 7B", "DeepSeek-Coder-V2-Lite": "DeepSeek Lite", "Yi-Coder-9B": "Yi 9B" }[writer] || "code model";
+  s.append(node(108, 57, 124, "Program", cond ? `${short}, ${cond.toUpperCase()}` : "code model", (busy ? "busy " : "") + on));
+  s.append(node(246, 57, 108, "Execution", "sandbox, SAM 3.1", on));
+  s.append(node(368, 57, 132, "Spec-Guard", guard === "warn" ? "a check failed" : guard === "ok" ? "checks pass" : "rule, property test", guard === "warn" ? "warn" : guard === "ok" ? "ok" : ""));
+  s.append(node(556, 6, 204, "Program answer", "kept when every check passes", routed === false ? "t on" : routed ? "dim" : ""));
+  s.append(node(556, 108, 204, "Detector only (B0)", "top box for the full expression", routed ? "p on" : routed === false ? "dim" : ""));
+  const ang = routed === false ? -40 : routed ? 40 : 0;
+  const col = routed === false ? "var(--t)" : routed ? "var(--p)" : "var(--ink)";
+  s.append(h("g", { style: `transform-origin:520px 83px;transform:rotate(${ang}deg);transition:transform .55s cubic-bezier(.3,1.4,.5,1)` },
+    h("line", { x1: 520, y1: 83, x2: 540, y2: 83, style: `stroke:${col};stroke-width:3.5;stroke-linecap:round` })));
+  s.append(h("circle", { cx: 520, cy: 83, r: 6.5, class: "sw" }));
+  if (animate && routed !== null && !reduced) {
+    const lane = ["a", "b", "c", "s1", routed ? "p" : "t"];
+    const full = lane.map((k, i) => i ? P[k].replace(/^M/, "L") : P[k]).join(" ");
+    const id = "rq" + Math.random().toString(36).slice(2, 8);
+    s.append(h("path", { d: full, id, fill: "none", stroke: "none" }));
+    s.append(h("circle", { r: 5.5, class: "puck" }, h("animateMotion", { dur: "1.4s", fill: "freeze", calcMode: "spline", keyTimes: "0;1", keySplines: ".4 0 .2 1" }, h("mpath", { href: "#" + id }))));
+  }
+  return h("div", { class: "railwrap" }, s);
 }
 function tabset(tabs) {
   const bar = h("div", { class: "tabset", role: "tablist" }), panel = h("div", { class: "tabpanel", role: "tabpanel" });
@@ -434,11 +539,11 @@ function chk(kind, title, body) {
 }
 function timingPanel(r) {
   const stages = Object.entries(r.stages_ms), total = r.total_ms || 1;
-  const names = { normaliser: "Normaliser", route: "Route", program: "Program", execution: "Execution", fallback: "Fallback", vlm: "Qwen3-VL-8B" };
+  const names = { normaliser: "Normaliser", route: "Route", program: "Program", execution: "Execution", fallback: "Fallback", vlm: "Qwen3-VL-8B", "test generation": "Test written", "test execution": "Test run", "detector only": "Detector only" };
   const grid = h("div", { class: "wf" });
   let off = 0;
   for (const [k, ms] of stages) {
-    const cls = k === "program" ? (r.route === "T" ? "t" : "p") : k === "vlm" ? "vlm" : "";
+    const cls = k === "program" ? (r.route === "T" ? "t" : "p") : k === "vlm" ? "vlm" : k.startsWith("test") ? "t" : "";
     grid.append(h("span", {}, names[k] || k),
       h("span", { class: "tr" }, h("i", { class: cls, style: `left:${(100 * off / total).toFixed(2)}%;width:${Math.max(.4, 100 * ms / total).toFixed(2)}%` })),
       h("span", { class: "r" }, ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(ms < 10 ? 1 : 0)} ms`));
@@ -464,6 +569,23 @@ function recordPanel(r) {
 /* ------------------------------------------------------------------ explorer */
 const X = { cat: "ordinal", variant: "P4", outcome: "router_right_vlm_wrong", q: "", rows: [], total: 0, offset: 0, cur: null };
 function initExplorer(params) {
+  if (!S.inited.xds) {
+    S.inited.xds = true;
+    $$("#x-ds button").forEach(b => b.addEventListener("click", () => setDs(b.dataset.v, new URLSearchParams())));
+    document.addEventListener("keydown", e => {
+      if (!$("#v-explorer").classList.contains("on") || /input|textarea|select/i.test(e.target.tagName) || X.ds !== "refcoco") return;
+      if (e.key === "j" || e.key === "k") { e.preventDefault(); rcStep(e.key === "j" ? 1 : -1); }
+    });
+  }
+  setDs(params.get("ds") === "refcoco" ? "refcoco" : (X.ds || "openref"), params);
+}
+function setDs(ds, params) {
+  X.ds = ds;
+  $$("#x-ds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === ds)));
+  $("#orx").hidden = ds !== "openref"; $("#rcx").hidden = ds !== "refcoco";
+  if (ds === "refcoco") initRcx(params); else initOpenrefExplorer(params);
+}
+function initOpenrefExplorer(params) {
   const want = params.get("row");
   if (!S.inited.explorer) {
     S.inited.explorer = true;
@@ -482,7 +604,7 @@ function initExplorer(params) {
       const d = await api(`/api/rows?${qs}`); if (d.rows[0]) showRow(d.rows[0].id);
     });
     document.addEventListener("keydown", e => {
-      if (!$("#v-explorer").classList.contains("on") || /input|textarea|select/i.test(e.target.tagName)) return;
+      if (!$("#v-explorer").classList.contains("on") || /input|textarea|select/i.test(e.target.tagName) || X.ds === "refcoco") return;
       if (e.key === "j" || e.key === "k") { e.preventDefault(); step(e.key === "j" ? 1 : -1); }
     });
     loadRows(true, want);
@@ -559,6 +681,111 @@ async function showRow(id) {
     h("p", { class: "note" }, "F1 at IoU 0.5 per sample, from the E17 scorer. Ground truth is dashed; boxes come from the archived run files named on the About page."));
 }
 
+/* ------------------------------------------------------------------ RefCOCO explorer */
+const RX = { split: "refcoco_testB", outcome: "sg_right_program_wrong", q: "", rows: [], total: 0, offset: 0, cur: null, sel: null, splits: [] };
+async function initRcx(params) {
+  if (!S.inited.rcx) {
+    S.inited.rcx = true;
+    RX.splits = await api("/api/refcoco/splits");
+    $("#r-split").replaceChildren(...RX.splits.map(x => h("option", { value: x.key }, `${x.label} (${x.n.toLocaleString("en")} expressions)`)));
+    if (params.get("split")) RX.split = params.get("split");
+    $("#r-split").value = RX.split;
+    $("#r-split").addEventListener("change", e => { RX.split = e.target.value; RX.sel = null; loadRcRows(true); });
+    $("#r-out").addEventListener("change", e => { RX.outcome = e.target.value; loadRcRows(true); });
+    let t; $("#r-q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { RX.q = e.target.value; loadRcRows(true); }, 220); });
+    $("#r-more").addEventListener("click", () => loadRcRows(false));
+    $("#r-rand").addEventListener("click", () => {
+      const sp = RX.splits.find(x => x.key === RX.split);
+      rcShowRow(Math.floor(Math.random() * sp.n));
+    });
+    const want = params.get("i");
+    await loadRcRows(true, want !== null ? +want : null);
+  }
+}
+async function loadRcRows(reset, want) {
+  if (reset) { RX.offset = 0; RX.rows = []; }
+  const qs = new URLSearchParams({ split: RX.split, outcome: RX.outcome, q: RX.q, offset: RX.offset, limit: 80 });
+  const d = await api(`/api/refcoco/rows?${qs}`);
+  RX.total = d.total; RX.rows.push(...d.rows); RX.offset += d.rows.length;
+  const list = $("#r-rows");
+  if (reset) list.replaceChildren();
+  const mk = (lab, v) => v === undefined ? null : h("span", {}, `${lab} `, h("span", { class: `mk ${v ? "y" : "n"}` }, v ? "right" : "wrong"));
+  for (const r of d.rows) {
+    const b = h("button", { class: "rowi", type: "button", role: "listitem", "data-i": r.index },
+      h("div", { class: "e" }, r.query),
+      h("div", { class: "m" }, h("span", {}, `#${r.index}`), mk("Spec-Guard", r.sg), mk("program", r.program), mk("Qwen3-VL", r.vlm)));
+    b.addEventListener("click", () => rcShowRow(r.index));
+    list.append(b);
+  }
+  $("#r-count").textContent = `${RX.total.toLocaleString("en")} ${RX.total === 1 ? "row" : "rows"}`;
+  $("#r-more").hidden = RX.offset >= RX.total;
+  if (!RX.rows.length) { list.replaceChildren(h("p", { class: "pad muted small" }, "No rows match these filters.")); if (want == null) $("#r-detail").replaceChildren(); }
+  if (reset) rcShowRow(want ?? (RX.rows[0] ? RX.rows[0].index : 0));
+}
+function rcStep(d) {
+  const i = RX.rows.findIndex(r => r.index === RX.cur);
+  const n = RX.rows[Math.min(RX.rows.length - 1, Math.max(0, i + d))];
+  if (n) rcShowRow(n.index);
+}
+const RC_GROUPS = [["Spec-Guard", e => e.kind === "specguard"], ["Programs, modern stack (SAM 3.1, SigLIP 2, Depth Anything 3)", e => e.kind === "program" && e.stack === "modern"],
+  ["Programs, legacy stack (GLIP and the original ViperGPT tools)", e => e.kind === "program" && e.stack === "legacy"], ["Baselines", e => e.kind === "b0" || e.kind === "vlm"]];
+async function rcShowRow(i) {
+  RX.cur = i;
+  $$("#r-rows .rowi").forEach(b => b.setAttribute("aria-current", +b.dataset.i === i ? "true" : "false"));
+  const cur = $(`#r-rows .rowi[data-i="${i}"]`); if (cur) cur.scrollIntoView({ block: "nearest" });
+  if ($("#v-explorer").classList.contains("on")) history.replaceState(null, "", `#explorer?ds=refcoco&split=${RX.split}&i=${i}`);
+  const r = await api(`/api/refcoco/rows/${RX.split}/${i}`);
+  if (RX.cur !== i) return;
+  const by = Object.fromEntries(r.systems.map(s => [s.id, s]));
+  const reg = by.specguard || by.c5_ds_specguard;
+  const prog = by.modern_c5_ds || by.c5_ds_program;
+  if (!RX.sel || !by[RX.sel]) RX.sel = prog ? prog.id : r.systems[0].id;
+  const sel = by[RX.sel];
+  const vlm = by.qwen3vl, b0 = by.modern_b0;
+  const st = stage({ W: r.W, H: r.H, src: r.has_image ? `/api/refcoco/image/${RX.split}/${i}` : null, gt: [r.gt],
+    sgBoxes: reg && reg.box ? [reg.box] : [], vl: vlm && vlm.box ? [vlm.box] : [], vlOn: true,
+    labels: { sg: "Spec-Guard", noSg: !reg },
+    extra: [{ cls: "pg", name: sel.label.split(" (")[0], boxes: sel.box ? [sel.box] : [] },
+            { cls: "b0", name: "Detector only", boxes: b0 && b0.box ? [b0.box] : [], off: true }] });
+  const dec = reg ? h("div", { class: `decision ${reg.routed ? "fb" : ""}` },
+    h("b", {}, reg.routed ? "Spec-Guard fell back to the detector. " : "Spec-Guard kept the program’s answer. "),
+    reg.routed ? `Reason: ${reg.why.join(" and ")}. ` : "The property test passed and the answer is not the whole image. ",
+    `Result: IoU ${f2(reg.iou)} with the ground truth (${reg.correct ? "correct" : "wrong"}); the program alone had IoU ${f2(reg.program_iou)}.`) : null;
+  const tbody = h("tbody");
+  for (const [gname, test] of RC_GROUPS) {
+    const items = r.systems.filter(test);
+    if (!items.length) continue;
+    tbody.append(h("tr", { class: "grp-h" }, h("td", { colspan: 4 }, gname)));
+    for (const s of items) {
+      const tr = h("tr", { tabindex: 0, "aria-current": s.id === RX.sel ? "true" : "false" },
+        h("td", {}, s.label.replace(/ \((modern|legacy) stack\)/, ""), s.kind === "specguard" && s.routed ? h("div", { class: "small muted" }, "fell back: " + s.why.join(", ")) : null),
+        h("td", { class: "small muted" }, s.exp + (s.source && s.exp === "E7" ? ", before D34" : "")),
+        h("td", { class: "n" }, f2(s.iou)), h("td", { class: s.correct ? "ok" : "bad" }, s.correct ? "right" : "wrong"));
+      const pick = () => { RX.sel = s.id; rcShowRow(i); };
+      tr.addEventListener("click", pick); tr.addEventListener("keydown", e => e.key === "Enter" && pick());
+      tbody.append(tr);
+    }
+  }
+  const table = h("div", { class: "scroll", style: "max-height:520px;overflow:auto" }, h("table", { class: "tbl systbl" },
+    h("thead", {}, h("tr", {}, h("th", {}, "System (select to draw it and show its program)"), h("th", {}, "Run"), h("th", { class: "n" }, "IoU"), h("th", {}, "At 0.5"))), tbody));
+  const codeWrap = h("div", { class: "two-code" }, h("p", { class: "muted small" }, "Loading the program"));
+  $("#r-detail").replaceChildren(
+    h("p", { class: "expr" }, `“${r.query}”`),
+    h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" },
+      h("span", { class: "tag" }, r.split_label), h("span", { class: "tag" }, `row ${r.index}`), r.ref_id != null ? h("span", { class: "tag" }, `ref ${r.ref_id}`) : null),
+    dec,
+    h("div", { class: "detail-grid" }, h("div", {}, st), h("div", {}, table)),
+    codeWrap,
+    h("p", { class: "note" }, "IoU with the ground-truth box; a row counts as correct at IoU 0.5. E7 rows are the archived runs before the D34 execution fix; the reported RefCOCO tables use the post-D34 re-run (E18), which the service reads instead whenever that file is present on the machine."));
+  if (sel.kind === "program" || sel.kind === "specguard") {
+    const p = await api(`/api/refcoco/program/${RX.split}/${i}/${sel.id}`);
+    if (RX.cur !== i) return;
+    codeWrap.replaceChildren(
+      codeBlock(`Program: ${sel.label}`, p.program || "(not archived)", sel.cond ? `Prompt ${sel.cond.toUpperCase()}` : ""),
+      p.test ? codeBlock("Property test for this expression", p.test, sel.test_outcome ? `Outcome on this program: ${sel.test_outcome}` : "Written from the expression alone; its outcome is shown on the Spec-Guard row of the same program.") : h("div"));
+  } else codeWrap.replaceChildren(h("p", { class: "muted small" }, sel.kind === "vlm" ? "Qwen3-VL-8B answers directly; there is no program." : "The detector-only baseline takes the top detection for the full expression; there is no program."));
+}
+
 /* ------------------------------------------------------------------ results */
 const SERIES = ["var(--t)", "var(--p)", "var(--vlm)"];
 async function initResults() {
@@ -568,6 +795,10 @@ async function initResults() {
   const box = $("#res");
   const hd = R.headline;
   box.append(
+    h("nav", { class: "seg", "aria-label": "Results sections", style: "justify-self:start" },
+      h("a", { href: "#results", class: "linkbtn", style: "padding:6px 12px", onclick: e => { e.preventDefault(); $("#res-or").scrollIntoView({ behavior: "smooth" }); } }, "OpenRef"),
+      h("a", { href: "#results", class: "linkbtn", style: "padding:6px 12px", onclick: e => { e.preventDefault(); $("#res-rc").scrollIntoView({ behavior: "smooth" }); } }, "RefCOCO family")),
+    h("h2", { id: "res-or", style: "scroll-margin-top:80px" }, "OpenRef"),
     h("div", { class: "panel pad" }, h("p", { style: "font-size:18px;line-height:1.55;max-width:80ch" },
       `The router scores ${f2(hd.router_all)} F1 on all ${hd.n_all.toLocaleString("en")} OpenRef test expressions against ${f2(hd.s1_all)} for Qwen3-VL-8B, `,
       `and ${f2(hd.router_para)} on paraphrased ordinal expressions, where the generated programs alone score ${f2(hd.c5g_para)}. `,
@@ -582,10 +813,75 @@ async function initResults() {
         h("span", { class: `tag ${x.holds ? "ok" : "warn"}` }, x.holds ? "Holds" : "Falsified"),
         h("span", {}, h("b", {}, x.exp), " ", hypName(x.name))))))),
     h("div", { class: "cols2" }, h("div", { class: "panel pad" }, latency(R.latency_s)), h("div", { class: "panel pad" }, routeShare(R.route_share))),
-    h("div", { class: "panel pad" }, refcoco(R.refcoco)),
-    h("div", { class: "panel pad" }, published(R.published))
+    h("div", { class: "panel pad" }, published(R.published)),
+    ...refcocoResults(R.refcoco, R.refcoco_controls).filter(Boolean)
   );
 }
+const RAMP = ["#a7d8d1", "#5db8ac", "#1f978a", "#0b6a61"];
+function refcocoResults(rc, controls) {
+  if (!rc) return [];
+  const reg = rc.specguard.filter(x => x.generator.startsWith("DeepSeek-Coder-V2-Lite") && (x.exp === "E23" || x.generator.endsWith("C5")));
+  const steps = [["program", "Program alone"], ["rule", "Whole-image rule"], ["proptest", "Property test"], ["both", "Spec-Guard (both)"]];
+  const W = 980, left = 160, right = 40, bh = 13, gap = 3, gpad = 22, pw = W - left - right;
+  const svg = h("svg", { class: "ch", role: "img", "aria-label": "Spec-Guard ablation on RefCOCO splits" });
+  let y = 10;
+  for (const r of reg) {
+    svg.append(h("text", { class: "lab", x: left - 12, y: y + (bh + gap) * 2 + 2, "text-anchor": "end" }, r.split));
+    steps.forEach(([k, lab], j) => {
+      const v = r[k], w = Math.max(2, pw * v / 100), yy = y + j * (bh + gap);
+      const m = h("g", { class: "m" }, h("rect", { class: "mark", x: left, y: yy, width: w, height: bh, rx: 4, style: `fill:${RAMP[j]}` }),
+        h("rect", { class: "hit", x: left, y: yy - 1, width: pw, height: bh + 2 }));
+      if (j === 3) m.append(h("text", { class: "val", x: left + w + 6, y: yy + bh - 2 }, f2(v, 1)));
+      hover(m, `<b>${esc(r.split)}, ${esc(r.exp)}</b><br>${esc(lab)}: ${f2(v)}`);
+      svg.append(m);
+    });
+    const yb = y + 4 * (bh + gap) - gap;
+    const tick = (v, col, name) => { if (v == null) return; const x = left + pw * v / 100;
+      const g = h("g", { class: "m" }, h("line", { x1: x, x2: x, y1: y - 3, y2: yb + 3, style: `stroke:${col};stroke-width:2.5` }), h("rect", { class: "hit", x: x - 5, y: y - 3, width: 10, height: yb - y + 6 }));
+      hover(g, `<b>${esc(r.split)}</b><br>${name}: ${f2(v)}`); svg.append(g); };
+    tick(r.b0, "var(--ink)", "Detector only (B0)"); tick(r.qwen3vl, "var(--vlm)", "Qwen3-VL-8B");
+    y += 4 * (bh + gap) + gpad;
+  }
+  const yb = y - gpad + 6;
+  for (const t of [0, 25, 50, 75, 100]) { const x = left + pw * t / 100; svg.prepend(h("line", { class: "gl", x1: x, x2: x, y1: 0, y2: yb })); svg.append(h("text", { x, y: yb + 16, "text-anchor": "middle" }, t)); }
+  svg.setAttribute("viewBox", `0 0 ${W} ${yb + 24}`);
+  const chart = h("figure", { class: "chart" },
+    h("figcaption", {}, h("h3", {}, "Spec-Guard on RefCOCO: each check added to the C5 DeepSeek program"), h("span", { class: "src" }, "results/e23 and e24 result files")),
+    h("div", { class: "legend" }, ...steps.map(([, n], j) => h("span", {}, h("i", { style: `background:${RAMP[j]}` }), n)),
+      h("span", {}, h("i", { style: "background:var(--ink);width:3px" }), "detector only (B0)"), h("span", {}, h("i", { style: "background:var(--vlm);width:3px" }), "Qwen3-VL-8B")),
+    svg, h("p", { class: "note" }, "Accuracy at IoU 0.5. testA rows are E23, testB rows are E24, the confirmation on splits never used before. Spec-Guard closes most of the gap between the program and the detector-only baseline but stays below it on RefCOCO; Qwen3-VL-8B remains far ahead. Hover for values."));
+  const sgT = h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Spec-Guard, every cell"), h("span", { class: "src" }, "results/e23, results/e24")),
+    h("div", { class: "scroll" }, h("table", { class: "tbl" },
+      h("thead", {}, h("tr", {}, ...["Run", "Split", "Generator", "Program", "Rule", "Property test", "Both", "Both minus B0 (95% CI)", "B0"].map((x, i) => h("th", { class: i > 2 ? "n" : "" }, x)))),
+      h("tbody", {}, ...rc.specguard.map(r => h("tr", { class: r.exp === "E24" && r.generator.endsWith("Lite, C5") ? "me" : "" },
+        h("td", {}, r.exp), h("td", {}, r.split), h("td", {}, r.generator), ...["program", "rule", "proptest", "both"].map(k => h("td", { class: "n" }, f2(r[k]))),
+        h("td", { class: "n" }, r.both_minus_b0 ? `${sg(r.both_minus_b0[0])} (${sg(r.both_minus_b0[1])}, ${sg(r.both_minus_b0[2])})` : "n/a"), h("td", { class: "n" }, f2(r.b0))))))),
+    h("p", { class: "note" }, "Highlighted: the registered system on the confirmation splits. Cluster bootstrap over ref_id, 10,000 draws, seed 4."));
+  const mainT = h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "C5 programs against their own detector and Qwen3-VL-8B"), h("span", { class: "src" }, "results/e18_e7, results/e20, results/phase2a_qwen3vl")),
+    h("div", { class: "scroll" }, h("table", { class: "tbl" },
+      h("thead", {}, h("tr", {}, ...["Stack", "Split", "Generator", "Program", "Program minus B0 (95% CI)", "Whole image (%)", "With G4 rule", "G4 minus B0 (95% CI)", "B0", "Qwen3-VL-8B"].map((x, i) => h("th", { class: i > 2 ? "n" : "" }, x)))),
+      h("tbody", {}, ...rc.main.map(r => h("tr", {}, h("td", {}, r.stack), h("td", {}, r.split), h("td", {}, r.generator), h("td", { class: "n" }, f2(r.program)),
+        h("td", { class: "n" }, `${sg(r.program_minus_b0[0])} (${sg(r.program_minus_b0[1])}, ${sg(r.program_minus_b0[2])})`), h("td", { class: "n" }, f2(r.whole_image_pct)),
+        h("td", { class: "n" }, f2(r.g4)), h("td", { class: "n" }, r.g4_minus_b0 ? `${sg(r.g4_minus_b0[0])} (${sg(r.g4_minus_b0[1])}, ${sg(r.g4_minus_b0[2])})` : "n/a"),
+        h("td", { class: "n" }, f2(r.b0)), h("td", { class: "n" }, f2(r.qwen3vl))))))),
+    h("p", { class: "note" }, "Program: post-D34 execution (E18). B0: the detector’s top detection for the full expression (E14, D33). Same values as results/tables/phase2b_main.md."));
+  const ladT = h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Prompt specification ladder, C1 to C5"), h("span", { class: "src" }, "results/e18_e7/*_compare.json")),
+    h("div", { class: "scroll" }, h("table", { class: "tbl" },
+      h("thead", {}, h("tr", {}, ...["Stack", "Split", "Generator", "C1", "C2", "C3", "C4", "C5", "B0"].map((x, i) => h("th", { class: i > 2 ? "n" : "" }, x)))),
+      h("tbody", {}, ...rc.ladder.map(r => {
+        const vals = ["c1", "c2", "c3", "c4", "c5"].map(k => r[k]).filter(v => v != null), best = Math.max(...vals);
+        return h("tr", {}, h("td", {}, r.stack), h("td", {}, r.split), h("td", {}, r.generator),
+          ...["c1", "c2", "c3", "c4", "c5"].map(k => h("td", { class: "n" }, r[k] == null ? "not run" : r[k] === best ? h("b", {}, f2(r[k])) : f2(r[k]))), h("td", { class: "n" }, f2(r.b0)));
+      })))),
+    h("p", { class: "note" }, "C1 API only, C2 grounding notes, C3 depth API, C4 conditional depth, C5 full specification. Best condition per row in bold. Accuracy at IoU 0.5 after the D34 execution fix."));
+  const ctl = controls && controls.length ? h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Control: the explorer reproduces the archived Spec-Guard accuracies"), h("span", { class: "src" }, "computed at start-up")),
+    h("div", { class: "scroll" }, h("table", { class: "tbl" }, h("thead", {}, h("tr", {}, h("th", {}, "Check"), h("th", { class: "n" }, "Archived"), h("th", { class: "n" }, "Recomputed from rows"), h("th", {}, "Result"))),
+      h("tbody", {}, ...controls.map(c => h("tr", {}, h("td", {}, c.check), h("td", { class: "n" }, f2(c.archived)), h("td", { class: "n" }, f2(c.recomputed)),
+        h("td", {}, h("span", { class: `tag ${c.passed ? "ok" : "warn"}` }, c.passed ? "reproduced" : "differs")))))))) : null;
+  return [h("h2", { id: "res-rc", style: "margin-top:18px;scroll-margin-top:80px" }, "RefCOCO, RefCOCO+ and RefCOCOg"),
+    h("div", { class: "panel pad" }, chart), h("div", { class: "panel pad" }, sgT), h("div", { class: "panel pad" }, mainT), h("div", { class: "panel pad" }, ladT), ctl ? h("div", { class: "panel pad" }, ctl) : null];
+}
+
 function hypName(k) {
   const m = { c5g: "C5-G", c5o: "C5-O", s1: "S1", s3: "S3", s3n: "S3-N", ds: "DeepSeek", q7: "Qwen-7B", b0: "detector", proptest: "property test",
     refcoco: "RefCOCO", refcocop: "RefCOCO+", para: "paraphrase", c1: "C1", c5: "C5" };
@@ -707,23 +1003,47 @@ const ARCH = [
   { id: "vlm", x: 720, y: 10, w: 200, t: "Comparison", s: "Qwen3-VL-8B", cls: "m", d: { Role: "Answers the same image and expression directly, for comparison.", Model: "Qwen3-VL-8B-Instruct with the frozen S1 prompt and parser (E17).", Code: "scripts/openref_qwen3vl.py" } }
 ];
 const LINKS = [["in", "norm"], ["norm", "route"], ["route", "tmpl", "route T"], ["route", "gen", "route P"], ["gen", "g12"], ["tmpl", "exec"], ["g12", "exec"], ["exec", "sam"], ["exec", "sig"], ["exec", "dep"], ["exec", "grp"], ["exec", "g4"], ["in", "vlm"]];
+const ARCH_RC = [
+  { id: "in", x: 360, y: 10, w: 240, t: "Input", s: "image and expression", d: { Role: "One image and one expression that names a single object (RefCOCO, RefCOCO+, RefCOCOg)." } },
+  { id: "gen", x: 300, y: 96, w: 360, t: "Program writer", s: "three code models, prompts C1 to C5", cls: "p", d: { Models: "Qwen2.5-Coder-7B, DeepSeek-Coder-V2-Lite, Yi-Coder-9B (E7 grid).", Prompts: "C1 API only, C2 grounding notes, C3 depth API, C4 conditional depth, C5 full specification (prompts/api*.prompt).", Decoding: "Greedy, 320 new tokens.", Registered: "C5 with DeepSeek-Coder-V2-Lite is the registered Spec-Guard cell (E24)." } },
+  { id: "exec", x: 300, y: 190, w: 360, t: "Sandboxed executor", s: "modern stack or legacy stack", d: { Modern: "SAM 3.1 at threshold 0.3, SigLIP 2, Depth Anything 3 (E7 modern, E24).", Legacy: "GLIP and the original ViperGPT tools (E7 legacy, Phase 1).", Fix: "D34 execution fix re-run in E18; the tables use the post-D34 values.", Code: "src/specguard/api/executor.py" } },
+  { id: "rule", x: 60, y: 300, w: 300, t: "Whole-image rule", s: "G4, E21", cls: "g", d: { Rule: "An answer within 1 px of the whole image is rejected.", Source: "Spec-Guard specification of 2 November; confirmed on val in E21." } },
+  { id: "pt", x: 600, y: 300, w: 300, t: "Property test", s: "DeepSeek-Coder-V2-Lite writes, sandbox runs", cls: "g", d: { Role: "A test written from the expression alone, such as exists(\"darkness\") and verify_property(...), run on the program’s answer.", Prompt: "prompts/proptest_refcoco.prompt, greedy, 192 new tokens (E22, D36).", Outcomes: "pass, assert_fail, test_error, no_test, program_fail; every outcome except pass rejects the answer.", Code: "scripts/proptest_gen.py, scripts/proptest_exec.py" } },
+  { id: "sw", x: 330, y: 400, w: 300, t: "Spec-Guard decision", s: "route rule of scripts/e24_analyze.py", cls: "g", d: { Rule: "Keep the program’s answer only if the test passes and the answer is not the whole image.", Check: "The explorer recomputes this decision for every archived row and reproduces the archived E23 and E24 accuracies." } },
+  { id: "keep", x: 120, y: 500, w: 300, t: "Program answer", s: "kept", cls: "t", d: { Result: "The program’s box." } },
+  { id: "b0", x: 540, y: 500, w: 300, t: "Detector only, B0", s: "top box for the full expression", cls: "m", d: { Role: "The detector’s top-scoring box for the whole expression, taken unconditionally (corrected B0, E14, D33).", Threshold: "0.0, so the top box always exists." } },
+  { id: "vlm", x: 720, y: 10, w: 200, t: "Comparison", s: "Qwen3-VL-8B", cls: "m", d: { Role: "Answers the same image and expression directly (E9 on RefCOCO).", Model: "Qwen3-VL-8B-Instruct, coordinates normalised 0 to 1000 (D31)." } }
+];
+const LINKS_RC = [["in", "gen"], ["gen", "exec"], ["exec", "rule"], ["exec", "pt"], ["rule", "sw"], ["pt", "sw"], ["sw", "keep", "all pass"], ["sw", "b0", "a check fails"], ["in", "vlm"]];
 function initArch() {
   if (S.inited.arch) return;
   S.inited.arch = true;
-  const svg = h("svg", { viewBox: "0 0 960 730", role: "group", "aria-label": "Architecture diagram; each component is a button" });
+  const seg = h("div", { class: "seg", role: "group", "aria-label": "Diagram" },
+    h("button", { type: "button", "aria-pressed": "true", "data-v": "or" }, "OpenRef router (E28)"),
+    h("button", { type: "button", "aria-pressed": "false", "data-v": "rc" }, "RefCOCO Spec-Guard (E24)"));
+  const holder = h("div");
+  $("#arch-fig").append(h("div", { style: "margin-bottom:14px" }, seg), holder);
+  const draw = v => {
+    $$("button", seg).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    holder.replaceChildren(archSvg(v === "or" ? ARCH : ARCH_RC, v === "or" ? LINKS : LINKS_RC, v === "or" ? 730 : 570, v === "or"));
+  };
+  $$("button", seg).forEach(b => b.addEventListener("click", () => draw(b.dataset.v)));
+  draw("or");
+}
+function archSvg(nodes, links, H, group) {
+  const svg = h("svg", { viewBox: `0 0 960 ${H}`, role: "group", "aria-label": "Architecture diagram; each component is a button" });
   svg.append(h("defs", {}));
   $("defs", svg).innerHTML = `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker>`;
-  svg.append(h("rect", { class: "grp", x: 25, y: 455, width: 900, height: 175, rx: 10 }));
-  svg.append(h("text", { class: "lbl", x: 40, y: 476 }, "src/specguard"));
-  const by = Object.fromEntries(ARCH.map(n => [n.id, n]));
-  for (const [a, b, lab] of LINKS) {
+  if (group) { svg.append(h("rect", { class: "grp", x: 25, y: 455, width: 900, height: 175, rx: 10 })); svg.append(h("text", { class: "lbl", x: 40, y: 476 }, "src/specguard")); }
+  const by = Object.fromEntries(nodes.map(n => [n.id, n]));
+  for (const [a, b, lab] of links) {
     const A = by[a], B = by[b];
     let x1 = A.x + A.w / 2, y1 = A.y + 52, x2 = B.x + B.w / 2, y2 = B.y;
     if (b === "vlm") { x1 = A.x + A.w; y1 = A.y + 26; x2 = B.x; y2 = B.y + 26; }
     svg.append(h("path", { class: "ln", d: `M${x1} ${y1} L${x2} ${y2 - 2}`, "marker-end": "url(#ah)" }));
-    if (lab) svg.append(h("text", { class: "lbl", x: (x1 + x2) / 2 + (x2 < x1 ? -70 : 14), y: (y1 + y2) / 2 }, lab));
+    if (lab) svg.append(h("text", { class: "lbl", x: (x1 + x2) / 2 + (x2 < x1 ? -90 : 14), y: (y1 + y2) / 2 }, lab));
   }
-  for (const n of ARCH) {
+  for (const n of nodes) {
     const g = h("g", { class: `an ${n.cls || ""}`, tabindex: 0, role: "button", "aria-label": `${n.t}: ${n.s}` },
       h("rect", { x: n.x, y: n.y, width: n.w, height: 52, rx: 8 }),
       h("text", { x: n.x + n.w / 2, y: n.y + 22, "text-anchor": "middle" }, n.t),
@@ -734,12 +1054,13 @@ function initArch() {
     svg.append(g);
   }
   const legend = h("div", { class: "legend", style: "margin-top:14px" },
-    h("span", {}, h("i", { style: "background:var(--t-soft);border:1px solid var(--t)" }), "deterministic"),
+    h("span", {}, h("i", { style: "background:var(--t-soft);border:1px solid var(--t)" }), "deterministic or kept answer"),
     h("span", {}, h("i", { style: "background:var(--p-soft);border:1px solid var(--p)" }), "language model"),
     h("span", {}, h("i", { style: "background:var(--ok-soft);border:1px solid var(--ok)" }), "check"),
-    h("span", {}, h("i", { style: "background:var(--surface);border:1px solid var(--rule)" }), "perception or execution"));
-  $("#arch-fig").append(h("div", { class: "scroll" }, h("div", { style: "min-width:640px" }, svg)), legend);
-  $$(".an", svg)[2].dispatchEvent(new Event("click"));
+    h("span", {}, h("i", { style: "background:var(--surface);border:1px solid var(--rule)" }), "perception, execution or baseline"));
+  const out = h("div", {}, h("div", { class: "scroll" }, h("div", { style: "min-width:640px" }, svg)), legend);
+  setTimeout(() => { const first = $$(".an", svg)[group ? 2 : 5]; if (first) first.dispatchEvent(new Event("click")); }, 0);
+  return out;
 }
 function archSide(n) {
   $("#arch-side").replaceChildren(h("h3", {}, n.t), h("p", { class: "muted", style: "margin-bottom:16px" }, n.s),
@@ -771,6 +1092,19 @@ async function initAbout() {
       h("p", { class: "small muted", style: "margin:6px 0 10px" }, "Each file the explorer reads is hashed at start-up and compared with the SHA-256 list written when it was archived."),
       h("table", { class: "tbl" }, h("tbody", {}, ...Object.entries(hl.archived_files).map(([k, s]) => h("tr", {}, h("td", { style: "overflow-wrap:anywhere" }, h("code", { style: "font-size:12.5px" }, k)),
         h("td", {}, h("span", { class: `tag ${s === "verified" ? "ok" : /MISMATCH|missing/.test(s) ? "warn" : ""}` }, s))))))),
+    (() => {
+      const rcf = Object.entries(hl.archived_files_refcoco || {});
+      const cnt = {}; rcf.forEach(([, v]) => (cnt[v] = (cnt[v] || 0) + 1));
+      const joins = Object.entries(hl.refcoco_image_join || {});
+      const det = h("details", {}, h("summary", { class: "small", style: "cursor:pointer;margin:8px 0" }, `Show all ${rcf.length} files`),
+        h("table", { class: "tbl" }, h("tbody", {}, ...rcf.map(([k, v]) => h("tr", {}, h("td", { style: "overflow-wrap:anywhere" }, h("code", { style: "font-size:12.5px" }, k)),
+          h("td", {}, h("span", { class: `tag ${v === "verified" ? "ok" : /MISMATCH/.test(v) ? "warn" : ""}` }, v)))))));
+      return h("div", { class: "panel pad wide" }, h("h3", {}, "RefCOCO family: archived runs and images"),
+        h("p", { class: "small muted", style: "margin:6px 0 10px" }, "Run records read by the RefCOCO explorer. E23 and E24 copies carry SHA-256 manifests and are checked; the E7 grid, E14 and E9 files predate the manifest convention, which the list states rather than hides. The Spec-Guard decisions recomputed from these rows reproduce the archived accuracies (Results page)."),
+        h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, ...Object.entries(cnt).map(([k, v]) => h("span", { class: `tag ${k === "verified" ? "ok" : /MISMATCH/.test(k) ? "warn" : ""}` }, `${v} ${k}`))),
+        det,
+        h("p", { class: "small muted", style: "margin-top:10px" }, joins.length ? "COCO images joined through load_refcoco(): " + joins.map(([k, v]) => `${k} ${v ? (v.error ? "failed (" + v.error + ")" : v.query_mismatch ? "query mismatch, images withheld" : v.n_files + " rows") : "no refs on this machine"}`).join("; ") + "." : "COCO images are joined when a split is first opened; on a machine without the RefCOCO annotations the boxes are drawn without the image."));
+    })(),
     para("Reporting rule", "Every number on these pages is read from archived result files. Oracle bounds are labelled as bounds, never as accuracy. Numbers from other papers are shown with their source and are not same-sample comparisons. Latency for the dissertation comes only from the fixed benchmark run."),
     h("div", { class: "panel pad" }, h("h3", {}, "Programmatic access"),
       h("dl", { class: "kv", style: "margin-top:10px" },

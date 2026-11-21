@@ -59,9 +59,16 @@
   <section class="view" id="v-live" aria-labelledby="h-live">
     <div class="view-head">
       <div><h2 id="h-live">Live demo</h2>
-        <p>Pick an OpenRef test image or upload your own, type an expression, and run the registered router on the GPU. Every stage is shown as it ran.</p></div>
+        <p>Choose the task, pick a test image or upload your own, type an expression, and run the registered system on the GPU. Every stage is shown as it ran.</p></div>
     </div>
     <div id="live-off"></div>
+    <div class="modebar">
+      <div class="seg" id="live-mode" role="group" aria-label="Task">
+        <button type="button" data-v="openref" aria-pressed="true">OpenRef: ordinal and multi-target</button>
+        <button type="button" data-v="refcoco" aria-pressed="false">RefCOCO: single object</button>
+      </div>
+      <p class="modenote" id="mode-note"></p>
+    </div>
     <div class="live">
       <form class="panel pad stack" id="live-form" autocomplete="off">
         <div>
@@ -76,8 +83,14 @@
           <label class="fld" for="query">Referring expression <span class="count num" id="qcount">0 / 200</span></label>
           <textarea id="query" maxlength="200" placeholder="the topmost peach of the fifth column from the left"></textarea>
         </div>
+        <div class="two-sel">
+          <div><label class="fld" for="opt-writer">Program writer</label><select id="opt-writer"></select></div>
+          <div id="cond-wrap"><label class="fld" for="opt-cond">Prompt</label>
+            <select id="opt-cond"><option value="c5" selected>C5, full specification</option><option value="c4">C4, conditional depth</option><option value="c3">C3, depth API</option><option value="c2">C2, grounding notes</option><option value="c1">C1, API only</option></select></div>
+        </div>
+        <label class="switch" id="pt-wrap"><input type="checkbox" id="opt-pt" checked><span>Property test<small id="pt-note">DeepSeek-Coder-V2-Lite writes a test for the expression and runs it on the answer (E22, E24).</small></span></label>
         <label class="switch"><input type="checkbox" id="opt-vlm"><span>Compare with Qwen3-VL-8B<small id="vlm-note">Runs the frozen S1 prompt on the same image.</small></span></label>
-        <label class="switch"><input type="checkbox" id="opt-fb"><span>Single-referent fallback<small>When a check fires, answer with the detector’s top box (RefCOCO setting, E21 to E24). Off for OpenRef.</small></span></label>
+        <label class="switch" id="fb-wrap"><input type="checkbox" id="opt-fb"><span>Single-referent fallback<small>When a check fires, answer with the detector’s top box (RefCOCO setting, E21 to E24). Off for OpenRef.</small></span></label>
         <button class="btn primary" id="run" type="submit">Run query <kbd>Ctrl Enter</kbd></button>
         <div id="live-err" aria-live="assertive"></div>
         <div id="hist-wrap" hidden><label class="fld">Earlier runs in this tab</label><div class="history" id="history"></div></div>
@@ -93,10 +106,31 @@
   <section class="view" id="v-explorer" aria-labelledby="h-explorer">
     <div class="view-head">
       <div><h2 id="h-explorer">Test set explorer</h2>
-        <p>Every OpenRef test row of the registered E28 run, replayed from the archived outputs. Nothing here runs a model, so it works without a GPU.</p></div>
+        <p>Every test row of every archived run, replayed from the stored outputs: OpenRef (E28) and the RefCOCO family (RefCOCO, RefCOCO+, RefCOCOg). Nothing here runs a model, so it works without a GPU.</p></div>
       <span class="kbd-hint">Keys: J next row, K previous row</span>
     </div>
-    <div class="explorer">
+    <div class="modebar">
+      <div class="seg" id="x-ds" role="group" aria-label="Dataset">
+        <button type="button" data-v="openref" aria-pressed="true">OpenRef</button>
+        <button type="button" data-v="refcoco" aria-pressed="false">RefCOCO family</button>
+      </div>
+    </div>
+    <div class="explorer" id="rcx" hidden>
+      <div class="panel">
+        <div class="filters">
+          <div><label class="fld" for="r-split">Split</label><select id="r-split"></select></div>
+          <div><label class="fld" for="r-out">Outcome</label>
+            <select id="r-out"><option value="all">All rows</option><option value="sg_right_program_wrong" selected>Spec-Guard right, program wrong</option>
+              <option value="sg_routed">Spec-Guard fell back to the detector</option><option value="program_right_b0_wrong">Program right, detector wrong</option>
+              <option value="program_wrong">Program wrong</option><option value="vlm_wrong">Qwen3-VL-8B wrong</option></select></div>
+          <div><label class="fld" for="r-q">Search expressions</label><input type="search" id="r-q" placeholder="man, left, red"></div>
+        </div>
+        <div class="rows" id="r-rows" role="list"></div>
+        <div class="listfoot"><span id="r-count" class="num"></span><span><button class="linkbtn" id="r-more" type="button" hidden>Show more</button> <button class="linkbtn" id="r-rand" type="button">Random row</button></span></div>
+      </div>
+      <div class="panel pad" id="r-detail"></div>
+    </div>
+    <div class="explorer" id="orx">
       <div class="panel">
         <div class="filters">
           <div class="seg" id="f-cat" role="group" aria-label="Query type">
@@ -121,7 +155,7 @@
   <section class="view" id="v-results" aria-labelledby="h-results">
     <div class="view-head">
       <div><h2 id="h-results">Results</h2>
-        <p>Registered results on the OpenRef test set (arXiv 2605.25706). Every number on this page is read from the archived result files when the service starts; the file is named under each figure.</p></div>
+        <p>Registered results on OpenRef (arXiv 2605.25706) and on RefCOCO, RefCOCO+ and RefCOCOg. Every number on this page is read from the archived result files when the service starts; the file is named on each figure.</p></div>
     </div>
     <div class="res-grid" id="res"></div>
   </section>

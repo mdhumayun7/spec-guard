@@ -53,22 +53,30 @@ def git_commit():
 class Pipeline:
     """Loads every model once (cold start is timed) and answers queries."""
 
-    def __init__(self, cfg, with_vlm=False, mock=False, generate_fn=None):
+    def __init__(self, cfg, with_vlm=False, mock=False, generate_fn=None, coders=("qwen",)):
         self.cfg, self.mock, self.with_vlm = cfg, mock, with_vlm
         self.cold = {}
         t0 = time.time()
         self.prompts = {k: (REPO / v).read_text() for k, v in cfg["prompts"].items()}
-        for k, v in self.prompts.items():
+        self.prompts_refcoco = {k: (REPO / v).read_text() for k, v in cfg["prompts_refcoco"].items()}
+        for k, v in {**self.prompts, **self.prompts_refcoco}.items():
             assert "INSERT_QUERY_HERE" in v, f"{k} prompt has no INSERT_QUERY_HERE"
         if cfg.get("vipergpt_src") and cfg["vipergpt_src"] not in sys.path:
             sys.path.insert(0, cfg["vipergpt_src"])
+        assert "qwen" in coders, "the normaliser (E27, E28) needs Qwen2.5-Coder-7B"
+        self.gens = {}
         if generate_fn is not None:                  # tests only
-            self._gen, self.extract = generate_fn, (lambda txt: txt)
+            self.extract = lambda txt: txt
+            self.gens = {k: generate_fn for k in coders}
         else:
             from vipergpt_repro.eval.codegen_analysis import extract
             self.extract = extract
-            self._load_coder()
-        self.cold["coder_s"] = round(time.time() - t0, 2)
+            for k in coders:
+                t = time.time()
+                self.gens[k] = self._load_coder(cfg["coders"][k]["name"])
+                self.cold[f"coder_{k}_s"] = round(time.time() - t, 2)
+        self._gen = self.gens["qwen"]
+        self.cold["coders_s"] = round(time.time() - t0, 2)
 
         t1 = time.time()
         import specguard.api.executor as ex
@@ -118,27 +126,26 @@ class Pipeline:
         self.cold["total_s"] = round(time.time() - t0, 2)
 
     # ------------------------------------------------------------------ models
-    def _load_coder(self):
+    def _load_coder(self, name):
+        """One code model, loaded as scripts/openref_codegen.py loads it (bf16, greedy, chat template)."""
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        name = self.cfg["models"]["coder"]
-        self.tok = AutoTokenizer.from_pretrained(name, padding_side="left")
-        if self.tok.pad_token is None:
-            self.tok.pad_token = self.tok.eos_token
+        tok = AutoTokenizer.from_pretrained(name, padding_side="left")
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
         try:
-            self.model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map="cuda:0").eval()
+            model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map="cuda:0").eval()
         except TypeError:
-            self.model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.bfloat16, device_map="cuda:0").eval()
+            model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.bfloat16, device_map="cuda:0").eval()
 
         def gen(prompt_text, max_new):
             msgs = [{"role": "user", "content": prompt_text}]
-            text = self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-            enc = self.tok([text], return_tensors="pt", padding=True).to(self.model.device)
+            text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            enc = tok([text], return_tensors="pt", padding=True).to(model.device)
             with torch.no_grad():
-                out = self.model.generate(**enc, max_new_tokens=max_new, do_sample=False,
-                                          pad_token_id=self.tok.pad_token_id)
-            return self.tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True)
-        self._gen = gen
+                out = model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
+            return tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True)
+        return gen
 
     def _load_vlm(self):
         import torch
@@ -174,13 +181,13 @@ class Pipeline:
         if W * H > lim["max_image_pixels"] or max(W, H) > lim["max_image_side"]:
             raise ValueError("image larger than the configured limit")
 
-    def run(self, pil, query, spec_guard_fallback=False, compare_vlm=False):
+    def run(self, pil, query, spec_guard_fallback=False, compare_vlm=False, writer="qwen"):
         import numpy as np
         from openref_execute import convert
         self.check_inputs(pil, query)
         pil = pil.convert("RGB")
         W, H = pil.size
-        rec = {"query": query, "image_size": [W, H], "commit": git_commit(), "stages_ms": {}}
+        rec = {"mode": "openref", "writer": writer, "query": query, "image_size": [W, H], "commit": git_commit(), "stages_ms": {}}
         cuda = None
         if not self.mock:
             import torch
@@ -209,8 +216,14 @@ class Pipeline:
         if keep:
             program, source = template_program(tmpl), "template program (no language model)"
         else:
-            raw_p = self._gen(self.prompts["program"].replace("INSERT_QUERY_HERE", query), self.cfg["decoding"]["program_max_new_tokens"])
-            program, source = self.extract(raw_p), "generated by Qwen2.5-Coder-7B with prompt C5-G"
+            if writer not in self.gens:
+                raise ValueError(f"program writer {writer} is not loaded in this session")
+            raw_p = self.gens[writer](self.prompts["program"].replace("INSERT_QUERY_HERE", query), self.cfg["decoding"]["program_max_new_tokens"])
+            program = self.extract(raw_p)
+            if writer == "deepseek":     # E17 amendment 3 rule, applied to every DeepSeek program in E25 to E29
+                from e17_strip_doctest import strip
+                program = strip(program)
+            source = f"generated by {self.cfg['coders'][writer]['label']} with prompt C5-G"
         rec["program"], rec["program_source"] = program, source
         rec["stages_ms"]["program"] = round(1000 * (time.time() - t), 1)
 
@@ -245,20 +258,162 @@ class Pipeline:
         rec["answer_boxes"], rec["fallback_used"] = final, used_fallback
 
         if compare_vlm and self.vlm is not None:           # 7. optional Qwen3-VL-8B, frozen S1 prompt
-            import torch
             t = time.time()
-            msgs = [{"role": "user", "content": [{"type": "image", "image": pil},
-                                                 {"type": "text", "text": self.s1.PROMPT.format(expr=query)}]}]
-            inp = self.vlm_proc.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
-                                                    return_dict=True, return_tensors="pt").to("cuda:0")
-            with torch.no_grad():
-                out = self.vlm.generate(**inp, max_new_tokens=self.s1.MAX_NEW, do_sample=False)
-            txt = self.vlm_proc.decode(out[0][inp["input_ids"].shape[1]:], skip_special_tokens=True)
-            nb = self.s1.parse_boxes(txt) or []
-            rec["vlm"] = {"boxes": [[b[0] / 1000 * W, b[1] / 1000 * H, b[2] / 1000 * W, b[3] / 1000 * H] for b in nb],
-                          "raw": txt[:500]}
+            rec["vlm"] = self._vlm(pil, query, W, H)
             rec["stages_ms"]["vlm"] = round(1000 * (time.time() - t), 1)
 
+        rec["total_ms"] = round(1000 * (time.time() - t_all), 1)
+        rec["peak_gpu_mib"] = round(cuda.max_memory_allocated() / 2**20) if cuda else None
+        return rec
+
+
+    def _vlm(self, pil, query, W, H):
+        """Qwen3-VL-8B with the frozen S1 prompt and parser of scripts/openref_qwen3vl.py (E17)."""
+        import torch
+        msgs = [{"role": "user", "content": [{"type": "image", "image": pil},
+                                             {"type": "text", "text": self.s1.PROMPT.format(expr=query)}]}]
+        inp = self.vlm_proc.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
+                                                return_dict=True, return_tensors="pt").to("cuda:0")
+        with torch.no_grad():
+            out = self.vlm.generate(**inp, max_new_tokens=self.s1.MAX_NEW, do_sample=False)
+        txt = self.vlm_proc.decode(out[0][inp["input_ids"].shape[1]:], skip_special_tokens=True)
+        nb = self.s1.parse_boxes(txt) or []
+        return {"boxes": [[b[0] / 1000 * W, b[1] / 1000 * H, b[2] / 1000 * W, b[3] / 1000 * H] for b in nb], "raw": txt[:500]}
+
+    # ------------------------------------------------------------------ RefCOCO single-referent mode
+    def _sam3(self):
+        return getattr(self.bus, "_loaded", {}).get("sam3")
+
+    def _with_threshold(self, thr, fn):
+        """Run fn with the SAM 3 threshold set to thr, then restore the session value."""
+        d = self._sam3()
+        old = d.threshold if d is not None else None
+        if d is not None:
+            d.threshold = thr
+        try:
+            return fn()
+        finally:
+            if d is not None:
+                d.threshold = old
+
+    def _proptest(self, code, chw, box, H, timeout_s):
+        """scripts/proptest_exec.run_test on the program's patch, unchanged; its SIGALRM timeout is
+        replaced by a watchdog thread because the server runs handlers outside the main thread."""
+        import threading
+        import types
+        import proptest_exec as pe
+        from specguard.api.executor import _SAFE_BUILTINS
+        from specguard.api.image_patch import ImagePatch
+        pe.signal = types.SimpleNamespace(SIGALRM=None, signal=lambda *a: None, alarm=lambda *a: None)
+        x0, y0, x1, y1 = (int(round(v)) for v in box)
+        patch = ImagePatch(chw, x0, H - y1, x1, H - y0, bus=self.bus)
+        res = {}
+
+        def work():
+            res["r"] = pe.run_test(code, patch, dict(_SAFE_BUILTINS), timeout_s)
+        th = threading.Thread(target=work, daemon=True)
+        th.start()
+        th.join(timeout_s)
+        return res.get("r", ("test_error", "timeout"))
+
+    def run_refcoco(self, pil, query, writer="deepseek", condition="c5", proptest=True, compare_vlm=False):
+        """E24 Spec-Guard on one image: program (prompt C1 to C5, modern stack, SAM 3 at 0.3 as in
+        E7 and E24), whole-image rule, PropTest-style property test (DeepSeek-Coder-V2-Lite,
+        prompts/proptest_refcoco.prompt, E22), fallback to the corrected detector-only answer B0
+        (top detection for the full expression, E14). Route rule identical to scripts/e24_analyze.py."""
+        import numpy as np
+        from openref_execute import convert
+        from proptest_extract import extract_test
+        self.check_inputs(pil, query)
+        if writer not in self.gens:
+            raise ValueError(f"program writer {writer} is not loaded in this session")
+        if condition not in self.prompts_refcoco:
+            raise ValueError("unknown prompt condition")
+        pil = pil.convert("RGB")
+        W, H = pil.size
+        rc = self.cfg["refcoco"]
+        rec = {"mode": "refcoco", "writer": writer, "condition": condition, "query": query, "image_size": [W, H],
+               "commit": git_commit(), "stages_ms": {}}
+        cuda = None
+        if not self.mock:
+            import torch
+            cuda = torch.cuda
+            cuda.reset_peak_memory_stats()
+        t_all = time.time()
+        chw = __import__("torch").from_numpy(np.asarray(pil).transpose(2, 0, 1).astype("float32")) if not self.mock \
+            else np.asarray(pil).transpose(2, 0, 1).astype("float32")
+
+        t = time.time()                                    # 1. program
+        raw = self.gens[writer](self.prompts_refcoco[condition].replace("INSERT_QUERY_HERE", query), rc["program_max_new_tokens"])
+        program = self.extract(raw)
+        rec["program"] = program
+        rec["program_source"] = f"generated by {self.cfg['coders'][writer]['label']} with prompt {condition.upper()}"
+        rec["stages_ms"]["program"] = round(1000 * (time.time() - t), 1)
+        g1, g1r = g1_fires(program)
+        g2, g2r = g2_fires(program, query)
+
+        t = time.time()                                    # 2. execution, modern stack, SAM 3 at 0.3
+        self.trace = []
+        res = self._with_threshold(rc["sam3_threshold"], lambda: self._execute(program, chw, self.cfg["execution"]["timeout_s"]))
+        kind, boxes, _, _ = convert(res.result, res.error, H)
+        rec["stages_ms"]["execution"] = round(1000 * (time.time() - t), 1)
+        rec["execution"] = {"kind": kind, "error": res.error}
+        rec["trace"] = list(self.trace)
+        box = boxes[0] if kind == "patch" else None
+        whole = box is not None and all(abs(u - v) <= 1 for u, v in zip(box, [0, 0, W, H]))
+
+        test_code, outcome, detail = None, None, None     # 3. property test
+        if proptest and "deepseek" in self.gens:
+            t = time.time()
+            raw_t = self.gens["deepseek"](self.prompts_refcoco["proptest"].replace("INSERT_QUERY_HERE", query), rc["proptest_max_new_tokens"])
+            test_code = extract_test(raw_t)
+            rec["stages_ms"]["test generation"] = round(1000 * (time.time() - t), 1)
+            t = time.time()
+            if box is None or res.error:
+                outcome, detail = "program_fail", res.error
+            elif not test_code:
+                outcome = "no_test"
+            else:
+                outcome, detail = self._with_threshold(rc["sam3_threshold"], lambda: self._proptest(test_code, chw, box, H, rc["test_timeout_s"]))
+            rec["stages_ms"]["test execution"] = round(1000 * (time.time() - t), 1)
+        elif box is None or res.error:
+            outcome, detail = "program_fail", res.error
+        rec["property_test"] = {"code": test_code, "outcome": outcome, "detail": detail,
+                                "generated": bool(proptest and "deepseek" in self.gens)}
+
+        t = time.time()                                    # 4. corrected B0: top detection, threshold 0
+        self.trace_b0 = []
+        det = self._with_threshold(0.0, lambda: self.bus.call("find", chw, query))
+        b0 = [[float(l), float(H - u), float(r), float(H - lo)] for (l, lo, r, u) in det[:1]]
+        rec["b0_box"] = b0[0] if b0 else None
+        rec["stages_ms"]["detector only"] = round(1000 * (time.time() - t), 1)
+
+        routes = {"program_fail", "no_test", "test_error", "assert_fail"}
+        why = []
+        if whole:
+            why.append("the program returned the whole image")
+        if outcome in routes:
+            why.append({"program_fail": "the program failed or returned no patch", "no_test": "no property test was generated",
+                        "test_error": "the property test raised an error", "assert_fail": "the property test failed"}[outcome])
+        # With the property test: E24 "both" (test outcome or whole image). Without it: the E21 rule alone.
+        routed = bool(why) if rec["property_test"]["generated"] else whole
+        rec["spec_guard"] = {
+            "G1 output contract": {"fires": g1, "reason": g1r or "passed"},
+            "G2 query preservation in find()": {"fires": g2, "reason": g2r or "passed"},
+            "Whole-image rule (G4, E21)": {"fires": whole, "reason": "the patch covers the whole image" if whole else "passed"},
+            "Property test (E22)": {"fires": outcome in routes, "reason": (outcome or "not run") + (f": {detail}" if detail else "")
+                                    if rec["property_test"]["generated"] else "not applicable: DeepSeek-Coder-V2-Lite is not loaded"},
+        }
+        rec["routed"], rec["route_reasons"] = routed, why
+        rec["program_box"] = box
+        rec["answer_boxes"] = [rec["b0_box"]] if routed and rec["b0_box"] else ([box] if box else [])
+        rec["fallback_used"] = routed
+        rec["route"] = "B0" if routed else "program"
+        rec["route_reason"] = "; ".join(why) if why else "every check passed"
+        if compare_vlm and self.vlm is not None:
+            t = time.time()
+            rec["vlm"] = self._vlm(pil, query, W, H)
+            rec["stages_ms"]["vlm"] = round(1000 * (time.time() - t), 1)
         rec["total_ms"] = round(1000 * (time.time() - t_all), 1)
         rec["peak_gpu_mib"] = round(cuda.max_memory_allocated() / 2**20) if cuda else None
         return rec

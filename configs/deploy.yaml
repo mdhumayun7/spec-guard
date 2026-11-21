@@ -1,16 +1,31 @@
 # D1 demo configuration (roadmap Section 16.3). Every model, prompt and threshold below is the
 # frozen one of the experiments; the demo imports the experiment code, it does not copy it.
 models:
-  coder: Qwen/Qwen2.5-Coder-7B-Instruct        # normaliser (E27, E28) and C5-G program writer (E25, E28)
-  vlm: Qwen/Qwen3-VL-8B-Instruct               # optional side-by-side comparison (S1 of E17)
-prompts:
+  vlm: Qwen/Qwen3-VL-8B-Instruct               # optional comparison (S1 of E17; E9 on RefCOCO)
+coders:                                        # program writers; load with --coders (qwen is required)
+  qwen:     {name: Qwen/Qwen2.5-Coder-7B-Instruct,              label: Qwen2.5-Coder-7B}         # normaliser, E25, E28, E7
+  deepseek: {name: deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct, label: DeepSeek-Coder-V2-Lite}   # E7, E22 tests, E24, E29
+  yi:       {name: 01-ai/Yi-Coder-9B-Chat,                      label: Yi-Coder-9B}              # E7 grid
+prompts:                                       # OpenRef router
   normaliser: prompts/e27_normalise.prompt     # frozen in E27
   program: prompts/api_depth_desc_c5g.prompt   # frozen in E25
+prompts_refcoco:                               # RefCOCO single-referent mode (E7 conditions, E22 test)
+  c1: prompts/api.prompt
+  c2: prompts/api_grounding.prompt
+  c3: prompts/api_depth.prompt
+  c4: prompts/api_depth_cond.prompt
+  c5: prompts/api_depth_desc.prompt
+  proptest: prompts/proptest_refcoco.prompt
 decoding:
   normaliser_max_new_tokens: 48                # E27
   program_max_new_tokens: 320                  # E25, E28
+refcoco:
+  program_max_new_tokens: 320                  # scripts/run_grid_gen_v4.sh default (E7 grid)
+  proptest_max_new_tokens: 192                 # scripts/proptest_gen.py (E22)
+  sam3_threshold: 0.3                          # E7 and E24 modern stack; property tests use the same bus (E22)
+  test_timeout_s: 60                           # scripts/proptest_exec.py
 detector:
-  selection_file: results/e17/selection.json   # tau 0.40 for SAM 3, chosen on OpenRef dev in E17
+  selection_file: results/e17/selection.json   # tau 0.40 for SAM 3 on OpenRef, chosen on dev in E17
 execution:
   timeout_s: 60                                # demo limit; the experiments used 300 s
   primitives: grouping                         # E25 group_lines, order_from
@@ -20,8 +35,12 @@ limits:                                        # roadmap Section 16.5
   max_query_chars: 200
 vipergpt_src: /home/mazaveri/hpc-prog/humayun/vipergpt/src   # extract() used by every archived program
 data_root: /home/mazaveri/hpc-prog/humayun/vipergpt_store/data/openref
+store: /home/mazaveri/hpc-prog/humayun/vipergpt_store       # RefCOCO refs, COCO train2014 (load_refcoco)
 examples:                                      # OpenRef test images, one per query type
   - {manifest_id: "test:ordinal:00000", note: "ordinal, template phrasing"}
   - {manifest_id: "test:ordinal:00000#P4", note: "ordinal, paraphrase"}
   - {manifest_id: "first_multi", note: "multi-target"}
   - {manifest_id: "first_single", note: "single-target"}
+examples_refcoco:                              # RefCOCO testB rows (E24 split), by index
+  - {split: refcoco_testB, index: 0, note: "RefCOCO testB"}
+  - {split: refcocop_testB, index: 0, note: "RefCOCO+ testB"}

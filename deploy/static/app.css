@@ -355,3 +355,25 @@ footer.foot div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;ju
 .layer[aria-pressed="false"]:not(.gt):not(.sg):not(.vl){opacity:1}
 .railwrap{overflow-x:auto;scrollbar-width:thin}
 @media (max-width:720px){.railwrap .rail{min-width:620px}}
+.ov .pg rect.box{stroke:var(--p);stroke-dasharray:calc(10px / var(--z,1)) calc(4px / var(--z,1))}
+.ov .pg text{fill:var(--p);stroke:var(--surface)}
+.ov .b0 rect.box{stroke:var(--ink-2);stroke-dasharray:calc(2px / var(--z,1)) calc(4px / var(--z,1))}
+.ov .b0 text{fill:var(--ink-2);stroke:var(--surface)}
+.layer.pg i{border-color:var(--p);border-top-style:dashed}
+.layer.b0 i{border-color:var(--ink-2);border-top-style:dotted}
+.modebar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.modebar .seg button{font-size:15px;padding:8px 14px}
+.modenote{color:var(--ink-2);font-size:14.5px;max-width:70ch}
+.two-sel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.systbl tr{cursor:pointer}
+.systbl tr:hover td{background:var(--sunk)}
+.systbl tr[aria-current="true"] td{background:var(--p-soft)}
+.systbl td.ok{color:var(--ok);font-weight:600}
+.systbl td.bad{color:var(--vlm);font-weight:600}
+.grp-h td{background:var(--sunk);font-weight:600;color:var(--ink-2);font-size:13px;cursor:default}
+.decision{border-left:3px solid var(--t);padding:10px 14px;background:var(--t-soft);border-radius:0 8px 8px 0;margin:14px 0;font-size:14.5px}
+.decision.fb{border-color:var(--warn);background:var(--warn-soft)}
+.ctl{display:flex;gap:8px;align-items:center;font-size:14px}
+
+@media (max-width:720px){#ov-rc{grid-template-columns:minmax(0,1fr) !important}}
+[hidden]{display:none !important}

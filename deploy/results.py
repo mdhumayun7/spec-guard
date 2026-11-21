@@ -75,4 +75,57 @@ def summary():
                     rc.append({"setting": f"{ds} testB, {cell}", **v["acc"], "b0": d["b0"], "n": d["n"]})
         out["refcoco"] = rc
     out["published"] = _j("deploy/published_2026.json")
+    out["refcoco"] = refcoco_summary()
     return out
+
+
+SPL = {"refcoco": "RefCOCO testA", "refcocop": "RefCOCO+ testA", "refcocog": "RefCOCOg test"}
+GEN = {"ds": "DeepSeek-Coder-V2-Lite", "q7": "Qwen2.5-Coder-7B", "yi": "Yi-Coder-9B"}
+
+
+def refcoco_summary():
+    """RefCOCO family: C5 programs against B0 and Qwen3-VL-8B (E18, E20, E9), the C1 to C5 ladder
+    (E18 post-D34 values), and Spec-Guard on testA (E23) and testB (E24). Same sources as
+    results/tables/phase2b_main.md."""
+    cf = {"modern": _j("results/e20/fallback_counterfactual.json") or {},
+          "legacy": _j("results/e20/fallback_counterfactual_legacy.json") or {}}
+    vlm = {s: (_j(f"results/phase2a_qwen3vl/qwen3vl_{s}_summary.json") or {}).get("overall_acc_iou50") for s in SPL}
+    main, ladder = [], []
+    for stack in ("modern", "legacy"):
+        pre = "" if stack == "modern" else "legacy_"
+        for s in SPL:
+            for g in ("ds", "q7", "yi"):
+                c5 = _j(f"results/e18_e7/{pre}c5_{g}_{s}_compare.json")
+                if c5:
+                    f = cf[stack].get(f"c5_{g}_{s}", {})
+                    main.append({"stack": stack, "split": SPL[s], "generator": GEN[g], "program": c5["acc_post"],
+                                 "program_minus_b0": c5["post_minus_b0"], "whole_image_pct": f.get("whole_image_pct"),
+                                 "g4": f.get("acc_counterfactual"), "g4_minus_b0": f.get("cf_minus_b0"),
+                                 "b0": c5["acc_corrected_b0"], "qwen3vl": vlm[s]})
+                row = {"stack": stack, "split": SPL[s], "generator": GEN[g]}
+                for c in ("c1", "c2", "c3", "c4", "c5"):
+                    d = _j(f"results/e18_e7/{pre}{c}_{g}_{s}_compare.json")
+                    row[c] = d["acc_post"] if d else None
+                if any(row[c] is not None for c in ("c1", "c2", "c3", "c4", "c5")):
+                    row["b0"] = next((_j(f"results/e18_e7/{pre}{c}_{g}_{s}_compare.json") or {}).get("acc_corrected_b0")
+                                     for c in ("c5", "c4", "c2", "c1", "c3") if _j(f"results/e18_e7/{pre}{c}_{g}_{s}_compare.json"))
+                    ladder.append(row)
+    sg = []
+    e23 = _j("results/e23/e23_results.json") or {}
+    for ds, lab in (("refcoco", "RefCOCO testA"), ("refcoco+", "RefCOCO+ testA")):
+        a = (e23.get(ds) or {}).get("acc")
+        if a:
+            sg.append({"exp": "E23", "split": lab, "generator": GEN["ds"], "program": a["program"], "rule": a["rule"],
+                       "proptest": a["proptest"], "both": a["both"], "b0": a["b0"], "qwen3vl": a.get("qwen3vl_8b_e9"),
+                       "both_minus_b0": e23[ds].get("both_minus_b0")})
+    e24 = _j("results/e24/e24_results.json") or {}
+    for ds, lab in (("refcoco", "RefCOCO testB"), ("refcoco+", "RefCOCO+ testB")):
+        d = e24.get(ds) or {}
+        for cell, v in d.get("cells", {}).items():
+            if v.get("evaluable"):
+                c, g = cell.split("_")
+                sg.append({"exp": "E24", "split": lab, "generator": f"{GEN[g]}, {c.upper()}", **{k: v["acc"][k] for k in ("program", "rule", "proptest", "both")},
+                           "b0": d["b0"], "qwen3vl": None, "both_minus_b0": v.get("both_minus_b0") if isinstance(v.get("both_minus_b0"), list) else None})
+    return {"main": main, "ladder": ladder, "specguard": sg,
+            "sources": ["results/e18_e7/*_compare.json", "results/e20/fallback_counterfactual*.json",
+                        "results/phase2a_qwen3vl/*_summary.json", "results/e23/e23_results.json", "results/e24/e24_results.json"]}
