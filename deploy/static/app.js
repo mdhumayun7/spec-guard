@@ -1,0 +1,789 @@
+// Spec-Guard demo interface. Plain ES module, no external code. Every number shown comes from the
+// service's JSON API, which reads archived result files (deploy/results.py, deploy/replay.py) or the
+// record of a live run (deploy/pipeline.py).
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function h(tag, attrs = {}, ...kids) {
+  const svg = ["svg", "g", "rect", "path", "text", "line", "circle", "tspan", "animateMotion", "mpath", "title"].includes(tag);
+  const e = svg ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.setAttribute("class", v);
+    else if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const f2 = (x, d = 2) => (x === null || x === undefined ? "n/a" : Number(x).toFixed(d));
+const sg = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d);
+const pct = x => (100 * x).toFixed(0);
+
+async function api(path, opt) {
+  const r = await fetch(path, opt);
+  let body = null;
+  try { body = await r.json(); } catch { /* not JSON */ }
+  if (!r.ok) throw new Error((body && body.detail) || `The server answered ${r.status}.`);
+  return body;
+}
+
+const S = { health: null, version: null, summary: null, examples: [], inited: {} };
+
+/* ------------------------------------------------------------------ theme, tooltip */
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem("sg-theme"); } catch { /* storage blocked */ }
+  if (saved) document.documentElement.dataset.theme = saved;
+  $("#theme").addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme
+      ? document.documentElement.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("sg-theme", next); } catch { /* storage blocked */ }
+  });
+}
+const tip = {
+  el: null,
+  show(html, ev) { this.el ||= $("#tip"); this.el.innerHTML = html; this.el.classList.add("on"); this.move(ev); },
+  move(ev) {
+    if (!this.el) return;
+    const w = this.el.offsetWidth, x = Math.min(ev.clientX + 14, innerWidth - w - 8);
+    this.el.style.left = x + "px"; this.el.style.top = (ev.clientY + 16) + "px";
+  },
+  hide() { this.el && this.el.classList.remove("on"); }
+};
+function hover(node, html) {
+  node.addEventListener("pointerenter", e => tip.show(html, e));
+  node.addEventListener("pointermove", e => tip.move(e));
+  node.addEventListener("pointerleave", () => tip.hide());
+}
+
+/* ------------------------------------------------------------------ code highlighting */
+const KW = new Set("def return if else elif for in not and or None True False while len min max sorted lambda is".split(" "));
+const API_FN = new Set("ImagePatch find group_lines order_from exists verify_property best_text_match compute_depth crop simple_query llm_query".split(" "));
+function pyHtml(src) {
+  const re = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const [t] = m;
+    if (m[1]) out += `<span class="c">${esc(t)}</span>`;
+    else if (m[2]) out += `<span class="s">${esc(t)}</span>`;
+    else if (m[3]) out += `<span class="n">${esc(t)}</span>`;
+    else if (KW.has(t)) out += `<span class="k">${t}</span>`;
+    else if (API_FN.has(t)) out += `<span class="f">${t}</span>`;
+    else out += t;
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+function codeBlock(title, src, note) {
+  const pre = h("pre", { class: "code", html: pyHtml(src || "(no program)") });
+  const btn = h("button", { class: "linkbtn", type: "button" }, "Copy");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(src || ""); btn.textContent = "Copied"; } catch { btn.textContent = "Copy not allowed"; }
+    setTimeout(() => (btn.textContent = "Copy"), 1500);
+  });
+  return h("div", {}, h("div", { class: "code-head" }, h("div", {}, h("h3", {}, title), note ? h("div", { class: "small muted" }, note) : null), btn), pre);
+}
+
+/* ------------------------------------------------------------------ route rail (signature element) */
+// state: {route: "T"|"P"|null, busy, guard: "ok"|"warn"|null, animate}
+function rail(state = {}) {
+  const { route = null, busy = false, guard = null, animate = false } = state;
+  const s = h("svg", { class: "rail", viewBox: "0 0 760 166", role: "img",
+    "aria-label": route ? `Pipeline: route ${route} was taken` : "Pipeline: normaliser, route, template program or program writer, execution, Spec-Guard" });
+  const P = {
+    a: "M92 83 H112", b: "M224 83 H252",
+    t: "M258 83 C 274 83, 272 32, 290 32", p: "M258 83 C 274 83, 272 134, 290 134",
+    t2: "M470 32 C 488 32, 486 83, 504 83", p2: "M470 134 C 488 134, 486 83, 504 83",
+    c: "M628 83 H642"
+  };
+  const cls = k => {
+    if (!route) return "trk";
+    if (k[0] === "t") return route === "T" ? "trk on-t" : "trk dim";
+    if (k[0] === "p") return route === "P" ? "trk on-p" : "trk dim";
+    return "trk on";
+  };
+  for (const [k, d] of Object.entries(P)) s.append(h("path", { d, class: cls(k) }));
+  const node = (x, y, w, t1, t2, c) => h("g", { class: `node ${c}` },
+    h("rect", { x, y, width: w, height: 52, rx: 8 }),
+    h("text", { x: x + 11, y: y + 22 }, t1), h("text", { x: x + 11, y: y + 40, class: "s" }, t2));
+  const on = route ? "on" : "";
+  s.append(node(0, 57, 92, "Input", "image, text", on));
+  s.append(node(112, 57, 112, "Normaliser", "template line", (busy ? "busy " : "") + on));
+  s.append(node(290, 6, 180, "Template program", "no language model", route === "T" ? "t on" : route ? "dim" : ""));
+  s.append(node(290, 108, 180, "Program writer", "Qwen2.5-Coder-7B", route === "P" ? "p on" : route ? "dim" : ""));
+  s.append(node(504, 57, 124, "Execution", "sandbox, SAM 3.1", on));
+  s.append(node(642, 57, 118, "Spec-Guard", guard === "warn" ? "a check fired" : guard === "ok" ? "checks pass" : "checks, answer",
+    guard === "warn" ? "warn" : guard === "ok" ? "ok" : ""));
+  const ang = route === "T" ? -40 : route === "P" ? 40 : 0;
+  const col = route === "T" ? "var(--t)" : route === "P" ? "var(--p)" : "var(--ink)";
+  s.append(h("g", { style: `transform-origin:252px 83px;transform:rotate(${ang}deg);transition:transform .55s cubic-bezier(.3,1.4,.5,1)` },
+    h("line", { x1: 252, y1: 83, x2: 272, y2: 83, style: `stroke:${col};stroke-width:3.5;stroke-linecap:round` })));
+  s.append(h("circle", { cx: 252, cy: 83, r: 6.5, class: "sw" }));
+  s.append(h("text", { x: 252, y: 64, "text-anchor": "middle", class: "rl" }, route ? `route ${route}` : "route"));
+  if (animate && route && !reduced) {
+    const lane = route === "T" ? ["a", "b", "t", "t2", "c"] : ["a", "b", "p", "p2", "c"];
+    const full = lane.map((k, i) => i ? P[k].replace(/^M/, "L") : P[k]).join(" ");
+    const id = "rp" + Math.random().toString(36).slice(2, 8);
+    s.append(h("path", { d: full, id, fill: "none", stroke: "none" }));
+    s.append(h("circle", { r: 5.5, class: "puck" }, h("animateMotion", { dur: "1.5s", fill: "freeze", calcMode: "spline", keyTimes: "0;1", keySplines: ".4 0 .2 1" }, h("mpath", { href: "#" + id }))));
+  }
+  return h("div", { class: "railwrap" }, s);
+}
+
+/* ------------------------------------------------------------------ image stage with box layers */
+function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels = {} }) {
+  const wrap = h("div", { class: "stage", style: `aspect-ratio:${W}/${H};max-width:min(100%, calc(64vh * ${W} / ${H}))` });
+  const inner = h("div", { class: "zoom" });
+  if (src) {
+    const img = h("img", { src, alt: "", draggable: "false" });
+    img.addEventListener("error", () => { img.remove(); inner.prepend(h("div", { class: "empty" }, "The image is not stored on this machine. Boxes are drawn at their true positions.")); });
+    inner.append(img);
+  } else inner.append(h("div", { class: "empty" }, "The image is not stored on this machine. Boxes are drawn at their true positions."));
+  const fs = Math.max(W, H) / 40;
+  const ov = h("svg", { class: "ov", viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
+  const layer = (cls, boxes, name) => {
+    const g = h("g", { class: cls });
+    boxes.forEach((b, i) => {
+      const [x0, y0, x1, y1] = b;
+      if (cls === "gt") g.append(h("rect", { class: "halo", x: x0, y: y0, width: x1 - x0, height: y1 - y0 }));
+      g.append(h("rect", { class: "box", x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0) }));
+      const label = boxes.length > 1 ? `${name} ${i + 1}` : name;
+      const t = h("text", { x: x0 + 2 }, label);
+      t._place = f => { t.setAttribute("y", cls === "gt" ? Math.min(H - 4, y1 + f * 1.05) : cls === "vl" ? Math.min(H - 4, y1 - f * .35) : Math.max(f, y0 - f * .35));
+        t.style.fontSize = `${f}px`; t.style.strokeWidth = `${f / 5}px`; };
+      t._place(fs);
+      g.append(t);
+    });
+    return g;
+  };
+  const layers = [];
+  if (gt.length) layers.push(["gt", gt, labels.gt || "Ground truth"]);
+  if (vl.length || labels.forceVl) layers.push(["vl", vl, labels.vl || "Qwen3-VL-8B"]);
+  layers.push(["sg", sgBoxes, labels.sg || "Spec-Guard"]);
+  const groups = {};
+  for (const [cls, boxes, name] of layers) { groups[cls] = layer(cls, boxes, name); ov.append(groups[cls]); }
+  inner.append(ov);
+  wrap.append(inner);
+  const toggles = h("div", { class: "layers", role: "group", "aria-label": "Show or hide boxes" });
+  for (const [cls, boxes, name] of [...layers].reverse()) {
+    const b = h("button", { type: "button", class: `layer ${cls}`, "aria-pressed": "true" }, h("i"), `${name} (${boxes.length})`);
+    if (cls === "vl" && !vlOn) { b.setAttribute("aria-pressed", "false"); groups.vl.classList.add("hide"); }
+    b.addEventListener("click", () => {
+      const onNow = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", String(!onNow)); groups[cls].classList.toggle("hide", onNow);
+    });
+    toggles.append(b);
+  }
+  const all = layers.flatMap(l => l[1]);
+  if (!all.length) toggles.append(h("span", { class: "small muted" }, "No boxes in this answer."));
+  else {
+    const x0 = Math.min(...all.map(b => b[0])), y0 = Math.min(...all.map(b => b[1])), x1 = Math.max(...all.map(b => b[2])), y1 = Math.max(...all.map(b => b[3]));
+    const k = Math.min(4, 0.6 * Math.min(W / Math.max(8, x1 - x0), H / Math.max(8, y1 - y0)));
+    if (k > 1.4) {
+      const z = h("button", { type: "button", class: "layer", "aria-pressed": "false" }, "Zoom to the boxes");
+      z.addEventListener("click", () => {
+        const onNow = z.getAttribute("aria-pressed") === "true";
+        z.setAttribute("aria-pressed", String(!onNow));
+        const scaleText = q => { $$("text", ov).forEach(t => t._place(fs / q)); ov.style.setProperty("--z", q); };
+        if (onNow) { inner.style.transform = ""; scaleText(1); return; }
+        scaleText(k);
+        const cx = (x0 + x1) / 2 / W, cy = (y0 + y1) / 2 / H;
+        const tx = Math.min(0, Math.max(1 - k, 0.5 - cx * k)), ty = Math.min(0, Math.max(1 - k, 0.5 - cy * k));
+        inner.style.transform = `translate(${(100 * tx).toFixed(2)}%, ${(100 * ty).toFixed(2)}%) scale(${k.toFixed(3)})`;
+      });
+      toggles.append(z);
+    }
+  }
+  return h("div", {}, wrap, toggles);
+}
+
+/* ------------------------------------------------------------------ status, routing */
+async function loadHealth() {
+  try {
+    S.health = await api("/health");
+    const st = $("#status"), m = S.health.mode;
+    const txt = m === "live" ? `Live on ${S.health.gpu ? S.health.gpu.name : "GPU"}` : m === "offline" ? "Offline: archived runs only" : "Interface test: models mocked";
+    st.innerHTML = `<span class="dot ${m === "live" ? "live" : "off"}"></span><span class="txt">${esc(txt)}${S.health.busy ? ", running a query" : ""}</span>`;
+    st.title = `Code ${S.health.commit}, started ${S.health.started}`;
+    $("#foot-ver").textContent = `Code ${S.health.commit}. Service started ${S.health.started}.`;
+  } catch {
+    $("#status").innerHTML = `<span class="dot"></span><span class="txt">Service not reachable</span>`;
+  }
+}
+
+const VIEWS = ["overview", "live", "explorer", "results", "architecture", "about"];
+function route() {
+  const raw = location.hash.slice(1) || "overview";
+  const [view, qs] = raw.split("?");
+  const v = VIEWS.includes(view) ? view : "overview";
+  for (const x of VIEWS) $(`#v-${x}`).classList.toggle("on", x === v);
+  $$("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === `#${v}` ? "page" : "false"));
+  const params = new URLSearchParams(qs || "");
+  ({ overview: initOverview, live: initLive, explorer: () => initExplorer(params), results: initResults,
+     architecture: initArch, about: initAbout })[v]();
+  if (!params.get("row")) scrollTo({ top: 0 });
+}
+
+/* ------------------------------------------------------------------ overview */
+async function initOverview() {
+  if (S.inited.overview) return;
+  S.inited.overview = true;
+  const card = $("#ov-demo");
+  card.append(h("p", { class: "muted small" }, "Loading an example from the test set"));
+  try {
+    const [sum, list] = await Promise.all([S.summary || api("/api/summary"), api("/api/rows?category=ordinal&variant=P4&outcome=router_right_vlm_wrong&limit=200")]);
+    S.summary = sum;
+    renderEvidence(sum);
+    const pick = list.rows.find(r => r.f1_c5g < 1) || list.rows[0];
+    if (!pick) { card.textContent = ""; return; }
+    const r = await api(`/api/rows/${encodeURIComponent(pick.id)}`);
+    card.textContent = "";
+    card.append(
+      h("p", { class: "small muted" }, "A paraphrased ordinal expression from the OpenRef test set"),
+      h("p", { class: "q" }, `“${r.expression}”`),
+      h("code", { class: "line" }, r.normalised || ""),
+      rail({ route: r.route, guard: null, animate: true }),
+      stage({ W: r.width, H: r.height, src: r.has_image ? `/api/image/${encodeURIComponent(r.id)}` : null, gt: r.gt, sgBoxes: r.router_boxes, vl: r.s1_boxes }),
+      h("div", { class: "scores" },
+        h("div", { class: "t" }, h("b", { class: "num" }, f2(r.f1_router)), h("span", {}, "Spec-Guard, route " + r.route)),
+        h("div", { class: "p" }, h("b", { class: "num" }, f2(r.f1_c5g)), h("span", {}, "Generated program alone")),
+        h("div", { class: "v" }, h("b", { class: "num" }, f2(r.f1_s1)), h("span", {}, "Qwen3-VL-8B"))),
+      h("p", { class: "small muted" }, "F1 at IoU 0.5 for this row. The row was chosen by a fixed rule: the first in which the router is right and both alternatives are wrong. ",
+        h("a", { href: `#explorer?row=${encodeURIComponent(r.id)}` }, "Open it in the explorer"), ", where the router’s failures are shown too.")
+    );
+  } catch (e) { card.textContent = e.message; }
+}
+function renderEvidence(sum) {
+  const hd = sum.headline; if (!hd) return;
+  const d = hd.router_minus_s1_all;
+  $("#ov-evidence").replaceChildren(
+    h("div", {}, h("div", { class: "fig num" }, f2(hd.router_all), h("small", {}, "F1")),
+      h("p", {}, `On all ${hd.n_all.toLocaleString("en")} OpenRef test expressions. Qwen3-VL-8B scores ${f2(hd.s1_all)} on the same rows: a difference of ${sg(d.diff)} points, 95% interval ${sg(d.ci95[0])} to ${sg(d.ci95[1])}.`)),
+    h("div", {}, h("div", { class: "fig num" }, f2(hd.router_para), h("small", {}, "F1")),
+      h("p", {}, `On ordinal expressions reworded four ways. Generated programs alone score ${f2(hd.c5g_para)} and Qwen3-VL-8B ${f2(hd.s1_para)}.`)),
+    h("div", {}, h("div", { class: "fig num" }, f2(hd.router_ordinal), h("small", {}, "F1")),
+      h("p", {}, `On ordinal expressions in template form, where Qwen3-VL-8B scores ${f2(hd.s1_ordinal)}. Single-target expressions remain better served by Qwen3-VL-8B; see Results.`))
+  );
+}
+
+/* ------------------------------------------------------------------ live */
+const L = { sel: null, runs: [], timer: null };
+async function initLive() {
+  if (S.inited.live) return;
+  S.inited.live = true;
+  const off = S.health && S.health.mode === "offline";
+  if (off) {
+    $("#live-off").append(h("div", { class: "notice", style: "margin-bottom:20px" },
+      h("b", {}, "This instance has no GPU attached, so live queries are switched off. "),
+      "The explorer replays every archived test row, and Results and Architecture are complete. ",
+      h("a", { href: "#explorer" }, "Open the explorer")));
+    $("#run").disabled = true;
+  }
+  const vlmOk = S.health && S.health.vlm;
+  $("#opt-vlm").disabled = !vlmOk;
+  if (!vlmOk) $("#vlm-note").textContent = "Not loaded in this session. Start the service with --with-vlm to enable it.";
+  renderLiveIdle();
+  // examples
+  try {
+    S.examples = await api("/api/examples");
+    const box = $("#examples");
+    for (const ex of S.examples) {
+      const img = ex.has_image ? h("img", { src: `/api/image/${encodeURIComponent(ex.id)}`, alt: "" }) : h("span", { class: "ph" });
+      const b = h("button", { type: "button", class: "ex", "aria-pressed": "false" }, img, h("span", { class: "ext" }, h("b", {}, ex.note || ex.category), h("span", {}, ex.expression)));
+      if (!ex.has_image) { b.disabled = true; b.title = "Image not stored on this machine"; }
+      b.addEventListener("click", () => {
+        $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
+        L.sel = { kind: "example", id: ex.id, W: ex.width, H: ex.height, src: `/api/image/${encodeURIComponent(ex.id)}` };
+        $("#query").value = ex.expression; qcount(); showThumb(L.sel.src);
+      });
+      box.append(b);
+    }
+  } catch { /* examples are optional */ }
+  // upload
+  const drop = $("#drop"), file = $("#file");
+  drop.addEventListener("click", () => file.click());
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
+  file.addEventListener("change", () => file.files[0] && useFile(file.files[0]));
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) useFile(f); });
+  document.addEventListener("paste", e => {
+    if (!$("#v-live").classList.contains("on")) return;
+    const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith("image/")); if (f) useFile(f);
+  });
+  $("#query").addEventListener("input", qcount);
+  $("#query").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("#live-form").requestSubmit(); } });
+  $("#live-form").addEventListener("submit", e => { e.preventDefault(); runLive(); });
+}
+function qcount() { $("#qcount").textContent = `${$("#query").value.length} / 200`; }
+function showThumb(src) {
+  $("#drop-inner").replaceChildren(h("img", { class: "thumb", src, alt: "Selected image" }), h("span", { class: "small" }, "Click or drop to replace"));
+}
+function useFile(f) {
+  if (!f.type.startsWith("image/")) { liveError("Choose a JPEG or PNG image."); return; }
+  $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false"));
+  const src = URL.createObjectURL(f);
+  L.sel = { kind: "file", file: f, src };
+  showThumb(src);
+}
+function liveError(msg) { $("#live-err").replaceChildren(msg ? h("div", { class: "notice err" }, msg) : ""); }
+function renderLiveIdle() {
+  $("#live-rail").replaceChildren(rail({}));
+  $("#live-body").replaceChildren(h("div", { class: "placeholder" }, h("div", {},
+    h("h3", {}, "No query yet"),
+    h("p", { style: "margin-top:6px" }, "Choose an example on the left, or upload an image and type an expression. The answer, the route, the program that ran and every check will appear here."))));
+}
+async function runLive() {
+  liveError("");
+  const q = $("#query").value.trim();
+  if (!L.sel) return liveError("Add an image first: pick an example or upload one.");
+  if (!q) return liveError("Type a referring expression.");
+  const fd = new FormData();
+  fd.append("query", q);
+  if (L.sel.kind === "example") fd.append("example_id", L.sel.id); else fd.append("image", L.sel.file);
+  fd.append("vlm", $("#opt-vlm").checked ? "true" : "false");
+  fd.append("fallback", $("#opt-fb").checked ? "true" : "false");
+  const btn = $("#run"); btn.disabled = true;
+  const t0 = performance.now();
+  $("#live-rail").replaceChildren(rail({ busy: true }));
+  const counter = h("span", { class: "num" }, "0.0 s");
+  $("#live-body").replaceChildren(h("div", { class: "placeholder" }, h("div", {}, h("span", { class: "spin" }), " Running on the GPU ", counter)));
+  L.timer = setInterval(() => (counter.textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"), 100);
+  try {
+    const rec = await api("/api/run", { method: "POST", body: fd });
+    const run = { rec, src: L.sel.src, query: q, at: new Date() };
+    L.runs.unshift(run);
+    renderRun(run, true);
+    renderHistory();
+  } catch (e) {
+    liveError(e.message); renderLiveIdle();
+  } finally {
+    clearInterval(L.timer); btn.disabled = S.health && S.health.mode === "offline"; loadHealth();
+  }
+}
+function renderHistory() {
+  $("#hist-wrap").hidden = L.runs.length < 2;
+  $("#history").replaceChildren(...L.runs.map(r => {
+    const b = h("button", { type: "button" }, h("span", {}, r.query.length > 48 ? r.query.slice(0, 46) + "…" : r.query),
+      h("span", {}, `route ${r.rec.route}, ${(r.rec.total_ms / 1000).toFixed(1)} s`));
+    b.addEventListener("click", () => renderRun(r, false));
+    return b;
+  }));
+}
+function renderRun(run, animate) {
+  const r = run.rec;
+  const fired = Object.entries(r.spec_guard).filter(([, v]) => v.fires).map(([k]) => k.split(" ")[0]);
+  $("#live-rail").replaceChildren(rail({ route: r.route, guard: fired.length ? "warn" : "ok", animate }));
+  const [W, H] = r.image_size;
+  const head = h("div", { class: "result-head" },
+    h("span", { class: "big" }, `${r.answer_boxes.length} ${r.answer_boxes.length === 1 ? "box" : "boxes"}`),
+    h("span", { class: `tag ${r.route === "T" ? "t" : "p"}` }, r.route === "T" ? "Route T: template program" : "Route P: generated program"),
+    fired.length ? h("span", { class: "tag warn" }, `Fired: ${fired.join(", ")}`) : h("span", { class: "tag ok" }, "All checks pass"),
+    r.fallback_used ? h("span", { class: "tag warn" }, "Fallback answer") : null,
+    h("span", { class: "stat" }, "Total ", h("b", { class: "num" }, `${(r.total_ms / 1000).toFixed(2)} s`)),
+    h("span", { class: "stat" }, "Peak GPU ", h("b", { class: "num" }, r.peak_gpu_mib ? `${r.peak_gpu_mib.toLocaleString("en")} MiB` : "n/a")));
+  const st = stage({ W, H, src: run.src, gt: r.example ? r.example.gt : [], sgBoxes: r.answer_boxes, vl: r.vlm ? r.vlm.boxes : [],
+    labels: { forceVl: !!r.vlm } });
+  const tabs = [
+    ["Checks", () => checksPanel(r)],
+    ["Program", () => codeBlock("Program that ran", r.program, r.program_source)],
+    ["Timing", () => timingPanel(r)],
+    ["Perception calls", () => tracePanel(r)],
+    ["Record", () => recordPanel(r)]
+  ];
+  $("#live-body").replaceChildren(h("p", { class: "qecho" }, `“${r.query}”`), head, st, tabset(tabs));
+}
+function tabset(tabs) {
+  const bar = h("div", { class: "tabset", role: "tablist" }), panel = h("div", { class: "tabpanel", role: "tabpanel" });
+  tabs.forEach(([name, fn], i) => {
+    const b = h("button", { type: "button", role: "tab", "aria-selected": i === 0 ? "true" : "false" }, name);
+    b.addEventListener("click", () => { $$("button", bar).forEach(x => x.setAttribute("aria-selected", "false")); b.setAttribute("aria-selected", "true"); panel.replaceChildren(fn()); });
+    bar.append(b);
+  });
+  panel.append(tabs[0][1]());
+  return h("div", {}, bar, panel);
+}
+function checksPanel(r) {
+  const items = [];
+  const tm = r.template;
+  items.push(chk(r.route === "T" ? "ok" : "na", "Normaliser and route",
+    h("span", {}, h("code", { class: "line", style: "margin:4px 0 6px" }, r.normalised || "(empty line)"),
+      tm ? `Parsed: noun “${tm.noun}”, clauses ${tm.clauses.map(c => `${c[0]} ${c[1]}${c[2] ? " " + c[2] : ""}`).join("; ")}. ` : "",
+      `Route ${r.route}: ${r.route_reason}.`)));
+  for (const [k, v] of Object.entries(r.spec_guard)) {
+    const na = /not applicable/.test(v.reason);
+    items.push(chk(na ? "na" : v.fires ? "warn" : "ok", k, v.reason === "passed" ? "Passed." : v.reason));
+  }
+  if (r.execution.error) items.push(chk("warn", "Execution", r.execution.error));
+  return h("div", {}, ...items,
+    h("p", { class: "note" }, "G1 checks the program’s output contract. G2 checks that every content word of the expression reaches some find() call. G4 is the single-referent fallback condition. On OpenRef the registered system reports these checks and does not act on them unless the fallback option is on."));
+}
+function chk(kind, title, body) {
+  return h("div", { class: "check" }, h("span", { class: `ic ${kind}`, "aria-hidden": "true" }, kind === "ok" ? "✓" : kind === "warn" ? "!" : "–"),
+    h("h4", {}, title, h("span", { class: "sr" }, kind === "ok" ? " passes" : kind === "warn" ? " fires" : " not applicable")), h("p", {}, body));
+}
+function timingPanel(r) {
+  const stages = Object.entries(r.stages_ms), total = r.total_ms || 1;
+  const names = { normaliser: "Normaliser", route: "Route", program: "Program", execution: "Execution", fallback: "Fallback", vlm: "Qwen3-VL-8B" };
+  const grid = h("div", { class: "wf" });
+  let off = 0;
+  for (const [k, ms] of stages) {
+    const cls = k === "program" ? (r.route === "T" ? "t" : "p") : k === "vlm" ? "vlm" : "";
+    grid.append(h("span", {}, names[k] || k),
+      h("span", { class: "tr" }, h("i", { class: cls, style: `left:${(100 * off / total).toFixed(2)}%;width:${Math.max(.4, 100 * ms / total).toFixed(2)}%` })),
+      h("span", { class: "r" }, ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(ms < 10 ? 1 : 0)} ms`));
+    off += ms;
+  }
+  grid.append(h("b", {}, "Total"), h("span"), h("b", { class: "r num" }, `${(total / 1000).toFixed(2)} s`));
+  return h("div", {}, grid, h("p", { class: "note" }, "Wall-clock time of this run on this node. Latency for the dissertation comes only from the fixed 100-row benchmark (deploy/bench.py), not from single demo runs."));
+}
+function tracePanel(r) {
+  if (!r.trace.length) return h("p", { class: "muted" }, "The program made no perception calls.");
+  return h("div", { class: "scroll" }, h("table", { class: "tbl" },
+    h("thead", {}, h("tr", {}, h("th", {}, "Call"), h("th", {}, "Argument"), h("th", { class: "n" }, "Outputs"), h("th", { class: "n" }, "Time"))),
+    h("tbody", {}, ...r.trace.map(t => h("tr", {}, h("td", {}, h("code", {}, t.call)), h("td", {}, t.argument ?? ""),
+      h("td", { class: "n" }, t.n_out ?? ""), h("td", { class: "n" }, `${t.ms} ms`))))));
+}
+function recordPanel(r) {
+  const json = JSON.stringify(r, null, 1);
+  const a = h("a", { class: "btn", download: `specguard_run_${Date.now()}.json`, href: URL.createObjectURL(new Blob([json], { type: "application/json" })) }, "Download the record");
+  return h("div", {}, h("p", { class: "small muted", style: "margin-bottom:10px" }, "The full audit record of this run, without the image. Nothing is stored on the server."),
+    a, h("pre", { class: "code", style: "margin-top:12px" }, json));
+}
+
+/* ------------------------------------------------------------------ explorer */
+const X = { cat: "ordinal", variant: "P4", outcome: "router_right_vlm_wrong", q: "", rows: [], total: 0, offset: 0, cur: null };
+function initExplorer(params) {
+  const want = params.get("row");
+  if (!S.inited.explorer) {
+    S.inited.explorer = true;
+    $$("#f-cat button").forEach(b => b.addEventListener("click", () => {
+      $$("#f-cat button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
+      X.cat = b.dataset.v;
+      if (X.cat !== "ordinal" && X.cat !== "all") { $("#f-var").value = "all"; X.variant = "all"; }
+      loadRows(true);
+    }));
+    $("#f-var").addEventListener("change", e => { X.variant = e.target.value; loadRows(true); });
+    $("#f-out").addEventListener("change", e => { X.outcome = e.target.value; loadRows(true); });
+    let t; $("#f-q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { X.q = e.target.value; loadRows(true); }, 220); });
+    $("#rows-more").addEventListener("click", () => loadRows(false));
+    $("#rows-rand").addEventListener("click", async () => {
+      const qs = new URLSearchParams({ category: X.cat, variant: X.variant, outcome: "all", q: X.q, offset: Math.floor(Math.random() * 1e9) % Math.max(1, X.allTotal || 1), limit: 1 });
+      const d = await api(`/api/rows?${qs}`); if (d.rows[0]) showRow(d.rows[0].id);
+    });
+    document.addEventListener("keydown", e => {
+      if (!$("#v-explorer").classList.contains("on") || /input|textarea|select/i.test(e.target.tagName)) return;
+      if (e.key === "j" || e.key === "k") { e.preventDefault(); step(e.key === "j" ? 1 : -1); }
+    });
+    loadRows(true, want);
+  } else if (want && want !== X.cur) showRow(want);
+}
+async function loadRows(reset, want) {
+  if (reset) { X.offset = 0; X.rows = []; }
+  const qs = new URLSearchParams({ category: X.cat, variant: X.variant, outcome: X.outcome, q: X.q, offset: X.offset, limit: 80 });
+  const d = await api(`/api/rows?${qs}`);
+  X.total = d.total; X.rows.push(...d.rows); X.offset += d.rows.length;
+  if (reset) { const all = await api(`/api/rows?${new URLSearchParams({ category: X.cat, variant: X.variant, outcome: "all", q: X.q, limit: 1 })}`); X.allTotal = all.total; }
+  const list = $("#rows");
+  if (reset) list.replaceChildren();
+  for (const r of d.rows) list.append(rowItem(r));
+  $("#rows-count").textContent = `${X.total.toLocaleString("en")} ${X.total === 1 ? "row" : "rows"}`;
+  $("#rows-more").hidden = X.offset >= X.total;
+  if (!X.rows.length) { list.replaceChildren(h("p", { class: "pad muted small" }, "No rows match these filters. Widen the outcome or phrasing.")); $("#detail").replaceChildren(); return; }
+  if (reset) showRow(want || X.rows[0].id);
+}
+function rowItem(r) {
+  const b = h("button", { class: "rowi", type: "button", role: "listitem", "data-id": r.id },
+    h("div", { class: "e" }, r.expression),
+    h("div", { class: "m" }, h("span", {}, `${r.category}, ${r.variant}`), h("span", {}, `route ${r.route}`),
+      h("span", {}, "Spec-Guard ", h("span", { class: `mk ${r.f1_router === 1 ? "y" : "n"}` }, f2(r.f1_router))),
+      h("span", {}, "Qwen3-VL ", h("span", { class: `mk ${r.f1_s1 === 1 ? "y" : "n"}` }, f2(r.f1_s1)))));
+  b.addEventListener("click", () => showRow(r.id));
+  return b;
+}
+function step(d) {
+  const i = X.rows.findIndex(r => r.id === X.cur);
+  const n = X.rows[Math.min(X.rows.length - 1, Math.max(0, i + d))];
+  if (n) showRow(n.id);
+}
+async function showRow(id) {
+  X.cur = id;
+  $$(".rowi").forEach(b => b.setAttribute("aria-current", b.dataset.id === id ? "true" : "false"));
+  const cur = $(`.rowi[data-id="${CSS.escape(id)}"]`); if (cur) cur.scrollIntoView({ block: "nearest" });
+  if ($("#v-explorer").classList.contains("on")) history.replaceState(null, "", `#explorer?row=${encodeURIComponent(id)}`);
+  const r = await api(`/api/rows/${encodeURIComponent(id)}`);
+  if (X.cur !== id) return;
+  const g = r.spec_guard_on_generated;
+  const sib = r.siblings.length > 1 ? h("div", { style: "margin-top:18px" }, h("h3", { style: "margin-bottom:6px" }, "The same expression in five phrasings"),
+    h("table", { class: "phr" }, h("tbody", {}, ...r.siblings.map(s => {
+      const tr = h("tr", { "aria-current": s.id === r.id ? "true" : "false", tabindex: 0 },
+        h("td", { class: "v" }, s.variant), h("td", {}, s.expression),
+        h("td", { class: "num", style: "white-space:nowrap" }, h("span", { class: `mk ${s.f1_router === 1 ? "y" : "n"}` }, f2(s.f1_router)), h("span", { class: "muted" }, " / "),
+          h("span", { class: `mk ${s.f1_s1 === 1 ? "y" : "n"}` }, f2(s.f1_s1))));
+      tr.addEventListener("click", () => showRow(s.id));
+      tr.addEventListener("keydown", e => e.key === "Enter" && showRow(s.id));
+      return tr;
+    }))), h("p", { class: "note" }, "F1 of Spec-Guard / Qwen3-VL-8B for each phrasing.")) : null;
+  $("#detail").replaceChildren(
+    h("p", { class: "expr" }, `“${r.expression}”`),
+    h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" },
+      h("span", { class: "tag" }, r.category), h("span", { class: "tag" }, r.variant === "P0" ? "template phrasing" : `paraphrase ${r.variant}`),
+      h("span", { class: `tag ${r.route === "T" ? "t" : "p"}` }, r.route === "T" ? "Route T: template program" : "Route P: generated program"),
+      h("span", { class: "tag" }, r.id)),
+    h("div", { class: "detail-grid" },
+      h("div", {}, stage({ W: r.width, H: r.height, src: r.has_image ? `/api/image/${encodeURIComponent(r.id)}` : null, gt: r.gt, sgBoxes: r.router_boxes, vl: r.s1_boxes })),
+      h("div", {},
+        h("div", { class: "scores" },
+          h("div", { class: "t" }, h("b", { class: "num" }, f2(r.f1_router)), h("span", {}, "Spec-Guard router")),
+          h("div", { class: "p" }, h("b", { class: "num" }, f2(r.f1_c5g)), h("span", {}, "Generated program alone")),
+          h("div", { class: "v" }, h("b", { class: "num" }, f2(r.f1_s1)), h("span", {}, "Qwen3-VL-8B"))),
+        h("dl", { class: "kv" },
+          h("dt", {}, "Normaliser line"), h("dd", {}, h("code", {}, r.normalised || "(none)")),
+          h("dt", {}, "Route"), h("dd", {}, `${r.route}${r.route_registered !== r.route ? ` (before amendment 1 it was ${r.route_registered})` : ""}`),
+          h("dt", {}, "Checks on the generated program"), h("dd", {}, `G1 ${g.G1.fires ? "fires" : "passes"}; G2 ${g.G2.fires ? "fires" : "passes"}${g.G2.fires ? ` (${g.G2.reason})` : ""}`),
+          h("dt", {}, "Execution"), h("dd", { class: "num" }, `${r.execution.kind}, ${r.execution.exec_latency_s} s${r.execution.error ? `, ${r.execution.error}` : ""}`)),
+        sib)),
+    h("div", { class: "two-code" },
+      codeBlock("Program the router ran", r.program, r.route === "T" ? "Built from the parse; no language model." : "Generated by Qwen2.5-Coder-7B with prompt C5-G."),
+      codeBlock("Program generated for the same expression", r.generated_program, "Qwen2.5-Coder-7B, prompt C5-G (E25, E27).")),
+    h("p", { class: "note" }, "F1 at IoU 0.5 per sample, from the E17 scorer. Ground truth is dashed; boxes come from the archived run files named on the About page."));
+}
+
+/* ------------------------------------------------------------------ results */
+const SERIES = ["var(--t)", "var(--p)", "var(--vlm)"];
+async function initResults() {
+  if (S.inited.results) return;
+  S.inited.results = true;
+  const R = S.summary || (S.summary = await api("/api/summary"));
+  const box = $("#res");
+  const hd = R.headline;
+  box.append(
+    h("div", { class: "panel pad" }, h("p", { style: "font-size:18px;line-height:1.55;max-width:80ch" },
+      `The router scores ${f2(hd.router_all)} F1 on all ${hd.n_all.toLocaleString("en")} OpenRef test expressions against ${f2(hd.s1_all)} for Qwen3-VL-8B, `,
+      `and ${f2(hd.router_para)} on paraphrased ordinal expressions, where the generated programs alone score ${f2(hd.c5g_para)}. `,
+      "Qwen3-VL-8B stays ahead on single-target expressions; both effects are shown below with their intervals.")),
+    h("div", { class: "panel pad" }, barChart(R.by_type)),
+    h("div", { class: "panel pad" }, mainTable(R)),
+    h("div", { class: "panel pad" }, forest(R.comparisons)),
+    h("div", { class: "panel pad" }, h("figure", { class: "chart" },
+      h("figcaption", {}, h("h3", {}, "Pre-registered hypotheses"), h("span", { class: "src" }, "results/e24, e25, e27, e28, e29")),
+      h("p", { class: "note", style: "margin:0 0 12px" }, "Each hypothesis was written before its test run. Falsified ones stay in the record."),
+      h("div", { class: "hyps" }, ...R.hypotheses.map(x => h("div", { class: "hyp" },
+        h("span", { class: `tag ${x.holds ? "ok" : "warn"}` }, x.holds ? "Holds" : "Falsified"),
+        h("span", {}, h("b", {}, x.exp), " ", hypName(x.name))))))),
+    h("div", { class: "cols2" }, h("div", { class: "panel pad" }, latency(R.latency_s)), h("div", { class: "panel pad" }, routeShare(R.route_share))),
+    h("div", { class: "panel pad" }, refcoco(R.refcoco)),
+    h("div", { class: "panel pad" }, published(R.published))
+  );
+}
+function hypName(k) {
+  const m = { c5g: "C5-G", c5o: "C5-O", s1: "S1", s3: "S3", s3n: "S3-N", ds: "DeepSeek", q7: "Qwen-7B", b0: "detector", proptest: "property test",
+    refcoco: "RefCOCO", refcocop: "RefCOCO+", para: "paraphrase", c1: "C1", c5: "C5" };
+  const [id, ...rest] = k.split("_");
+  return `${id}: ` + rest.map(w => m[w] || w).join(" ");
+}
+function barChart(bt) {
+  const W = 980, left = 170, right = 50, bh = 15, gap = 3, gpad = 20, pw = W - left - right;
+  const svg = h("svg", { class: "ch", role: "img", "aria-label": "F1 by query type for three systems" });
+  let y = 8;
+  for (const t of [0, 25, 50, 75, 100]) svg.append(h("line", { class: "gl", x1: left + pw * t / 100, x2: left + pw * t / 100, y1: 0, y2: 1 }));
+  const gl = $$("line", svg);
+  for (const [g, gname] of bt.groups) {
+    svg.append(h("text", { class: "lab", x: left - 12, y: y + (bh + gap) * 1.5 + 4, "text-anchor": "end" }, gname));
+    bt.series.forEach((s, k) => {
+      const v = s.values[g], w = Math.max(2, pw * v / 100), yy = y + k * (bh + gap);
+      const m = h("g", { class: "m" }, h("rect", { class: "mark", x: left, y: yy, width: w, height: bh, rx: 4, style: `fill:${SERIES[k]}` }),
+        h("rect", { class: "hit", x: left, y: yy - 1, width: pw, height: bh + 2 }));
+      if (k === 0) m.append(h("text", { class: "val", x: left + w + 6, y: yy + bh - 3 }, f2(v, 1)));
+      hover(m, `<b>${esc(s.name)}</b><br>${esc(gname)}: ${f2(v)} F1`);
+      svg.append(m);
+    });
+    y += 3 * (bh + gap) + gpad;
+  }
+  const yb = y - gpad + 6;
+  gl.forEach((l, i) => { l.setAttribute("y2", yb); svg.append(h("text", { x: l.getAttribute("x1"), y: yb + 16, "text-anchor": "middle" }, [0, 25, 50, 75, 100][i])); });
+  svg.append(h("line", { class: "base", x1: left, x2: left, y1: 0, y2: yb }));
+  svg.setAttribute("viewBox", `0 0 ${W} ${yb + 24}`);
+  return h("figure", { class: "chart" },
+    h("figcaption", {}, h("h3", {}, "F1 by query type"), h("span", { class: "src" }, bt.source)),
+    h("div", { class: "legend" }, ...bt.series.map((s, k) => h("span", {}, h("i", { style: `background:${SERIES[k]}` }), s.name))),
+    svg, h("p", { class: "note" }, "Hover a bar for its value. The router’s values are labelled; all values are in the table below."));
+}
+function mainTable(R) {
+  const cols = [["ordinal", "Ordinal"], ["para", "Paraphrased"], ["multi", "Multi"], ["single", "Single"], ["all", "All"]];
+  const ob = R.oracle_bound_not_accuracy;
+  return h("figure", { class: "chart" },
+    h("figcaption", {}, h("h3", {}, "OpenRef test, F1 at IoU 0.5"), h("span", { class: "src" }, "results/e28, e29 and e27 result files")),
+    h("div", { class: "scroll" }, h("table", { class: "tbl" },
+      h("thead", {}, h("tr", {}, h("th", {}, "System"), h("th", {}, "Experiment"), ...cols.map(([, n]) => h("th", { class: "n" }, n)))),
+      h("tbody", {}, ...R.main_table.map((r, i) => h("tr", { class: i === 0 ? "me" : "" }, h("td", {}, r.system, r.note ? h("div", { class: "small muted" }, r.note) : null),
+        h("td", { class: "muted" }, r.exp), ...cols.map(([k]) => h("td", { class: "n" }, r[k] === null || r[k] === undefined ? "n/a" : f2(r[k])))))))),
+    h("p", { class: "note" }, `Paraphrased: mean over the four paraphrases P1 to P4 of each ordinal expression. An oracle that picks the better route for every row would reach ${f2(ob.all_template_rows)} on all rows and ${f2(ob.ordinal_paraphrase)} on paraphrases; this is an upper bound, not an accuracy.`));
+}
+function forest(comps) {
+  const lo = Math.min(0, ...comps.map(c => c.ci95[0])) - 3, hi = Math.max(0, ...comps.map(c => c.ci95[1])) + 3;
+  const W = 980, left = 470, rh = 27, pw = W - left - 20, X = d => left + pw * (d - lo) / (hi - lo);
+  const H = 30 + rh * comps.length;
+  const svg = h("svg", { class: "ch", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Paired differences with 95% intervals" });
+  for (let t = Math.ceil(lo / 10) * 10; t <= hi; t += 10) {
+    svg.append(h("line", { class: t === 0 ? "zero" : "gl", x1: X(t), x2: X(t), y1: 18, y2: H - 6 }),
+      h("text", { x: X(t), y: 12, "text-anchor": "middle" }, t === 0 ? "0" : sg(t, 0)));
+  }
+  comps.forEach((c, i) => {
+    const y = 34 + i * rh, [a, b] = c.ci95;
+    const col = a > 0 ? "var(--t)" : b < 0 ? "var(--vlm)" : "var(--ink-3)";
+    const name = c.name.replace(/ \((no direction predicted|no direction)\)/, "");
+    const g = h("g", { class: "m" },
+      h("text", { class: "lab", x: left - 14, y: y + 4, "text-anchor": "end" }, `${c.exp}  ${name}`),
+      h("line", { x1: X(a), x2: X(b), y1: y, y2: y, style: `stroke:${col};stroke-width:2.5;stroke-linecap:round` }),
+      h("circle", { class: "mark", cx: X(c.diff), cy: y, r: 5.5, style: `fill:${col}` }),
+      h("rect", { class: "hit", x: 0, y: y - rh / 2, width: W, height: rh }));
+    hover(g, `<b>${esc(c.exp)}: ${esc(c.name)}</b><br>${sg(c.diff)} points, 95% interval ${sg(a)} to ${sg(b)}<br>n ${c.n}; ${f2(c.a)} against ${f2(c.b)}`);
+    svg.append(g);
+  });
+  return h("figure", { class: "chart" },
+    h("figcaption", {}, h("h3", {}, "Paired differences with 95% intervals"), h("span", { class: "src" }, "results/e28 and e29 result files")),
+    h("div", { class: "legend" }, h("span", {}, h("i", { style: "background:var(--t)" }), "interval above zero"),
+      h("span", {}, h("i", { style: "background:var(--vlm)" }), "interval below zero"), h("span", {}, h("i", { style: "background:var(--ink-3)" }), "interval includes zero")),
+    h("div", { class: "scroll" }, h("div", { style: "min-width:760px" }, svg)),
+    h("p", { class: "note" }, "Paired bootstrap over samples, 10,000 draws, seed 4. Comparisons marked as having no predicted direction are reported, not tested."));
+}
+function latency(lat) {
+  const rows = Object.entries(lat), mx = Math.max(...rows.map(r => r[1]));
+  return h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Latency recorded in E28"), h("span", { class: "src" }, "results/e28/e28_results.json")),
+    h("div", { class: "wf", style: "grid-template-columns:minmax(140px,1.4fr) 1fr 64px" }, ...rows.flatMap(([k, v]) => [h("span", { class: "small" }, k),
+      h("span", { class: "tr" }, h("i", { class: /template exec/.test(k) ? "t" : /S1/.test(k) ? "vlm" : /C5-G/.test(k) ? "p" : "", style: `left:0;width:${(100 * v / mx).toFixed(1)}%` })),
+      h("span", { class: "r" }, `${f2(v, 3)} s`)])),
+    h("p", { class: "note" }, "Seconds per call, descriptive, from the batch runs of the experiments. The demo’s own latency table comes from deploy/bench.py."));
+}
+function routeShare(rs) {
+  return h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Rows sent to the template program"), h("span", { class: "src" }, "results/e28/e28_results.json")),
+    h("table", { class: "tbl" }, h("thead", {}, h("tr", {}, h("th", {}, "Subset"), h("th", { class: "n" }, "Route T"), h("th", { class: "n" }, "Rows"))),
+      h("tbody", {}, ...Object.entries(rs).map(([k, [a, b]]) => h("tr", {}, h("td", {}, k), h("td", { class: "n" }, a), h("td", { class: "n" }, b))))),
+    h("p", { class: "note" }, "“As registered” is the route before E28 amendment 1 (the query-preservation check), which was fixed on the dev split before the test run."));
+}
+function refcoco(rc) {
+  if (!rc || !rc.length) return "";
+  return h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Single-referent setting: Spec-Guard as a fallback on RefCOCO"), h("span", { class: "src" }, "results/e24/e24_results.json")),
+    h("div", { class: "scroll" }, h("table", { class: "tbl" },
+      h("thead", {}, h("tr", {}, ...["Setting", "Program", "Spec-Guard rule", "Property test", "Both", "Detector only", "n"].map((x, i) => h("th", { class: i ? "n" : "" }, x)))),
+      h("tbody", {}, ...rc.map(r => h("tr", {}, h("td", {}, r.setting), ...["program", "rule", "proptest", "both", "b0"].map(k => h("td", { class: "n" }, f2(r[k]))), h("td", { class: "n" }, r.n)))))),
+    h("p", { class: "note" }, "Accuracy at IoU 0.5 on testB. When a check fires, the answer falls back to the detector’s top box."));
+}
+function published(p) {
+  if (!p) return "";
+  const t = (head, rows) => h("div", { class: "scroll" }, h("table", { class: "tbl" }, h("thead", {}, h("tr", {}, ...head.map((x, i) => h("th", { class: i && i < head.length - 1 ? "n" : "" }, x)))), h("tbody", {}, ...rows)));
+  return h("figure", { class: "chart" }, h("figcaption", {}, h("h3", {}, "Numbers other 2026 papers report"), h("span", { class: "src" }, "deploy/published_2026.json")),
+    h("p", { class: "note", style: "margin:0 0 12px" }, p.note),
+    t(["System, as published", "Ordinal", "Multi", "Single", "Source"], p.openref.map(r => h("tr", {}, h("td", {}, r.system), h("td", { class: "n" }, f2(r.ordinal, 1)), h("td", { class: "n" }, f2(r.multi, 1)), h("td", { class: "n" }, f2(r.single, 1)), h("td", { class: "small muted" }, r.source)))),
+    h("div", { style: "height:14px" }),
+    t(["System, as published", "RefCOCO testA", "RefCOCO+ testA", "Source"], p.refcoco_testA.map(r => h("tr", {}, h("td", {}, r.system), h("td", { class: "n" }, f2(r.refcoco, 1)), h("td", { class: "n" }, f2(r.refcoco_plus, 1)), h("td", { class: "small muted" }, r.source)))));
+}
+
+/* ------------------------------------------------------------------ architecture */
+const ARCH = [
+  { id: "in", x: 360, y: 10, w: 240, t: "Input", s: "image and expression", d: { Role: "An image and a referring expression, up to 200 characters.", Limits: "16 megapixels, 4096 px per side (configs/deploy.yaml)." } },
+  { id: "norm", x: 330, y: 96, w: 300, t: "Normaliser", s: "Qwen2.5-Coder-7B", cls: "p", d: { Role: "Rewrites the expression into the template line the rule parser reads, for example “from left {fifth} column from top {first} peach”.", Model: "Qwen2.5-Coder-7B-Instruct, greedy, 48 new tokens.", Prompt: "prompts/e27_normalise.prompt, frozen in E27.", Code: "scripts/e27_normalise.py" } },
+  { id: "route", x: 300, y: 184, w: 360, t: "Decidable route", s: "parse, then query-preservation check", cls: "g", d: { Role: "Route T when the E17 parser reads the line (either clause order) and every side, index and unit in it is stated in the expression; route P otherwise.", Frozen: "E27 amendment 1 and E28 amendment 1, fixed on the dev split before the test run.", Code: "scripts/e27_rule.py, scripts/e28_route.py" } },
+  { id: "tmpl", x: 60, y: 290, w: 320, t: "Template program", s: "deterministic, no language model", cls: "t", d: { Role: "Builds the program directly from the parse: find(noun), group_lines, order_from.", Code: "scripts/e28_route.py template_program", Why: "On ordinal expressions this removes generation errors such as transposed rows and columns (D39)." } },
+  { id: "gen", x: 580, y: 290, w: 320, t: "Program writer", s: "Qwen2.5-Coder-7B, prompt C5-G", cls: "p", d: { Role: "Writes a Python program against the visual API with the grouping primitives.", Model: "Qwen2.5-Coder-7B-Instruct, greedy, 320 new tokens.", Prompt: "prompts/api_depth_desc_c5g.prompt, frozen in E25." } },
+  { id: "g12", x: 610, y: 380, w: 260, t: "Spec-Guard G1, G2", s: "checks before execution", cls: "g", d: { G1: "Output contract: the program returns an image patch or a list of patches.", G2: "Query preservation: every content word of the expression reaches some find() call.", Specified: "2 November, before any check was measured.", Code: "src/specguard/guard/checks.py" } },
+  { id: "exec", x: 330, y: 470, w: 300, t: "Sandboxed executor", s: "restricted namespace, timeout", d: { Role: "Runs the program with API functions only: no imports, no file or network access.", Timeout: "60 s in the demo, enforced by a watchdog thread.", Code: "src/specguard/api/executor.py" } },
+  { id: "sam", x: 40, y: 566, w: 205, t: "find()", s: "SAM 3.1", cls: "m", d: { Model: "SAM 3.1 detector.", Threshold: "0.40, chosen on OpenRef dev (results/e17/selection.json).", Code: "src/specguard/api/vision_bus.py" } },
+  { id: "sig", x: 260, y: 566, w: 205, t: "verify, match", s: "SigLIP 2", cls: "m", d: { Model: "SigLIP 2 for attribute verification and text matching.", Code: "src/specguard/api/vision_bus.py" } },
+  { id: "dep", x: 480, y: 566, w: 205, t: "depth", s: "Depth Anything 3", cls: "m", d: { Model: "Depth Anything 3 Mono Large (deviation D26).", Code: "src/specguard/api/vision_bus.py" } },
+  { id: "grp", x: 700, y: 566, w: 205, t: "group_lines, order_from", s: "grouping primitives", d: { Role: "Group detections into rows or columns and order them from a side.", Added: "E25.", Code: "src/specguard/api/grouping.py" } },
+  { id: "g4", x: 250, y: 666, w: 460, t: "Spec-Guard G4 and answer", s: "boxes, latency, audit record", cls: "g", d: { G4: "Single-referent fallback condition: no box, or a box covering the whole image.", Fallback: "Optional: answer with the detector’s top box when a check fires (RefCOCO setting, E21 to E24). Off for OpenRef.", Record: "Every stage, every perception call, latency and peak GPU memory, downloadable as JSON." } },
+  { id: "vlm", x: 720, y: 10, w: 200, t: "Comparison", s: "Qwen3-VL-8B", cls: "m", d: { Role: "Answers the same image and expression directly, for comparison.", Model: "Qwen3-VL-8B-Instruct with the frozen S1 prompt and parser (E17).", Code: "scripts/openref_qwen3vl.py" } }
+];
+const LINKS = [["in", "norm"], ["norm", "route"], ["route", "tmpl", "route T"], ["route", "gen", "route P"], ["gen", "g12"], ["tmpl", "exec"], ["g12", "exec"], ["exec", "sam"], ["exec", "sig"], ["exec", "dep"], ["exec", "grp"], ["exec", "g4"], ["in", "vlm"]];
+function initArch() {
+  if (S.inited.arch) return;
+  S.inited.arch = true;
+  const svg = h("svg", { viewBox: "0 0 960 730", role: "group", "aria-label": "Architecture diagram; each component is a button" });
+  svg.append(h("defs", {}));
+  $("defs", svg).innerHTML = `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker>`;
+  svg.append(h("rect", { class: "grp", x: 25, y: 455, width: 900, height: 175, rx: 10 }));
+  svg.append(h("text", { class: "lbl", x: 40, y: 476 }, "src/specguard"));
+  const by = Object.fromEntries(ARCH.map(n => [n.id, n]));
+  for (const [a, b, lab] of LINKS) {
+    const A = by[a], B = by[b];
+    let x1 = A.x + A.w / 2, y1 = A.y + 52, x2 = B.x + B.w / 2, y2 = B.y;
+    if (b === "vlm") { x1 = A.x + A.w; y1 = A.y + 26; x2 = B.x; y2 = B.y + 26; }
+    svg.append(h("path", { class: "ln", d: `M${x1} ${y1} L${x2} ${y2 - 2}`, "marker-end": "url(#ah)" }));
+    if (lab) svg.append(h("text", { class: "lbl", x: (x1 + x2) / 2 + (x2 < x1 ? -70 : 14), y: (y1 + y2) / 2 }, lab));
+  }
+  for (const n of ARCH) {
+    const g = h("g", { class: `an ${n.cls || ""}`, tabindex: 0, role: "button", "aria-label": `${n.t}: ${n.s}` },
+      h("rect", { x: n.x, y: n.y, width: n.w, height: 52, rx: 8 }),
+      h("text", { x: n.x + n.w / 2, y: n.y + 22, "text-anchor": "middle" }, n.t),
+      h("text", { class: "s", x: n.x + n.w / 2, y: n.y + 40, "text-anchor": "middle" }, n.s));
+    const pick = () => { $$(".an", svg).forEach(x => x.classList.remove("sel")); g.classList.add("sel"); archSide(n); };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    svg.append(g);
+  }
+  const legend = h("div", { class: "legend", style: "margin-top:14px" },
+    h("span", {}, h("i", { style: "background:var(--t-soft);border:1px solid var(--t)" }), "deterministic"),
+    h("span", {}, h("i", { style: "background:var(--p-soft);border:1px solid var(--p)" }), "language model"),
+    h("span", {}, h("i", { style: "background:var(--ok-soft);border:1px solid var(--ok)" }), "check"),
+    h("span", {}, h("i", { style: "background:var(--surface);border:1px solid var(--rule)" }), "perception or execution"));
+  $("#arch-fig").append(h("div", { class: "scroll" }, h("div", { style: "min-width:640px" }, svg)), legend);
+  $$(".an", svg)[2].dispatchEvent(new Event("click"));
+}
+function archSide(n) {
+  $("#arch-side").replaceChildren(h("h3", {}, n.t), h("p", { class: "muted", style: "margin-bottom:16px" }, n.s),
+    h("dl", { class: "kv", style: "grid-template-columns:minmax(80px,110px) 1fr" }, ...Object.entries(n.d).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, /\.(py|json|prompt|yaml)/.test(v) && k === "Code" ? h("code", {}, v) : v)])));
+}
+
+/* ------------------------------------------------------------------ about */
+async function initAbout() {
+  if (S.inited.about) return;
+  S.inited.about = true;
+  const v = S.version || (S.version = await api("/api/version"));
+  await loadHealth();
+  const hl = S.health;
+  const para = (t, ...ps) => h("div", { class: "panel pad" }, h("h3", {}, t), ...ps.map(p => h("p", {}, p)));
+  $("#about").append(
+    para("What this is", "A research prototype for the M.Tech dissertation on specification-guarded visual programs (CSE, Information Security and Privacy, SVNIT Surat; guide Prof. Mukesh A. Zaveri). It locates objects described in words. It is not a surveillance or identification product, and it is not meant for tracking people."),
+    para("Privacy", "Uploaded images are processed in memory and never written to disk. The audit record stays in your browser unless you download it. The page loads no external fonts, scripts or analytics."),
+    para("Network", "The service binds to the compute node’s internal hostname, never a public interface, and is reached only through an SSH tunnel. Models load from the local cache with the Hugging Face hub offline."),
+    para("Limits", `Expression up to ${v.limits.max_query_chars} characters. Image up to ${v.limits.max_image_side} px per side and ${(v.limits.max_image_pixels / 1e6).toFixed(0)} megapixels. Execution timeout ${v.timeout_s} s. One query at a time.`),
+    h("div", { class: "panel pad" }, h("h3", {}, "Configuration of this instance"),
+      h("dl", { class: "kv", style: "margin-top:10px" },
+        h("dt", {}, "Mode"), h("dd", {}, hl.mode), h("dt", {}, "Code version"), h("dd", {}, h("code", {}, v.commit)),
+        h("dt", {}, "GPU"), h("dd", {}, hl.gpu ? hl.gpu.name : "none"),
+        h("dt", {}, "Cold start"), h("dd", {}, hl.cold_start_s ? `${hl.cold_start_s.total_s} s` : "n/a"),
+        h("dt", {}, "Coder model"), h("dd", {}, v.models.coder), h("dt", {}, "Comparison model"), h("dd", {}, `${v.models.vlm}${hl.vlm ? "" : " (not loaded)"}`),
+        h("dt", {}, "Prompts"), h("dd", {}, h("code", {}, v.prompts.normaliser), ", ", h("code", {}, v.prompts.program)),
+        h("dt", {}, "Detector threshold"), h("dd", {}, String(v.tau)), h("dt", {}, "Python"), h("dd", {}, v.python))),
+    h("div", { class: "panel pad wide" }, h("h3", {}, "Integrity of the archived runs"),
+      h("p", { class: "small muted", style: "margin:6px 0 10px" }, "Each file the explorer reads is hashed at start-up and compared with the SHA-256 list written when it was archived."),
+      h("table", { class: "tbl" }, h("tbody", {}, ...Object.entries(hl.archived_files).map(([k, s]) => h("tr", {}, h("td", { style: "overflow-wrap:anywhere" }, h("code", { style: "font-size:12.5px" }, k)),
+        h("td", {}, h("span", { class: `tag ${s === "verified" ? "ok" : /MISMATCH|missing/.test(s) ? "warn" : ""}` }, s))))))),
+    para("Reporting rule", "Every number on these pages is read from archived result files. Oracle bounds are labelled as bounds, never as accuracy. Numbers from other papers are shown with their source and are not same-sample comparisons. Latency for the dissertation comes only from the fixed benchmark run."),
+    h("div", { class: "panel pad" }, h("h3", {}, "Programmatic access"),
+      h("dl", { class: "kv", style: "margin-top:10px" },
+        h("dt", {}, h("code", {}, "GET /health")), h("dd", {}, "mode, GPU, archive integrity"),
+        h("dt", {}, h("code", {}, "POST /api/run")), h("dd", {}, "image and query in, audit record out"),
+        h("dt", {}, h("code", {}, "GET /api/rows")), h("dd", {}, "archived test rows with filters"),
+        h("dt", {}, h("a", { href: "/api/docs" }, "/api/docs")), h("dd", {}, "interactive API documentation")))
+  );
+}
+
+/* ------------------------------------------------------------------ start */
+initTheme();
+await loadHealth();
+addEventListener("hashchange", route);
+route();
+setInterval(loadHealth, 20000);

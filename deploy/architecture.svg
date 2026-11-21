@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="100%" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
+  <title id="t">Spec-Guard architecture</title>
+  <desc id="d">Image and referring expression pass through a normaliser, a decidable route with a query-preservation check, either a deterministic template program or a generated program checked by G1 and G2, a sandboxed executor over SAM 3.1, SigLIP 2 and Depth Anything 3 with the grouping primitives, a G4 check, and an answer with an audit log. Qwen3-VL-8B runs alongside as a comparison.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+    <style>
+      .box{fill:rgba(99,102,241,.08);stroke:rgba(99,102,241,.75);stroke-width:1.5}
+      .chk{fill:rgba(16,163,74,.09);stroke:rgba(16,163,74,.8);stroke-width:1.5}
+      .mdl{fill:rgba(234,88,12,.08);stroke:rgba(234,88,12,.75);stroke-width:1.5}
+      .grp{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-dasharray:5 4}
+      .ttl{font-weight:600;fill:currentColor}
+      .sub{fill:currentColor;fill-opacity:.75;font-size:11.5px}
+      .lbl{fill:currentColor;fill-opacity:.85;font-size:11.5px;font-weight:600}
+      .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+    </style>
+  </defs>
+
+  <!-- input -->
+  <rect class="box" x="360" y="14" width="240" height="52" rx="8"/>
+  <text class="ttl" x="480" y="36" text-anchor="middle">Input</text>
+  <text class="sub" x="480" y="54" text-anchor="middle">image + referring expression</text>
+  <path class="ln" d="M480 66 V92" marker-end="url(#a)"/>
+
+  <!-- normaliser -->
+  <rect class="mdl" x="330" y="94" width="300" height="58" rx="8"/>
+  <text class="ttl" x="480" y="116" text-anchor="middle">1. Normaliser</text>
+  <text class="sub" x="480" y="134" text-anchor="middle">Qwen2.5-Coder-7B writes the template line (E27)</text>
+  <text class="sub" x="480" y="148" text-anchor="middle">"from left {fifth} column from top {first} peach"</text>
+  <path class="ln" d="M480 152 V178" marker-end="url(#a)"/>
+
+  <!-- route -->
+  <rect class="chk" x="270" y="180" width="420" height="66" rx="8"/>
+  <text class="ttl" x="480" y="202" text-anchor="middle">2. Decidable route (E28)</text>
+  <text class="sub" x="480" y="220" text-anchor="middle">E17 parser reads the line, either clause order</text>
+  <text class="sub" x="480" y="236" text-anchor="middle">query-preservation check: side, index and unit stated in the query</text>
+
+  <path class="ln" d="M380 246 L230 290" marker-end="url(#a)"/>
+  <text class="lbl" x="250" y="280" text-anchor="end">route T: passes</text>
+  <path class="ln" d="M580 246 L730 290" marker-end="url(#a)"/>
+  <text class="lbl" x="710" y="280">route P: otherwise</text>
+
+  <!-- template program -->
+  <rect class="box" x="70" y="292" width="320" height="66" rx="8"/>
+  <text class="ttl" x="230" y="314" text-anchor="middle">3T. Template program</text>
+  <text class="sub" x="230" y="332" text-anchor="middle">deterministic, built from the parse; no language model</text>
+  <text class="sub" x="230" y="348" text-anchor="middle">find(noun), group_lines, order_from</text>
+
+  <!-- generated program -->
+  <rect class="mdl" x="570" y="292" width="320" height="66" rx="8"/>
+  <text class="ttl" x="730" y="314" text-anchor="middle">3P. Program writer</text>
+  <text class="sub" x="730" y="332" text-anchor="middle">Qwen2.5-Coder-7B, specification prompt C5-G</text>
+  <text class="sub" x="730" y="348" text-anchor="middle">(E25: API with the grouping primitives)</text>
+  <path class="ln" d="M730 358 V384" marker-end="url(#a)"/>
+  <rect class="chk" x="600" y="386" width="260" height="46" rx="8"/>
+  <text class="ttl" x="730" y="405" text-anchor="middle">Spec-Guard G1, G2</text>
+  <text class="sub" x="730" y="422" text-anchor="middle">output contract; query preservation in find()</text>
+
+  <path class="ln" d="M230 358 L430 462" marker-end="url(#a)"/>
+  <path class="ln" d="M730 432 L530 462" marker-end="url(#a)"/>
+
+  <!-- executor and perception -->
+  <rect class="grp" x="40" y="452" width="880" height="140" rx="10"/>
+  <text class="lbl" x="56" y="472">src/specguard</text>
+  <rect class="box" x="330" y="464" width="300" height="52" rx="8"/>
+  <text class="ttl" x="480" y="486" text-anchor="middle">4. Sandboxed executor</text>
+  <text class="sub" x="480" y="504" text-anchor="middle">restricted namespace, no imports, timeout</text>
+  <path class="ln" d="M380 516 L170 538" marker-end="url(#a)"/>
+  <path class="ln" d="M440 516 L390 538" marker-end="url(#a)"/>
+  <path class="ln" d="M520 516 L570 538" marker-end="url(#a)"/>
+  <path class="ln" d="M580 516 L790 538" marker-end="url(#a)"/>
+  <rect class="mdl" x="70" y="540" width="200" height="42" rx="7"/>
+  <text class="ttl" x="170" y="558" text-anchor="middle">find()</text>
+  <text class="sub" x="170" y="574" text-anchor="middle">SAM 3.1, tau 0.40</text>
+  <rect class="mdl" x="290" y="540" width="200" height="42" rx="7"/>
+  <text class="ttl" x="390" y="558" text-anchor="middle">verify / match</text>
+  <text class="sub" x="390" y="574" text-anchor="middle">SigLIP 2</text>
+  <rect class="mdl" x="510" y="540" width="200" height="42" rx="7"/>
+  <text class="ttl" x="610" y="558" text-anchor="middle">depth</text>
+  <text class="sub" x="610" y="574" text-anchor="middle">Depth Anything 3</text>
+  <rect class="box" x="730" y="540" width="170" height="42" rx="7"/>
+  <text class="ttl" x="815" y="558" text-anchor="middle">grouping</text>
+  <text class="sub" x="815" y="574" text-anchor="middle">group_lines, order_from</text>
+
+  <!-- output -->
+  <path class="ln" d="M480 592 V614" marker-end="url(#a)"/>
+  <rect class="chk" x="250" y="616" width="460" height="70" rx="8"/>
+  <text class="ttl" x="480" y="638" text-anchor="middle">5. Spec-Guard G4 and answer</text>
+  <text class="sub" x="480" y="656" text-anchor="middle">boxes, latency per stage, peak GPU memory, JSON audit log</text>
+  <text class="sub" x="480" y="672" text-anchor="middle">optional single-referent fallback to the detector's top box (E21 to E24)</text>
+
+  <!-- comparison -->
+  <rect class="mdl" x="740" y="14" width="200" height="52" rx="8"/>
+  <text class="ttl" x="840" y="36" text-anchor="middle">Comparison</text>
+  <text class="sub" x="840" y="54" text-anchor="middle">Qwen3-VL-8B, frozen S1 prompt</text>
+  <path class="ln" d="M600 40 H738" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,27 @@
+# D1 demo configuration (roadmap Section 16.3). Every model, prompt and threshold below is the
+# frozen one of the experiments; the demo imports the experiment code, it does not copy it.
+models:
+  coder: Qwen/Qwen2.5-Coder-7B-Instruct        # normaliser (E27, E28) and C5-G program writer (E25, E28)
+  vlm: Qwen/Qwen3-VL-8B-Instruct               # optional side-by-side comparison (S1 of E17)
+prompts:
+  normaliser: prompts/e27_normalise.prompt     # frozen in E27
+  program: prompts/api_depth_desc_c5g.prompt   # frozen in E25
+decoding:
+  normaliser_max_new_tokens: 48                # E27
+  program_max_new_tokens: 320                  # E25, E28
+detector:
+  selection_file: results/e17/selection.json   # tau 0.40 for SAM 3, chosen on OpenRef dev in E17
+execution:
+  timeout_s: 60                                # demo limit; the experiments used 300 s
+  primitives: grouping                         # E25 group_lines, order_from
+limits:                                        # roadmap Section 16.5
+  max_image_pixels: 16000000
+  max_image_side: 4096
+  max_query_chars: 200
+vipergpt_src: /home/mazaveri/hpc-prog/humayun/vipergpt/src   # extract() used by every archived program
+data_root: /home/mazaveri/hpc-prog/humayun/vipergpt_store/data/openref
+examples:                                      # OpenRef test images, one per query type
+  - {manifest_id: "test:ordinal:00000", note: "ordinal, template phrasing"}
+  - {manifest_id: "test:ordinal:00000#P4", note: "ordinal, paraphrase"}
+  - {manifest_id: "first_multi", note: "multi-target"}
+  - {manifest_id: "first_single", note: "single-target"}

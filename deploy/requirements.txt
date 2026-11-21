@@ -1,0 +1,5 @@
+# Demo service, in addition to the specguard environment (torch, transformers, pillow, pyyaml).
+# Versions tested with deploy/app.py on 2026-11-21. No Gradio: the interface is deploy/static.
+fastapi==0.163.2
+uvicorn==0.54.0
+python-multipart==0.0.32
