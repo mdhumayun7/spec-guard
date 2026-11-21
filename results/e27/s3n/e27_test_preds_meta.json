@@ -1,0 +1,29 @@
+{
+ "mode": "s3n",
+ "manifest": "openref_e27_test.jsonl",
+ "tau": 0.4,
+ "alpha": 0.3,
+ "nms": 0.5,
+ "status": {
+  "P0 no_selection": 15,
+  "P0 selected": 177,
+  "P1 no_selection": 9,
+  "P1 no_selection (reordered)": 4,
+  "P1 noun_changed": 3,
+  "P1 selected": 69,
+  "P1 selected (reordered)": 106,
+  "P1 unparsed": 1,
+  "P2 no_selection": 14,
+  "P2 noun_changed": 3,
+  "P2 selected": 175,
+  "P3 no_selection": 1,
+  "P3 no_selection (reordered)": 13,
+  "P3 noun_changed": 3,
+  "P3 selected": 42,
+  "P3 selected (reordered)": 133,
+  "P4 no_selection": 14,
+  "P4 noun_changed": 3,
+  "P4 selected": 174,
+  "P4 selected (reordered)": 1
+ }
+}

@@ -1585,3 +1585,23 @@ OpenRef paper (arXiv 2605.25706, Table 2) is 46.7 (Qwen2.5-VL-32B). Our Qwen3-VL
 independent published numbers: OpenRef S1 within 3 points of the paper in every category, and E9
 within 0.1 point of EGM (arXiv 2601.13633, Table 4) on RefCOCO testA, RefCOCO+ testA and RefCOCOg
 test.
+
+## 2026-11-21 - E27: robustness to phrasing (jobs 33853 to 33856 dev; 33859, 33860, 33871, 33872 test)
+
+Registered 2026-11-21 (commit 24174fc, tag e27-registered) before any job. Control C-E27 (a) passed
+before registration on 3,868 paraphrases; S3 on P0 equalled archived E17 S3 on 192 of 192.
+Dev jobs 33853 (Qwen, 6.5 min), 33854 (S1, 12 min), 33855 (DeepSeek, 11 min), 33856 (normaliser,
+25 s): dev control passed for all four. The E17 parser read only 26 of 40 P1 and 10 of 40 P3
+normalised dev lines; the lines inspected had correct content in the paraphrase's clause order.
+Amendment 1 (S3-N reads clauses in either order; mode s3n only) was written, dev re-checked
+(0 of 200 unparsed) and committed with the dev outputs before the tag e27-frozen. git diff from
+e27-registered to e27-frozen over src, prompts and the program, S1 and paraphrase scripts: empty.
+
+Test jobs completed with exit 0. scripts/e27_analyze.py was first started before job 33871 had
+written its output and stopped at the missing file before writing anything; its control (a) step
+regenerated the manifest identically. Run again after all jobs: control C-E27 passed in every part.
+
+Results: H1, H3, H4, H5 hold; H2 is falsified (C5-G Qwen loses 17.71 points on paraphrases, all on
+two-clause expressions). S3-N, with no direction predicted, is 19.92 points above C5-G Qwen on
+paraphrases and loses 0.91 points itself. S1 gains 15.89 points on natural phrasing. Details in
+docs/experiments.md (E27 result).

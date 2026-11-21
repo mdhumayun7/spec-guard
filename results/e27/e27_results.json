@@ -1,0 +1,290 @@
+{
+ "n": {
+  "samples": 192,
+  "rows": 960,
+  "two_clause": 151,
+  "one_clause": 41
+ },
+ "control": {
+  "a_paraphrases": {
+   "passed": true,
+   "sha256": "b3f8bf3e15d8a8bf428da65a0cda1ef73c4ad1fcbba40eb2ca1835173c1b5ad1"
+  },
+  "b_p0_reproduces": {
+   "C5-G Qwen": {
+    "passed": true,
+    "archived": 71.35416666666667,
+    "p0": 71.875,
+    "identical_per_sample": false
+   },
+   "S1 Qwen3-VL-8B": {
+    "passed": true,
+    "archived": 26.5625,
+    "p0": 26.041666666666668,
+    "identical_per_sample": false
+   },
+   "S3 rule": {
+    "passed": true,
+    "archived": 75.0,
+    "p0": 75.0,
+    "identical_per_sample": true
+   }
+  },
+  "c_generation C5-G Qwen": {
+   "passed": true,
+   "n": 960,
+   "parse": 960,
+   "marker": 0
+  },
+  "d_execution C5-G Qwen": {
+   "passed": true,
+   "kinds": {
+    "patch": 944,
+    "error": 14,
+    "list": 2
+   }
+  },
+  "c_generation C5-G DeepSeek": {
+   "passed": true,
+   "n": 960,
+   "parse": 960,
+   "marker": 741
+  },
+  "d_execution C5-G DeepSeek": {
+   "passed": true,
+   "kinds": {
+    "patch": 764,
+    "list": 146,
+    "error": 50
+   }
+  },
+  "c_normaliser": {
+   "passed": true,
+   "n": 960
+  }
+ },
+ "group_lines_two_clause C5-G Qwen": {
+  "P0": 150,
+  "P1": 151,
+  "P2": 151,
+  "P3": 151,
+  "P4": 151
+ },
+ "group_lines_two_clause C5-G DeepSeek": {
+  "P0": 151,
+  "P1": 151,
+  "P2": 151,
+  "P3": 151,
+  "P4": 148
+ },
+ "s3n_status": {
+  "P0 no_selection": 15,
+  "P0 selected": 177,
+  "P1 no_selection": 9,
+  "P1 no_selection (reordered)": 4,
+  "P1 noun_changed": 3,
+  "P1 selected": 69,
+  "P1 selected (reordered)": 106,
+  "P1 unparsed": 1,
+  "P2 no_selection": 14,
+  "P2 noun_changed": 3,
+  "P2 selected": 175,
+  "P3 no_selection": 1,
+  "P3 no_selection (reordered)": 13,
+  "P3 noun_changed": 3,
+  "P3 selected": 42,
+  "P3 selected (reordered)": 133,
+  "P4 no_selection": 14,
+  "P4 noun_changed": 3,
+  "P4 selected": 174,
+  "P4 selected (reordered)": 1
+ },
+ "control_passed": true,
+ "f1_by_variant": {
+  "C5-G Qwen": {
+   "P0": 71.875,
+   "P1": 66.14583333333333,
+   "P2": 46.875,
+   "P3": 44.791666666666664,
+   "P4": 58.854166666666664
+  },
+  "C5-G DeepSeek": {
+   "P0": 43.47169810991672,
+   "P1": 38.541666666666664,
+   "P2": 38.71527777777778,
+   "P3": 42.708333333333336,
+   "P4": 46.875
+  },
+  "S1 Qwen3-VL-8B": {
+   "P0": 26.041666666666668,
+   "P1": 45.833333333333336,
+   "P2": 45.833333333333336,
+   "P3": 29.166666666666668,
+   "P4": 46.875
+  },
+  "S3 rule": {
+   "P0": 75.0,
+   "P1": 0.0,
+   "P2": 0.0,
+   "P3": 0.0,
+   "P4": 0.0
+  },
+  "S3-N normaliser + rule": {
+   "P0": 75.0,
+   "P1": 75.0,
+   "P2": 74.47916666666667,
+   "P3": 74.47916666666667,
+   "P4": 72.39583333333333
+  }
+ },
+ "f1_paraphrase_mean": {
+  "C5-G Qwen": 54.166666666666664,
+  "C5-G DeepSeek": 41.71006944444444,
+  "S1 Qwen3-VL-8B": 41.927083333333336,
+  "S3 rule": 0.0,
+  "S3-N normaliser + rule": 74.08854166666667
+ },
+ "f1_two_clause": {
+  "C5-G Qwen": {
+   "P0": 70.19867549668874,
+   "paraphrase": 47.682119205298015
+  },
+  "C5-G DeepSeek": {
+   "P0": 37.39447706691398,
+   "paraphrase": 37.80353200883002
+  },
+  "S1 Qwen3-VL-8B": {
+   "P0": 21.192052980132452,
+   "paraphrase": 34.271523178807946
+  },
+  "S3 rule": {
+   "P0": 74.17218543046357,
+   "paraphrase": 0.0
+  },
+  "S3-N normaliser + rule": {
+   "P0": 74.17218543046357,
+   "paraphrase": 73.01324503311258
+  }
+ },
+ "f1_one_clause": {
+  "C5-G Qwen": {
+   "P0": 78.04878048780488,
+   "paraphrase": 78.04878048780488
+  },
+  "C5-G DeepSeek": {
+   "P0": 65.85365853658537,
+   "paraphrase": 56.09756097560975
+  },
+  "S1 Qwen3-VL-8B": {
+   "P0": 43.90243902439025,
+   "paraphrase": 70.1219512195122
+  },
+  "S3 rule": {
+   "P0": 78.04878048780488,
+   "paraphrase": 0.0
+  },
+  "S3-N normaliser + rule": {
+   "P0": 78.04878048780488,
+   "paraphrase": 78.04878048780488
+  }
+ },
+ "comparisons": {
+  "C5-G Qwen minus S3, paraphrase": {
+   "n": 192,
+   "a": 54.166666666666664,
+   "b": 0.0,
+   "diff": 54.166666666666664,
+   "ci95": [
+    48.69791666666667,
+    59.635416666666664
+   ]
+  },
+  "C5-G Qwen paraphrase minus P0": {
+   "n": 192,
+   "a": 54.166666666666664,
+   "b": 71.875,
+   "diff": -17.708333333333332,
+   "ci95": [
+    -23.177083333333336,
+    -12.369791666666668
+   ]
+  },
+  "C5-G Qwen minus S1, paraphrase": {
+   "n": 192,
+   "a": 54.166666666666664,
+   "b": 41.927083333333336,
+   "diff": 12.239583333333334,
+   "ci95": [
+    5.729166666666666,
+    18.75
+   ]
+  },
+  "S3 paraphrase minus P0": {
+   "n": 192,
+   "a": 0.0,
+   "b": 75.0,
+   "diff": -75.0,
+   "ci95": [
+    -81.25,
+    -68.75
+   ]
+  },
+  "C5-G DeepSeek minus S3, paraphrase": {
+   "n": 192,
+   "a": 41.71006944444444,
+   "b": 0.0,
+   "diff": 41.71006944444444,
+   "ci95": [
+    35.720486111111114,
+    48.090277777777786
+   ]
+  },
+  "C5-G Qwen minus S3-N, paraphrase (no direction predicted)": {
+   "n": 192,
+   "a": 54.166666666666664,
+   "b": 74.08854166666667,
+   "diff": -19.921875,
+   "ci95": [
+    -24.21875,
+    -15.755208333333334
+   ]
+  },
+  "S3-N paraphrase minus P0 (no direction predicted)": {
+   "n": 192,
+   "a": 74.08854166666667,
+   "b": 75.0,
+   "diff": -0.9114583333333334,
+   "ci95": [
+    -2.473958333333333,
+    0.26041666666666663
+   ]
+  },
+  "S1 paraphrase minus P0": {
+   "n": 192,
+   "a": 41.927083333333336,
+   "b": 26.041666666666668,
+   "diff": 15.885416666666666,
+   "ci95": [
+    9.765625,
+    22.135416666666664
+   ]
+  },
+  "C5-G Qwen minus S3-N, two-clause paraphrase": {
+   "n": 151,
+   "a": 47.682119205298015,
+   "b": 73.01324503311258,
+   "diff": -25.33112582781457,
+   "ci95": [
+    -30.4635761589404,
+    -20.52980132450331
+   ]
+  }
+ },
+ "hypotheses": {
+  "H1_c5g_above_s3_paraphrase": true,
+  "H2_c5g_keeps_within_10": false,
+  "H3_c5g_above_s1_paraphrase": true,
+  "H4_s3_falls_on_paraphrase": true,
+  "H5_ds_above_s3_paraphrase": true
+ }
+}

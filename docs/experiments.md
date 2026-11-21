@@ -1943,3 +1943,47 @@ status "reordered" and are counted. Mode s3, the normaliser prompt, every progra
 are unchanged. The change can only help the baseline, so it is conservative for H1 to H5 and for
 the undirected comparison with S3-N. The dev check is repeated with the amended reader (status
 counts only) before the freeze.
+
+### E27 result (2026-11-21)
+
+Registered under e27-registered (24174fc); amendment 1 and the dev control committed before
+e27-frozen; code for programs, S1 and the paraphrases unchanged between the two tags. Test jobs
+33859 (C5-G Qwen, 30 min), 33860 (S1, 33 min), 33871 (C5-G DeepSeek, 53 min) and 33872 (normaliser,
+1 min); S3 offline. Analysis scripts/e27_analyze.py, unchanged; output results/e27/e27_results.json;
+tables results/tables/phase2b_e27.{md,tex} (scripts/make_e27_table.py).
+
+Control C-E27 passed in every part. (a) Manifest regenerated identically. (b) S3 on P0 identical to
+archived E17 S3 on 192 of 192 (75.00); C5-G Qwen P0 71.88 against 71.35 archived (E25); S1 P0 26.04
+against 26.56 (E17). (c) Qwen parses 960 of 960 with no marker; DeepSeek 960 of 960 after
+stripping (741 marked); the normaliser answered every row. (d) 960 execution records each, tau 0.40,
+primitives grouping; execution errors 14 (Qwen) and 50 (DeepSeek).
+
+F1, P0 / P1 / P2 / P3 / P4 / paraphrase mean (192 samples):
+C5-G Qwen 71.88 / 66.15 / 46.88 / 44.79 / 58.85 / 54.17.
+C5-G DeepSeek 43.47 / 38.54 / 38.72 / 42.71 / 46.88 / 41.71.
+S1 Qwen3-VL-8B 26.04 / 45.83 / 45.83 / 29.17 / 46.88 / 41.93.
+S3 75.00 / 0 / 0 / 0 / 0 / 0.
+S3-N 75.00 / 75.00 / 74.48 / 74.48 / 72.40 / 74.09.
+One-clause (41): C5-G Qwen 78.05 on P0 and on paraphrases. Two-clause (151): C5-G Qwen 70.20 to
+47.68; S3-N 74.17 to 73.01; S1 21.19 to 34.27.
+
+H1 holds: C5-G Qwen minus S3 on paraphrases +54.17 (48.70, 59.64).
+H2 is falsified: C5-G Qwen paraphrase minus P0 -17.71 (-23.18, -12.37).
+H3 holds: C5-G Qwen minus S1 on paraphrases +12.24 (5.73, 18.75).
+H4 holds: S3 paraphrase minus P0 -75.00 (-81.25, -68.75).
+H5 holds: C5-G DeepSeek minus S3 on paraphrases +41.71 (35.72, 48.09).
+No direction predicted: C5-G Qwen minus S3-N on paraphrases -19.92 (-24.22, -15.76), on two-clause
+paraphrases -25.33 (-30.46, -20.53); S3-N paraphrase minus P0 -0.91 (-2.47, +0.26). Descriptive:
+S1 paraphrase minus P0 +15.89 (9.77, 22.14).
+S3-N status: 12 of 768 paraphrase rows changed the noun (3 per variant) and were scored empty;
+1 was unparsed; 257 were read after reordering (amendment 1).
+
+Reading. The parity of C5-G with the rule in E25 is a property of the template: the rule reads no
+paraphrase. The program keeps one-clause expressions intact and stays above the 2026 VLM on
+paraphrases, but loses 22.5 points on two-clause paraphrases, most when the line clause comes first
+(P2) or ordinals are digits (P3). The most robust system is S3-N, where the LLM fills a fixed
+template that a decidable parser reads and a deterministic rule executes: it loses under one point.
+For ordinal queries, constraining the LLM's output to a specified format is more robust than free
+program generation. Qwen3-VL-8B gains 15.89 points when the template is replaced by natural
+phrasing, so OpenRef's template understates the VLM on ordinals. S3-N covers only the ordinal
+grammar; it cannot express multi-target or single-target queries.
