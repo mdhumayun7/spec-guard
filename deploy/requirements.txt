@@ -1,5 +1,8 @@
-# Demo service, in addition to the specguard environment (torch, transformers, pillow, pyyaml).
-# Versions tested with deploy/app.py on 2026-11-21. No Gradio: the interface is deploy/static.
-fastapi==0.163.2
+# Demo service, in addition to the specguard environment (Python 3.10, torch, transformers, pillow, pyyaml).
+# fastapi 0.163 and later need Python 3.11; 0.162.5 is the last release for 3.10. Resolution checked
+# for Python 3.10 and the service tested with these versions on 2026-11-21. No Gradio.
+# Install with the environment's own interpreter, never the base Anaconda one:
+#   /home/mazaveri/.conda/envs/specguard/bin/python -m pip install -r deploy/requirements.txt
+fastapi==0.162.5
 uvicorn==0.54.0
 python-multipart==0.0.32

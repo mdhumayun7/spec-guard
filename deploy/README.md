@@ -71,9 +71,10 @@ read `/health` (peak memory per query is in each record) before adding `yi` or `
 ```bash
 cd ~/hpc-prog/humayun/Dessertation/spec-guard
 conda activate specguard
-python -m pip install --dry-run -r deploy/requirements.txt   # check first that nothing else changes
-python -m pip install -r deploy/requirements.txt
-python -c "import fastapi, uvicorn, multipart; print(fastapi.__version__, uvicorn.__version__)"
+PY=/home/mazaveri/.conda/envs/specguard/bin/python     # plain "python" resolves to the base Anaconda here
+PYTHONNOUSERSITE=1 $PY -m pip install --dry-run -r deploy/requirements.txt   # check first that nothing else changes
+PYTHONNOUSERSITE=1 $PY -m pip install -r deploy/requirements.txt
+$PY -c "import fastapi, uvicorn, multipart; print(fastapi.__version__, uvicorn.__version__)"
 ```
 
 ## Run (Section 16.4)
