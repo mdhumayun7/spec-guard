@@ -58,6 +58,17 @@ RefCOCO+ testA and RefCOCOg test; Yi-Coder-9B-Chat on C1, C2 and C5 on
 RefCOCO testA only (D27). Generation limit 320 tokens, unchanged from Phase 1
 for comparability.
 
+*Note added 2026-11-22 (the registered text above is unchanged).* The models
+named in this registration are not the ones the runs used. Every modern-stack
+run of E7 and of every later experiment used SAM 3 (facebook/sam3) and Depth
+Anything V2 Large (depth-anything/Depth-Anything-V2-Large-hf), with SigLIP 2
+So400m patch14-384 as registered. Depth Anything 3 was rejected before any
+wrapper was written (D26 revision, 2026-10-28); facebook/sam3.1 carries no
+transformers image weights, and the SAM 3 wrapper loaded facebook/sam3 from its
+first commit (D25 revision, 2026-11-22). The hypotheses, the design and the
+analysis are unaffected; results and papers name SAM 3 and Depth Anything V2
+Large.
+
 **Control (runs before any modern number is recorded).** Re-run one unmodified
 C4 cell on the legacy stack after the mask-to-box change to the tool API, and
 confirm it reproduces the archived Phase 1 value. If it does not, the API

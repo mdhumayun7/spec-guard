@@ -183,6 +183,35 @@ range are not made. A reproducibility subsection in Paper 1 states the
 generation variance, the execution determinism and the code-version provenance
 of every number. Adopted as a working decision; the supervisor is informed.
 
+### D25 revision (2026-11-22): the checkpoint used is facebook/sam3, not facebook/sam3.1
+The entry above records SAM 3.1 as the modern-stack detector. No run used it.
+Every modern-stack run, from E7 to E29 and the deployment D1, used SAM 3
+(facebook/sam3; Carion et al., arXiv:2511.16719), the model the roadmap
+specified in Sections 2.6 and 10.
+
+Evidence, each checked on 2026-11-22:
+- facebook/sam3.1 is the video checkpoint (sam3.1_multiplex.pt) and carries no
+  transformers weights file, so it cannot be loaded by the image wrapper; this
+  was found during Phase 2A and recorded in docs/phase2a_handover.md.
+- src/specguard/tools/modern/sam3.py sets DEFAULT_CHECKPOINT = "facebook/sam3"
+  from its first commit (8c56b72, 2026-10-29), before the first E7 job, and no
+  run script, configuration file or environment variable overrides it.
+- scripts/run_e17_sam3.sh refuses to start unless facebook/sam3 is in the cache;
+  the E8 result file results/phase2a_e8/e8_sam3.json records the checkpoint
+  "facebook/sam3".
+
+Effect on results: none on any number. The deviation from the roadmap that D25
+describes did not take effect for images; facebook/sam3.1 is held only for a
+possible video track. Mentions of SAM 3.1 written before this revision as the
+detector of a run (D29 table and its last paragraph, the E7 registration in
+docs/experiments.md, docs/licences.md, docs/phase2a_handover.md and the
+2026-10-28 entries of docs/research_log.md) refer to facebook/sam3 and are kept
+as written; docs/decisions.md recorded the supersession on 2026-11-18.
+Licence: the licence recorded for SAM 3.1 was read from the facebook/sam3.1
+repository. The licence file of facebook/sam3 is to be read from the cluster
+cache and recorded in docs/licences.md; until then no licence claim is made for
+facebook/sam3 beyond the gated access granted on 2026-10-28.
+
 ## D29 - The legacy and the modern stack run in separate conda environments
 **Paper / official configuration:** Roadmap Section 16 requires one codebase for the experiments and the demo. The roadmap assumes a single execution environment.
 
