@@ -45,7 +45,18 @@ def main():
     tag = f"{a.exp}_{a.split}" if a.exp == "e30" else a.exp
     out = REPO / f"results/{a.exp}/runs/{tag}_shard{a.shard}of{a.nshards}{'_smoke' if a.limit else ''}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
-    done = {json.loads(l)["id"] for l in open(out)} if out.exists() else set()
+    done = set()
+    if out.exists():  # a job stopped mid-write can leave a cut last line; keep whole records only
+        good, cut = [], 0
+        for l in open(out):
+            try:
+                done.add(json.loads(l)["id"])
+                good.append(l if l.endswith("\n") else l + "\n")
+            except (json.JSONDecodeError, KeyError):
+                cut += 1
+        if cut:
+            out.write_text("".join(good))
+            print(f"removed {cut} incomplete line(s) left by a stopped job; those rows run again", flush=True)
     print(f"{tag} shard {a.shard}/{a.nshards}: {len(rows)} rows, {len(done)} already done -> {out}", flush=True)
 
     from PIL import Image
