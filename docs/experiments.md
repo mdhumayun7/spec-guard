@@ -2192,3 +2192,72 @@ below Qwen on ordinals (45.18 against 71.28) because it binds ordinals to the wr
 inside the router the specified-format path answers those queries, and the two routers are not
 distinguishable overall. The generator then matters only where the program path is used
 (multi-target, where DeepSeek is higher, and single-target, where Qwen is higher).
+
+## E30 and E31 - The registered systems on two 2026 comparison benchmarks (registered 2026-11-22, before any E30 or E31 job)
+
+**Why.** The 2026 literature check (Table M4 of the progress report; docs/literature_watch.md) found
+two benchmarks on which 2026 systems report numbers and on which this project can be scored on the
+same samples with the same metric: gRefCOCO (GREC: zero, one or several targets), used by VGE
+(arXiv 2611.22625, November 2026), and Ref-Adv-s (ICLR 2026: hard distractors and negation), used by
+the Ref-Adv authors and by VIRO. Neither benchmark was used before; no system is tuned on them. D40.
+
+**Systems (frozen, run through deploy/pipeline.py, the D1 code checked against the archived runs).**
+E30: the E28 router as registered (Qwen2.5-Coder-7B normaliser, decidable route, template or C5-G
+program, SAM 3 at 0.40, no fallback) and Qwen3-VL-8B with the frozen E17 S1 prompt (any number of
+boxes, possibly none). E31: the E24 Spec-Guard as registered (C5 DeepSeek-Coder-V2-Lite program at SAM
+3 0.30, whole-image rule, PropTest-style test, fallback to the corrected B0), its program alone, the
+B0 alone, and Qwen3-VL-8B with the same S1 prompt (first box scored). Programs and tests are
+regenerated (bf16 generation is not bit-reproducible across library versions, D28).
+
+**Data (eval/sample_ids, scripts/e30_e31_manifest.py).** E30: gRefCOCO testA, 19,200 expressions
+(4,448 no-target, 5,917 single-target, 8,835 multiple-target) and testB, 16,063 (4,673, 5,646,
+5,744), every sentence of every reference, expression from the "sent" field, ground truth from
+instances.json, COCO train2014 images. train and val are not touched. E31: all 1,142 released
+Ref-Adv-s cases (259 COCO val2017, 883 Open Images), expression normal_caption, ground truth
+solution (xyxy pixels, checked against normalized_solution).
+
+**Metrics (scripts/e30_e31_analyze.py, written before any run).** E30: sample F1 with greedy
+one-to-one matching at IoU 0.5 and an empty answer scoring 1 on a no-target row, exactly VGE's
+definition (its Supplementary S3.4); exact-set accuracy (GREC Precision@(F1=1, IoU>=0.5)); no-target
+accuracy (N-acc); each by target count. E31: Acc@0.5, 0.75 and 0.9 of the first answer box
+(Ref-Adv's metric), by negation, distractor count and image source; Spec-Guard's fallback rate. A row
+that raised or is missing scores as an empty answer. Intervals: paired bootstrap, 2,000 resamples,
+seed 0, clustered by ref_id (E30) or row (E31).
+
+**Hypotheses.** Each holds if the lower bound of its 95% interval is above zero.
+- E30 H1: on gRefCOCO testA, the router's no-target accuracy is above Qwen3-VL-8B's. Basis: VGE
+  reports zero-shot Qwen3.5-9B at 27.2 on no-target rows of testA, while SAM 3 has a presence check
+  and an empty find() leads the program to an empty answer.
+- E30 H2: on testA multiple-target rows, the router's sample F1 is above Qwen3-VL-8B's (the E28
+  multi-target result on OpenRef).
+- E30 H3: on all testA rows, the router's sample F1 is above Qwen3-VL-8B's.
+- E30, reported without a prediction: single-target rows; every number on testB (secondary split,
+  run after testA if the queue allows; same analysis).
+- E31 H1: Spec-Guard's Acc@0.5 is above its program alone (E24 H2 on a new benchmark).
+- E31 H2: Qwen3-VL-8B's Acc@0.5 is above Spec-Guard's (expected from the 24.5 to 40.7 point gap of
+  E23; registered so that the opposite cannot be presented as a surprise).
+- E31, reported without a prediction: Spec-Guard minus B0; every subgroup.
+
+*Falsifiers.* E30 H1 fails if the router answers absent targets with boxes as often as the VLM (for
+example because the program returns the whole image when find() is empty); this would be reported as
+the main E30 result. E30 H2 or H3 failing means the E28 multi-target advantage does not transfer from
+OpenRef to RefCOCO-style expressions.
+
+**Comparison with published 2026 numbers (not same-run, reported as such).** E30 testA and testB
+against VGE Table 1(a), original instructions, same splits and metric: VGE 80.6 and 72.8; Qwen3.5-9B
+zero-shot 71.1 and 66.0, LoRA 79.2 and 76.6; Groma zero-shot 52.6 and 53.0. VGE's paraphrased and
+context-augmented instructions are not released and are not reproduced. E31 against the Ref-Adv
+repository table (Acc@0.5 on Ref-Adv-s): Qwen2.5-VL-72B 54.0, Qwen3-VL-32B-Thinking 65.6,
+Qwen3.5-397B-A17B 68.0, human expert 90.3 (subset). No claim of superiority over a trained system
+(VGE, LoRA baselines) is made from these numbers.
+
+**Control C-E30/C-E31 (before analysis).** (a) Manifest counts equal the numbers above and every
+image exists (printed by the manifest script). (b) Every manifest row has exactly one record; at most
+1% of rows raised. (c) The metric passes its hand-made cases (self_test). (d) The pipeline's parity
+with the archived E28 and E24 runs is the D1 bench (route 100 of 100, route-T boxes 50 of 50; E24
+execution 50 of 50, B0 50 of 50). A smoke run of 5 rows per experiment checks the job end to end;
+its outputs are written to *_smoke files, are not scored and are not reused.
+
+**Cost.** About 1,142 x 13 s (E31) and 19,200 x 9 s (E30 testA, two shards) on H100 NVL shard
+allocations; outputs are JSON lines (no images written except the 1,142 Ref-Adv-s images, about
+0.2 GB).
