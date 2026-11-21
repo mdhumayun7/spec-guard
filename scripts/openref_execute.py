@@ -7,6 +7,7 @@ results/e17/selection.json, so programs and the B0 baseline see the same detecto
 setting. Programs are joined to the manifest by id, with a query-equality check.
 
 E25 (--primitives grouping): group_lines and order_from are added to the program namespace.
+E27 (--manifest): programs are joined to another manifest (paraphrases); default unchanged.
 
 Return handling (pre-registered as C5-L):
   ImagePatch            -> one box
@@ -91,6 +92,9 @@ def main():
     ap.add_argument("--primitives", choices=["none", "grouping"], default="none",
                     help="E25: expose group_lines and order_from (src/specguard/api/grouping.py) "
                          "to programs; the default is unchanged")
+    ap.add_argument("--manifest", default=None,
+                    help="E27: join programs to this manifest instead of openref_e17_<set>.jsonl; "
+                         "the default is unchanged")
     a = ap.parse_args()
 
     sel_path = REPO / "results/e17/selection.json"
@@ -98,8 +102,8 @@ def main():
         sys.exit("[FATAL] results/e17/selection.json missing: run e17_offline.py --select first")
     tau = float(json.load(open(sel_path))["tau"])
 
-    man = {json.loads(l)["id"]: json.loads(l)
-           for l in open(REPO / f"eval/sample_ids/openref_e17_{a.set}.jsonl")}
+    man_path = Path(a.manifest) if a.manifest else REPO / f"eval/sample_ids/openref_e17_{a.set}.jsonl"
+    man = {json.loads(l)["id"]: json.loads(l) for l in open(man_path)}
     progs = [json.loads(l) for l in open(a.programs)]
     for p in progs:
         m = man.get(p["id"])
@@ -176,7 +180,7 @@ def main():
     meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": a.stack, "suffix": a.suffix,
             "timeout_s": a.timeout, "return_kinds_this_run": kinds,
             "extra_builtins": sorted(EXTRA_BUILTINS) if a.extra_builtins else [],
-            "primitives": a.primitives,
+            "primitives": a.primitives, "manifest": man_path.name,
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             "elapsed_s_this_run": round(time.time() - t0, 1)}
     if a.stack == "vlm":

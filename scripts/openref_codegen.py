@@ -45,10 +45,14 @@ def main():
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--max-new-tokens", type=int, default=320)
     p.add_argument("--outdir", default="results/e17/s4_programs")
+    p.add_argument("--manifest", default=None,
+                   help="E27: read queries from this manifest instead of openref_e17_<set>.jsonl; "
+                        "the tag then starts with the manifest stem. The default is unchanged")
     a = p.parse_args()
 
     cats = a.cats.split(",")
-    rows = [json.loads(l) for l in open(REPO / f"eval/sample_ids/openref_e17_{a.set}.jsonl")]
+    man_path = Path(a.manifest) if a.manifest else REPO / f"eval/sample_ids/openref_e17_{a.set}.jsonl"
+    rows = [json.loads(l) for l in open(man_path)]
     rows = [r for r in rows if r["category"] in cats]
     if a.limit_per_cat:
         seen, keep = collections.Counter(), []
@@ -58,7 +62,8 @@ def main():
         rows = keep
     short = a.model.split("/")[-1].replace("Qwen2.5-Coder-", "").replace("-Instruct", "")
     ptag = Path(a.prompt).stem.replace("api_", "").replace("api", "base")
-    tag = f"{a.set}{'_lim%d' % a.limit_per_cat if a.limit_per_cat else ''}_{short}_{ptag}_greedy"
+    head = man_path.stem.replace("openref_", "") if a.manifest else a.set
+    tag = f"{head}{'_lim%d' % a.limit_per_cat if a.limit_per_cat else ''}_{short}_{ptag}_greedy"
     out_dir = REPO / a.outdir
     out_dir.mkdir(parents=True, exist_ok=True)
     dest = out_dir / f"{tag}_programs.jsonl"
@@ -115,7 +120,7 @@ def main():
             fh.flush()
             if (i // a.batch_size) % 25 == 0:
                 print(f"    {min(i + a.batch_size, len(todo))}/{len(todo)}  {time.time()-t0:.0f}s", flush=True)
-    meta = {"model": a.model, "prompt": a.prompt, "set": a.set, "tag": tag,
+    meta = {"model": a.model, "prompt": a.prompt, "set": a.set, "tag": tag, "manifest": str(man_path.name),
             "max_new_tokens": a.max_new_tokens, "batch_size": a.batch_size, "decoding": "greedy",
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             "elapsed_s_this_run": round(time.time() - t0, 1)}

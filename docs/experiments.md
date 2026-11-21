@@ -1846,3 +1846,82 @@ Reading. One primitive, chosen from the registered E19 taxonomy, repairs most of
 composition and places programs 44.62 points above Qwen3-VL-8B on ordinal queries without loss on
 multi-target. The program equals the rule on regular grids and stays below it on irregular ones;
 binding of ordinals to clauses remains the failure for DeepSeek.
+
+## E27 - Robustness to phrasing: programs with the grouping primitive against the rule, a normaliser and a VLM (registered 2026-11-21, before any E27 job)
+
+Question. E25 showed that C5-G programs equal the fixed rule S3 on OpenRef ordinals (71.28 against
+73.85; on the 192 parsable samples 71.35 against 75.00). S3 reads only the template grammar of
+OpenRef ("from left {fifth} column from top {first} peach"), whose expressions are generated from
+a property dictionary [OpenRef, arXiv 2605.25706]; that paper reports no result on other
+phrasings. Khandelwal et al. (EMNLP 2023) traced the gains of visual programs to structure rather
+than synthesis. E27 asks whether the program, which receives the same structure as primitives,
+keeps its accuracy when the same meaning is phrased differently, where a fixed rule cannot read
+it, and how it compares with the obvious alternative: an LLM that rewrites the phrasing into the
+template, followed by the rule.
+
+Data. The 192 OpenRef test ordinal samples the E17 parser reads (3 excluded, as in E17), each as
+its template P0 and four paraphrases P1 to P4 produced by a fixed grammar (scripts/e27_paraphrase.py;
+manifest eval/sample_ids/openref_e27_test.jsonl, 960 rows, SHA-256 prefix b3f8bf3e15d8):
+  P1 "the first peach from the top in the fifth column from the left"
+  P2 "in the fifth column from the left, the first peach from the top"
+  P3 "the 1st peach counting from the top, in the 5th column counting from the left"
+  P4 "the topmost peach of the fifth column from the left" (superlative where the index is 1)
+One-clause samples have the matching one-clause forms. No language model writes paraphrases, so
+the ground truth is the original one. Dev: 40 dev samples x P0 to P4 (200 rows), control only.
+
+Systems, all frozen before this registration except the normaliser prompt, which is new:
+- C5-G Qwen2.5-Coder-7B (primary) and DeepSeek-Coder-V2-Lite under the strip rule: E25 prompt,
+  primitives, executor, decoding and tau, unchanged.
+- S1 Qwen3-VL-8B direct, E17 prompt and parser, unchanged.
+- S3, the E17 rule and parser, unchanged; it returns nothing for a phrasing it cannot read.
+- S3-N, a new baseline: Qwen2.5-Coder-7B rewrites each expression into the template
+  (prompts/e27_normalise.prompt: the format and three examples whose phrasing differs from P1 to P4
+  and whose nouns do not occur in OpenRef ordinals; greedy, 48 tokens), then S3 reads the result.
+  The normaliser is told the target format; the program is not told about paraphrases. This
+  favours the baseline.
+Detections: S3 and S3-N use the archived SAM 3 noun candidates of the original sample (E17); a
+normalised line whose noun differs from the template noun is scored empty and counted.
+
+Code changes, no effect on any archived run: scripts/openref_codegen.py, openref_execute.py and
+openref_qwen3vl.py accept --manifest (default unchanged); new scripts e27_paraphrase.py,
+e27_normalise.py, e27_rule.py, e27_dev_check.py, e27_analyze.py, run_e27.sh.
+
+Unit and statistics. The original sample; its paraphrase F1 is the mean over P1 to P4. Per-sample
+F1 at IoU 0.5 (E17 scorer). Paired bootstrap over the 192 samples, 10,000 draws, seed 4.
+
+Control C-E27, before any hypothesis; a failed part stops the hypotheses that depend on it.
+(a) The manifest regenerates identically and every paraphrase inverse-parses to its template.
+    Checked before registration on all eligible samples: 775 dev and 192 test, 3,868 paraphrases.
+(b) P0 reproduces earlier runs: S3 equals archived E17 S3 on every sample (checked before
+    registration: 192 of 192, mean 75.00); C5-G Qwen and S1 within 3 F1 points of their archived
+    E25 and E17 means on the same samples (bf16 generation is not bit-reproducible, D28).
+(c) Generation: Qwen parses on at least 99 percent with no doctest marker; DeepSeek on at least
+    99 percent after stripping; the normaliser answers every row. Checked on dev first
+    (scripts/e27_dev_check.py, no F1); a dev failure stops the test run until an amendment.
+(d) Execution: one record per row, tau 0.40, primitives grouping, the E27 manifest.
+
+Hypotheses (Qwen primary):
+H1. C5-G paraphrase F1 minus S3 paraphrase F1: lower bound above zero.
+H2. C5-G keeps its accuracy: paraphrase F1 minus P0 F1 not below -10 points (point estimate).
+H3. C5-G paraphrase F1 minus S1 paraphrase F1: lower bound above zero.
+H4. Premise: S3 paraphrase F1 minus S3 P0 F1, upper bound below zero.
+H5. Secondary: H1 for DeepSeek.
+Reported with no direction predicted: C5-G minus S3-N on paraphrases (all, and two-clause), and
+S3-N paraphrase minus P0. Descriptive: F1 per variant and system; one-clause and two-clause;
+S3-N parse and noun status; two-clause programs calling group_lines, per variant; S1 paraphrase
+minus P0.
+
+What a result means. H1 and H4 together show that the rule's parity with the program on E25 is a
+property of the template, not of the task. H2 and H3 show the program carries the primitive's
+structure to unseen phrasings and stays above a 2026 VLM. If S3-N equals or beats C5-G, an LLM
+normaliser plus a rule is the strongest system for ordinal queries; the program's advantage then
+rests on generality across query types (multi-target and single-target, E17, E25), and the paper
+says so. If H2 fails, the program's E25 gain depends on the template phrasing.
+
+Not done. No change to the C5-G prompt, primitives or executor; no paraphrase examples in any
+program prompt; no LLM-written paraphrases; no multi-target or single-target paraphrases; RefCOCO
+not run.
+
+Jobs. scripts/run_e27.sh <qwen7b|deepseek|s1|norm> <dev|test>, two at a time: dev first, then
+scripts/e27_dev_check.py, the freeze tag e27-frozen, then test once per system, then
+scripts/e27_rule.py s3 (offline) and scripts/e27_analyze.py. Estimated compute about 3 GPU-hours.

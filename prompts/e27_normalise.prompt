@@ -1,0 +1,18 @@
+Rewrite the description of an object into the exact format read by a rule-based parser.
+Format for one ordering: from <side> {<ordinal word>} <noun>
+Format when the description names a row or a column (the row or column clause comes first):
+from <side> {<ordinal word>} <row|column> from <side> {<ordinal word>} <noun>
+Sides are left, right, top and bottom. Ordinal words are first, second, third, fourth, and so on.
+Keep the noun exactly as written. Answer with the rewritten line only.
+
+Description: the cup that comes second when you count from the left
+Answer: from left {second} cup
+
+Description: among the benches in the third row counted from the top, take the second one from the right
+Answer: from top {third} row from right {second} bench
+
+Description: the lowest lamp
+Answer: from bottom {first} lamp
+
+Description: INSERT_QUERY_HERE
+Answer:

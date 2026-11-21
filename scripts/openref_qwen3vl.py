@@ -78,10 +78,13 @@ def main():
     ap.add_argument("--cats", default="ordinal,multi,single")
     ap.add_argument("--limit-per-cat", type=int, default=0)
     ap.add_argument("--outdir", default="results/e17/s1_qwen3vl")
+    ap.add_argument("--manifest", default=None,
+                    help="E27: read samples from this manifest; the tag is then its stem. Default unchanged")
     a = ap.parse_args()
 
     cats = a.cats.split(",")
-    rows = [json.loads(l) for l in open(f"eval/sample_ids/openref_e17_{a.set}.jsonl")]
+    man_path = a.manifest or f"eval/sample_ids/openref_e17_{a.set}.jsonl"
+    rows = [json.loads(l) for l in open(man_path)]
     rows = [r for r in rows if r["category"] in cats]
     if a.limit_per_cat:
         seen = collections.Counter(); keep = []
@@ -89,7 +92,8 @@ def main():
             if seen[r["category"]] < a.limit_per_cat:
                 keep.append(r); seen[r["category"]] += 1
         rows = keep
-    tag = a.set + (f"_lim{a.limit_per_cat}" if a.limit_per_cat else "")
+    head = os.path.basename(man_path)[:-6].replace("openref_", "") if a.manifest else a.set
+    tag = head + (f"_lim{a.limit_per_cat}" if a.limit_per_cat else "")
     os.makedirs(a.outdir, exist_ok=True)
     out_path = f"{a.outdir}/{tag}_preds.jsonl"
     done = load_done(out_path)
@@ -141,7 +145,7 @@ def main():
             if (k + 1) % 100 == 0:
                 print(f"    {k+1}/{len(todo)}  {time.time()-t0:.0f}s  peak {torch.cuda.max_memory_allocated()/2**20:.0f} MiB", flush=True)
 
-    meta = {"set": a.set, "tag": tag, "checkpoint": CKPT, "prompt": PROMPT, "max_new_tokens": MAX_NEW,
+    meta = {"set": a.set, "tag": tag, "manifest": os.path.basename(man_path), "checkpoint": CKPT, "prompt": PROMPT, "max_new_tokens": MAX_NEW,
             "scaling": "normalised 0-1000 (D31)", "rows": len(rows),
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             "elapsed_s_this_run": round(time.time() - t0, 1)}
