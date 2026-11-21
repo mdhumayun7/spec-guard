@@ -14,8 +14,16 @@ Parity (Section 16.3, the demo and the paper must not disagree), against the arc
 Route P regenerates the program in the specguard environment, while the archived programs were
 generated in the vipergpt environment with another transformers version; bf16 generation is not
 bit-reproducible across versions (D28), so P-route parity is reported, not required.
-Outputs: results/deploy/d1_bench.json and results/tables/d1_latency.md.
-Usage: python deploy/bench.py [--n-per-group 25]
+RefCOCO mode (--refcoco-n N, N fixed RefCOCO testB rows, seed 4), against the archived E24 C5 DeepSeek
+cell and the corrected B0 of E14:
+  - execution parity: the archived E24 program text, executed by the demo's executor at SAM 3 0.3,
+    returns the archived box (to 1 px); this checks the live execution stack without regeneration;
+  - detector parity: the demo's detector-only answer equals the archived top-1 box (to 1 px);
+  - live run: the full demo path (program regenerated, property test regenerated), reported with
+    its decision; generation parity is reported, not required (D28).
+Outputs: results/deploy/d1_bench.json and results/tables/d1_latency.md
+(RefCOCO: results/deploy/d1_bench_refcoco.json and results/tables/d1_refcoco_parity.md).
+Usage: python deploy/bench.py [--n-per-group 25] [--refcoco-n 50] [--skip-openref]
 """
 import argparse
 import json
@@ -44,9 +52,15 @@ def stats(v):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-per-group", type=int, default=25)
+    ap.add_argument("--refcoco-n", type=int, default=0)
+    ap.add_argument("--skip-openref", action="store_true")
     a = ap.parse_args()
     from PIL import Image
     cfg = load_config()
+    if a.refcoco_n:
+        bench_refcoco(cfg, a.refcoco_n)
+    if a.skip_openref:
+        return
     rows = [json.loads(l) for l in open(REPO / "eval/sample_ids/openref_e28_test.jsonl")]
     groups = {"ordinal template": [r for r in rows if r["source"] == "e17" and r["category"] == "ordinal"],
               "ordinal paraphrase": [r for r in rows if r["source"] == "e27"],
@@ -109,6 +123,70 @@ def main():
            "route-P programs are regenerated in another transformers version and are reported, not required, to match (D28)."]
     (REPO / "results/tables").mkdir(exist_ok=True)
     (REPO / "results/tables/d1_latency.md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
+def bench_refcoco(cfg, n):
+    import numpy as np
+    import torch
+    from PIL import Image
+    from openref_execute import convert
+    from refcoco import RefcocoReplay
+    rc = RefcocoReplay(cfg["store"])
+    d = rc.load("refcoco_testB")
+    sg = next(x for x in d["systems"] if x["id"] == "c5_ds_specguard")
+    prog_rows = sg["rows"]
+    rng = random.Random(4)
+    idx = sorted(rng.sample(sorted(d["rows"]), n))
+    pipe = Pipeline(cfg, coders=("qwen", "deepseek"))
+    recs = []
+    for i in idx:
+        p = rc.image_path("refcoco_testB", i)
+        if p is None:
+            raise SystemExit("RefCOCO images are not joined on this machine (store in configs/deploy.yaml)")
+        pil = Image.open(p).convert("RGB")
+        W, H = pil.size
+        q = d["rows"][i]["query"]
+        arch = rc.answer(sg, i)
+        program = rc.program("refcoco_testB", i, "c5_ds_program").get("program")
+        chw = torch.from_numpy(np.asarray(pil).transpose(2, 0, 1).astype("float32"))
+        pipe.trace = []
+        res = pipe._with_threshold(cfg["refcoco"]["sam3_threshold"], lambda: pipe._execute(program, chw, 300))
+        kind, bx, _, _ = convert(res.result, res.error, H)
+        got = bx[0] if kind == "patch" else None
+        want = prog_rows[i].get("pred_xyxy") if prog_rows[i].get("kind") == "patch" else None
+        exe_ok = (got is None and want is None) or (got is not None and want is not None and all(abs(u - v) <= 1 for u, v in zip(got, want)))
+        live = pipe.run_refcoco(pil, q, writer="deepseek", condition="c5", proptest=True)
+        b0_ok = (live["b0_box"] is not None and arch["b0_box"] is not None
+                 and all(abs(u - v) <= 1 for u, v in zip(live["b0_box"], arch["b0_box"])))
+        recs.append({"index": i, "query": q, "parity_execution": exe_ok, "parity_b0": b0_ok,
+                     "live_routed": live["routed"], "archived_routed": arch["routed"],
+                     "live_test_outcome": live["property_test"]["outcome"], "archived_test_outcome": arch["test_outcome"],
+                     "live_program_same_text": live["program"].strip() == (program or "").strip(),
+                     "total_ms": live["total_ms"], "stages_ms": live["stages_ms"], "peak_gpu_mib": live["peak_gpu_mib"]})
+        r = recs[-1]
+        print(f"refcoco {len(recs):3d} #{i} exec {exe_ok} b0 {b0_ok} same-program {r['live_program_same_text']} "
+              f"routed live/arch {r['live_routed']}/{r['archived_routed']} {live['total_ms']:.0f} ms", flush=True)
+    summ = {k: sum(x[k] for x in recs) for k in ("parity_execution", "parity_b0", "live_program_same_text")}
+    summ["decision_agrees"] = sum(x["live_routed"] == x["archived_routed"] for x in recs)
+    out = {"commit": git_commit(), "cold_start_s": pipe.cold, "n": len(recs), "summary": summ,
+           "end_to_end_ms": stats([x["total_ms"] for x in recs]),
+           "stages_ms": {k: stats([x["stages_ms"][k] for x in recs if k in x["stages_ms"]]) for k in sorted({k for x in recs for k in x["stages_ms"]})},
+           "peak_gpu_mib_max": max(x["peak_gpu_mib"] for x in recs), "records": recs}
+    (REPO / "results/deploy").mkdir(parents=True, exist_ok=True)
+    json.dump(out, open(REPO / "results/deploy/d1_bench_refcoco.json", "w"), indent=1)
+    f = lambda s: f"{s['mean']:.0f} / {s['median']:.0f}" if s else "-"  # noqa: E731
+    md = ["# D1 RefCOCO mode: parity and latency (generated from results/deploy/d1_bench_refcoco.json)", "",
+          f"Code version {out['commit']}. {n} RefCOCO testB rows, seed 4, against the archived E24 C5 DeepSeek cell and E14 corrected B0.", "",
+          "| Check | Rows agreeing |", "|---|---|",
+          f"| Archived program executed by the demo returns the archived box (1 px) | {summ['parity_execution']} of {n} |",
+          f"| Detector-only answer equals archived B0 (1 px) | {summ['parity_b0']} of {n} |",
+          f"| Regenerated program text identical to the archived one (reported, D28) | {summ['live_program_same_text']} of {n} |",
+          f"| Spec-Guard decision of the live run equals the archived decision (reported) | {summ['decision_agrees']} of {n} |", "",
+          f"End-to-end ms (mean / median): {f(out['end_to_end_ms'])}. Peak GPU MiB: {out['peak_gpu_mib_max']}.", "",
+          "| Stage | ms mean / median |", "|---|---|"] + [f"| {k} | {f(v)} |" for k, v in out["stages_ms"].items()]
+    (REPO / "results/tables").mkdir(exist_ok=True)
+    (REPO / "results/tables/d1_refcoco_parity.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
 

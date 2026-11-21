@@ -221,8 +221,12 @@ def make_app(pipe, cfg, mode):
             if len(data) > MAX_UPLOAD_BYTES:
                 raise HTTPException(413, "The image file is larger than 25 MB.")
             try:
+                from PIL import ImageOps
                 pil = Image.open(io.BytesIO(data))
                 pil.load()
+                # Phone photos store their rotation in EXIF; browsers apply it when they show the image,
+                # PIL does not. Without this the boxes are computed on a rotated image (wrong answers).
+                pil = ImageOps.exif_transpose(pil)
             except Exception:
                 raise HTTPException(400, "The file is not an image the server can read.")
         else:
