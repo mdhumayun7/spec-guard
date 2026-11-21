@@ -30,11 +30,15 @@ def safe(s):
     return re.sub(r"[^A-Za-z0-9_-]", "_", s)
 
 
-def reduce(src, dst, side, quality=82):
-    """Reduced JPEG copy; boxes stay in the original pixel coordinates (the page scales the picture)."""
-    from PIL import Image
+def reduce(src, dst, side, quality=82, exif=False):
+    """Reduced JPEG copy; boxes stay in the original pixel coordinates (the page scales the picture).
+    exif=True applies the EXIF rotation first, as the service does for an uploaded photograph."""
+    from PIL import Image, ImageOps
     dst.parent.mkdir(parents=True, exist_ok=True)
-    im = Image.open(src).convert("RGB")
+    im = Image.open(src)
+    if exif:
+        im = ImageOps.exif_transpose(im)
+    im = im.convert("RGB")
     im.thumbnail((side, side), Image.LANCZOS)
     im.save(dst, "JPEG", quality=quality, optimize=True)
 
@@ -47,6 +51,9 @@ def main():
     ap.add_argument("--no-coco", action="store_true", help="no COCO images (RefCOCO rows show boxes only)")
     ap.add_argument("--no-programs", action="store_true", help="no RefCOCO program and test text")
     ap.add_argument("--coco-side", type=int, default=640, help="longest side of the exported COCO copies (px)")
+    ap.add_argument("--recorded", default=str(Path(__file__).resolve().parents[1] / "results/deploy/recorded"),
+                    help="runs recorded from the live service by deploy/record_runs.py (replayed by the Run button)")
+    ap.add_argument("--no-photos", action="store_true", help="leave the recorded photographs (and their runs) out")
     ap.add_argument("--or-side", type=int, default=1024, help="longest side of the exported OpenRef copies (px)")
     a = ap.parse_args()
     root, out = Path(a.bundle).expanduser().resolve(), Path(a.out).expanduser().resolve()
@@ -100,7 +107,7 @@ def main():
             j = json.loads((d / "or" / f"{safe(rid)}.json").read_text())
             ex.append({"id": rid, "expression": j["expression"], "note": e.get("note", ""), "category": j["category"],
                        "has_image": j["has_image"], "static_img": j.get("static_img"), "width": j["width"], "height": j["height"]})
-    w(d / "examples.json", {"openref": ex, "refcoco": []})
+    ex_or = ex
 
     # RefCOCO family: split catalogue, per-split filter lists, row details in chunks of CHUNK rows,
     # programs and tests in chunks of PCHUNK rows, COCO images as reduced copies (boxes stay in the
@@ -147,10 +154,52 @@ def main():
             w(d / "rcp" / key / f"{b}.json", rows)
         print("exported", key, len(dd["rows"]), flush=True)
     w(d / "rc_splits.json", splits)
+
+    # Examples of the live page, and the runs recorded from the live service (replayed by Run)
+    ex_rc = []
+    for e in app.refcoco_examples(rc):
+        p = None if (a.no_images or a.no_coco) else rc.image_path(e["split"], e["index"])
+        ex_rc.append({**e, "has_image": p is not None, **({"static_img": coco_copy(p)} if p else {})})
+    rec_dir, recorded = Path(a.recorded), None
+    if (rec_dir / "index.json").exists():
+        idx = json.load(open(rec_dir / "index.json"))
+        recorded = {"service": idx["service"], "recorded_at": idx["recorded_at"], "images": {}, "runs": {}, "queries": {}}
+        for ph in idx.get("photos", []):
+            if a.no_photos or a.no_images:
+                continue
+            from PIL import Image, ImageOps
+            src = Path(ph["file"])
+            W, H = ImageOps.exif_transpose(Image.open(src)).size
+            rel = f"img/rec/{safe(ph['key'])}.jpg"
+            reduce(src, d / rel, 1280, quality=85, exif=True)
+            recorded["images"][ph["key"]] = {"kind": "photo", "title": ph["title"], "static_img": f"data/{rel}", "width": W, "height": H}
+        for x in idx["runs"]:
+            if x["error"] or (x["image_kind"] == "photo" and x["image"] not in recorded["images"]):
+                continue
+            j = json.load(open(rec_dir / x["file"]))
+            rec = j["response"]
+            if x["image_kind"] == "photo":
+                assert rec["image_size"] == [recorded["images"][x["image"]]["width"], recorded["images"][x["image"]]["height"]], \
+                    f"{x['file']}: image size differs from the photograph on disk"
+            rec["_recorded"] = {"at": j["recorded_at"], "gpu": j["gpu"], "commit": j["service_commit"], "request": j["request"]}
+            w(d / "rec" / x["file"], rec)
+            key = f"{x['image']}|{x['mode']}|{' '.join(x['query'].lower().split())}"
+            recorded["runs"][key] = f"data/rec/{x['file']}"
+            recorded["queries"].setdefault(x["image"], {}).setdefault(x["mode"], []).append(x["query"])
+        w(d / "recorded.json", recorded)
+        print("recorded runs:", len(recorded["runs"]), " photographs:", len(recorded["images"]), flush=True)
+    w(d / "examples.json", {"openref": ex_or, "refcoco": ex_rc,
+                            "recorded": [{"key": k, **v} for k, v in (recorded or {}).get("images", {}).items()]})
+    if recorded:   # the writers the recorded runs used count as loaded: the page offers them
+        ver = json.loads((d / "version.json").read_text())
+        ver["coders_loaded"] = recorded["service"]["coders"]
+        w(d / "version.json", ver)
     print("COCO copies:", n_coco, " archived programs and tests:", n_prog, flush=True)
 
     w(d / "health.json", {"status": "ok", "mode": "offline", "static": True, "programs": not a.no_programs, "commit": commit, "started": "static build",
-                          "gpu": None, "vlm": False, "coders": [], "busy": False, "queries_served": 0,
+                          "gpu": None, "vlm": bool(recorded and recorded["service"]["vlm"]),
+                          "coders": recorded["service"]["coders"] if recorded else [], "busy": False, "queries_served": 0,
+                          "recorded": bool(recorded and recorded["runs"]),
                           "archived_files": rp.integrity, "archived_files_refcoco": rc.integrity,
                           "refcoco_image_join": {}, "refcoco_controls": summary["refcoco_controls"]})
 

@@ -1,0 +1,37 @@
+# Runs recorded from the live GPU service for the public static showcase (deploy/record_runs.py).
+# Each query is run in both task modes (OpenRef router, RefCOCO Spec-Guard) so that "Compare all
+# methods" can also be replayed. The service's answer is stored exactly as returned; nothing is edited.
+# The static page replays a run only for an image and expression listed here; anything else needs
+# the live service.
+
+modes: [openref, refcoco]
+options:                       # sent with every run (the defaults of the live page)
+  openref: {writer: qwen, fallback: "false", vlm: "false"}
+  refcoco: {writer: deepseek, condition: c5, proptest: "true", vlm: "true"}
+
+# The live page's examples, run with their own expression (ids and indices as served by /api/examples).
+examples: true
+
+# Own photographs: the file stays on the cluster (outside the repository); the export copies a
+# reduced version into the public site. Publish only photographs whose people agree to it.
+photos:
+  - key: group_photo
+    file: ~/hpc-prog/humayun/demo_photos/group_photo.jpg
+    title: Group photograph, SVNIT
+    queries:
+      - man holding the framed photo
+      - framed photo
+      - bouquet of flowers
+      - man holding the flowers
+      - man with grey hair and glasses
+      - man on the far left
+      - man in the front on the right
+      - certificate
+      - framed certificate on the wall
+      - gold trophy
+      - cardboard boxes on top of the cupboard
+      - person
+      - the first person from the left
+      - the second person from the left
+      - the third person from the left
+      - the first person from the right

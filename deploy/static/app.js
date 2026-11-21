@@ -37,7 +37,9 @@ const OR_OUT = { all: () => true, router_right_vlm_wrong: r => r.f1_router === 1
   both_right: r => r.f1_router === 1 && r.f1_s1 === 1, route_P: r => r.route === "P" };
 const RC_OUT = { all: () => true, sg_right_program_wrong: r => r.sg && r.program === false, sg_routed: r => r.routed,
   program_right_b0_wrong: r => r.program && r.b0 === false, program_wrong: r => r.program === false, vlm_wrong: r => r.vlm === false };
-async function staticApi(path) {
+const normq = q => (q || "").toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+const selKey = s => !s ? null : s.kind === "example" ? s.id : s.kind === "rcexample" ? `${s.split}:${s.index}` : s.kind === "recorded" ? s.key : null;
+async function staticApi(path, opt) {
   const u = new URL(path, location.href), p = decodeURIComponent(u.pathname.replace(/^.*?\/(health|api\/)/, "/$1")), q = u.searchParams;
   const page = list => { const off = +(q.get("offset") || 0), lim = Math.min(+(q.get("limit") || 60), 200); return { total: list.length, offset: off, rows: list.slice(off, off + lim) }; };
   const text = (q.get("q") || "").toLowerCase().trim();
@@ -66,13 +68,28 @@ async function staticApi(path) {
     if (!(await sget("data/health.json")).programs) return { program: "# This export was made without program text (--no-programs)." };
     try { const ch = await sget(`data/rcp/${m[1]}/${Math.floor(i / 50)}.json`); return (ch[i] || {})[m[3]] || none; } catch { return none; }
   }
-  if (p === "/api/run") throw new Error("This is the static showcase: live queries run only on the GPU service.");
+  if (p === "/api/run") {
+    // Replay: the answer the live GPU service gave to this image and expression, recorded by deploy/record_runs.py
+    const fd = opt && opt.body, R = await sget("data/recorded.json").catch(() => null);
+    if (!R) throw new Error("This static showcase has no recorded runs; live queries need the GPU service.");
+    const key = fd.get("recorded") || fd.get("example_id") || (fd.get("example_split") ? `${fd.get("example_split")}:${fd.get("example_index")}` : null);
+    if (!key) throw new Error("A new image needs the live GPU service. On this page, choose one of the images above: Run replays the answers recorded from the live service.");
+    const mode = fd.get("mode"), f = R.runs[`${key}|${mode}|${normq(fd.get("query"))}`];
+    if (!f) {
+      const list = (R.queries[key] || {})[mode] || [];
+      throw new Error(list.length ? `This expression was not recorded for this image in this mode; a new expression needs the live service. Recorded: ${list.join("; ")}.`
+        : "No run was recorded for this image in this mode.");
+    }
+    const rec = await sget(f);
+    await new Promise(r => setTimeout(r, Math.min(1800, 500 + rec.total_ms / 5)));
+    return structuredClone(rec);
+  }
   throw new Error("Not available in the static showcase.");
 }
 const rcImg = (r, split, i) => STATIC ? (r && r.static_img) || null : `/api/refcoco/image/${split}/${i}`;
 const orImg = r => STATIC ? (r && r.static_img) || null : `/api/image/${encodeURIComponent(r.id)}`;
 async function api(path, opt) {
-  if (STATIC) return staticApi(path);
+  if (STATIC) return staticApi(path, opt);
   const r = await fetch(path, opt);
   let body = null;
   try { body = await r.json(); } catch { /* not JSON */ }
@@ -378,7 +395,14 @@ async function initLive() {
   if (S.inited.live) return;
   S.inited.live = true;
   const off = S.health && S.health.mode === "offline";
-  if (off) {
+  L.rec = STATIC ? await sget("data/recorded.json").catch(() => null) : null;
+  L.replay = !!(L.rec && Object.keys(L.rec.runs).length);
+  if (L.replay) {
+    $("#live-off").append(h("div", { class: "notice", style: "margin-bottom:20px" },
+      h("b", {}, "Recorded runs. "),
+      `This public page has no GPU, so Run replays the answers the live service gave on ${L.rec.recorded_at.slice(0, 10)} (${L.rec.service.gpu}, code ${L.rec.service.commit}), unchanged. `,
+      "Choose one of the images below; the chips under the expression list what was recorded for it. A new image or a new expression needs the live service."));
+  } else if (off) {
     $("#live-off").append(h("div", { class: "notice", style: "margin-bottom:20px" },
       h("b", {}, "This instance has no GPU attached, so live queries are switched off. "),
       "The explorer replays every archived test row of OpenRef and the RefCOCO family, and Results and Architecture are complete. ",
@@ -411,14 +435,16 @@ async function initLive() {
   $("#query").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("#live-form").requestSubmit(); } });
   $("#live-form").addEventListener("submit", e => { e.preventDefault(); runLive(); });
   $("#runall").addEventListener("click", runAll);
-  if (off) $("#runall").disabled = true;
+  if (off && !L.replay) $("#runall").disabled = true;
 }
 const SUGG = {
   openref: ["the third person from the left", "the first person from the right", "person", "the second bottle from the left in the top row", "the topmost apple of the first column from the left"],
   refcoco: ["man holding the framed photo", "bouquet of flowers", "person on the far left", "the man in the middle", "framed certificate on the wall"]
 };
 function renderSugg() {
-  $("#sugg").replaceChildren(h("span", { class: "small muted" }, "Try:"), ...SUGG[L.mode].map(q =>
+  const recq = L.replay ? (L.rec.queries[selKey(L.sel)] || {})[L.mode] : null;
+  const list = L.replay ? (recq || []) : SUGG[L.mode];
+  $("#sugg").replaceChildren(h("span", { class: "small muted" }, L.replay ? (recq ? "Recorded:" : "Choose an image to see its recorded expressions.") : "Try:"), ...list.map(q =>
     h("button", { type: "button", class: "sg-chip", onclick: () => { $("#query").value = q; qcount(); $("#query").focus(); } }, q)));
 }
 function setMode(m) {
@@ -434,16 +460,18 @@ function setMode(m) {
   $("#opt-writer").value = want;
   $("#query").placeholder = m === "openref" ? "the topmost peach of the fifth column from the left" : "man in the red shirt on the left";
   const box = $("#examples"); box.replaceChildren();
-  const list = m === "openref" ? S.examples.openref : S.examples.refcoco;
+  const list = [...(m === "openref" ? S.examples.openref : S.examples.refcoco),
+    ...(S.examples.recorded || []).map(x => ({ ...x, recorded: true, has_image: true, note: x.title,
+      expression: ((L.rec && L.rec.queries[x.key]) || {})[m]?.[0] || "" }))];
   for (const ex of list) {
-    const src = m === "openref" ? orImg(ex) : `/api/refcoco/image/${ex.split}/${ex.index}`;
+    const src = ex.recorded ? ex.static_img : m === "openref" ? orImg(ex) : rcImg(ex, ex.split, ex.index);
     const img = ex.has_image ? h("img", { src, alt: "" }) : h("span", { class: "ph" });
     const b = h("button", { type: "button", class: "ex", "aria-pressed": "false" }, img, h("span", { class: "ext" }, h("b", {}, ex.note || ex.category), h("span", {}, ex.expression)));
     if (!ex.has_image) { b.disabled = true; b.title = "Image not stored on this machine"; }
     b.addEventListener("click", () => {
       $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
-      L.sel = m === "openref" ? { kind: "example", id: ex.id, src } : { kind: "rcexample", split: ex.split, index: ex.index, src };
-      $("#query").value = ex.expression; qcount(); showThumb(src);
+      L.sel = ex.recorded ? { kind: "recorded", key: ex.key, src } : m === "openref" ? { kind: "example", id: ex.id, src } : { kind: "rcexample", split: ex.split, index: ex.index, src };
+      $("#query").value = ex.expression; qcount(); showThumb(src); renderSugg();
     });
     box.append(b);
   }
@@ -458,7 +486,7 @@ function useFile(f) {
   $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false"));
   const src = URL.createObjectURL(f);
   L.sel = { kind: "file", file: f, src };
-  showThumb(src);
+  showThumb(src); renderSugg();
 }
 function liveError(msg) { $("#live-err").replaceChildren(msg ? h("div", { class: "notice err" }, msg) : ""); }
 function renderLiveIdle() {
@@ -478,6 +506,7 @@ async function runLive() {
   fd.append("writer", $("#opt-writer").value);
   if (L.sel.kind === "example") fd.append("example_id", L.sel.id);
   else if (L.sel.kind === "rcexample") { fd.append("example_split", L.sel.split); fd.append("example_index", L.sel.index); }
+  else if (L.sel.kind === "recorded") fd.append("recorded", L.sel.key);
   else fd.append("image", L.sel.file);
   fd.append("vlm", $("#opt-vlm").checked ? "true" : "false");
   fd.append("fallback", $("#opt-fb").checked ? "true" : "false");
@@ -487,7 +516,7 @@ async function runLive() {
   const t0 = performance.now();
   $("#live-rail").replaceChildren(L.mode === "openref" ? rail({ busy: true }) : rail2({ busy: true }));
   const counter = h("span", { class: "num" }, "0.0 s");
-  $("#live-body").replaceChildren(h("div", { class: "placeholder" }, h("div", {}, h("span", { class: "spin" }), " Running on the GPU ", counter)));
+  $("#live-body").replaceChildren(h("div", { class: "placeholder" }, h("div", {}, h("span", { class: "spin" }), L.replay ? " Replaying the recorded run " : " Running on the GPU ", counter)));
   L.timer = setInterval(() => (counter.textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"), 100);
   try {
     const rec = await api("/api/run", { method: "POST", body: fd });
@@ -498,7 +527,7 @@ async function runLive() {
   } catch (e) {
     liveError(e.message); renderLiveIdle();
   } finally {
-    clearInterval(L.timer); btn.disabled = S.health && S.health.mode === "offline"; loadHealth();
+    clearInterval(L.timer); btn.disabled = S.health && S.health.mode === "offline" && !L.replay; loadHealth();
   }
 }
 function formFor(mode, q, extra = {}) {
@@ -506,6 +535,7 @@ function formFor(mode, q, extra = {}) {
   fd.append("query", q); fd.append("mode", mode);
   if (L.sel.kind === "example") fd.append("example_id", L.sel.id);
   else if (L.sel.kind === "rcexample") { fd.append("example_split", L.sel.split); fd.append("example_index", L.sel.index); }
+  else if (L.sel.kind === "recorded") fd.append("recorded", L.sel.key);
   else fd.append("image", L.sel.file);
   for (const [k, v] of Object.entries(extra)) fd.append(k, v);
   return fd;
@@ -531,7 +561,7 @@ async function runAll() {
   const src = L.sel.src;
   try {
     for (const p of plan) {
-      $(".placeholder", cards[p.key]).replaceChildren(h("div", {}, h("span", { class: "spin" }), " running on the GPU"));
+      $(".placeholder", cards[p.key]).replaceChildren(h("div", {}, h("span", { class: "spin" }), L.replay ? " replaying" : " running on the GPU"));
       const rec = await api("/api/run", { method: "POST", body: formFor(p.mode, q, p.extra) });
       const run = { rec, src, query: q, at: new Date() };
       L.runs.unshift(run);
@@ -550,7 +580,7 @@ async function runAll() {
     }
     renderHistory();
   } catch (e) { liveError(e.message); }
-  finally { $("#run").disabled = $("#runall").disabled = S.health && S.health.mode === "offline"; loadHealth(); }
+  finally { $("#run").disabled = $("#runall").disabled = S.health && S.health.mode === "offline" && !L.replay; loadHealth(); }
 }
 function renderHistory() {
   $("#hist-wrap").hidden = L.runs.length < 2;
@@ -561,6 +591,7 @@ function renderHistory() {
     return b;
   }));
 }
+const recTag = r => r._recorded ? h("span", { class: "tag", title: `Answer of the live service, recorded ${r._recorded.at} on ${r._recorded.gpu}, code ${r._recorded.commit}` }, `Recorded run, ${r._recorded.at.slice(0, 10)}`) : null;
 function renderRun(run, animate) {
   const r = run.rec;
   if (r.mode === "refcoco") return renderRunRefcoco(run, animate);
@@ -572,6 +603,7 @@ function renderRun(run, animate) {
     h("span", { class: `tag ${r.route === "T" ? "t" : "p"}` }, r.route === "T" ? "Route T: template program" : "Route P: generated program"),
     fired.length ? h("span", { class: "tag warn" }, `Fired: ${fired.join(", ")}`) : h("span", { class: "tag ok" }, "All checks pass"),
     r.fallback_used ? h("span", { class: "tag warn" }, "Fallback answer") : null,
+    recTag(r),
     h("span", { class: "stat" }, "Total ", h("b", { class: "num" }, `${(r.total_ms / 1000).toFixed(2)} s`)),
     h("span", { class: "stat" }, "Peak GPU ", h("b", { class: "num" }, r.peak_gpu_mib ? `${r.peak_gpu_mib.toLocaleString("en")} MiB` : "n/a")));
   const st = stage({ W, H, src: run.src, gt: r.example ? r.example.gt : [], sgBoxes: r.answer_boxes, vl: r.vlm ? r.vlm.boxes : [],
@@ -612,6 +644,7 @@ function renderRunRefcoco(run, animate) {
     h("span", { class: "big" }, r.routed ? "Detector answer" : "Program answer"),
     h("span", { class: `tag ${r.routed ? "warn" : "ok"}` }, r.routed ? "Spec-Guard fell back" : "Spec-Guard accepted the program"),
     h("span", { class: "tag p" }, `${S.version.coders[r.writer]}, ${r.condition.toUpperCase()}`),
+    recTag(r),
     h("span", { class: "stat" }, "Total ", h("b", { class: "num" }, `${(r.total_ms / 1000).toFixed(2)} s`)),
     h("span", { class: "stat" }, "Peak GPU ", h("b", { class: "num" }, r.peak_gpu_mib ? `${r.peak_gpu_mib.toLocaleString("en")} MiB` : "n/a")));
   const st = stage({ W, H, src: run.src, gt: r.example ? r.example.gt : [], sgBoxes: r.answer_boxes, vl: r.vlm ? r.vlm.boxes : [],

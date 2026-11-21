@@ -156,6 +156,12 @@ PY=/home/mazaveri/.conda/envs/specguard/bin/python
 $PY deploy/export_static.py --out ~/hpc-prog/humayun/specguard_site   # login node; about 0.6 GB
 ```
 
+Before exporting, record the runs the public Run button replays (compute node, live service up,
+second terminal): `python deploy/record_runs.py --url http://$(hostname):7860 --out results/deploy/recorded`.
+It sends every image and expression of `configs/recorded_runs.yaml` (the page's examples and own
+photographs, each in both task modes) to `/api/run` and stores the answers unchanged. Photographs stay
+on the cluster; the export copies a reduced version into the site (`--no-photos` leaves them out).
+
 The export holds OpenRef images, reduced COCO copies (longest side 640 px; boxes stay in original
 coordinates), every archived RefCOCO program and property test, the 77 reproduction controls, and
 `README.md` (the Hugging Face Space card). Options: `--no-coco`, `--no-programs`, `--no-images`.
