@@ -1,0 +1,12 @@
+nohup: ignoring input
+control {'a_reused_files': True, 'b_routes': True, 'c_e28_reproduced': True}
+F1 template {"S1 Qwen3-VL-8B": {"ordinal": 26.67, "multi": 38.22, "single": 74.49, "all": 47.73}, "C5-G Qwen": {"ordinal": 71.28, "multi": 58.4, "single": 69.11, "all": 63.1}, "Router Qwen": {"ordinal": 74.87, "multi": 58.3, "single": 69.11, "all": 63.45}, "C5-G DeepSeek": {"ordinal": 45.18, "multi": 60.37, "single": 66.24, "all": 60.36}, "Router DeepSeek": {"ordinal": 74.36, "multi": 60.3, "single": 66.24, "all": 63.71}}
+F1 paraphrase {'S1 Qwen3-VL-8B': 41.93, 'C5-G Qwen': 54.17, 'Router Qwen': 74.61, 'C5-G DeepSeek': 41.71, 'Router DeepSeek': 74.35}
+Router DeepSeek minus C5-G DeepSeek, ordinal paraphrase: +32.64 (+26.82, +38.54) n 192
+Router DeepSeek minus C5-G DeepSeek, multi: -0.07 (-0.20, +0.00) n 983
+Router DeepSeek minus C5-G DeepSeek, single: +0.00 (+0.00, +0.00) n 503
+Router DeepSeek minus S1, all template rows: +15.97 (+13.72, +18.26) n 1681
+Router DeepSeek minus S1, multi: +22.07 (+19.69, +24.51) n 983
+Router DeepSeek minus Router Qwen, all template rows (no direction): +0.25 (-1.14, +1.61) n 1681
+Router DeepSeek minus Router Qwen, ordinal paraphrase (no direction): -0.26 (-0.78, +0.26) n 192
+HYPOTHESES {'H1_router_ds_above_c5g_ds_paraphrase': True, 'H2_router_ds_not_below_c5g_ds_multi_single': True, 'H3_router_ds_above_s1_all': True, 'H4_router_ds_above_s1_multi': True}

@@ -2158,3 +2158,26 @@ ordinal paraphrases.
 
 What a result means. If H1 to H4 hold, the router's advantage does not depend on one generator.
 If H3 fails, the overall gain over the VLM depends on the stronger program writer.
+
+### E29 result (2026-11-21)
+
+Registered at a872d10 (tag e29-registered); scripts/e29_analyze.py run once after the commit;
+output results/e29/e29_results.json, stdout results/e29/e29_stdout.txt. Control C-E29 passed: input
+hashes match; routes are the E28 test routes (952 routed T); the E28 Qwen router is reproduced
+(63.45, 74.61).
+
+F1, DeepSeek router / C5-G DeepSeek / Qwen router: ordinal template 74.36 / 45.18 / 74.87;
+ordinal paraphrase 74.35 / 41.71 / 74.61; multi 60.30 / 60.37 / 58.30; single 66.24 / 66.24 / 69.11;
+all 1,681 template rows 63.71 / 60.36 / 63.45 (Qwen3-VL-8B 47.73).
+H1 holds: minus C5-G DeepSeek on ordinal paraphrases +32.64 (26.82, 38.54).
+H2 holds: minus C5-G DeepSeek on multi -0.07, on single 0.00.
+H3 holds: minus Qwen3-VL-8B on all template rows +15.97 (13.72, 18.26).
+H4 holds: minus Qwen3-VL-8B on multi +22.07 (19.69, 24.51).
+No direction: DeepSeek router minus Qwen router, all template rows +0.25 (-1.14, +1.61); ordinal
+paraphrases -0.26 (-0.78, +0.26).
+
+Reading. The router's result does not depend on the program writer. DeepSeek alone is 26 points
+below Qwen on ordinals (45.18 against 71.28) because it binds ordinals to the wrong clause (D39);
+inside the router the specified-format path answers those queries, and the two routers are not
+distinguishable overall. The generator then matters only where the program path is used
+(multi-target, where DeepSeek is higher, and single-target, where Qwen is higher).

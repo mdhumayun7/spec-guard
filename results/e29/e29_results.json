@@ -1,0 +1,135 @@
+{
+ "control": {
+  "a_reused_files": {
+   "passed": true,
+   "mismatch": []
+  },
+  "b_routes": {
+   "passed": true,
+   "n_T": 952
+  },
+  "c_e28_reproduced": {
+   "passed": true,
+   "router_qwen_all": 63.45373893138691,
+   "router_qwen_paraphrase": 74.609375
+  }
+ },
+ "control_passed": true,
+ "f1_template": {
+  "S1 Qwen3-VL-8B": {
+   "ordinal": 26.666666666666668,
+   "multi": 38.223282459298524,
+   "single": 74.48641484426773,
+   "all": 47.73358317915355
+  },
+  "C5-G Qwen": {
+   "ordinal": 71.28205128205128,
+   "multi": 58.39701796229094,
+   "single": 69.10828327381637,
+   "all": 63.09680853281464
+  },
+  "Router Qwen": {
+   "ordinal": 74.87179487179488,
+   "multi": 58.2952885624944,
+   "single": 69.10828327381637,
+   "all": 63.45373893138691
+  },
+  "C5-G DeepSeek": {
+   "ordinal": 45.17897113044792,
+   "multi": 60.36524853385173,
+   "single": 66.24425607527,
+   "all": 60.362759955427705
+  },
+  "Router DeepSeek": {
+   "ordinal": 74.35897435897436,
+   "multi": 60.29742893398737,
+   "single": 66.24425607527,
+   "all": 63.70805083163003
+  }
+ },
+ "f1_paraphrase": {
+  "S1 Qwen3-VL-8B": 41.927083333333336,
+  "C5-G Qwen": 54.166666666666664,
+  "Router Qwen": 74.609375,
+  "C5-G DeepSeek": 41.71006944444444,
+  "Router DeepSeek": 74.34895833333333
+ },
+ "comparisons": {
+  "Router DeepSeek minus C5-G DeepSeek, ordinal paraphrase": {
+   "n": 192,
+   "a": 74.34895833333333,
+   "b": 41.71006944444444,
+   "diff": 32.638888888888886,
+   "ci95": [
+    26.822916666666668,
+    38.54166666666667
+   ]
+  },
+  "Router DeepSeek minus C5-G DeepSeek, multi": {
+   "n": 983,
+   "a": 60.29742893398737,
+   "b": 60.36524853385173,
+   "diff": -0.06781959986436079,
+   "ci95": [
+    -0.20345879959308238,
+    0.0
+   ]
+  },
+  "Router DeepSeek minus C5-G DeepSeek, single": {
+   "n": 503,
+   "a": 66.24425607527,
+   "b": 66.24425607527,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "Router DeepSeek minus S1, all template rows": {
+   "n": 1681,
+   "a": 63.70805083163011,
+   "b": 47.73358317915355,
+   "diff": 15.974467652476662,
+   "ci95": [
+    13.71533884379027,
+    18.256480523636572
+   ]
+  },
+  "Router DeepSeek minus S1, multi": {
+   "n": 983,
+   "a": 60.29742893398737,
+   "b": 38.223282459298524,
+   "diff": 22.074146474688717,
+   "ci95": [
+    19.69062500758094,
+    24.50697194199809
+   ]
+  },
+  "Router DeepSeek minus Router Qwen, all template rows (no direction)": {
+   "n": 1681,
+   "a": 63.70805083163011,
+   "b": 63.45373893138694,
+   "diff": 0.2543119002431363,
+   "ci95": [
+    -1.1350732928333034,
+    1.6093246364923548
+   ]
+  },
+  "Router DeepSeek minus Router Qwen, ordinal paraphrase (no direction)": {
+   "n": 192,
+   "a": 74.34895833333333,
+   "b": 74.609375,
+   "diff": -0.2604166666666667,
+   "ci95": [
+    -0.78125,
+    0.26041666666666663
+   ]
+  }
+ },
+ "hypotheses": {
+  "H1_router_ds_above_c5g_ds_paraphrase": true,
+  "H2_router_ds_not_below_c5g_ds_multi_single": true,
+  "H3_router_ds_above_s1_all": true,
+  "H4_router_ds_above_s1_multi": true
+ }
+}

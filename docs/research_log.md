@@ -1623,3 +1623,11 @@ during the bootstrap, before anything was written; it was re-run in the backgrou
 saved to results/e28/analyze_stdout.txt. Control C-E28 passed in every part. H1 to H5 hold. The
 router as registered, scored from the same run, would have failed H2 (multi -24.24). Details in
 docs/experiments.md (E28 result).
+
+## 2026-11-21 - E29: the router with DeepSeek on route P (offline)
+
+Registered at a872d10 (tag e29-registered) with the analysis script, which had not been run;
+run once after the commit in the background (stdout archived). Control C-E29 passed. H1 to H4 hold.
+DeepSeek router 63.71 against 63.45 for the Qwen router on all template rows (+0.25, -1.14 to
++1.61), although DeepSeek alone is 26 points lower on ordinals. Details in docs/experiments.md
+(E29 result). Next: deployment D1 (roadmap Section 16.7), then the literature check.
