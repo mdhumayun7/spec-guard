@@ -114,3 +114,10 @@ licence, gated, and asking that use of the SAM Materials be acknowledged in
 published research. The papers and the public demo acknowledge SAM 3 (Carion et
 al., arXiv:2511.16719) accordingly. The statement above that the stack contains
 one non-OSI licence "in SAM 3.1" applies to SAM 3.
+
+## 2026-11-22 - E30 and E31 data (D40)
+| Data | Source | Licence | Status |
+|---|---|---|---|
+| gRefCOCO annotations (grefs(unc).json, instances.json) | huggingface.co/datasets/FudanCVL/gRefCOCO; github.com/henghuiding/gRefCOCO | not stated on the repository page | unresolved; images are COCO train2014 (already recorded) |
+| Ref-Adv-s (1,142 cases, images embedded) | huggingface.co/datasets/dddraxxx/ref-adv-s; code Apache 2.0 | "under its own license" (Hugging Face page), not read yet | unresolved; images from COCO val2017 and Open Images |
+Used for research evaluation only; not redistributed (the public demo does not include them).

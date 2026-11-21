@@ -367,3 +367,9 @@ Why. The registered descriptive could not distinguish a wrong decomposition from
 transposed one; the stratification shows where the E25 gain depends on layout.
 Effect. Descriptive only. No registered hypothesis, number or verdict of E25 changes. Output
 results/e25/d39_stratification.json.
+
+## D40 - Two benchmarks beyond the roadmap: gRefCOCO and Ref-Adv-s (E30, E31; 2026-11-22)
+**Paper / official configuration:** The roadmap evaluates on RefCOCO, RefCOCO+, RefCOCOg and OpenRef.
+**Used instead:** In addition, gRefCOCO testA and testB (generalised REC) and the 1,142 released Ref-Adv-s cases.
+**Reason:** The 22 November literature check found 2026 systems reporting on these benchmarks (VGE on gRefCOCO; the Ref-Adv authors and VIRO on Ref-Adv), so they are the only places where the registered systems can be compared with 2026 work on the same samples and metric. No system is tuned on them.
+**Effect on results:** No earlier result changes. New results are reported as E30 and E31 with the published 2026 numbers labelled as not same-run. Licences: gRefCOCO states none on its repository page; Ref-Adv-s is "under its own license" on Hugging Face; both are recorded as unresolved in docs/licences.md and used for research evaluation only.
