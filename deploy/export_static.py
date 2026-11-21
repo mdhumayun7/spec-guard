@@ -8,9 +8,9 @@ beyond what the service computes at start-up (including the 77 reproduction cont
 
 Run on the cluster login node from the repository itself: the images, the RefCOCO annotations and
 the E18 post-D34 records are found through configs/deploy.yaml, exactly as the service finds them.
-OpenRef images are copied as they are; COCO images as reduced JPEG copies
-(longest side 640 px); every archived RefCOCO program and property test is included, in small files
-the page loads when a row is opened. About 0.6 GB in all; the same folder serves GitHub Pages and a
+OpenRef and COCO images are exported as reduced JPEG copies (longest side
+1024 px and 640 px); every archived RefCOCO program and property test is included, in small files
+the page loads when a row is opened. Kept under 1 GB; the same folder serves GitHub Pages and a
 static Hugging Face Space (both limited to 1 GB).
 Usage: python deploy/export_static.py --out ~/hpc-prog/humayun/specguard_site [--no-coco] [--no-programs]
 """
@@ -30,6 +30,15 @@ def safe(s):
     return re.sub(r"[^A-Za-z0-9_-]", "_", s)
 
 
+def reduce(src, dst, side, quality=82):
+    """Reduced JPEG copy; boxes stay in the original pixel coordinates (the page scales the picture)."""
+    from PIL import Image
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src).convert("RGB")
+    im.thumbnail((side, side), Image.LANCZOS)
+    im.save(dst, "JPEG", quality=quality, optimize=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bundle", default=str(Path(__file__).resolve().parents[1]), help="repository root (default: this one)")
@@ -38,6 +47,7 @@ def main():
     ap.add_argument("--no-coco", action="store_true", help="no COCO images (RefCOCO rows show boxes only)")
     ap.add_argument("--no-programs", action="store_true", help="no RefCOCO program and test text")
     ap.add_argument("--coco-side", type=int, default=640, help="longest side of the exported COCO copies (px)")
+    ap.add_argument("--or-side", type=int, default=1024, help="longest side of the exported OpenRef copies (px)")
     a = ap.parse_args()
     root, out = Path(a.bundle).expanduser().resolve(), Path(a.out).expanduser().resolve()
     if out.exists() and any(out.iterdir()):
@@ -75,10 +85,9 @@ def main():
         p = rp.image_path(rid)
         row["has_image"] = bool(p) and not a.no_images
         if row["has_image"]:
-            rel = f"img/or/{safe(r['image'])}{p.suffix}"
+            rel = f"img/or/{safe(r['image'])}.jpg"
             if not (d / rel).exists():
-                (d / rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(p, d / rel)
+                reduce(p, d / rel, a.or_side)
             row["static_img"] = f"data/{rel}"
         w(d / "or" / f"{safe(rid)}.json", row)
         lst.append({k: r[k] for k in ("id", "category", "variant", "expression", "route", "f1_router", "f1_c5g", "f1_s1")})
@@ -96,17 +105,13 @@ def main():
     # RefCOCO family: split catalogue, per-split filter lists, row details in chunks of CHUNK rows,
     # programs and tests in chunks of PCHUNK rows, COCO images as reduced copies (boxes stay in the
     # original pixel coordinates; the page scales the picture to them)
-    from PIL import Image
     splits, n_coco, n_prog = [], 0, 0
 
     def coco_copy(p):
         nonlocal n_coco
         rel = f"img/rc/{p.stem}.jpg"
         if not (d / rel).exists():
-            (d / rel).parent.mkdir(parents=True, exist_ok=True)
-            im = Image.open(p).convert("RGB")
-            im.thumbnail((a.coco_side, a.coco_side), Image.LANCZOS)
-            im.save(d / rel, "JPEG", quality=82, optimize=True)
+            reduce(p, d / rel, a.coco_side)
             n_coco += 1
         return f"data/{rel}"
 
