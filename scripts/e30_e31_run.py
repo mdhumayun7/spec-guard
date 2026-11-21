@@ -73,6 +73,11 @@ def main():
             except Exception as e:  # recorded, scored as an empty answer
                 err = f"{type(e).__name__}: {e}"[:300]
                 traceback.print_exc()
+                if "out of memory" in str(e).lower() or "CUDA error" in str(e):
+                    # an infrastructure failure, not an answer: nothing is written for this row; the job
+                    # stops and the watcher resubmits it, so the row is run again (E30 amendment 1)
+                    print(f"[FATAL] {err}; row {r['id']} not recorded", flush=True)
+                    sys.exit(3)
             f.write(json.dumps({"id": r["id"], "error": err, "commit": git_commit(), **rec}) + "\n")
             f.flush()
             n += 1
