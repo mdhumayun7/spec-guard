@@ -1,0 +1,274 @@
+{
+ "control": {
+  "a_manifest_and_template": {
+   "passed": true,
+   "manifest_sha256": "12e5291abcbd9f3dfb54f89a5fb4943b249c835aa4e84c0baf55b4dc061ddbc5"
+  },
+  "b_reused_files": {
+   "passed": true,
+   "mismatch": [],
+   "note": "E17 S1 and S3 files predate the sha lists; checked by E25 and E27 controls"
+  },
+  "c_routes": {
+   "passed": true
+  },
+  "d_template_exec": {
+   "passed": true,
+   "n_T": 952,
+   "n_T_registered": 1787,
+   "kinds": {
+    "patch": 1688,
+    "none": 99
+   }
+  },
+  "e_live_template_equals_s3": {
+   "passed": true,
+   "rows": 192,
+   "identical": 192
+  }
+ },
+ "control_passed": true,
+ "f1_template": {
+  "Router": {
+   "ordinal": 74.87179487179488,
+   "multi": 58.2952885624944,
+   "single": 69.10828327381637,
+   "all": 63.45373893138691
+  },
+  "C5-G Qwen": {
+   "ordinal": 71.28205128205128,
+   "multi": 58.39701796229094,
+   "single": 69.10828327381637,
+   "all": 63.09680853281464
+  },
+  "Router as registered": {
+   "ordinal": 75.38461538461539,
+   "multi": 34.15733127098668,
+   "single": 60.83023228152451,
+   "all": 46.92103716655958
+  },
+  "S1 Qwen3-VL-8B": {
+   "ordinal": 26.666666666666668,
+   "multi": 38.223282459298524,
+   "single": 74.48641484426773,
+   "all": 47.73358317915355
+  },
+  "S3 rule": {
+   "ordinal": 73.84615384615384
+  }
+ },
+ "f1_paraphrase": {
+  "Router": 74.609375,
+  "C5-G Qwen": 54.166666666666664,
+  "Router as registered": 74.73958333333333,
+  "S1 Qwen3-VL-8B": 41.927083333333336,
+  "S3-N": 74.08854166666667
+ },
+ "route_T_share": {
+  "ordinal template": [
+   192,
+   195
+  ],
+  "ordinal template, as registered": [
+   195,
+   195
+  ],
+  "multi template": [
+   2,
+   983
+  ],
+  "multi template, as registered": [
+   562,
+   983
+  ],
+  "single template": [
+   0,
+   503
+  ],
+  "single template, as registered": [
+   263,
+   503
+  ],
+  "ordinal P1": [
+   186,
+   192
+  ],
+  "ordinal P2": [
+   192,
+   192
+  ],
+  "ordinal P3": [
+   192,
+   192
+  ],
+  "ordinal P4": [
+   188,
+   192
+  ]
+ },
+ "misrouted_non_ordinal": {
+  "n": 2,
+  "router_f1": 0.0,
+  "c5g_f1": 50.0
+ },
+ "oracle_upper_bound_not_accuracy": {
+  "all_template_rows": 65.11681740886162,
+  "ordinal_paraphrase": 75.91145833333333
+ },
+ "latency_s_descriptive": {
+  "template exec": 0.87,
+  "C5-G exec, template rows": 0.826,
+  "S1, template rows": 2.493,
+  "C5-G generation, template rows": 1.232,
+  "normaliser per row (elapsed / rows, batch 8)": 0.132
+ },
+ "comparisons": {
+  "Router minus C5-G, ordinal paraphrase": {
+   "n": 192,
+   "a": 74.609375,
+   "b": 54.166666666666664,
+   "diff": 20.442708333333332,
+   "ci95": [
+    16.40625,
+    24.609375
+   ]
+  },
+  "Router minus C5-G, multi": {
+   "n": 983,
+   "a": 58.2952885624944,
+   "b": 58.39701796229094,
+   "diff": -0.1017293997965412,
+   "ci95": [
+    -0.2712783994574432,
+    0.0
+   ]
+  },
+  "Router minus C5-G, single": {
+   "n": 503,
+   "a": 69.10828327381637,
+   "b": 69.10828327381637,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "Router minus S1, ordinal template": {
+   "n": 195,
+   "a": 74.87179487179488,
+   "b": 26.666666666666668,
+   "diff": 48.205128205128204,
+   "ci95": [
+    39.48717948717949,
+    56.41025641025641
+   ]
+  },
+  "Router minus S1, ordinal paraphrase": {
+   "n": 192,
+   "a": 74.609375,
+   "b": 41.927083333333336,
+   "diff": 32.682291666666664,
+   "ci95": [
+    25.0,
+    40.234375
+   ]
+  },
+  "Router minus S1, multi": {
+   "n": 983,
+   "a": 58.2952885624944,
+   "b": 38.223282459298524,
+   "diff": 20.072006103195786,
+   "ci95": [
+    17.683316153261,
+    22.48074605450584
+   ]
+  },
+  "Router minus S1, all template rows": {
+   "n": 1681,
+   "a": 63.45373893138694,
+   "b": 47.73358317915355,
+   "diff": 15.7201557522335,
+   "ci95": [
+    13.478705871891181,
+    17.925137204539094
+   ]
+  },
+  "Router minus S3-N, ordinal paraphrase (no direction predicted)": {
+   "n": 192,
+   "a": 74.609375,
+   "b": 74.08854166666667,
+   "diff": 0.5208333333333334,
+   "ci95": [
+    -0.26041666666666663,
+    1.8229166666666667
+   ]
+  },
+  "Router minus S1, single (no direction predicted)": {
+   "n": 503,
+   "a": 69.10828327381637,
+   "b": 74.48641484426773,
+   "diff": -5.378131570451337,
+   "ci95": [
+    -9.482676590032462,
+    -1.198763335417097
+   ]
+  },
+  "Router minus C5-G, ordinal template (no direction predicted)": {
+   "n": 195,
+   "a": 74.87179487179488,
+   "b": 71.28205128205128,
+   "diff": 3.58974358974359,
+   "ci95": [
+    -1.0256410256410255,
+    8.205128205128204
+   ]
+  },
+  "As registered minus C5-G, ordinal paraphrase": {
+   "n": 192,
+   "a": 74.73958333333333,
+   "b": 54.166666666666664,
+   "diff": 20.572916666666668,
+   "ci95": [
+    16.536458333333336,
+    24.869791666666664
+   ]
+  },
+  "As registered minus C5-G, multi": {
+   "n": 983,
+   "a": 34.15733127098668,
+   "b": 58.39701796229094,
+   "diff": -24.23968669130429,
+   "ci95": [
+    -26.297240400822968,
+    -22.220669479014656
+   ]
+  },
+  "As registered minus C5-G, single": {
+   "n": 503,
+   "a": 60.83023228152451,
+   "b": 69.10828327381637,
+   "diff": -8.278050992291863,
+   "ci95": [
+    -11.116633532140485,
+    -5.480450629555999
+   ]
+  },
+  "As registered minus S1, all template rows": {
+   "n": 1681,
+   "a": 46.92103716655957,
+   "b": 47.73358317915355,
+   "diff": -0.8125460125939834,
+   "ci95": [
+    -3.2355370125752354,
+    1.6287740778040314
+   ]
+  }
+ },
+ "hypotheses": {
+  "H1_router_above_c5g_paraphrase": true,
+  "H2_router_not_below_c5g_multi_single": true,
+  "H3_router_above_s1_ordinal": true,
+  "H4_router_above_s1_multi": true,
+  "H5_router_above_s1_all": true
+ }
+}

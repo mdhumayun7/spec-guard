@@ -1,0 +1,20 @@
+nohup: ignoring input
+control {'a_manifest_and_template': True, 'b_reused_files': True, 'c_routes': True, 'd_template_exec': True, 'e_live_template_equals_s3': True}
+F1 template {"Router": {"ordinal": 74.87, "multi": 58.3, "single": 69.11, "all": 63.45}, "C5-G Qwen": {"ordinal": 71.28, "multi": 58.4, "single": 69.11, "all": 63.1}, "Router as registered": {"ordinal": 75.38, "multi": 34.16, "single": 60.83, "all": 46.92}, "S1 Qwen3-VL-8B": {"ordinal": 26.67, "multi": 38.22, "single": 74.49, "all": 47.73}, "S3 rule": {"ordinal": 73.85}}
+F1 paraphrase {'Router': 74.61, 'C5-G Qwen': 54.17, 'Router as registered': 74.74, 'S1 Qwen3-VL-8B': 41.93, 'S3-N': 74.09}
+route T share {'ordinal template': [192, 195], 'ordinal template, as registered': [195, 195], 'multi template': [2, 983], 'multi template, as registered': [562, 983], 'single template': [0, 503], 'single template, as registered': [263, 503], 'ordinal P1': [186, 192], 'ordinal P2': [192, 192], 'ordinal P3': [192, 192], 'ordinal P4': [188, 192]} misrouted {'n': 2, 'router_f1': 0.0, 'c5g_f1': 50.0}
+Router minus C5-G, ordinal paraphrase: +20.44 (+16.41, +24.61) n 192
+Router minus C5-G, multi: -0.10 (-0.27, +0.00) n 983
+Router minus C5-G, single: +0.00 (+0.00, +0.00) n 503
+Router minus S1, ordinal template: +48.21 (+39.49, +56.41) n 195
+Router minus S1, ordinal paraphrase: +32.68 (+25.00, +40.23) n 192
+Router minus S1, multi: +20.07 (+17.68, +22.48) n 983
+Router minus S1, all template rows: +15.72 (+13.48, +17.93) n 1681
+Router minus S3-N, ordinal paraphrase (no direction predicted): +0.52 (-0.26, +1.82) n 192
+Router minus S1, single (no direction predicted): -5.38 (-9.48, -1.20) n 503
+Router minus C5-G, ordinal template (no direction predicted): +3.59 (-1.03, +8.21) n 195
+As registered minus C5-G, ordinal paraphrase: +20.57 (+16.54, +24.87) n 192
+As registered minus C5-G, multi: -24.24 (-26.30, -22.22) n 983
+As registered minus C5-G, single: -8.28 (-11.12, -5.48) n 503
+As registered minus S1, all template rows: -0.81 (-3.24, +1.63) n 1681
+HYPOTHESES {'H1_router_above_c5g_paraphrase': True, 'H2_router_not_below_c5g_multi_single': True, 'H3_router_above_s1_ordinal': True, 'H4_router_above_s1_multi': True, 'H5_router_above_s1_all': True}

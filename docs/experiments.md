@@ -2087,3 +2087,46 @@ from the same run (template programs are written for every row routed T as regis
 superset) and reported with the same comparisons. Added descriptives: mean latency per row and an
 oracle bound (upper bound, never an accuracy). No prompt, parser, primitive, executor or program
 changes; the dev check is repeated with the amended routes before the freeze.
+
+### E28 result (2026-11-21)
+
+Registered under e28-registered (265c8c7); amendment 1 and the dev control committed before
+e28-frozen (8640e05). Test job 33887 (32 min): 2,449 rows normalised, 1,787 template programs (every
+row routed T as registered) executed with live SAM 3, 0 failed. Analysis scripts/e28_analyze.py,
+unchanged; output results/e28/e28_results.json (stdout results/e28/analyze_stdout.txt); tables
+results/tables/phase2b_e28.{md,tex} (scripts/make_e28_table.py).
+
+Control C-E28 passed in every part: (a) manifest regenerated, template program equals S3 on 776 dev
+templates; (b) reused C5-G, S1 and S3-N files match their archived SHA-256; (c) every row
+normalised and routed; (d) one template execution per row routed T as registered (1,787; 952 routed
+T after amendment 1); (e) the live template path equals archived S3 on 192 of 192 matching template
+ordinals.
+
+F1, router (amended) / C5-G Qwen / S1 Qwen3-VL-8B: ordinal template 74.87 / 71.28 / 26.67;
+ordinal paraphrase 74.61 / 54.17 / 41.93; multi 58.30 / 58.40 / 38.22; single 69.11 / 69.11 / 74.49;
+all 1,681 template rows 63.45 / 63.10 / 47.73. S3 ordinal template 73.85; S3-N paraphrase 74.09.
+Router as registered: ordinal 75.38, paraphrase 74.74, multi 34.16, single 60.83, all 46.92.
+
+H1 holds: router minus C5-G on ordinal paraphrases +20.44 (16.41, 24.61).
+H2 holds: router minus C5-G on multi -0.10, on single 0.00.
+H3 holds: router minus S1 on ordinals, template +48.21 (39.49, 56.41), paraphrase +32.68 (25.00, 40.23).
+H4 holds: router minus S1 on multi +20.07 (17.68, 22.48).
+H5 holds: router minus S1 on all template rows +15.72 (13.48, 17.93).
+No direction predicted: router minus S3-N on paraphrases +0.52 (-0.26, +1.82); router minus S1 on
+single -5.38 (-9.48, -1.20); router minus C5-G on template ordinals +3.59 (-1.03, +8.21).
+As registered: minus C5-G on multi -24.24 (-26.30, -22.22), on single -8.28 (-11.12, -5.48);
+minus S1 on all template rows -0.81 (-3.24, +1.63).
+
+Descriptive. Route T after amendment 1: ordinal template 192 of 195; multi 2 of 983; single 0 of
+503; paraphrases P1 186, P2 192, P3 192, P4 188 of 192 (as registered: multi 562 of 983, single 263
+of 503). The 2 misrouted multi rows score 0.00 against 50.00 for the program. Oracle upper bound
+(not an accuracy): all template rows 65.12, ordinal paraphrases 75.91. Mean latency per row
+(archived timings, different jobs on a shared GPU): normaliser 0.132 s, template execution 0.870 s,
+C5-G generation 1.232 s and execution 0.826 s, S1 2.493 s.
+
+Reading. One decidable router, a specified format where the LLM's output states it and a guarded
+program otherwise, keeps every strength found so far: the rule's accuracy on ordinals with
+robustness to phrasing, and the program's accuracy on multi-target and single-target. It is 15.72
+points above Qwen3-VL-8B on all OpenRef test rows and within 1.7 points of the oracle bound. The
+query-preservation check of amendment 1 is necessary: without it the router loses 24.24 points on
+multi-target and only equals the VLM overall. Qwen3-VL-8B remains best on single-target queries.

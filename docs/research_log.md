@@ -1605,3 +1605,21 @@ Results: H1, H3, H4, H5 hold; H2 is falsified (C5-G Qwen loses 17.71 points on p
 two-clause expressions). S3-N, with no direction predicted, is 19.92 points above C5-G Qwen on
 paraphrases and loses 0.91 points itself. S1 gains 15.89 points on natural phrasing. Details in
 docs/experiments.md (E27 result).
+
+## 2026-11-21 - E28: decidable router (jobs 33884 dev, 33887 test)
+
+Registered 2026-11-21 (commit 265c8c7, tag e28-registered) before any job; control C-E28 (a)
+passed before registration (776 of 776). The handover addendum for E25 to E27 was committed before
+it (07175bf, tag phase2b-e27-final). Dev job 33884 (3 min 49 s): dev control passed, but the
+normaliser wrote "from left {first} <noun>" for 29 of 50 multi-target and 26 of 50 single-target
+dev expressions. Amendment 1 (query-preservation check on route T) was written and checked on the
+archived E27 normaliser outputs (keeps 200 of 200 dev lines, rejects 9 of 959 test lines, each a
+normaliser error); dev re-checked (multi and single routed T 0 of 50 each; ordinal 210 of 210);
+committed with the dev outputs and frozen (8640e05, tag e28-frozen). git diff over every other
+E28 input empty.
+
+Test job 33887 (32 min, exit 0). The first run of scripts/e28_analyze.py was interrupted by hand
+during the bootstrap, before anything was written; it was re-run in the background with stdout
+saved to results/e28/analyze_stdout.txt. Control C-E28 passed in every part. H1 to H5 hold. The
+router as registered, scored from the same run, would have failed H2 (multi -24.24). Details in
+docs/experiments.md (E28 result).
