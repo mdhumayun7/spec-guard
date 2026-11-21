@@ -310,3 +310,40 @@ E28 registration: met (all inputs archived and tagged; next deviation D40). Phas
 
 ### 8. Files changed or created
 src/specguard/api/grouping.py; prompts/api_depth_desc_c5g.prompt, prompts/e27_normalise.prompt; scripts/test_e25_grouping.py, make_c5g_prompt.py, e25_analyze.py, run_e25.sh, e25_dev_check.py, e25_stratify.py, make_e25_table.py, e27_paraphrase.py, e27_normalise.py, e27_rule.py, e27_dev_check.py, e27_analyze.py, run_e27.sh, make_e27_table.py; modified scripts/openref_execute.py (--primitives, --manifest), openref_codegen.py and openref_qwen3vl.py (--manifest); eval/sample_ids/openref_e27_{dev,test}.jsonl; results/e25/*, results/e27/*, results/tables/phase2b_e25.*, phase2b_e27.*; docs/experiments.md, deviations.md (D39), research_log.md, phase2b_handover.md (this addendum).
+
+## Addendum, 2026-11-21 (evening): E28, the decidable router
+
+**Date:** 2026-11-21   **Chat:** Phase 2B continuation   **Repository tags:** e28-registered (265c8c7), e28-frozen (8640e05), e28-final (3b0e5c2)
+
+### 1. What was done
+E28 registered before any job; dev control (job 33884); amendment 1 before the freeze; test run once (job 33887); closed. New scripts e28_manifest.py, e28_route.py (route and template programs, query-preservation check), test_e28_template.py, run_e28.sh, e28_dev_check.py, e28_analyze.py, make_e28_table.py. Manifests eval/sample_ids/openref_e28_{dev,test}.jsonl.
+
+### 2. Final results (OpenRef test; paired bootstrap over samples, 10,000 draws, seed 4)
+Control C-E28 passed in every part (live template path equals archived S3 on 192 of 192).
+F1, router / C5-G Qwen / Qwen3-VL-8B: ordinal 74.87 / 71.28 / 26.67; paraphrased ordinal 74.61 / 54.17 / 41.93; multi 58.30 / 58.40 / 38.22; single 69.11 / 69.11 / 74.49; all 1,681 rows 63.45 / 63.10 / 47.73.
+H1 +20.44 (16.41, 24.61); H2 -0.10 and 0.00; H3 +48.21 (39.49, 56.41) and +32.68 (25.00, 40.23); H4 +20.07 (17.68, 22.48); H5 +15.72 (13.48, 17.93): all hold.
+No direction: router minus S3-N +0.52 (-0.26, +1.82); router minus Qwen3-VL-8B on single -5.38 (-9.48, -1.20).
+Router as registered (no query-preservation check): multi -24.24 and single -8.28 against C5-G; overall -0.81 against Qwen3-VL-8B.
+Oracle upper bound (not an accuracy): 65.12 overall, 75.91 on paraphrased ordinals. Latency per row (descriptive): normaliser 0.132 s, template 0.870 s, C5-G 1.232 + 0.826 s, Qwen3-VL-8B 2.493 s.
+Research log 2026-11-21 (E28); docs/experiments.md (E28 registration, amendment 1, result); tables results/tables/phase2b_e28.{md,tex}.
+
+### 3. Decisions made, and why
+- Route decided only from the normaliser's output, so it is decidable without the answer.
+- Amendment 1 (before the freeze): query-preservation check, because the dev control showed the normaliser inventing "from left {first}" for 29 of 50 multi and 26 of 50 single expressions. The router as registered is still scored and reported; it doubles as an ablation of the check.
+- Proposed Paper 1 framing (supervisor to confirm): diagnosis; decidable checks confirmed against a published method (E24); specification-constrained parsing with a query-preservation check, else a guarded program, as one decidable router (E28).
+
+### 4. Deviations added
+None. E28 amendment 1 is recorded in docs/experiments.md. Next deviation number: D40.
+
+### 5. Problems found and how they were diagnosed
+- Normaliser misroutes on dev (above); fixed by amendment 1.
+- The first test analysis was interrupted by hand during the bootstrap (pure Python, about 4 minutes), before anything was written; re-run in the background with stdout archived.
+
+### 6. Open items
+Independent second coder for the E19 taxonomy; Section 18 literature check before Phase 3 (including arXiv 2606.13156); supervisor confirmation of the gate and framing; deployment D1 (the router uses the same src/specguard code and can serve the demo); HPC administrators on the E24 root cancellations. Optional strengthening for Paper 1: DeepSeek as a second program generator in the router, and a second compositional benchmark.
+
+### 7. Entry conditions for Phase 3 (Paper 1)
+Evidence: met for a method paper, pending the supervisor's decision and the literature check.
+
+### 8. Files changed or created
+scripts/e28_manifest.py, e28_route.py, test_e28_template.py, run_e28.sh, e28_dev_check.py, e28_analyze.py, make_e28_table.py; eval/sample_ids/openref_e28_{dev,test}.jsonl; results/e28/*; results/tables/phase2b_e28.*; docs/experiments.md, docs/research_log.md, docs/phase2b_handover.md (this addendum).
