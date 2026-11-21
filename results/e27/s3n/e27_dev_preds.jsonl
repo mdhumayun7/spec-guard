@@ -1,0 +1,200 @@
+{"id": "dev:train:ordinal:07528#P0", "orig_id": "dev:train:ordinal:07528", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[382.0, 862.0, 680.0, 1191.0]]}
+{"id": "dev:train:ordinal:07528#P1", "orig_id": "dev:train:ordinal:07528", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[382.0, 862.0, 680.0, 1191.0]]}
+{"id": "dev:train:ordinal:07528#P2", "orig_id": "dev:train:ordinal:07528", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[382.0, 862.0, 680.0, 1191.0]]}
+{"id": "dev:train:ordinal:07528#P3", "orig_id": "dev:train:ordinal:07528", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[382.0, 862.0, 680.0, 1191.0]]}
+{"id": "dev:train:ordinal:07528#P4", "orig_id": "dev:train:ordinal:07528", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[382.0, 862.0, 680.0, 1191.0]]}
+{"id": "dev:train:ordinal:07529#P0", "orig_id": "dev:train:ordinal:07529", "variant": "P0", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07529#P1", "orig_id": "dev:train:ordinal:07529", "variant": "P1", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07529#P2", "orig_id": "dev:train:ordinal:07529", "variant": "P2", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07529#P3", "orig_id": "dev:train:ordinal:07529", "variant": "P3", "category": "ordinal", "status": "no_selection (reordered)", "boxes": []}
+{"id": "dev:train:ordinal:07529#P4", "orig_id": "dev:train:ordinal:07529", "variant": "P4", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07530#P0", "orig_id": "dev:train:ordinal:07530", "variant": "P0", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07530#P1", "orig_id": "dev:train:ordinal:07530", "variant": "P1", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07530#P2", "orig_id": "dev:train:ordinal:07530", "variant": "P2", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07530#P3", "orig_id": "dev:train:ordinal:07530", "variant": "P3", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07530#P4", "orig_id": "dev:train:ordinal:07530", "variant": "P4", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07531#P0", "orig_id": "dev:train:ordinal:07531", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[674.0, 310.0, 707.0, 500.0]]}
+{"id": "dev:train:ordinal:07531#P1", "orig_id": "dev:train:ordinal:07531", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[674.0, 310.0, 707.0, 500.0]]}
+{"id": "dev:train:ordinal:07531#P2", "orig_id": "dev:train:ordinal:07531", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[674.0, 310.0, 707.0, 500.0]]}
+{"id": "dev:train:ordinal:07531#P3", "orig_id": "dev:train:ordinal:07531", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[674.0, 310.0, 707.0, 500.0]]}
+{"id": "dev:train:ordinal:07531#P4", "orig_id": "dev:train:ordinal:07531", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[674.0, 310.0, 707.0, 500.0]]}
+{"id": "dev:train:ordinal:07532#P0", "orig_id": "dev:train:ordinal:07532", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[50.0, 172.0, 137.0, 484.0]]}
+{"id": "dev:train:ordinal:07532#P1", "orig_id": "dev:train:ordinal:07532", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[50.0, 172.0, 137.0, 484.0]]}
+{"id": "dev:train:ordinal:07532#P2", "orig_id": "dev:train:ordinal:07532", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[50.0, 172.0, 137.0, 484.0]]}
+{"id": "dev:train:ordinal:07532#P3", "orig_id": "dev:train:ordinal:07532", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[50.0, 172.0, 137.0, 484.0]]}
+{"id": "dev:train:ordinal:07532#P4", "orig_id": "dev:train:ordinal:07532", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[50.0, 172.0, 137.0, 484.0]]}
+{"id": "dev:train:ordinal:07534#P0", "orig_id": "dev:train:ordinal:07534", "variant": "P0", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07534#P1", "orig_id": "dev:train:ordinal:07534", "variant": "P1", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07534#P2", "orig_id": "dev:train:ordinal:07534", "variant": "P2", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07534#P3", "orig_id": "dev:train:ordinal:07534", "variant": "P3", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07534#P4", "orig_id": "dev:train:ordinal:07534", "variant": "P4", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07535#P0", "orig_id": "dev:train:ordinal:07535", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[328.0, 165.0, 386.0, 290.0]]}
+{"id": "dev:train:ordinal:07535#P1", "orig_id": "dev:train:ordinal:07535", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[328.0, 165.0, 386.0, 290.0]]}
+{"id": "dev:train:ordinal:07535#P2", "orig_id": "dev:train:ordinal:07535", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[328.0, 165.0, 386.0, 290.0]]}
+{"id": "dev:train:ordinal:07535#P3", "orig_id": "dev:train:ordinal:07535", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[328.0, 165.0, 386.0, 290.0]]}
+{"id": "dev:train:ordinal:07535#P4", "orig_id": "dev:train:ordinal:07535", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[328.0, 165.0, 386.0, 290.0]]}
+{"id": "dev:train:ordinal:07536#P0", "orig_id": "dev:train:ordinal:07536", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[46.0, 107.0, 245.0, 195.0]]}
+{"id": "dev:train:ordinal:07536#P1", "orig_id": "dev:train:ordinal:07536", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[46.0, 107.0, 245.0, 195.0]]}
+{"id": "dev:train:ordinal:07536#P2", "orig_id": "dev:train:ordinal:07536", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[46.0, 107.0, 245.0, 195.0]]}
+{"id": "dev:train:ordinal:07536#P3", "orig_id": "dev:train:ordinal:07536", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[46.0, 107.0, 245.0, 195.0]]}
+{"id": "dev:train:ordinal:07536#P4", "orig_id": "dev:train:ordinal:07536", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[46.0, 107.0, 245.0, 195.0]]}
+{"id": "dev:train:ordinal:07537#P0", "orig_id": "dev:train:ordinal:07537", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[303.0, 70.0, 362.0, 314.0]]}
+{"id": "dev:train:ordinal:07537#P1", "orig_id": "dev:train:ordinal:07537", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[303.0, 70.0, 362.0, 314.0]]}
+{"id": "dev:train:ordinal:07537#P2", "orig_id": "dev:train:ordinal:07537", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[303.0, 70.0, 362.0, 314.0]]}
+{"id": "dev:train:ordinal:07537#P3", "orig_id": "dev:train:ordinal:07537", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[303.0, 70.0, 362.0, 314.0]]}
+{"id": "dev:train:ordinal:07537#P4", "orig_id": "dev:train:ordinal:07537", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[303.0, 70.0, 362.0, 314.0]]}
+{"id": "dev:train:ordinal:07538#P0", "orig_id": "dev:train:ordinal:07538", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[238.0, 216.0, 321.0, 259.0]]}
+{"id": "dev:train:ordinal:07538#P1", "orig_id": "dev:train:ordinal:07538", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[238.0, 216.0, 321.0, 259.0]]}
+{"id": "dev:train:ordinal:07538#P2", "orig_id": "dev:train:ordinal:07538", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[238.0, 216.0, 321.0, 259.0]]}
+{"id": "dev:train:ordinal:07538#P3", "orig_id": "dev:train:ordinal:07538", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[238.0, 216.0, 321.0, 259.0]]}
+{"id": "dev:train:ordinal:07538#P4", "orig_id": "dev:train:ordinal:07538", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[238.0, 216.0, 321.0, 259.0]]}
+{"id": "dev:train:ordinal:07539#P0", "orig_id": "dev:train:ordinal:07539", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[544.0, 635.0, 903.0, 773.0]]}
+{"id": "dev:train:ordinal:07539#P1", "orig_id": "dev:train:ordinal:07539", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[544.0, 635.0, 903.0, 773.0]]}
+{"id": "dev:train:ordinal:07539#P2", "orig_id": "dev:train:ordinal:07539", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[544.0, 635.0, 903.0, 773.0]]}
+{"id": "dev:train:ordinal:07539#P3", "orig_id": "dev:train:ordinal:07539", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[544.0, 635.0, 903.0, 773.0]]}
+{"id": "dev:train:ordinal:07539#P4", "orig_id": "dev:train:ordinal:07539", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[544.0, 635.0, 903.0, 773.0]]}
+{"id": "dev:train:ordinal:07540#P0", "orig_id": "dev:train:ordinal:07540", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[2.0, 177.0, 1255.0, 461.0]]}
+{"id": "dev:train:ordinal:07540#P1", "orig_id": "dev:train:ordinal:07540", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[2.0, 177.0, 1255.0, 461.0]]}
+{"id": "dev:train:ordinal:07540#P2", "orig_id": "dev:train:ordinal:07540", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[2.0, 177.0, 1255.0, 461.0]]}
+{"id": "dev:train:ordinal:07540#P3", "orig_id": "dev:train:ordinal:07540", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[2.0, 177.0, 1255.0, 461.0]]}
+{"id": "dev:train:ordinal:07540#P4", "orig_id": "dev:train:ordinal:07540", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[2.0, 177.0, 1255.0, 461.0]]}
+{"id": "dev:train:ordinal:07541#P0", "orig_id": "dev:train:ordinal:07541", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[96.0, 94.0, 178.0, 167.0]]}
+{"id": "dev:train:ordinal:07541#P1", "orig_id": "dev:train:ordinal:07541", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[96.0, 94.0, 178.0, 167.0]]}
+{"id": "dev:train:ordinal:07541#P2", "orig_id": "dev:train:ordinal:07541", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[96.0, 94.0, 178.0, 167.0]]}
+{"id": "dev:train:ordinal:07541#P3", "orig_id": "dev:train:ordinal:07541", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[96.0, 94.0, 178.0, 167.0]]}
+{"id": "dev:train:ordinal:07541#P4", "orig_id": "dev:train:ordinal:07541", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[96.0, 94.0, 178.0, 167.0]]}
+{"id": "dev:train:ordinal:07542#P0", "orig_id": "dev:train:ordinal:07542", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[-1.0, 265.0, 179.0, 499.0]]}
+{"id": "dev:train:ordinal:07542#P1", "orig_id": "dev:train:ordinal:07542", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[-1.0, 265.0, 179.0, 499.0]]}
+{"id": "dev:train:ordinal:07542#P2", "orig_id": "dev:train:ordinal:07542", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[-1.0, 265.0, 179.0, 499.0]]}
+{"id": "dev:train:ordinal:07542#P3", "orig_id": "dev:train:ordinal:07542", "variant": "P3", "category": "ordinal", "status": "selected", "boxes": [[-1.0, 265.0, 179.0, 499.0]]}
+{"id": "dev:train:ordinal:07542#P4", "orig_id": "dev:train:ordinal:07542", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[-1.0, 265.0, 179.0, 499.0]]}
+{"id": "dev:train:ordinal:07543#P0", "orig_id": "dev:train:ordinal:07543", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[623.0, 401.0, 707.0, 496.0]]}
+{"id": "dev:train:ordinal:07543#P1", "orig_id": "dev:train:ordinal:07543", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[623.0, 401.0, 707.0, 496.0]]}
+{"id": "dev:train:ordinal:07543#P2", "orig_id": "dev:train:ordinal:07543", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[623.0, 401.0, 707.0, 496.0]]}
+{"id": "dev:train:ordinal:07543#P3", "orig_id": "dev:train:ordinal:07543", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[623.0, 401.0, 707.0, 496.0]]}
+{"id": "dev:train:ordinal:07543#P4", "orig_id": "dev:train:ordinal:07543", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[623.0, 401.0, 707.0, 496.0]]}
+{"id": "dev:train:ordinal:07547#P0", "orig_id": "dev:train:ordinal:07547", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[246.0, 93.0, 279.0, 142.0]]}
+{"id": "dev:train:ordinal:07547#P1", "orig_id": "dev:train:ordinal:07547", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[246.0, 93.0, 279.0, 142.0]]}
+{"id": "dev:train:ordinal:07547#P2", "orig_id": "dev:train:ordinal:07547", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[246.0, 93.0, 279.0, 142.0]]}
+{"id": "dev:train:ordinal:07547#P3", "orig_id": "dev:train:ordinal:07547", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[246.0, 93.0, 279.0, 142.0]]}
+{"id": "dev:train:ordinal:07547#P4", "orig_id": "dev:train:ordinal:07547", "variant": "P4", "category": "ordinal", "status": "selected (reordered)", "boxes": [[246.0, 93.0, 279.0, 142.0]]}
+{"id": "dev:train:ordinal:07548#P0", "orig_id": "dev:train:ordinal:07548", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[344.0, 129.0, 450.0, 255.0]]}
+{"id": "dev:train:ordinal:07548#P1", "orig_id": "dev:train:ordinal:07548", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[344.0, 129.0, 450.0, 255.0]]}
+{"id": "dev:train:ordinal:07548#P2", "orig_id": "dev:train:ordinal:07548", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[344.0, 129.0, 450.0, 255.0]]}
+{"id": "dev:train:ordinal:07548#P3", "orig_id": "dev:train:ordinal:07548", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[344.0, 129.0, 450.0, 255.0]]}
+{"id": "dev:train:ordinal:07548#P4", "orig_id": "dev:train:ordinal:07548", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[344.0, 129.0, 450.0, 255.0]]}
+{"id": "dev:train:ordinal:07550#P0", "orig_id": "dev:train:ordinal:07550", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[76.0, 409.0, 232.0, 576.0]]}
+{"id": "dev:train:ordinal:07550#P1", "orig_id": "dev:train:ordinal:07550", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[76.0, 409.0, 232.0, 576.0]]}
+{"id": "dev:train:ordinal:07550#P2", "orig_id": "dev:train:ordinal:07550", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[76.0, 409.0, 232.0, 576.0]]}
+{"id": "dev:train:ordinal:07550#P3", "orig_id": "dev:train:ordinal:07550", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[76.0, 409.0, 232.0, 576.0]]}
+{"id": "dev:train:ordinal:07550#P4", "orig_id": "dev:train:ordinal:07550", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[76.0, 409.0, 232.0, 576.0]]}
+{"id": "dev:train:ordinal:07552#P0", "orig_id": "dev:train:ordinal:07552", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[135.0, 410.0, 427.0, 644.0]]}
+{"id": "dev:train:ordinal:07552#P1", "orig_id": "dev:train:ordinal:07552", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[135.0, 410.0, 427.0, 644.0]]}
+{"id": "dev:train:ordinal:07552#P2", "orig_id": "dev:train:ordinal:07552", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[135.0, 410.0, 427.0, 644.0]]}
+{"id": "dev:train:ordinal:07552#P3", "orig_id": "dev:train:ordinal:07552", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[135.0, 410.0, 427.0, 644.0]]}
+{"id": "dev:train:ordinal:07552#P4", "orig_id": "dev:train:ordinal:07552", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[135.0, 410.0, 427.0, 644.0]]}
+{"id": "dev:train:ordinal:07554#P0", "orig_id": "dev:train:ordinal:07554", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[351.0, 351.0, 372.0, 395.0]]}
+{"id": "dev:train:ordinal:07554#P1", "orig_id": "dev:train:ordinal:07554", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[351.0, 351.0, 372.0, 395.0]]}
+{"id": "dev:train:ordinal:07554#P2", "orig_id": "dev:train:ordinal:07554", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[351.0, 351.0, 372.0, 395.0]]}
+{"id": "dev:train:ordinal:07554#P3", "orig_id": "dev:train:ordinal:07554", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[351.0, 351.0, 372.0, 395.0]]}
+{"id": "dev:train:ordinal:07554#P4", "orig_id": "dev:train:ordinal:07554", "variant": "P4", "category": "ordinal", "status": "selected (reordered)", "boxes": [[351.0, 351.0, 372.0, 395.0]]}
+{"id": "dev:train:ordinal:07557#P0", "orig_id": "dev:train:ordinal:07557", "variant": "P0", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07557#P1", "orig_id": "dev:train:ordinal:07557", "variant": "P1", "category": "ordinal", "status": "no_selection (reordered)", "boxes": []}
+{"id": "dev:train:ordinal:07557#P2", "orig_id": "dev:train:ordinal:07557", "variant": "P2", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07557#P3", "orig_id": "dev:train:ordinal:07557", "variant": "P3", "category": "ordinal", "status": "no_selection (reordered)", "boxes": []}
+{"id": "dev:train:ordinal:07557#P4", "orig_id": "dev:train:ordinal:07557", "variant": "P4", "category": "ordinal", "status": "no_selection (reordered)", "boxes": []}
+{"id": "dev:train:ordinal:07560#P0", "orig_id": "dev:train:ordinal:07560", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[513.0, 306.0, 575.0, 403.0]]}
+{"id": "dev:train:ordinal:07560#P1", "orig_id": "dev:train:ordinal:07560", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[513.0, 306.0, 575.0, 403.0]]}
+{"id": "dev:train:ordinal:07560#P2", "orig_id": "dev:train:ordinal:07560", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[513.0, 306.0, 575.0, 403.0]]}
+{"id": "dev:train:ordinal:07560#P3", "orig_id": "dev:train:ordinal:07560", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[513.0, 306.0, 575.0, 403.0]]}
+{"id": "dev:train:ordinal:07560#P4", "orig_id": "dev:train:ordinal:07560", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[513.0, 306.0, 575.0, 403.0]]}
+{"id": "dev:train:ordinal:07561#P0", "orig_id": "dev:train:ordinal:07561", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[672.0, 436.0, 813.0, 539.0]]}
+{"id": "dev:train:ordinal:07561#P1", "orig_id": "dev:train:ordinal:07561", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[672.0, 436.0, 813.0, 539.0]]}
+{"id": "dev:train:ordinal:07561#P2", "orig_id": "dev:train:ordinal:07561", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[672.0, 436.0, 813.0, 539.0]]}
+{"id": "dev:train:ordinal:07561#P3", "orig_id": "dev:train:ordinal:07561", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[672.0, 436.0, 813.0, 539.0]]}
+{"id": "dev:train:ordinal:07561#P4", "orig_id": "dev:train:ordinal:07561", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[672.0, 436.0, 813.0, 539.0]]}
+{"id": "dev:train:ordinal:07562#P0", "orig_id": "dev:train:ordinal:07562", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]]}
+{"id": "dev:train:ordinal:07562#P1", "orig_id": "dev:train:ordinal:07562", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]]}
+{"id": "dev:train:ordinal:07562#P2", "orig_id": "dev:train:ordinal:07562", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]]}
+{"id": "dev:train:ordinal:07562#P3", "orig_id": "dev:train:ordinal:07562", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]]}
+{"id": "dev:train:ordinal:07562#P4", "orig_id": "dev:train:ordinal:07562", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]]}
+{"id": "dev:train:ordinal:07563#P0", "orig_id": "dev:train:ordinal:07563", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[388.0, 734.0, 591.0, 989.0]]}
+{"id": "dev:train:ordinal:07563#P1", "orig_id": "dev:train:ordinal:07563", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[388.0, 734.0, 591.0, 989.0]]}
+{"id": "dev:train:ordinal:07563#P2", "orig_id": "dev:train:ordinal:07563", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[388.0, 734.0, 591.0, 989.0]]}
+{"id": "dev:train:ordinal:07563#P3", "orig_id": "dev:train:ordinal:07563", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[388.0, 734.0, 591.0, 989.0]]}
+{"id": "dev:train:ordinal:07563#P4", "orig_id": "dev:train:ordinal:07563", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[388.0, 734.0, 591.0, 989.0]]}
+{"id": "dev:train:ordinal:07565#P0", "orig_id": "dev:train:ordinal:07565", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[211.0, 401.0, 231.0, 450.0]]}
+{"id": "dev:train:ordinal:07565#P1", "orig_id": "dev:train:ordinal:07565", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[211.0, 401.0, 231.0, 450.0]]}
+{"id": "dev:train:ordinal:07565#P2", "orig_id": "dev:train:ordinal:07565", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[211.0, 401.0, 231.0, 450.0]]}
+{"id": "dev:train:ordinal:07565#P3", "orig_id": "dev:train:ordinal:07565", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[211.0, 401.0, 231.0, 450.0]]}
+{"id": "dev:train:ordinal:07565#P4", "orig_id": "dev:train:ordinal:07565", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[211.0, 401.0, 231.0, 450.0]]}
+{"id": "dev:train:ordinal:07570#P0", "orig_id": "dev:train:ordinal:07570", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[49.0, 243.0, 119.0, 396.0]]}
+{"id": "dev:train:ordinal:07570#P1", "orig_id": "dev:train:ordinal:07570", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[49.0, 243.0, 119.0, 396.0]]}
+{"id": "dev:train:ordinal:07570#P2", "orig_id": "dev:train:ordinal:07570", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[49.0, 243.0, 119.0, 396.0]]}
+{"id": "dev:train:ordinal:07570#P3", "orig_id": "dev:train:ordinal:07570", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[49.0, 243.0, 119.0, 396.0]]}
+{"id": "dev:train:ordinal:07570#P4", "orig_id": "dev:train:ordinal:07570", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[49.0, 243.0, 119.0, 396.0]]}
+{"id": "dev:train:ordinal:07571#P0", "orig_id": "dev:train:ordinal:07571", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[309.0, 76.0, 351.0, 174.0]]}
+{"id": "dev:train:ordinal:07571#P1", "orig_id": "dev:train:ordinal:07571", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[309.0, 76.0, 351.0, 174.0]]}
+{"id": "dev:train:ordinal:07571#P2", "orig_id": "dev:train:ordinal:07571", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[309.0, 76.0, 351.0, 174.0]]}
+{"id": "dev:train:ordinal:07571#P3", "orig_id": "dev:train:ordinal:07571", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[309.0, 76.0, 351.0, 174.0]]}
+{"id": "dev:train:ordinal:07571#P4", "orig_id": "dev:train:ordinal:07571", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[309.0, 76.0, 351.0, 174.0]]}
+{"id": "dev:train:ordinal:07577#P0", "orig_id": "dev:train:ordinal:07577", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[303.0, 366.0, 330.0, 439.0]]}
+{"id": "dev:train:ordinal:07577#P1", "orig_id": "dev:train:ordinal:07577", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[303.0, 366.0, 330.0, 439.0]]}
+{"id": "dev:train:ordinal:07577#P2", "orig_id": "dev:train:ordinal:07577", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[303.0, 366.0, 330.0, 439.0]]}
+{"id": "dev:train:ordinal:07577#P3", "orig_id": "dev:train:ordinal:07577", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[303.0, 366.0, 330.0, 439.0]]}
+{"id": "dev:train:ordinal:07577#P4", "orig_id": "dev:train:ordinal:07577", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[303.0, 366.0, 330.0, 439.0]]}
+{"id": "dev:train:ordinal:07584#P0", "orig_id": "dev:train:ordinal:07584", "variant": "P0", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07584#P1", "orig_id": "dev:train:ordinal:07584", "variant": "P1", "category": "ordinal", "status": "no_selection (reordered)", "boxes": []}
+{"id": "dev:train:ordinal:07584#P2", "orig_id": "dev:train:ordinal:07584", "variant": "P2", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07584#P3", "orig_id": "dev:train:ordinal:07584", "variant": "P3", "category": "ordinal", "status": "no_selection (reordered)", "boxes": []}
+{"id": "dev:train:ordinal:07584#P4", "orig_id": "dev:train:ordinal:07584", "variant": "P4", "category": "ordinal", "status": "no_selection", "boxes": []}
+{"id": "dev:train:ordinal:07593#P0", "orig_id": "dev:train:ordinal:07593", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[791.0, 387.0, 941.0, 688.0]]}
+{"id": "dev:train:ordinal:07593#P1", "orig_id": "dev:train:ordinal:07593", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[791.0, 387.0, 941.0, 688.0]]}
+{"id": "dev:train:ordinal:07593#P2", "orig_id": "dev:train:ordinal:07593", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[791.0, 387.0, 941.0, 688.0]]}
+{"id": "dev:train:ordinal:07593#P3", "orig_id": "dev:train:ordinal:07593", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[791.0, 387.0, 941.0, 688.0]]}
+{"id": "dev:train:ordinal:07593#P4", "orig_id": "dev:train:ordinal:07593", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[791.0, 387.0, 941.0, 688.0]]}
+{"id": "dev:train:ordinal:07594#P0", "orig_id": "dev:train:ordinal:07594", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[1189.0, 408.0, 1392.0, 742.0]]}
+{"id": "dev:train:ordinal:07594#P1", "orig_id": "dev:train:ordinal:07594", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[1189.0, 408.0, 1392.0, 742.0]]}
+{"id": "dev:train:ordinal:07594#P2", "orig_id": "dev:train:ordinal:07594", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[1189.0, 408.0, 1392.0, 742.0]]}
+{"id": "dev:train:ordinal:07594#P3", "orig_id": "dev:train:ordinal:07594", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[1189.0, 408.0, 1392.0, 742.0]]}
+{"id": "dev:train:ordinal:07594#P4", "orig_id": "dev:train:ordinal:07594", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[1189.0, 408.0, 1392.0, 742.0]]}
+{"id": "dev:train:ordinal:07595#P0", "orig_id": "dev:train:ordinal:07595", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[915.0, 806.0, 1012.0, 962.0]]}
+{"id": "dev:train:ordinal:07595#P1", "orig_id": "dev:train:ordinal:07595", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[915.0, 806.0, 1012.0, 962.0]]}
+{"id": "dev:train:ordinal:07595#P2", "orig_id": "dev:train:ordinal:07595", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[915.0, 806.0, 1012.0, 962.0]]}
+{"id": "dev:train:ordinal:07595#P3", "orig_id": "dev:train:ordinal:07595", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[915.0, 806.0, 1012.0, 962.0]]}
+{"id": "dev:train:ordinal:07595#P4", "orig_id": "dev:train:ordinal:07595", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[915.0, 806.0, 1012.0, 962.0]]}
+{"id": "dev:train:ordinal:07596#P0", "orig_id": "dev:train:ordinal:07596", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[798.0, 107.0, 880.0, 251.0]]}
+{"id": "dev:train:ordinal:07596#P1", "orig_id": "dev:train:ordinal:07596", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[798.0, 107.0, 880.0, 251.0]]}
+{"id": "dev:train:ordinal:07596#P2", "orig_id": "dev:train:ordinal:07596", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[798.0, 107.0, 880.0, 251.0]]}
+{"id": "dev:train:ordinal:07596#P3", "orig_id": "dev:train:ordinal:07596", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[798.0, 107.0, 880.0, 251.0]]}
+{"id": "dev:train:ordinal:07596#P4", "orig_id": "dev:train:ordinal:07596", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[798.0, 107.0, 880.0, 251.0]]}
+{"id": "dev:train:ordinal:07597#P0", "orig_id": "dev:train:ordinal:07597", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[780.0, 570.0, 970.0, 997.0]]}
+{"id": "dev:train:ordinal:07597#P1", "orig_id": "dev:train:ordinal:07597", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[780.0, 570.0, 970.0, 997.0]]}
+{"id": "dev:train:ordinal:07597#P2", "orig_id": "dev:train:ordinal:07597", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[780.0, 570.0, 970.0, 997.0]]}
+{"id": "dev:train:ordinal:07597#P3", "orig_id": "dev:train:ordinal:07597", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[780.0, 570.0, 970.0, 997.0]]}
+{"id": "dev:train:ordinal:07597#P4", "orig_id": "dev:train:ordinal:07597", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[780.0, 570.0, 970.0, 997.0]]}
+{"id": "dev:train:ordinal:07598#P0", "orig_id": "dev:train:ordinal:07598", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[400.0, 311.0, 576.0, 608.0]]}
+{"id": "dev:train:ordinal:07598#P1", "orig_id": "dev:train:ordinal:07598", "variant": "P1", "category": "ordinal", "status": "selected (reordered)", "boxes": [[400.0, 311.0, 576.0, 608.0]]}
+{"id": "dev:train:ordinal:07598#P2", "orig_id": "dev:train:ordinal:07598", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[400.0, 311.0, 576.0, 608.0]]}
+{"id": "dev:train:ordinal:07598#P3", "orig_id": "dev:train:ordinal:07598", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[400.0, 311.0, 576.0, 608.0]]}
+{"id": "dev:train:ordinal:07598#P4", "orig_id": "dev:train:ordinal:07598", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[400.0, 311.0, 576.0, 608.0]]}
+{"id": "dev:train:ordinal:07600#P0", "orig_id": "dev:train:ordinal:07600", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[755.0, 808.0, 873.0, 984.0]]}
+{"id": "dev:train:ordinal:07600#P1", "orig_id": "dev:train:ordinal:07600", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[755.0, 808.0, 873.0, 984.0]]}
+{"id": "dev:train:ordinal:07600#P2", "orig_id": "dev:train:ordinal:07600", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[755.0, 808.0, 873.0, 984.0]]}
+{"id": "dev:train:ordinal:07600#P3", "orig_id": "dev:train:ordinal:07600", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[755.0, 808.0, 873.0, 984.0]]}
+{"id": "dev:train:ordinal:07600#P4", "orig_id": "dev:train:ordinal:07600", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[755.0, 808.0, 873.0, 984.0]]}
+{"id": "dev:train:ordinal:07601#P0", "orig_id": "dev:train:ordinal:07601", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[357.0, 745.0, 516.0, 975.0]]}
+{"id": "dev:train:ordinal:07601#P1", "orig_id": "dev:train:ordinal:07601", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[357.0, 745.0, 516.0, 975.0]]}
+{"id": "dev:train:ordinal:07601#P2", "orig_id": "dev:train:ordinal:07601", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[357.0, 745.0, 516.0, 975.0]]}
+{"id": "dev:train:ordinal:07601#P3", "orig_id": "dev:train:ordinal:07601", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[357.0, 745.0, 516.0, 975.0]]}
+{"id": "dev:train:ordinal:07601#P4", "orig_id": "dev:train:ordinal:07601", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[357.0, 745.0, 516.0, 975.0]]}
+{"id": "dev:train:ordinal:07602#P0", "orig_id": "dev:train:ordinal:07602", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[499.0, 593.0, 650.0, 932.0]]}
+{"id": "dev:train:ordinal:07602#P1", "orig_id": "dev:train:ordinal:07602", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[499.0, 593.0, 650.0, 932.0]]}
+{"id": "dev:train:ordinal:07602#P2", "orig_id": "dev:train:ordinal:07602", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[499.0, 593.0, 650.0, 932.0]]}
+{"id": "dev:train:ordinal:07602#P3", "orig_id": "dev:train:ordinal:07602", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[499.0, 593.0, 650.0, 932.0]]}
+{"id": "dev:train:ordinal:07602#P4", "orig_id": "dev:train:ordinal:07602", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[499.0, 593.0, 650.0, 932.0]]}
+{"id": "dev:train:ordinal:07604#P0", "orig_id": "dev:train:ordinal:07604", "variant": "P0", "category": "ordinal", "status": "selected", "boxes": [[413.0, 585.0, 626.0, 992.0]]}
+{"id": "dev:train:ordinal:07604#P1", "orig_id": "dev:train:ordinal:07604", "variant": "P1", "category": "ordinal", "status": "selected", "boxes": [[413.0, 585.0, 626.0, 992.0]]}
+{"id": "dev:train:ordinal:07604#P2", "orig_id": "dev:train:ordinal:07604", "variant": "P2", "category": "ordinal", "status": "selected", "boxes": [[413.0, 585.0, 626.0, 992.0]]}
+{"id": "dev:train:ordinal:07604#P3", "orig_id": "dev:train:ordinal:07604", "variant": "P3", "category": "ordinal", "status": "selected (reordered)", "boxes": [[413.0, 585.0, 626.0, 992.0]]}
+{"id": "dev:train:ordinal:07604#P4", "orig_id": "dev:train:ordinal:07604", "variant": "P4", "category": "ordinal", "status": "selected", "boxes": [[413.0, 585.0, 626.0, 992.0]]}

@@ -1,0 +1,12 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt": "prompts/api_depth_desc_c5g.prompt",
+ "set": "dev",
+ "tag": "e27_dev_7B_depth_desc_c5g_greedy",
+ "manifest": "openref_e27_dev.jsonl",
+ "max_new_tokens": 320,
+ "batch_size": 8,
+ "decoding": "greedy",
+ "peak_mib": 20276,
+ "elapsed_s_this_run": 249.2
+}

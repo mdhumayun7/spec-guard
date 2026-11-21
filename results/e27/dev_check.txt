@@ -1,0 +1,5 @@
+C5-G 7B: rows 200/200, parse 200, marker 0, exec 200, two-clause group_lines by variant {'P0': [29, 30], 'P1': [30, 30], 'P2': [30, 30], 'P3': [30, 30], 'P4': [30, 30]}, kinds {'patch': 199, 'error': 1}, control passed
+C5-G DeepSeek-Coder-V2-Lite: rows 200/200, parse 200, marker 143, exec 200, two-clause group_lines by variant {'P0': [30, 30], 'P1': [30, 30], 'P2': [30, 30], 'P3': [30, 30], 'P4': [30, 30]}, kinds {'list': 21, 'patch': 171, 'error': 8}, control passed
+S1: records 200/200, control passed
+S3-N normaliser: records 200/200, parsed by the E17 parser per variant {'P0': [40, 40], 'P1': [26, 40], 'P2': [40, 40], 'P3': [10, 40], 'P4': [37, 40]}, control passed
+E27 dev control passed

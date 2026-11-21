@@ -1925,3 +1925,21 @@ not run.
 Jobs. scripts/run_e27.sh <qwen7b|deepseek|s1|norm> <dev|test>, two at a time: dev first, then
 scripts/e27_dev_check.py, the freeze tag e27-frozen, then test once per system, then
 scripts/e27_rule.py s3 (offline) and scripts/e27_analyze.py. Estimated compute about 3 GPU-hours.
+
+### E27 amendment 1 (2026-11-21, after the dev control, before the freeze and any test job; no F1 computed)
+
+The dev control passed (jobs 33853 to 33856). The normaliser answered every dev row, but the E17
+parser read only 26 of 40 P1 lines and 10 of 40 P3 lines. Every unreadable line inspected had the
+correct sides, indices, units and noun in the paraphrase's own clause order, for example
+"from top {third} peach from left {second} column" for "the third peach from the top in the second
+column from the left". The template requires the row or column clause first. Scoring these as
+failures would measure the normaliser's word order, not its reading of the expression, and would
+weaken the baseline.
+
+Change. scripts/e27_rule.py, mode s3n only: when the E17 parser cannot read a normalised line, a
+line with exactly two "from <side> {<ordinal>}" clauses, one of them naming a row or column, is
+rewritten with that clause first and parsed again by the unchanged E17 parser; such rows carry the
+status "reordered" and are counted. Mode s3, the normaliser prompt, every program system and S1
+are unchanged. The change can only help the baseline, so it is conservative for H1 to H5 and for
+the undirected comparison with S3-N. The dev check is repeated with the amended reader (status
+counts only) before the freeze.

@@ -1,0 +1,25 @@
+{
+ "mode": "s3n",
+ "manifest": "openref_e27_dev.jsonl",
+ "tau": 0.4,
+ "alpha": 0.3,
+ "nms": 0.5,
+ "status": {
+  "P0 no_selection": 5,
+  "P0 selected": 35,
+  "P1 no_selection": 3,
+  "P1 no_selection (reordered)": 2,
+  "P1 selected": 23,
+  "P1 selected (reordered)": 12,
+  "P2 no_selection": 5,
+  "P2 selected": 35,
+  "P3 no_selection": 2,
+  "P3 no_selection (reordered)": 3,
+  "P3 selected": 8,
+  "P3 selected (reordered)": 27,
+  "P4 no_selection": 4,
+  "P4 no_selection (reordered)": 1,
+  "P4 selected": 33,
+  "P4 selected (reordered)": 2
+ }
+}

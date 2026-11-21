@@ -1,0 +1,12 @@
+{
+ "set": "dev",
+ "tag": "e27_dev",
+ "manifest": "openref_e27_dev.jsonl",
+ "checkpoint": "Qwen/Qwen3-VL-8B-Instruct",
+ "prompt": "Locate every object that matches the description \"{expr}\". Report bbox coordinates in JSON format.",
+ "max_new_tokens": 1536,
+ "scaling": "normalised 0-1000 (D31)",
+ "rows": 200,
+ "peak_mib": 21863,
+ "elapsed_s_this_run": 719.9
+}
