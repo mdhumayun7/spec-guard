@@ -26,6 +26,11 @@ Hypotheses:
   H3  Router minus S1 on ordinals, template (n 195) and paraphrase (n 192): both lower bounds above zero.
   H4  Router minus S1 on multi-target: lower bound above zero.
   H5  Router minus S1 on all 1,681 template rows: lower bound above zero.
+Amendment 1 (before the freeze): the router is the amended one (query-preservation check,
+scripts/e28_route.preserved); the router as registered is scored on the same rows and reported
+with the same comparisons. Also descriptive: mean latency per row (normaliser share, template or
+program, S1) and an oracle bound that picks the better of template and program per row (an upper
+bound, never an accuracy).
 Reported, no direction predicted: router minus S3-N on ordinal paraphrases; router minus S1 on
 single-target; router minus C5-G on template ordinals. Descriptive: route-T share per category and
 variant; F1 of misrouted multi-target and single-target rows.
@@ -107,15 +112,17 @@ def main():
     tex = boxes(tpath)
     meta = json.load(open(str(tpath).replace(".jsonl", "_meta.json")))
     t_ids = {i for i, x in routes.items() if x["route"] == "T"}
-    out["control"]["d_template_exec"] = {"passed": set(tex) == t_ids and meta["tau"] == 0.4
+    t_reg = {i for i, x in routes.items() if x["route_registered"] == "T"}
+    out["control"]["d_template_exec"] = {"passed": set(tex) == t_reg and t_ids <= t_reg and meta["tau"] == 0.4
                                          and meta.get("primitives") == "grouping" and meta.get("manifest") == MAN.name,
-                                         "n_T": len(t_ids), "kinds": meta.get("return_kinds_this_run")}
+                                         "n_T": len(t_ids), "n_T_registered": len(t_reg), "kinds": meta.get("return_kinds_this_run")}
 
     c5g = {**boxes(C5G["e17"]), **boxes(C5G["e27"])}
     s1 = {**boxes(S1["e17"]), **boxes(S1["e27"])}
     f = {}
     f["Router"] = {i: score_sample(rows[i], tex[i] if i in t_ids else c5g[i])["f1"] for i in rows}
     f["C5-G Qwen"] = {i: score_sample(rows[i], c5g[i])["f1"] for i in rows}
+    f["Router as registered"] = {i: score_sample(rows[i], tex[i] if i in t_reg else c5g[i])["f1"] for i in rows}
     f["S1 Qwen3-VL-8B"] = {i: score_sample(rows[i], s1[i])["f1"] for i in rows}
     s3 = {x["id"]: x["f1"] for x in map(json.loads, open(S3))}
     s3n_b = boxes(S3N)
@@ -142,6 +149,7 @@ def main():
     for c in ("ordinal", "multi", "single"):
         ids = tmpl[c]
         out["route_T_share"][f"{c} template"] = [sum(i in t_ids for i in ids), len(ids)]
+        out["route_T_share"][f"{c} template, as registered"] = [sum(i in t_reg for i in ids), len(ids)]
     for v in PARA:
         ids = [f"{o}#{v}" for o in origs]
         out["route_T_share"][f"ordinal {v}"] = [sum(i in t_ids for i in ids), len(ids)]
@@ -160,7 +168,25 @@ def main():
         "Router minus S3-N, ordinal paraphrase (no direction predicted)": paired(para["Router"], para["S3-N"], origs),
         "Router minus S1, single (no direction predicted)": paired(R, V, tmpl["single"]),
         "Router minus C5-G, ordinal template (no direction predicted)": paired(R, C, tmpl["ordinal"]),
+        "As registered minus C5-G, ordinal paraphrase": paired(para["Router as registered"], para["C5-G Qwen"], origs),
+        "As registered minus C5-G, multi": paired(f["Router as registered"], C, tmpl["multi"]),
+        "As registered minus C5-G, single": paired(f["Router as registered"], C, tmpl["single"]),
+        "As registered minus S1, all template rows": paired(f["Router as registered"], V, all_t),
     }
+    tf = {i: score_sample(rows[i], tex[i])["f1"] for i in t_reg}
+    orc = {i: max(tf.get(i, 0.0), C[i]) for i in rows}
+    out["oracle_upper_bound_not_accuracy"] = {"all_template_rows": mean(orc, all_t),
+                                              "ordinal_paraphrase": mean({o: sum(orc[f"{o}#{v}"] for v in PARA) / 4 for o in origs}, origs)}
+    lat = {}
+    for name, path, key in (("template exec", tpath, "exec_latency_s"), ("C5-G exec, template rows", C5G["e17"], "exec_latency_s"),
+                            ("S1, template rows", S1["e17"], "latency_s")):
+        v = [x[key] for x in map(json.loads, open(path)) if x.get(key) is not None]
+        lat[name] = round(sum(v) / len(v), 3) if v else None
+    gen = [x["gen_latency_s"] for x in map(json.loads, open(REPO / "results/e25/programs/test_7B_depth_desc_c5g_greedy_programs.jsonl"))]
+    lat["C5-G generation, template rows"] = round(sum(gen) / len(gen), 3)
+    nm = json.load(open(E / "norm/e28_test_normalised_meta.json"))
+    lat["normaliser per row (elapsed / rows, batch 8)"] = round(nm["elapsed_s_this_run"] / len(rows), 3)
+    out["latency_s_descriptive"] = lat
     out["comparisons"] = cmp_
     H = {}
     if out["control_passed"]:

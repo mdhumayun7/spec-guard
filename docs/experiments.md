@@ -2061,3 +2061,29 @@ RefCOCO; no retraining.
 
 Jobs. scripts/run_e28.sh dev, then scripts/e28_dev_check.py, the freeze tag e28-frozen, then
 scripts/run_e28.sh test once, then scripts/e28_analyze.py. Estimated compute under 1 GPU-hour.
+
+### E28 amendment 1 (2026-11-21, after the dev control, before the freeze and any test job; no F1 computed)
+
+The dev control passed (job 33884), but the route-T share showed a design fault: the normaliser,
+asked to write every expression in template form, wrote "from left {first} <noun>" for 29 of 50
+multi-target and 26 of 50 single-target dev expressions that state no ordinal ("black car" ->
+"from left {first} black car"). Such rows would be answered by a template program instead of the
+program, which the registration anticipated under H2 ("the route needs a stricter check").
+
+Change. Route T now also requires a decidable query-preservation check
+(scripts/e28_route.preserved): every clause of the parsed template must be stated in the original
+expression, namely its side word, its index (an ordinal word, misspelling or number read by the E17
+ordinal_value, or, for index 1, a superlative such as "leftmost" or "top row"), and for a line
+clause its unit word. The check uses the expression and the normaliser's line only; no label or
+answer. Checked before the freeze on the archived E27 normaliser outputs (E27 rows are already
+analysed): it keeps every one of the 200 dev lines, and of the 959 parsed test lines it rejects 9,
+each of which states a different unit or index than the expression (for example "the third peach
+from the top of the third column from the left" -> "from left {third} column from top {first}
+peach"); those rows go to the program. Synthetic checks: "black car", "the man on the left" ->
+rejected; "leftmost person", P0 templates with misspellings ("{nineth}") -> kept.
+
+The amended router is primary for H1 to H5. The router as registered is scored on the same rows
+from the same run (template programs are written for every row routed T as registered, a
+superset) and reported with the same comparisons. Added descriptives: mean latency per row and an
+oracle bound (upper bound, never an accuracy). No prompt, parser, primitive, executor or program
+changes; the dev check is repeated with the amended routes before the freeze.

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt": "prompts/e27_normalise.prompt",
+ "manifest": "openref_e28_dev.jsonl",
+ "decoding": "greedy",
+ "max_new_tokens": 48,
+ "batch_size": 8,
+ "elapsed_s_this_run": 24.4
+}

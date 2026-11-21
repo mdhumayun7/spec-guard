@@ -1,0 +1,265 @@
+{"id": "dev:train:multi:00815", "category": "multi", "kind": "patch", "boxes": [[69.0, 108.0, 134.0, 167.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 10.055}
+{"id": "dev:train:multi:00816", "category": "multi", "kind": "patch", "boxes": [[233.0, -2.0, 282.0, 31.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.694}
+{"id": "dev:train:multi:00817", "category": "multi", "kind": "patch", "boxes": [[293.0, 172.0, 360.0, 251.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.689}
+{"id": "dev:train:multi:00818", "category": "multi", "kind": "patch", "boxes": [[1033.0, 183.0, 1094.0, 262.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.657}
+{"id": "dev:train:multi:00822", "category": "multi", "kind": "patch", "boxes": [[-1.0, 482.0, 189.0, 605.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.619}
+{"id": "dev:train:multi:00823", "category": "multi", "kind": "patch", "boxes": [[-3.0, 684.0, 184.0, 886.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.537}
+{"id": "dev:train:multi:00827", "category": "multi", "kind": "patch", "boxes": [[435.0, 21.0, 638.0, 184.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.52}
+{"id": "dev:train:multi:00833", "category": "multi", "kind": "patch", "boxes": [[782.0, 360.0, 907.0, 408.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.535}
+{"id": "dev:train:multi:00836", "category": "multi", "kind": "patch", "boxes": [[617.0, 505.0, 739.0, 666.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.582}
+{"id": "dev:train:multi:00837", "category": "multi", "kind": "patch", "boxes": [[236.0, 780.0, 581.0, 947.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.585}
+{"id": "dev:train:multi:00838", "category": "multi", "kind": "patch", "boxes": [[630.0, 372.0, 672.0, 400.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.5}
+{"id": "dev:train:multi:00839", "category": "multi", "kind": "patch", "boxes": [[467.0, 716.0, 805.0, 980.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.597}
+{"id": "dev:train:multi:00840", "category": "multi", "kind": "patch", "boxes": [[98.0, 481.0, 225.0, 540.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.585}
+{"id": "dev:train:multi:00841", "category": "multi", "kind": "patch", "boxes": [[1.0, 430.0, 43.0, 476.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.62}
+{"id": "dev:train:multi:00842", "category": "multi", "kind": "patch", "boxes": [[601.0, 496.0, 686.0, 600.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.576}
+{"id": "dev:train:multi:00843", "category": "multi", "kind": "patch", "boxes": [[781.0, 835.0, 891.0, 987.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.597}
+{"id": "dev:train:multi:00845", "category": "multi", "kind": "patch", "boxes": [[567.0, 334.0, 639.0, 469.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.571}
+{"id": "dev:train:multi:00846", "category": "multi", "kind": "patch", "boxes": [[639.0, 960.0, 688.0, 1048.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.57}
+{"id": "dev:train:multi:00847", "category": "multi", "kind": "patch", "boxes": [[541.0, 473.0, 604.0, 507.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.608}
+{"id": "dev:train:multi:00848", "category": "multi", "kind": "patch", "boxes": [[266.0, 490.0, 426.0, 570.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.574}
+{"id": "dev:train:multi:00849", "category": "multi", "kind": "patch", "boxes": [[204.0, 736.0, 530.0, 911.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.602}
+{"id": "dev:train:multi:00851", "category": "multi", "kind": "patch", "boxes": [[469.0, 783.0, 599.0, 1019.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.568}
+{"id": "dev:train:multi:00852", "category": "multi", "kind": "patch", "boxes": [[97.0, 506.0, 279.0, 800.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.616}
+{"id": "dev:train:multi:00853", "category": "multi", "kind": "patch", "boxes": [[971.0, 100.0, 989.0, 112.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.585}
+{"id": "dev:train:multi:00854", "category": "multi", "kind": "patch", "boxes": [[7.0, 560.0, 88.0, 635.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.604}
+{"id": "dev:train:multi:00858", "category": "multi", "kind": "patch", "boxes": [[590.0, 264.0, 616.0, 291.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.562}
+{"id": "dev:train:multi:00861", "category": "multi", "kind": "patch", "boxes": [[955.0, 337.0, 1009.0, 455.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.572}
+{"id": "dev:train:multi:00862", "category": "multi", "kind": "patch", "boxes": [[1105.0, 496.0, 1275.0, 625.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.573}
+{"id": "dev:train:multi:00864", "category": "multi", "kind": "patch", "boxes": [[1025.0, 147.0, 1128.0, 254.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.568}
+{"id": "dev:train:single:01449", "category": "single", "kind": "patch", "boxes": [[682.0, 607.0, 842.0, 856.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.581}
+{"id": "dev:train:single:01450", "category": "single", "kind": "patch", "boxes": [[327.0, 592.0, 552.0, 730.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.536}
+{"id": "dev:train:single:01451", "category": "single", "kind": "patch", "boxes": [[397.0, 303.0, 483.0, 427.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.473}
+{"id": "dev:train:single:01452", "category": "single", "kind": "patch", "boxes": [[577.0, 18.0, 615.0, 53.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.486}
+{"id": "dev:train:single:01453", "category": "single", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.465}
+{"id": "dev:train:single:01454", "category": "single", "kind": "patch", "boxes": [[918.0, 134.0, 990.0, 161.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.601}
+{"id": "dev:train:single:01455", "category": "single", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.719}
+{"id": "dev:train:single:01457", "category": "single", "kind": "patch", "boxes": [[685.0, 282.0, 738.0, 315.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.696}
+{"id": "dev:train:single:01460", "category": "single", "kind": "patch", "boxes": [[367.0, 633.0, 548.0, 724.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.632}
+{"id": "dev:train:single:01462", "category": "single", "kind": "patch", "boxes": [[382.0, 677.0, 497.0, 818.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.683}
+{"id": "dev:train:single:01471", "category": "single", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.688}
+{"id": "dev:train:single:01475", "category": "single", "kind": "patch", "boxes": [[911.0, 780.0, 1039.0, 933.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.573}
+{"id": "dev:train:single:01476", "category": "single", "kind": "patch", "boxes": [[187.0, 548.0, 627.0, 1050.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.714}
+{"id": "dev:train:single:01478", "category": "single", "kind": "patch", "boxes": [[345.0, 473.0, 493.0, 607.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.739}
+{"id": "dev:train:single:01479", "category": "single", "kind": "patch", "boxes": [[446.0, 536.0, 545.0, 688.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.759}
+{"id": "dev:train:single:01480", "category": "single", "kind": "patch", "boxes": [[470.0, 281.0, 524.0, 380.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.757}
+{"id": "dev:train:single:01481", "category": "single", "kind": "patch", "boxes": [[401.0, 642.0, 466.0, 772.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.741}
+{"id": "dev:train:single:01483", "category": "single", "kind": "patch", "boxes": [[573.0, 43.0, 587.0, 82.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.743}
+{"id": "dev:train:single:01484", "category": "single", "kind": "patch", "boxes": [[815.0, 764.0, 905.0, 962.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.727}
+{"id": "dev:train:single:01485", "category": "single", "kind": "patch", "boxes": [[886.0, 541.0, 1051.0, 758.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.721}
+{"id": "dev:train:single:01487", "category": "single", "kind": "patch", "boxes": [[1257.0, 247.0, 1401.0, 346.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.735}
+{"id": "dev:train:single:01488", "category": "single", "kind": "patch", "boxes": [[978.0, 446.0, 1194.0, 543.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.714}
+{"id": "dev:train:single:01489", "category": "single", "kind": "patch", "boxes": [[173.0, 340.0, 325.0, 496.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.601}
+{"id": "dev:train:single:01490", "category": "single", "kind": "patch", "boxes": [[600.0, 667.0, 629.0, 721.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.567}
+{"id": "dev:train:single:01495", "category": "single", "kind": "patch", "boxes": [[75.0, 446.0, 100.0, 490.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.713}
+{"id": "dev:train:single:01497", "category": "single", "kind": "patch", "boxes": [[591.0, 281.0, 675.0, 424.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.71}
+{"id": "dev:train:ordinal:07528", "category": "ordinal", "kind": "patch", "boxes": [[382.0, 862.0, 680.0, 1191.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.694}
+{"id": "dev:train:ordinal:07529", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.714}
+{"id": "dev:train:ordinal:07530", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.681}
+{"id": "dev:train:ordinal:07531", "category": "ordinal", "kind": "patch", "boxes": [[674.0, 310.0, 707.0, 500.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.656}
+{"id": "dev:train:ordinal:07532", "category": "ordinal", "kind": "patch", "boxes": [[50.0, 172.0, 137.0, 484.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.645}
+{"id": "dev:train:ordinal:07533", "category": "ordinal", "kind": "patch", "boxes": [[424.0, 260.0, 487.0, 469.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.674}
+{"id": "dev:train:ordinal:07534", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.675}
+{"id": "dev:train:ordinal:07535", "category": "ordinal", "kind": "patch", "boxes": [[328.0, 165.0, 386.0, 290.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.632}
+{"id": "dev:train:ordinal:07536", "category": "ordinal", "kind": "patch", "boxes": [[46.0, 107.0, 245.0, 195.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.649}
+{"id": "dev:train:ordinal:07537", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 70.0, 362.0, 314.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.665}
+{"id": "dev:train:ordinal:07538", "category": "ordinal", "kind": "patch", "boxes": [[238.0, 216.0, 321.0, 259.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.791}
+{"id": "dev:train:ordinal:07539", "category": "ordinal", "kind": "patch", "boxes": [[544.0, 635.0, 903.0, 773.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.795}
+{"id": "dev:train:ordinal:07540", "category": "ordinal", "kind": "patch", "boxes": [[2.0, 177.0, 1255.0, 461.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.736}
+{"id": "dev:train:ordinal:07541", "category": "ordinal", "kind": "patch", "boxes": [[96.0, 94.0, 178.0, 167.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.762}
+{"id": "dev:train:ordinal:07542", "category": "ordinal", "kind": "patch", "boxes": [[-1.0, 265.0, 179.0, 499.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.727}
+{"id": "dev:train:ordinal:07543", "category": "ordinal", "kind": "patch", "boxes": [[623.0, 401.0, 707.0, 496.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.709}
+{"id": "dev:train:ordinal:07544", "category": "ordinal", "kind": "patch", "boxes": [[323.0, 312.0, 542.0, 516.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.706}
+{"id": "dev:train:ordinal:07545", "category": "ordinal", "kind": "patch", "boxes": [[1050.0, 440.0, 1321.0, 827.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.675}
+{"id": "dev:train:ordinal:07546", "category": "ordinal", "kind": "patch", "boxes": [[281.0, 213.0, 472.0, 287.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.67}
+{"id": "dev:train:ordinal:07547", "category": "ordinal", "kind": "patch", "boxes": [[246.0, 93.0, 279.0, 142.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.639}
+{"id": "dev:train:ordinal:07548", "category": "ordinal", "kind": "patch", "boxes": [[344.0, 129.0, 450.0, 255.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.626}
+{"id": "dev:train:ordinal:07549", "category": "ordinal", "kind": "patch", "boxes": [[297.0, 65.0, 453.0, 141.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.655}
+{"id": "dev:train:ordinal:07550", "category": "ordinal", "kind": "patch", "boxes": [[76.0, 409.0, 232.0, 576.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.673}
+{"id": "dev:train:ordinal:07551", "category": "ordinal", "kind": "patch", "boxes": [[279.0, 314.0, 435.0, 359.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.679}
+{"id": "dev:train:ordinal:07552", "category": "ordinal", "kind": "patch", "boxes": [[135.0, 410.0, 427.0, 644.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.68}
+{"id": "dev:train:ordinal:07553", "category": "ordinal", "kind": "patch", "boxes": [[1714.0, 2644.0, 2779.0, 3085.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.882}
+{"id": "dev:train:ordinal:07554", "category": "ordinal", "kind": "patch", "boxes": [[351.0, 351.0, 372.0, 395.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.674}
+{"id": "dev:train:ordinal:07555", "category": "ordinal", "kind": "patch", "boxes": [[101.0, 174.0, 151.0, 206.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.65}
+{"id": "dev:train:ordinal:07556", "category": "ordinal", "kind": "patch", "boxes": [[0.0, 164.0, 139.0, 259.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.656}
+{"id": "dev:train:ordinal:07557", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.648}
+{"id": "dev:train:ordinal:07558", "category": "ordinal", "kind": "patch", "boxes": [[665.0, 465.0, 1395.0, 593.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.666}
+{"id": "dev:train:ordinal:07559", "category": "ordinal", "kind": "patch", "boxes": [[488.0, 163.0, 630.0, 781.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.672}
+{"id": "dev:train:ordinal:07560", "category": "ordinal", "kind": "patch", "boxes": [[513.0, 306.0, 575.0, 403.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.647}
+{"id": "dev:train:ordinal:07561", "category": "ordinal", "kind": "patch", "boxes": [[672.0, 436.0, 813.0, 539.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.651}
+{"id": "dev:train:ordinal:07562", "category": "ordinal", "kind": "patch", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.659}
+{"id": "dev:train:ordinal:07563", "category": "ordinal", "kind": "patch", "boxes": [[388.0, 734.0, 591.0, 989.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.647}
+{"id": "dev:train:ordinal:07564", "category": "ordinal", "kind": "patch", "boxes": [[215.0, 69.0, 356.0, 117.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.667}
+{"id": "dev:train:ordinal:07565", "category": "ordinal", "kind": "patch", "boxes": [[211.0, 401.0, 231.0, 450.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.665}
+{"id": "dev:train:ordinal:07566", "category": "ordinal", "kind": "patch", "boxes": [[153.0, 134.0, 287.0, 182.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.535}
+{"id": "dev:train:ordinal:07567", "category": "ordinal", "kind": "patch", "boxes": [[371.0, 116.0, 404.0, 131.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.726}
+{"id": "dev:train:ordinal:07568", "category": "ordinal", "kind": "patch", "boxes": [[70.0, 224.0, 95.0, 243.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.741}
+{"id": "dev:train:ordinal:07569", "category": "ordinal", "kind": "patch", "boxes": [[231.0, 161.0, 294.0, 306.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.703}
+{"id": "dev:train:ordinal:07570", "category": "ordinal", "kind": "patch", "boxes": [[49.0, 243.0, 119.0, 396.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.686}
+{"id": "dev:train:ordinal:07571", "category": "ordinal", "kind": "patch", "boxes": [[309.0, 76.0, 351.0, 174.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.668}
+{"id": "dev:train:ordinal:07572", "category": "ordinal", "kind": "patch", "boxes": [[9.0, 114.0, 210.0, 185.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.644}
+{"id": "dev:train:ordinal:07573", "category": "ordinal", "kind": "patch", "boxes": [[179.0, 49.0, 413.0, 182.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.636}
+{"id": "dev:train:ordinal:07574", "category": "ordinal", "kind": "patch", "boxes": [[53.0, 246.0, 99.0, 281.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.648}
+{"id": "dev:train:ordinal:07575", "category": "ordinal", "kind": "patch", "boxes": [[205.0, 85.0, 312.0, 134.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.661}
+{"id": "dev:train:ordinal:07576", "category": "ordinal", "kind": "patch", "boxes": [[105.0, 57.0, 474.0, 236.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.641}
+{"id": "dev:train:ordinal:07577", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 366.0, 330.0, 439.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.641}
+{"id": "dev:train:ordinal:07528#P1", "category": "ordinal", "kind": "patch", "boxes": [[382.0, 862.0, 680.0, 1191.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.638}
+{"id": "dev:train:ordinal:07528#P2", "category": "ordinal", "kind": "patch", "boxes": [[382.0, 862.0, 680.0, 1191.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.642}
+{"id": "dev:train:ordinal:07528#P3", "category": "ordinal", "kind": "patch", "boxes": [[382.0, 862.0, 680.0, 1191.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.649}
+{"id": "dev:train:ordinal:07528#P4", "category": "ordinal", "kind": "patch", "boxes": [[382.0, 862.0, 680.0, 1191.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.694}
+{"id": "dev:train:ordinal:07529#P1", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.722}
+{"id": "dev:train:ordinal:07529#P2", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.748}
+{"id": "dev:train:ordinal:07529#P3", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.728}
+{"id": "dev:train:ordinal:07529#P4", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.671}
+{"id": "dev:train:ordinal:07530#P1", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.638}
+{"id": "dev:train:ordinal:07530#P2", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.648}
+{"id": "dev:train:ordinal:07530#P3", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.71}
+{"id": "dev:train:ordinal:07530#P4", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.666}
+{"id": "dev:train:ordinal:07531#P1", "category": "ordinal", "kind": "patch", "boxes": [[674.0, 310.0, 707.0, 500.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.67}
+{"id": "dev:train:ordinal:07531#P2", "category": "ordinal", "kind": "patch", "boxes": [[674.0, 310.0, 707.0, 500.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.594}
+{"id": "dev:train:ordinal:07531#P3", "category": "ordinal", "kind": "patch", "boxes": [[674.0, 310.0, 707.0, 500.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.558}
+{"id": "dev:train:ordinal:07531#P4", "category": "ordinal", "kind": "patch", "boxes": [[674.0, 310.0, 707.0, 500.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.562}
+{"id": "dev:train:ordinal:07532#P1", "category": "ordinal", "kind": "patch", "boxes": [[50.0, 172.0, 137.0, 484.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.681}
+{"id": "dev:train:ordinal:07532#P2", "category": "ordinal", "kind": "patch", "boxes": [[50.0, 172.0, 137.0, 484.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.621}
+{"id": "dev:train:ordinal:07532#P3", "category": "ordinal", "kind": "patch", "boxes": [[50.0, 172.0, 137.0, 484.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.635}
+{"id": "dev:train:ordinal:07532#P4", "category": "ordinal", "kind": "patch", "boxes": [[50.0, 172.0, 137.0, 484.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.611}
+{"id": "dev:train:ordinal:07534#P1", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.627}
+{"id": "dev:train:ordinal:07534#P2", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.592}
+{"id": "dev:train:ordinal:07534#P3", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.647}
+{"id": "dev:train:ordinal:07534#P4", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.611}
+{"id": "dev:train:ordinal:07535#P1", "category": "ordinal", "kind": "patch", "boxes": [[328.0, 165.0, 386.0, 290.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.623}
+{"id": "dev:train:ordinal:07535#P2", "category": "ordinal", "kind": "patch", "boxes": [[328.0, 165.0, 386.0, 290.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.578}
+{"id": "dev:train:ordinal:07535#P3", "category": "ordinal", "kind": "patch", "boxes": [[328.0, 165.0, 386.0, 290.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.613}
+{"id": "dev:train:ordinal:07535#P4", "category": "ordinal", "kind": "patch", "boxes": [[328.0, 165.0, 386.0, 290.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.577}
+{"id": "dev:train:ordinal:07536#P1", "category": "ordinal", "kind": "patch", "boxes": [[46.0, 107.0, 245.0, 195.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.577}
+{"id": "dev:train:ordinal:07536#P2", "category": "ordinal", "kind": "patch", "boxes": [[46.0, 107.0, 245.0, 195.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.593}
+{"id": "dev:train:ordinal:07536#P3", "category": "ordinal", "kind": "patch", "boxes": [[46.0, 107.0, 245.0, 195.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.596}
+{"id": "dev:train:ordinal:07536#P4", "category": "ordinal", "kind": "patch", "boxes": [[46.0, 107.0, 245.0, 195.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.584}
+{"id": "dev:train:ordinal:07537#P1", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 70.0, 362.0, 314.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.563}
+{"id": "dev:train:ordinal:07537#P2", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 70.0, 362.0, 314.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.561}
+{"id": "dev:train:ordinal:07537#P3", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 70.0, 362.0, 314.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.55}
+{"id": "dev:train:ordinal:07537#P4", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 70.0, 362.0, 314.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.533}
+{"id": "dev:train:ordinal:07538#P1", "category": "ordinal", "kind": "patch", "boxes": [[238.0, 216.0, 321.0, 259.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.563}
+{"id": "dev:train:ordinal:07538#P2", "category": "ordinal", "kind": "patch", "boxes": [[238.0, 216.0, 321.0, 259.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.555}
+{"id": "dev:train:ordinal:07538#P3", "category": "ordinal", "kind": "patch", "boxes": [[238.0, 216.0, 321.0, 259.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.561}
+{"id": "dev:train:ordinal:07538#P4", "category": "ordinal", "kind": "patch", "boxes": [[238.0, 216.0, 321.0, 259.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.515}
+{"id": "dev:train:ordinal:07539#P1", "category": "ordinal", "kind": "patch", "boxes": [[544.0, 635.0, 903.0, 773.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.515}
+{"id": "dev:train:ordinal:07539#P2", "category": "ordinal", "kind": "patch", "boxes": [[544.0, 635.0, 903.0, 773.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.537}
+{"id": "dev:train:ordinal:07539#P3", "category": "ordinal", "kind": "patch", "boxes": [[544.0, 635.0, 903.0, 773.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.523}
+{"id": "dev:train:ordinal:07539#P4", "category": "ordinal", "kind": "patch", "boxes": [[544.0, 635.0, 903.0, 773.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.442}
+{"id": "dev:train:ordinal:07540#P1", "category": "ordinal", "kind": "patch", "boxes": [[2.0, 177.0, 1255.0, 461.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.473}
+{"id": "dev:train:ordinal:07540#P2", "category": "ordinal", "kind": "patch", "boxes": [[2.0, 177.0, 1255.0, 461.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.632}
+{"id": "dev:train:ordinal:07540#P3", "category": "ordinal", "kind": "patch", "boxes": [[2.0, 177.0, 1255.0, 461.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.696}
+{"id": "dev:train:ordinal:07540#P4", "category": "ordinal", "kind": "patch", "boxes": [[2.0, 177.0, 1255.0, 461.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.652}
+{"id": "dev:train:ordinal:07541#P1", "category": "ordinal", "kind": "patch", "boxes": [[96.0, 94.0, 178.0, 167.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.648}
+{"id": "dev:train:ordinal:07541#P2", "category": "ordinal", "kind": "patch", "boxes": [[96.0, 94.0, 178.0, 167.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.673}
+{"id": "dev:train:ordinal:07541#P3", "category": "ordinal", "kind": "patch", "boxes": [[96.0, 94.0, 178.0, 167.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.648}
+{"id": "dev:train:ordinal:07541#P4", "category": "ordinal", "kind": "patch", "boxes": [[96.0, 94.0, 178.0, 167.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.674}
+{"id": "dev:train:ordinal:07542#P1", "category": "ordinal", "kind": "patch", "boxes": [[-1.0, 265.0, 179.0, 499.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.519}
+{"id": "dev:train:ordinal:07542#P2", "category": "ordinal", "kind": "patch", "boxes": [[-1.0, 265.0, 179.0, 499.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.749}
+{"id": "dev:train:ordinal:07542#P3", "category": "ordinal", "kind": "patch", "boxes": [[-1.0, 265.0, 179.0, 499.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.803}
+{"id": "dev:train:ordinal:07542#P4", "category": "ordinal", "kind": "patch", "boxes": [[-1.0, 265.0, 179.0, 499.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.768}
+{"id": "dev:train:ordinal:07543#P1", "category": "ordinal", "kind": "patch", "boxes": [[623.0, 401.0, 707.0, 496.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.708}
+{"id": "dev:train:ordinal:07543#P2", "category": "ordinal", "kind": "patch", "boxes": [[623.0, 401.0, 707.0, 496.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.736}
+{"id": "dev:train:ordinal:07543#P3", "category": "ordinal", "kind": "patch", "boxes": [[623.0, 401.0, 707.0, 496.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.772}
+{"id": "dev:train:ordinal:07543#P4", "category": "ordinal", "kind": "patch", "boxes": [[623.0, 401.0, 707.0, 496.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.706}
+{"id": "dev:train:ordinal:07547#P1", "category": "ordinal", "kind": "patch", "boxes": [[246.0, 93.0, 279.0, 142.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.726}
+{"id": "dev:train:ordinal:07547#P2", "category": "ordinal", "kind": "patch", "boxes": [[246.0, 93.0, 279.0, 142.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.737}
+{"id": "dev:train:ordinal:07547#P3", "category": "ordinal", "kind": "patch", "boxes": [[246.0, 93.0, 279.0, 142.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.693}
+{"id": "dev:train:ordinal:07547#P4", "category": "ordinal", "kind": "patch", "boxes": [[246.0, 93.0, 279.0, 142.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.728}
+{"id": "dev:train:ordinal:07548#P1", "category": "ordinal", "kind": "patch", "boxes": [[344.0, 129.0, 450.0, 255.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.695}
+{"id": "dev:train:ordinal:07548#P2", "category": "ordinal", "kind": "patch", "boxes": [[344.0, 129.0, 450.0, 255.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.69}
+{"id": "dev:train:ordinal:07548#P3", "category": "ordinal", "kind": "patch", "boxes": [[344.0, 129.0, 450.0, 255.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.708}
+{"id": "dev:train:ordinal:07548#P4", "category": "ordinal", "kind": "patch", "boxes": [[344.0, 129.0, 450.0, 255.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.628}
+{"id": "dev:train:ordinal:07550#P1", "category": "ordinal", "kind": "patch", "boxes": [[76.0, 409.0, 232.0, 576.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.645}
+{"id": "dev:train:ordinal:07550#P2", "category": "ordinal", "kind": "patch", "boxes": [[76.0, 409.0, 232.0, 576.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.595}
+{"id": "dev:train:ordinal:07550#P3", "category": "ordinal", "kind": "patch", "boxes": [[76.0, 409.0, 232.0, 576.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.72}
+{"id": "dev:train:ordinal:07550#P4", "category": "ordinal", "kind": "patch", "boxes": [[76.0, 409.0, 232.0, 576.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.705}
+{"id": "dev:train:ordinal:07552#P1", "category": "ordinal", "kind": "patch", "boxes": [[135.0, 410.0, 427.0, 644.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.707}
+{"id": "dev:train:ordinal:07552#P2", "category": "ordinal", "kind": "patch", "boxes": [[135.0, 410.0, 427.0, 644.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.69}
+{"id": "dev:train:ordinal:07552#P3", "category": "ordinal", "kind": "patch", "boxes": [[135.0, 410.0, 427.0, 644.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.673}
+{"id": "dev:train:ordinal:07552#P4", "category": "ordinal", "kind": "patch", "boxes": [[135.0, 410.0, 427.0, 644.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.687}
+{"id": "dev:train:ordinal:07554#P1", "category": "ordinal", "kind": "patch", "boxes": [[351.0, 351.0, 372.0, 395.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.664}
+{"id": "dev:train:ordinal:07554#P2", "category": "ordinal", "kind": "patch", "boxes": [[351.0, 351.0, 372.0, 395.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.674}
+{"id": "dev:train:ordinal:07554#P3", "category": "ordinal", "kind": "patch", "boxes": [[351.0, 351.0, 372.0, 395.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.688}
+{"id": "dev:train:ordinal:07554#P4", "category": "ordinal", "kind": "patch", "boxes": [[351.0, 351.0, 372.0, 395.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.68}
+{"id": "dev:train:ordinal:07557#P1", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.626}
+{"id": "dev:train:ordinal:07557#P2", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.712}
+{"id": "dev:train:ordinal:07557#P3", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.704}
+{"id": "dev:train:ordinal:07557#P4", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.7}
+{"id": "dev:train:ordinal:07560#P1", "category": "ordinal", "kind": "patch", "boxes": [[513.0, 306.0, 575.0, 403.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.684}
+{"id": "dev:train:ordinal:07560#P2", "category": "ordinal", "kind": "patch", "boxes": [[513.0, 306.0, 575.0, 403.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.696}
+{"id": "dev:train:ordinal:07560#P3", "category": "ordinal", "kind": "patch", "boxes": [[513.0, 306.0, 575.0, 403.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.648}
+{"id": "dev:train:ordinal:07560#P4", "category": "ordinal", "kind": "patch", "boxes": [[513.0, 306.0, 575.0, 403.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.668}
+{"id": "dev:train:ordinal:07561#P1", "category": "ordinal", "kind": "patch", "boxes": [[672.0, 436.0, 813.0, 539.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.629}
+{"id": "dev:train:ordinal:07561#P2", "category": "ordinal", "kind": "patch", "boxes": [[672.0, 436.0, 813.0, 539.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.657}
+{"id": "dev:train:ordinal:07561#P3", "category": "ordinal", "kind": "patch", "boxes": [[672.0, 436.0, 813.0, 539.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.653}
+{"id": "dev:train:ordinal:07561#P4", "category": "ordinal", "kind": "patch", "boxes": [[672.0, 436.0, 813.0, 539.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.605}
+{"id": "dev:train:ordinal:07562#P1", "category": "ordinal", "kind": "patch", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.605}
+{"id": "dev:train:ordinal:07562#P2", "category": "ordinal", "kind": "patch", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.633}
+{"id": "dev:train:ordinal:07562#P3", "category": "ordinal", "kind": "patch", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.622}
+{"id": "dev:train:ordinal:07562#P4", "category": "ordinal", "kind": "patch", "boxes": [[891.0, 2848.0, 1363.0, 3025.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.686}
+{"id": "dev:train:ordinal:07563#P1", "category": "ordinal", "kind": "patch", "boxes": [[388.0, 734.0, 591.0, 989.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.624}
+{"id": "dev:train:ordinal:07563#P2", "category": "ordinal", "kind": "patch", "boxes": [[388.0, 734.0, 591.0, 989.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.65}
+{"id": "dev:train:ordinal:07563#P3", "category": "ordinal", "kind": "patch", "boxes": [[388.0, 734.0, 591.0, 989.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.668}
+{"id": "dev:train:ordinal:07563#P4", "category": "ordinal", "kind": "patch", "boxes": [[388.0, 734.0, 591.0, 989.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.552}
+{"id": "dev:train:ordinal:07565#P1", "category": "ordinal", "kind": "patch", "boxes": [[211.0, 401.0, 231.0, 450.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.597}
+{"id": "dev:train:ordinal:07565#P2", "category": "ordinal", "kind": "patch", "boxes": [[211.0, 401.0, 231.0, 450.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.637}
+{"id": "dev:train:ordinal:07565#P3", "category": "ordinal", "kind": "patch", "boxes": [[211.0, 401.0, 231.0, 450.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.677}
+{"id": "dev:train:ordinal:07565#P4", "category": "ordinal", "kind": "patch", "boxes": [[211.0, 401.0, 231.0, 450.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.727}
+{"id": "dev:train:ordinal:07570#P1", "category": "ordinal", "kind": "patch", "boxes": [[49.0, 243.0, 119.0, 396.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.701}
+{"id": "dev:train:ordinal:07570#P2", "category": "ordinal", "kind": "patch", "boxes": [[49.0, 243.0, 119.0, 396.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.717}
+{"id": "dev:train:ordinal:07570#P3", "category": "ordinal", "kind": "patch", "boxes": [[49.0, 243.0, 119.0, 396.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.741}
+{"id": "dev:train:ordinal:07570#P4", "category": "ordinal", "kind": "patch", "boxes": [[49.0, 243.0, 119.0, 396.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.701}
+{"id": "dev:train:ordinal:07571#P1", "category": "ordinal", "kind": "patch", "boxes": [[309.0, 76.0, 351.0, 174.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.695}
+{"id": "dev:train:ordinal:07571#P2", "category": "ordinal", "kind": "patch", "boxes": [[309.0, 76.0, 351.0, 174.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.683}
+{"id": "dev:train:ordinal:07571#P3", "category": "ordinal", "kind": "patch", "boxes": [[309.0, 76.0, 351.0, 174.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.695}
+{"id": "dev:train:ordinal:07571#P4", "category": "ordinal", "kind": "patch", "boxes": [[309.0, 76.0, 351.0, 174.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.696}
+{"id": "dev:train:ordinal:07577#P1", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 366.0, 330.0, 439.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.683}
+{"id": "dev:train:ordinal:07577#P2", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 366.0, 330.0, 439.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.67}
+{"id": "dev:train:ordinal:07577#P3", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 366.0, 330.0, 439.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.701}
+{"id": "dev:train:ordinal:07577#P4", "category": "ordinal", "kind": "patch", "boxes": [[303.0, 366.0, 330.0, 439.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.702}
+{"id": "dev:train:ordinal:07584#P1", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.806}
+{"id": "dev:train:ordinal:07584#P2", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.788}
+{"id": "dev:train:ordinal:07584#P3", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.739}
+{"id": "dev:train:ordinal:07584#P4", "category": "ordinal", "kind": "none", "boxes": [], "n_items": 0, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.734}
+{"id": "dev:train:ordinal:07593#P1", "category": "ordinal", "kind": "patch", "boxes": [[791.0, 387.0, 941.0, 688.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.629}
+{"id": "dev:train:ordinal:07593#P2", "category": "ordinal", "kind": "patch", "boxes": [[791.0, 387.0, 941.0, 688.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.679}
+{"id": "dev:train:ordinal:07593#P3", "category": "ordinal", "kind": "patch", "boxes": [[791.0, 387.0, 941.0, 688.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.692}
+{"id": "dev:train:ordinal:07593#P4", "category": "ordinal", "kind": "patch", "boxes": [[791.0, 387.0, 941.0, 688.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.727}
+{"id": "dev:train:ordinal:07594#P1", "category": "ordinal", "kind": "patch", "boxes": [[1189.0, 408.0, 1392.0, 742.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.723}
+{"id": "dev:train:ordinal:07594#P2", "category": "ordinal", "kind": "patch", "boxes": [[1189.0, 408.0, 1392.0, 742.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.718}
+{"id": "dev:train:ordinal:07594#P3", "category": "ordinal", "kind": "patch", "boxes": [[1189.0, 408.0, 1392.0, 742.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.687}
+{"id": "dev:train:ordinal:07594#P4", "category": "ordinal", "kind": "patch", "boxes": [[1189.0, 408.0, 1392.0, 742.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.684}
+{"id": "dev:train:ordinal:07595#P1", "category": "ordinal", "kind": "patch", "boxes": [[915.0, 806.0, 1012.0, 962.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.674}
+{"id": "dev:train:ordinal:07595#P2", "category": "ordinal", "kind": "patch", "boxes": [[915.0, 806.0, 1012.0, 962.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.673}
+{"id": "dev:train:ordinal:07595#P3", "category": "ordinal", "kind": "patch", "boxes": [[915.0, 806.0, 1012.0, 962.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.58}
+{"id": "dev:train:ordinal:07595#P4", "category": "ordinal", "kind": "patch", "boxes": [[915.0, 806.0, 1012.0, 962.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.418}
+{"id": "dev:train:ordinal:07596#P1", "category": "ordinal", "kind": "patch", "boxes": [[798.0, 107.0, 880.0, 251.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.424}
+{"id": "dev:train:ordinal:07596#P2", "category": "ordinal", "kind": "patch", "boxes": [[798.0, 107.0, 880.0, 251.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.454}
+{"id": "dev:train:ordinal:07596#P3", "category": "ordinal", "kind": "patch", "boxes": [[798.0, 107.0, 880.0, 251.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.523}
+{"id": "dev:train:ordinal:07596#P4", "category": "ordinal", "kind": "patch", "boxes": [[798.0, 107.0, 880.0, 251.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.567}
+{"id": "dev:train:ordinal:07597#P1", "category": "ordinal", "kind": "patch", "boxes": [[780.0, 570.0, 970.0, 997.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.598}
+{"id": "dev:train:ordinal:07597#P2", "category": "ordinal", "kind": "patch", "boxes": [[780.0, 570.0, 970.0, 997.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.604}
+{"id": "dev:train:ordinal:07597#P3", "category": "ordinal", "kind": "patch", "boxes": [[780.0, 570.0, 970.0, 997.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.641}
+{"id": "dev:train:ordinal:07597#P4", "category": "ordinal", "kind": "patch", "boxes": [[780.0, 570.0, 970.0, 997.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.65}
+{"id": "dev:train:ordinal:07598#P1", "category": "ordinal", "kind": "patch", "boxes": [[400.0, 311.0, 576.0, 608.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.602}
+{"id": "dev:train:ordinal:07598#P2", "category": "ordinal", "kind": "patch", "boxes": [[400.0, 311.0, 576.0, 608.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.52}
+{"id": "dev:train:ordinal:07598#P3", "category": "ordinal", "kind": "patch", "boxes": [[400.0, 311.0, 576.0, 608.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.561}
+{"id": "dev:train:ordinal:07598#P4", "category": "ordinal", "kind": "patch", "boxes": [[400.0, 311.0, 576.0, 608.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.535}
+{"id": "dev:train:ordinal:07600#P1", "category": "ordinal", "kind": "patch", "boxes": [[755.0, 808.0, 873.0, 984.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.639}
+{"id": "dev:train:ordinal:07600#P2", "category": "ordinal", "kind": "patch", "boxes": [[755.0, 808.0, 873.0, 984.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.638}
+{"id": "dev:train:ordinal:07600#P3", "category": "ordinal", "kind": "patch", "boxes": [[755.0, 808.0, 873.0, 984.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.613}
+{"id": "dev:train:ordinal:07600#P4", "category": "ordinal", "kind": "patch", "boxes": [[755.0, 808.0, 873.0, 984.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.581}
+{"id": "dev:train:ordinal:07601#P1", "category": "ordinal", "kind": "patch", "boxes": [[357.0, 745.0, 516.0, 975.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.583}
+{"id": "dev:train:ordinal:07601#P2", "category": "ordinal", "kind": "patch", "boxes": [[357.0, 745.0, 516.0, 975.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.6}
+{"id": "dev:train:ordinal:07601#P3", "category": "ordinal", "kind": "patch", "boxes": [[357.0, 745.0, 516.0, 975.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.613}
+{"id": "dev:train:ordinal:07601#P4", "category": "ordinal", "kind": "patch", "boxes": [[357.0, 745.0, 516.0, 975.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.606}
+{"id": "dev:train:ordinal:07602#P1", "category": "ordinal", "kind": "patch", "boxes": [[499.0, 593.0, 650.0, 932.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.502}
+{"id": "dev:train:ordinal:07602#P2", "category": "ordinal", "kind": "patch", "boxes": [[499.0, 593.0, 650.0, 932.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.607}
+{"id": "dev:train:ordinal:07602#P3", "category": "ordinal", "kind": "patch", "boxes": [[499.0, 593.0, 650.0, 932.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.692}
+{"id": "dev:train:ordinal:07602#P4", "category": "ordinal", "kind": "patch", "boxes": [[499.0, 593.0, 650.0, 932.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.696}
+{"id": "dev:train:ordinal:07604#P1", "category": "ordinal", "kind": "patch", "boxes": [[413.0, 585.0, 626.0, 992.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.699}
+{"id": "dev:train:ordinal:07604#P2", "category": "ordinal", "kind": "patch", "boxes": [[413.0, 585.0, 626.0, 992.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.672}
+{"id": "dev:train:ordinal:07604#P3", "category": "ordinal", "kind": "patch", "boxes": [[413.0, 585.0, 626.0, 992.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.66}
+{"id": "dev:train:ordinal:07604#P4", "category": "ordinal", "kind": "patch", "boxes": [[413.0, 585.0, 626.0, 992.0]], "n_items": 1, "n_dropped": 0, "error": null, "tau": 0.4, "exec_latency_s": 0.583}

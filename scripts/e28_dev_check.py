@@ -3,7 +3,8 @@
 
 Checks: the normaliser answered every row; every row has a route; the template execution has one
 record per route-T row with tau 0.40, primitives grouping and the E28 manifest; control C-E28 (a)
-passes. Reports the route-T share per category and paraphrase variant, and template execution kinds.
+passes. Reports the route-T share per category and paraphrase variant (amended and as registered, E28
+amendment 1), and template execution kinds.
 Usage: python scripts/e28_dev_check.py
 """
 import collections
@@ -23,12 +24,14 @@ def main():
     routes = {x["id"]: x for x in map(json.loads, open(E / "e28_dev_routes.jsonl"))}
     ex = {json.loads(l)["id"] for l in open(E / "programs/e28_dev_template_exec_tau0.40_grp.jsonl")}
     meta = json.load(open(E / "programs/e28_dev_template_exec_tau0.40_grp_meta.json"))
-    t_ids = {i for i, x in routes.items() if x["route"] == "T"}
+    t_ids = {i for i, x in routes.items() if x["route_registered"] == "T"}
     share = collections.defaultdict(lambda: [0, 0])
     for i, x in routes.items():
         k = f"{x['category']} {x['variant']}"
         share[k][0] += x["route"] == "T"
         share[k][1] += 1
+        share[k + " (as registered)"][0] += x["route_registered"] == "T"
+        share[k + " (as registered)"][1] += 1
     r = subprocess.run([sys.executable, str(REPO / "scripts/test_e28_template.py")], capture_output=True, text=True)
     checks = {"normaliser": norm == set(rows), "routes": set(routes) == set(rows),
               "template_exec": ex == t_ids and meta["tau"] == 0.4 and meta.get("primitives") == "grouping"

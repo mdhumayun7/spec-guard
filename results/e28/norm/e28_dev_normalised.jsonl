@@ -1,0 +1,310 @@
+{"id": "dev:train:multi:00815", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00816", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00817", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:multi:00818", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:multi:00819", "expression": "person ", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00820", "expression": "person ", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00821", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00822", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00823", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00824", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00825", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00826", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00827", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00828", "expression": "person ", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00829", "expression": "person ", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00830", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00831", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00832", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00833", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00834", "expression": "person ", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00835", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00836", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00837", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00838", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00839", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00840", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00841", "expression": "white car", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00842", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00843", "expression": "white car in the left ", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "dev:train:multi:00844", "expression": "truck", "normalised": "truck", "raw": "truck"}
+{"id": "dev:train:multi:00845", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00846", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00847", "expression": "white car", "normalised": "from left {first} white car", "raw": "from left {first} white car"}
+{"id": "dev:train:multi:00848", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00849", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00850", "expression": "person ", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00851", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00852", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00853", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00854", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00855", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00856", "expression": "person ", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00857", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00858", "expression": "black car", "normalised": "from left {first} black car", "raw": "from left {first} black car"}
+{"id": "dev:train:multi:00859", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00860", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:multi:00861", "expression": "soccer goal", "normalised": "from bottom {first} soccer goal", "raw": "from bottom {first} soccer goal"}
+{"id": "dev:train:multi:00862", "expression": "soccer goal", "normalised": "from bottom {first} soccer goal", "raw": "from bottom {first} soccer goal"}
+{"id": "dev:train:multi:00863", "expression": "The person standing on the playground", "normalised": "from playground {first} person", "raw": "from playground {first} person"}
+{"id": "dev:train:multi:00864", "expression": "soccer goal", "normalised": "from bottom {first} soccer goal", "raw": "from bottom {first} soccer goal"}
+{"id": "dev:train:single:01449", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01450", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01451", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01452", "expression": "blue car ", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01453", "expression": "yellow car ", "normalised": "from left {first} yellow car", "raw": "from left {first} yellow car"}
+{"id": "dev:train:single:01454", "expression": "red car", "normalised": "from left {first} red car", "raw": "from left {first} red car"}
+{"id": "dev:train:single:01455", "expression": "rectangle building", "normalised": "from bottom {first} rectangle building", "raw": "from bottom {first} rectangle building"}
+{"id": "dev:train:single:01456", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01457", "expression": "yellow car", "normalised": "from left {first} yellow car", "raw": "from left {first} yellow car"}
+{"id": "dev:train:single:01458", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01459", "expression": "person in black", "normalised": "person in black", "raw": "person in black"}
+{"id": "dev:train:single:01460", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01461", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01462", "expression": "red car ", "normalised": "from left {first} red car", "raw": "from left {first} red car"}
+{"id": "dev:train:single:01463", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01464", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01465", "expression": "car with open door", "normalised": "from side {open} car", "raw": "from side {open} car"}
+{"id": "dev:train:single:01466", "expression": "person in black", "normalised": "person in black", "raw": "person in black"}
+{"id": "dev:train:single:01467", "expression": "bike", "normalised": "bike", "raw": "bike"}
+{"id": "dev:train:single:01468", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01469", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01470", "expression": "red car", "normalised": "red car", "raw": "red car"}
+{"id": "dev:train:single:01471", "expression": "green car", "normalised": "from left {first} green car", "raw": "from left {first} green car"}
+{"id": "dev:train:single:01472", "expression": "car in light", "normalised": "from light {first} car", "raw": "from light {first} car"}
+{"id": "dev:train:single:01473", "expression": "car in light", "normalised": "from light {first} car", "raw": "from light {first} car"}
+{"id": "dev:train:single:01474", "expression": "car in light", "normalised": "from light {first} car", "raw": "from light {first} car"}
+{"id": "dev:train:single:01475", "expression": "blue truck", "normalised": "from left {first} blue truck", "raw": "from left {first} blue truck"}
+{"id": "dev:train:single:01476", "expression": "blue truck", "normalised": "from left {first} blue truck", "raw": "from left {first} blue truck"}
+{"id": "dev:train:single:01477", "expression": "car in light", "normalised": "from light {first} car", "raw": "from light {first} car"}
+{"id": "dev:train:single:01478", "expression": "blue truck", "normalised": "from left {first} blue truck", "raw": "from left {first} blue truck"}
+{"id": "dev:train:single:01479", "expression": "blue truck", "normalised": "from left {first} blue truck", "raw": "from left {first} blue truck"}
+{"id": "dev:train:single:01480", "expression": "yellow car", "normalised": "from left {first} yellow car", "raw": "from left {first} yellow car"}
+{"id": "dev:train:single:01481", "expression": "yellow car", "normalised": "from left {first} yellow car", "raw": "from left {first} yellow car"}
+{"id": "dev:train:single:01482", "expression": "person", "normalised": "person", "raw": "person"}
+{"id": "dev:train:single:01483", "expression": "person in light", "normalised": "from top {first} person", "raw": "from top {first} person"}
+{"id": "dev:train:single:01484", "expression": "blue truck", "normalised": "from left {first} blue truck", "raw": "from left {first} blue truck"}
+{"id": "dev:train:single:01485", "expression": "blue truck", "normalised": "from left {first} blue truck", "raw": "from left {first} blue truck"}
+{"id": "dev:train:single:01486", "expression": "car in light", "normalised": "from light {first} car", "raw": "from light {first} car"}
+{"id": "dev:train:single:01487", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01488", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01489", "expression": "soccer goal", "normalised": "from bottom {first} soccer goal", "raw": "from bottom {first} soccer goal"}
+{"id": "dev:train:single:01490", "expression": "person standing on the track", "normalised": "from bottom {first} person", "raw": "from bottom {first} person"}
+{"id": "dev:train:single:01491", "expression": "person in orange", "normalised": "person in orange", "raw": "person in orange"}
+{"id": "dev:train:single:01492", "expression": "person in orange", "normalised": "person in orange", "raw": "person in orange"}
+{"id": "dev:train:single:01493", "expression": "person ride in something", "normalised": "person ride in something", "raw": "person ride in something"}
+{"id": "dev:train:single:01494", "expression": "person ride in something", "normalised": "person ride in something", "raw": "person ride in something"}
+{"id": "dev:train:single:01495", "expression": "person in red", "normalised": "from left {first} person", "raw": "from left {first} person"}
+{"id": "dev:train:single:01496", "expression": "person  ride in something", "normalised": "person ride in something", "raw": "person ride in something"}
+{"id": "dev:train:single:01497", "expression": "blue car", "normalised": "from left {first} blue car", "raw": "from left {first} blue car"}
+{"id": "dev:train:single:01498", "expression": "car with open door", "normalised": "from side {open} car", "raw": "from side {open} car"}
+{"id": "dev:train:ordinal:07528", "expression": "from left {second} column from top {third} peach", "normalised": "from left {second} column from top {third} peach", "raw": "from left {second} column from top {third} peach"}
+{"id": "dev:train:ordinal:07529", "expression": "from bottom {first} row from left {ninth} car", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07530", "expression": "from left {fourth} train compartment", "normalised": "from left {fourth} train compartment", "raw": "from left {fourth} train compartment"}
+{"id": "dev:train:ordinal:07531", "expression": "from bottom {first} row from right {second} person", "normalised": "from bottom {first} row from right {second} person", "raw": "from bottom {first} row from right {second} person"}
+{"id": "dev:train:ordinal:07532", "expression": "from left {second} person", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "dev:train:ordinal:07533", "expression": "from bottom {first} row from right {seventh} column person", "normalised": "from bottom {first} row from right {seventh} column person", "raw": "from bottom {first} row from right {seventh} column person"}
+{"id": "dev:train:ordinal:07534", "expression": "from left {fifth} electric vehicle", "normalised": "from left {fifth} electric vehicle", "raw": "from left {fifth} electric vehicle"}
+{"id": "dev:train:ordinal:07535", "expression": "from left {third} person", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "dev:train:ordinal:07536", "expression": "from top {first} helicopter", "normalised": "from top {first} helicopter", "raw": "from top {first} helicopter"}
+{"id": "dev:train:ordinal:07537", "expression": "from left {fifth} person", "normalised": "from left {fifth} person", "raw": "from left {fifth} person"}
+{"id": "dev:train:ordinal:07538", "expression": "from left {sixth} airline", "normalised": "from left {sixth} airline", "raw": "from left {sixth} airline"}
+{"id": "dev:train:ordinal:07539", "expression": "from top {second} airline", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07540", "expression": "from top {second} fighter", "normalised": "from top {second} fighter", "raw": "from top {second} fighter"}
+{"id": "dev:train:ordinal:07541", "expression": "from left {third} column from top {second} peach", "normalised": "from left {third} column from top {second} peach", "raw": "from left {third} column from top {second} peach"}
+{"id": "dev:train:ordinal:07542", "expression": "from left {first} airline", "normalised": "from left {first} airline", "raw": "from left {first} airline"}
+{"id": "dev:train:ordinal:07543", "expression": "from bottom {second} row from left {third} airline", "normalised": "from bottom {second} row from left {third} airline", "raw": "from bottom {second} row from left {third} airline"}
+{"id": "dev:train:ordinal:07544", "expression": "from top {second} airline", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07545", "expression": "from left {third} helicopter", "normalised": "from left {third} helicopter", "raw": "from left {third} helicopter"}
+{"id": "dev:train:ordinal:07546", "expression": "from top {fifth} airline", "normalised": "from top {fifth} airline", "raw": "from top {fifth} airline"}
+{"id": "dev:train:ordinal:07547", "expression": "from bottom {third} row from left {fourth} car", "normalised": "from bottom {third} row from left {fourth} car", "raw": "from bottom {third} row from left {fourth} car"}
+{"id": "dev:train:ordinal:07548", "expression": "from left {fourth} column from top {second} mango", "normalised": "from left {fourth} column from top {second} mango", "raw": "from left {fourth} column from top {second} mango"}
+{"id": "dev:train:ordinal:07549", "expression": "from top {first} helicopter", "normalised": "from top {first} helicopter", "raw": "from top {first} helicopter"}
+{"id": "dev:train:ordinal:07550", "expression": "from left {first} column from top {third} peach", "normalised": "from left {first} column from top {third} peach", "raw": "from left {first} column from top {third} peach"}
+{"id": "dev:train:ordinal:07551", "expression": "from top {second} airline", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07552", "expression": "from left {first} column from top {third} mango", "normalised": "from left {first} column from top {third} mango", "raw": "from left {first} column from top {third} mango"}
+{"id": "dev:train:ordinal:07553", "expression": "from top {third} helicopter", "normalised": "from top {third} helicopter", "raw": "from top {third} helicopter"}
+{"id": "dev:train:ordinal:07554", "expression": "from bottom {third} row from left {ninth} car", "normalised": "from bottom {third} row from left {ninth} car", "raw": "from bottom {third} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07555", "expression": "from left {fifth} helicopter", "normalised": "from left {fifth} helicopter", "raw": "from left {fifth} helicopter"}
+{"id": "dev:train:ordinal:07556", "expression": "from left {first} fighter", "normalised": "from left {first} fighter", "raw": "from left {first} fighter"}
+{"id": "dev:train:ordinal:07557", "expression": "from bottom {third} row from left {fifth} car", "normalised": "from bottom {third} row from left {fifth} car", "raw": "from bottom {third} row from left {fifth} car"}
+{"id": "dev:train:ordinal:07558", "expression": "from bottom {second} warship", "normalised": "from bottom {second} warship", "raw": "from bottom {second} warship"}
+{"id": "dev:train:ordinal:07559", "expression": "from right {fourth} person", "normalised": "from right {fourth} person", "raw": "from right {fourth} person"}
+{"id": "dev:train:ordinal:07560", "expression": "from bottom {first} row from left {eighth} car", "normalised": "from bottom {first} row from left {eighth} car", "raw": "from bottom {first} row from left {eighth} car"}
+{"id": "dev:train:ordinal:07561", "expression": "from left {sixth} column from top {fifth} mango", "normalised": "from left {sixth} column from top {fifth} mango", "raw": "from left {sixth} column from top {fifth} mango"}
+{"id": "dev:train:ordinal:07562", "expression": "from bottom {first} row from right {first} apple", "normalised": "from bottom {first} row from right {first} apple", "raw": "from bottom {first} row from right {first} apple"}
+{"id": "dev:train:ordinal:07563", "expression": "from bottom {first} row from right {second} mango", "normalised": "from bottom {first} row from right {second} mango", "raw": "from bottom {first} row from right {second} mango"}
+{"id": "dev:train:ordinal:07564", "expression": "from top {second} airline", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07565", "expression": "from bottom {first} row from left {ninth} car", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07566", "expression": "from top {third} helicopter", "normalised": "from top {third} helicopter", "raw": "from top {third} helicopter"}
+{"id": "dev:train:ordinal:07567", "expression": "from right {first} helicopter", "normalised": "from right {first} helicopter", "raw": "from right {first} helicopter"}
+{"id": "dev:train:ordinal:07568", "expression": "from left {first} helicopter", "normalised": "from left {first} helicopter", "raw": "from left {first} helicopter"}
+{"id": "dev:train:ordinal:07569", "expression": "from left {fourth} car", "normalised": "from left {fourth} car", "raw": "from left {fourth} car"}
+{"id": "dev:train:ordinal:07570", "expression": "from bottom {first} row from left {second} car", "normalised": "from bottom {first} row from left {second} car", "raw": "from bottom {first} row from left {second} car"}
+{"id": "dev:train:ordinal:07571", "expression": "from left {fifth} column from top {first} car", "normalised": "from left {fifth} column from top {first} car", "raw": "from left {fifth} column from top {first} car"}
+{"id": "dev:train:ordinal:07572", "expression": "from left {first} helicopter", "normalised": "from left {first} helicopter", "raw": "from left {first} helicopter"}
+{"id": "dev:train:ordinal:07573", "expression": "from top {first} helicopter", "normalised": "from top {first} helicopter", "raw": "from top {first} helicopter"}
+{"id": "dev:train:ordinal:07574", "expression": "from left {first} helicopter", "normalised": "from left {first} helicopter", "raw": "from left {first} helicopter"}
+{"id": "dev:train:ordinal:07575", "expression": "from top {second} helicopter", "normalised": "from top {second} helicopter", "raw": "from top {second} helicopter"}
+{"id": "dev:train:ordinal:07576", "expression": "from right {first} helicopter", "normalised": "from right {first} helicopter", "raw": "from right {first} helicopter"}
+{"id": "dev:train:ordinal:07577", "expression": "from bottom {first} row from left {sixth} car", "normalised": "from bottom {first} row from left {sixth} car", "raw": "from bottom {first} row from left {sixth} car"}
+{"id": "dev:train:ordinal:07528#P1", "expression": "the third peach from the top in the second column from the left", "normalised": "from top {third} peach from left {second} column", "raw": "from top {third} peach from left {second} column"}
+{"id": "dev:train:ordinal:07528#P2", "expression": "in the second column from the left, the third peach from the top", "normalised": "from left {second} column from top {third} peach", "raw": "from left {second} column from top {third} peach"}
+{"id": "dev:train:ordinal:07528#P3", "expression": "the 3rd peach counting from the top, in the 2nd column counting from the left", "normalised": "from top {third} peach from left {second} column", "raw": "from top {third} peach from left {second} column"}
+{"id": "dev:train:ordinal:07528#P4", "expression": "the third peach from the top of the second column from the left", "normalised": "from left {second} column from top {third} peach", "raw": "from left {second} column from top {third} peach"}
+{"id": "dev:train:ordinal:07529#P1", "expression": "the ninth car from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07529#P2", "expression": "in the first row from the bottom, the ninth car from the left", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07529#P3", "expression": "the 9th car counting from the left, in the 1st row counting from the bottom", "normalised": "from left {ninth} car from bottom {first} row", "raw": "from left {ninth} car from bottom {first} row"}
+{"id": "dev:train:ordinal:07529#P4", "expression": "the ninth car from the left of the bottom row", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07530#P1", "expression": "the fourth train compartment from the left", "normalised": "from left {fourth} train compartment", "raw": "from left {fourth} train compartment"}
+{"id": "dev:train:ordinal:07530#P2", "expression": "counting from the left, the fourth train compartment", "normalised": "from left {fourth} train compartment", "raw": "from left {fourth} train compartment"}
+{"id": "dev:train:ordinal:07530#P3", "expression": "the 4th train compartment counting from the left", "normalised": "from left {fourth} train compartment", "raw": "from left {fourth} train compartment"}
+{"id": "dev:train:ordinal:07530#P4", "expression": "the train compartment that is fourth from the left", "normalised": "from left {fourth} train compartment", "raw": "from left {fourth} train compartment"}
+{"id": "dev:train:ordinal:07531#P1", "expression": "the second person from the right in the first row from the bottom", "normalised": "from bottom {first} row from right {second} person", "raw": "from bottom {first} row from right {second} person"}
+{"id": "dev:train:ordinal:07531#P2", "expression": "in the first row from the bottom, the second person from the right", "normalised": "from bottom {first} row from right {second} person", "raw": "from bottom {first} row from right {second} person"}
+{"id": "dev:train:ordinal:07531#P3", "expression": "the 2nd person counting from the right, in the 1st row counting from the bottom", "normalised": "from right {second} person from bottom {first} row", "raw": "from right {second} person from bottom {first} row"}
+{"id": "dev:train:ordinal:07531#P4", "expression": "the second person from the right of the bottom row", "normalised": "from bottom {first} row from right {second} person", "raw": "from bottom {first} row from right {second} person"}
+{"id": "dev:train:ordinal:07532#P1", "expression": "the second person from the left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "dev:train:ordinal:07532#P2", "expression": "counting from the left, the second person", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "dev:train:ordinal:07532#P3", "expression": "the 2nd person counting from the left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "dev:train:ordinal:07532#P4", "expression": "the person that is second from the left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "dev:train:ordinal:07534#P1", "expression": "the fifth electric vehicle from the left", "normalised": "from left {fifth} electric vehicle", "raw": "from left {fifth} electric vehicle"}
+{"id": "dev:train:ordinal:07534#P2", "expression": "counting from the left, the fifth electric vehicle", "normalised": "from left {fifth} electric vehicle", "raw": "from left {fifth} electric vehicle"}
+{"id": "dev:train:ordinal:07534#P3", "expression": "the 5th electric vehicle counting from the left", "normalised": "from left {fifth} electric vehicle", "raw": "from left {fifth} electric vehicle"}
+{"id": "dev:train:ordinal:07534#P4", "expression": "the electric vehicle that is fifth from the left", "normalised": "from left {fifth} electric vehicle", "raw": "from left {fifth} electric vehicle"}
+{"id": "dev:train:ordinal:07535#P1", "expression": "the third person from the left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "dev:train:ordinal:07535#P2", "expression": "counting from the left, the third person", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "dev:train:ordinal:07535#P3", "expression": "the 3rd person counting from the left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "dev:train:ordinal:07535#P4", "expression": "the person that is third from the left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "dev:train:ordinal:07536#P1", "expression": "the first helicopter from the top", "normalised": "from top {first} helicopter", "raw": "from top {first} helicopter"}
+{"id": "dev:train:ordinal:07536#P2", "expression": "counting from the top, the first helicopter", "normalised": "from top {first} helicopter", "raw": "from top {first} helicopter"}
+{"id": "dev:train:ordinal:07536#P3", "expression": "the 1st helicopter counting from the top", "normalised": "from top {first} helicopter", "raw": "from top {first} helicopter"}
+{"id": "dev:train:ordinal:07536#P4", "expression": "the topmost helicopter", "normalised": "from top {first} helicopter", "raw": "from top {first} helicopter"}
+{"id": "dev:train:ordinal:07537#P1", "expression": "the fifth person from the left", "normalised": "from left {fifth} person", "raw": "from left {fifth} person"}
+{"id": "dev:train:ordinal:07537#P2", "expression": "counting from the left, the fifth person", "normalised": "from left {fifth} person", "raw": "from left {fifth} person"}
+{"id": "dev:train:ordinal:07537#P3", "expression": "the 5th person counting from the left", "normalised": "from left {fifth} person", "raw": "from left {fifth} person"}
+{"id": "dev:train:ordinal:07537#P4", "expression": "the person that is fifth from the left", "normalised": "from left {fifth} person", "raw": "from left {fifth} person"}
+{"id": "dev:train:ordinal:07538#P1", "expression": "the sixth airline from the left", "normalised": "from left {sixth} airline", "raw": "from left {sixth} airline"}
+{"id": "dev:train:ordinal:07538#P2", "expression": "counting from the left, the sixth airline", "normalised": "from left {sixth} airline", "raw": "from left {sixth} airline"}
+{"id": "dev:train:ordinal:07538#P3", "expression": "the 6th airline counting from the left", "normalised": "from left {sixth} airline", "raw": "from left {sixth} airline"}
+{"id": "dev:train:ordinal:07538#P4", "expression": "the airline that is sixth from the left", "normalised": "from left {sixth} airline", "raw": "from left {sixth} airline"}
+{"id": "dev:train:ordinal:07539#P1", "expression": "the second airline from the top", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07539#P2", "expression": "counting from the top, the second airline", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07539#P3", "expression": "the 2nd airline counting from the top", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07539#P4", "expression": "the airline that is second from the top", "normalised": "from top {second} airline", "raw": "from top {second} airline"}
+{"id": "dev:train:ordinal:07540#P1", "expression": "the second fighter from the top", "normalised": "from top {second} fighter", "raw": "from top {second} fighter"}
+{"id": "dev:train:ordinal:07540#P2", "expression": "counting from the top, the second fighter", "normalised": "from top {second} fighter", "raw": "from top {second} fighter"}
+{"id": "dev:train:ordinal:07540#P3", "expression": "the 2nd fighter counting from the top", "normalised": "from top {second} fighter", "raw": "from top {second} fighter"}
+{"id": "dev:train:ordinal:07540#P4", "expression": "the fighter that is second from the top", "normalised": "from top {second} fighter", "raw": "from top {second} fighter"}
+{"id": "dev:train:ordinal:07541#P1", "expression": "the second peach from the top in the third column from the left", "normalised": "from top {second} peach from left {third} column", "raw": "from top {second} peach from left {third} column"}
+{"id": "dev:train:ordinal:07541#P2", "expression": "in the third column from the left, the second peach from the top", "normalised": "from left {third} column from top {second} peach", "raw": "from left {third} column from top {second} peach"}
+{"id": "dev:train:ordinal:07541#P3", "expression": "the 2nd peach counting from the top, in the 3rd column counting from the left", "normalised": "from top {second} peach from left {third} column", "raw": "from top {second} peach from left {third} column"}
+{"id": "dev:train:ordinal:07541#P4", "expression": "the second peach from the top of the third column from the left", "normalised": "from left {third} column from top {second} peach", "raw": "from left {third} column from top {second} peach"}
+{"id": "dev:train:ordinal:07542#P1", "expression": "the first airline from the left", "normalised": "from left {first} airline", "raw": "from left {first} airline"}
+{"id": "dev:train:ordinal:07542#P2", "expression": "counting from the left, the first airline", "normalised": "from left {first} airline", "raw": "from left {first} airline"}
+{"id": "dev:train:ordinal:07542#P3", "expression": "the 1st airline counting from the left", "normalised": "from left {first} airline", "raw": "from left {first} airline"}
+{"id": "dev:train:ordinal:07542#P4", "expression": "the leftmost airline", "normalised": "from left {first} airline", "raw": "from left {first} airline"}
+{"id": "dev:train:ordinal:07543#P1", "expression": "the third airline from the left in the second row from the bottom", "normalised": "from bottom {second} row from left {third} airline", "raw": "from bottom {second} row from left {third} airline"}
+{"id": "dev:train:ordinal:07543#P2", "expression": "in the second row from the bottom, the third airline from the left", "normalised": "from bottom {second} row from left {third} airline", "raw": "from bottom {second} row from left {third} airline"}
+{"id": "dev:train:ordinal:07543#P3", "expression": "the 3rd airline counting from the left, in the 2nd row counting from the bottom", "normalised": "from left {third} airline from bottom {second} row", "raw": "from left {third} airline from bottom {second} row"}
+{"id": "dev:train:ordinal:07543#P4", "expression": "the third airline from the left of the second row from the bottom", "normalised": "from bottom {second} row from left {third} airline", "raw": "from bottom {second} row from left {third} airline"}
+{"id": "dev:train:ordinal:07547#P1", "expression": "the fourth car from the left in the third row from the bottom", "normalised": "from left {fourth} car from bottom {third} row", "raw": "from left {fourth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07547#P2", "expression": "in the third row from the bottom, the fourth car from the left", "normalised": "from bottom {third} row from left {fourth} car", "raw": "from bottom {third} row from left {fourth} car"}
+{"id": "dev:train:ordinal:07547#P3", "expression": "the 4th car counting from the left, in the 3rd row counting from the bottom", "normalised": "from left {fourth} car from bottom {third} row", "raw": "from left {fourth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07547#P4", "expression": "the fourth car from the left of the third row from the bottom", "normalised": "from left {fourth} car from bottom {third} row", "raw": "from left {fourth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07548#P1", "expression": "the second mango from the top in the fourth column from the left", "normalised": "from top {second} mango from left {fourth} column", "raw": "from top {second} mango from left {fourth} column"}
+{"id": "dev:train:ordinal:07548#P2", "expression": "in the fourth column from the left, the second mango from the top", "normalised": "from left {fourth} column from top {second} mango", "raw": "from left {fourth} column from top {second} mango"}
+{"id": "dev:train:ordinal:07548#P3", "expression": "the 2nd mango counting from the top, in the 4th column counting from the left", "normalised": "from top {second} mango from left {fourth} column", "raw": "from top {second} mango from left {fourth} column"}
+{"id": "dev:train:ordinal:07548#P4", "expression": "the second mango from the top of the fourth column from the left", "normalised": "from left {fourth} column from top {second} mango", "raw": "from left {fourth} column from top {second} mango"}
+{"id": "dev:train:ordinal:07550#P1", "expression": "the third peach from the top in the first column from the left", "normalised": "from top {third} peach from left {first} column", "raw": "from top {third} peach from left {first} column"}
+{"id": "dev:train:ordinal:07550#P2", "expression": "in the first column from the left, the third peach from the top", "normalised": "from left {first} column from top {third} peach", "raw": "from left {first} column from top {third} peach"}
+{"id": "dev:train:ordinal:07550#P3", "expression": "the 3rd peach counting from the top, in the 1st column counting from the left", "normalised": "from top {third} peach from left {first} column", "raw": "from top {third} peach from left {first} column"}
+{"id": "dev:train:ordinal:07550#P4", "expression": "the third peach from the top of the leftmost column", "normalised": "from left {first} column from top {third} peach", "raw": "from left {first} column from top {third} peach"}
+{"id": "dev:train:ordinal:07552#P1", "expression": "the third mango from the top in the first column from the left", "normalised": "from top {third} mango from left {first} column", "raw": "from top {third} mango from left {first} column"}
+{"id": "dev:train:ordinal:07552#P2", "expression": "in the first column from the left, the third mango from the top", "normalised": "from left {first} column from top {third} mango", "raw": "from left {first} column from top {third} mango"}
+{"id": "dev:train:ordinal:07552#P3", "expression": "the 3rd mango counting from the top, in the 1st column counting from the left", "normalised": "from top {third} mango from left {first} column", "raw": "from top {third} mango from left {first} column"}
+{"id": "dev:train:ordinal:07552#P4", "expression": "the third mango from the top of the leftmost column", "normalised": "from left {first} column from top {third} mango", "raw": "from left {first} column from top {third} mango"}
+{"id": "dev:train:ordinal:07554#P1", "expression": "the ninth car from the left in the third row from the bottom", "normalised": "from left {ninth} car from bottom {third} row", "raw": "from left {ninth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07554#P2", "expression": "in the third row from the bottom, the ninth car from the left", "normalised": "from bottom {third} row from left {ninth} car", "raw": "from bottom {third} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07554#P3", "expression": "the 9th car counting from the left, in the 3rd row counting from the bottom", "normalised": "from left {ninth} car from bottom {third} row", "raw": "from left {ninth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07554#P4", "expression": "the ninth car from the left of the third row from the bottom", "normalised": "from left {ninth} car from bottom {third} row", "raw": "from left {ninth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07557#P1", "expression": "the fifth car from the left in the third row from the bottom", "normalised": "from left {fifth} car from bottom {third} row", "raw": "from left {fifth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07557#P2", "expression": "in the third row from the bottom, the fifth car from the left", "normalised": "from bottom {third} row from left {fifth} car", "raw": "from bottom {third} row from left {fifth} car"}
+{"id": "dev:train:ordinal:07557#P3", "expression": "the 5th car counting from the left, in the 3rd row counting from the bottom", "normalised": "from left {fifth} car from bottom {third} row", "raw": "from left {fifth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07557#P4", "expression": "the fifth car from the left of the third row from the bottom", "normalised": "from left {fifth} car from bottom {third} row", "raw": "from left {fifth} car from bottom {third} row"}
+{"id": "dev:train:ordinal:07560#P1", "expression": "the eighth car from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {eighth} car", "raw": "from bottom {first} row from left {eighth} car"}
+{"id": "dev:train:ordinal:07560#P2", "expression": "in the first row from the bottom, the eighth car from the left", "normalised": "from bottom {first} row from left {eighth} car", "raw": "from bottom {first} row from left {eighth} car"}
+{"id": "dev:train:ordinal:07560#P3", "expression": "the 8th car counting from the left, in the 1st row counting from the bottom", "normalised": "from left {eighth} car from bottom {first} row", "raw": "from left {eighth} car from bottom {first} row"}
+{"id": "dev:train:ordinal:07560#P4", "expression": "the eighth car from the left of the bottom row", "normalised": "from bottom {first} row from left {eighth} car", "raw": "from bottom {first} row from left {eighth} car"}
+{"id": "dev:train:ordinal:07561#P1", "expression": "the fifth mango from the top in the sixth column from the left", "normalised": "from top {fifth} mango from left {sixth} column", "raw": "from top {fifth} mango from left {sixth} column"}
+{"id": "dev:train:ordinal:07561#P2", "expression": "in the sixth column from the left, the fifth mango from the top", "normalised": "from left {sixth} column from top {fifth} mango", "raw": "from left {sixth} column from top {fifth} mango"}
+{"id": "dev:train:ordinal:07561#P3", "expression": "the 5th mango counting from the top, in the 6th column counting from the left", "normalised": "from top {fifth} mango from left {sixth} column", "raw": "from top {fifth} mango from left {sixth} column"}
+{"id": "dev:train:ordinal:07561#P4", "expression": "the fifth mango from the top of the sixth column from the left", "normalised": "from left {sixth} column from top {fifth} mango", "raw": "from left {sixth} column from top {fifth} mango"}
+{"id": "dev:train:ordinal:07562#P1", "expression": "the first apple from the right in the first row from the bottom", "normalised": "from bottom {first} row from right {first} apple", "raw": "from bottom {first} row from right {first} apple"}
+{"id": "dev:train:ordinal:07562#P2", "expression": "in the first row from the bottom, the first apple from the right", "normalised": "from bottom {first} row from right {first} apple", "raw": "from bottom {first} row from right {first} apple"}
+{"id": "dev:train:ordinal:07562#P3", "expression": "the 1st apple counting from the right, in the 1st row counting from the bottom", "normalised": "from right {first} apple from bottom {first} row", "raw": "from right {first} apple from bottom {first} row"}
+{"id": "dev:train:ordinal:07562#P4", "expression": "the rightmost apple of the bottom row", "normalised": "from bottom {first} row from right {first} apple", "raw": "from bottom {first} row from right {first} apple"}
+{"id": "dev:train:ordinal:07563#P1", "expression": "the second mango from the right in the first row from the bottom", "normalised": "from bottom {first} row from right {second} mango", "raw": "from bottom {first} row from right {second} mango"}
+{"id": "dev:train:ordinal:07563#P2", "expression": "in the first row from the bottom, the second mango from the right", "normalised": "from bottom {first} row from right {second} mango", "raw": "from bottom {first} row from right {second} mango"}
+{"id": "dev:train:ordinal:07563#P3", "expression": "the 2nd mango counting from the right, in the 1st row counting from the bottom", "normalised": "from right {second} mango from bottom {first} row", "raw": "from right {second} mango from bottom {first} row"}
+{"id": "dev:train:ordinal:07563#P4", "expression": "the second mango from the right of the bottom row", "normalised": "from bottom {first} row from right {second} mango", "raw": "from bottom {first} row from right {second} mango"}
+{"id": "dev:train:ordinal:07565#P1", "expression": "the ninth car from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07565#P2", "expression": "in the first row from the bottom, the ninth car from the left", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07565#P3", "expression": "the 9th car counting from the left, in the 1st row counting from the bottom", "normalised": "from left {ninth} car from bottom {first} row", "raw": "from left {ninth} car from bottom {first} row"}
+{"id": "dev:train:ordinal:07565#P4", "expression": "the ninth car from the left of the bottom row", "normalised": "from bottom {first} row from left {ninth} car", "raw": "from bottom {first} row from left {ninth} car"}
+{"id": "dev:train:ordinal:07570#P1", "expression": "the second car from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {second} car", "raw": "from bottom {first} row from left {second} car"}
+{"id": "dev:train:ordinal:07570#P2", "expression": "in the first row from the bottom, the second car from the left", "normalised": "from bottom {first} row from left {second} car", "raw": "from bottom {first} row from left {second} car"}
+{"id": "dev:train:ordinal:07570#P3", "expression": "the 2nd car counting from the left, in the 1st row counting from the bottom", "normalised": "from left {second} car from bottom {first} row", "raw": "from left {second} car from bottom {first} row"}
+{"id": "dev:train:ordinal:07570#P4", "expression": "the second car from the left of the bottom row", "normalised": "from bottom {first} row from left {second} car", "raw": "from bottom {first} row from left {second} car"}
+{"id": "dev:train:ordinal:07571#P1", "expression": "the first car from the top in the fifth column from the left", "normalised": "from top {first} car from left {fifth} column", "raw": "from top {first} car from left {fifth} column"}
+{"id": "dev:train:ordinal:07571#P2", "expression": "in the fifth column from the left, the first car from the top", "normalised": "from left {fifth} column from top {first} car", "raw": "from left {fifth} column from top {first} car"}
+{"id": "dev:train:ordinal:07571#P3", "expression": "the 1st car counting from the top, in the 5th column counting from the left", "normalised": "from top {first} car from left {fifth} column", "raw": "from top {first} car from left {fifth} column"}
+{"id": "dev:train:ordinal:07571#P4", "expression": "the topmost car of the fifth column from the left", "normalised": "from left {fifth} column from top {first} car", "raw": "from left {fifth} column from top {first} car"}
+{"id": "dev:train:ordinal:07577#P1", "expression": "the sixth car from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {sixth} car", "raw": "from bottom {first} row from left {sixth} car"}
+{"id": "dev:train:ordinal:07577#P2", "expression": "in the first row from the bottom, the sixth car from the left", "normalised": "from bottom {first} row from left {sixth} car", "raw": "from bottom {first} row from left {sixth} car"}
+{"id": "dev:train:ordinal:07577#P3", "expression": "the 6th car counting from the left, in the 1st row counting from the bottom", "normalised": "from left {sixth} car from bottom {first} row", "raw": "from left {sixth} car from bottom {first} row"}
+{"id": "dev:train:ordinal:07577#P4", "expression": "the sixth car from the left of the bottom row", "normalised": "from bottom {first} row from left {sixth} car", "raw": "from bottom {first} row from left {sixth} car"}
+{"id": "dev:train:ordinal:07584#P1", "expression": "the third helicopter from the top in the first column from the left", "normalised": "from top {third} helicopter from left {first} column", "raw": "from top {third} helicopter from left {first} column"}
+{"id": "dev:train:ordinal:07584#P2", "expression": "in the first column from the left, the third helicopter from the top", "normalised": "from left {first} column from top {third} helicopter", "raw": "from left {first} column from top {third} helicopter"}
+{"id": "dev:train:ordinal:07584#P3", "expression": "the 3rd helicopter counting from the top, in the 1st column counting from the left", "normalised": "from top {third} helicopter from left {first} column", "raw": "from top {third} helicopter from left {first} column"}
+{"id": "dev:train:ordinal:07584#P4", "expression": "the third helicopter from the top of the leftmost column", "normalised": "from left {first} column from top {third} helicopter", "raw": "from left {first} column from top {third} helicopter"}
+{"id": "dev:train:ordinal:07593#P1", "expression": "the first chair from the top in the fourth column from the left", "normalised": "from top {first} chair from left {fourth} column", "raw": "from top {first} chair from left {fourth} column"}
+{"id": "dev:train:ordinal:07593#P2", "expression": "in the fourth column from the left, the first chair from the top", "normalised": "from left {fourth} column from top {first} chair", "raw": "from left {fourth} column from top {first} chair"}
+{"id": "dev:train:ordinal:07593#P3", "expression": "the 1st chair counting from the top, in the 4th column counting from the left", "normalised": "from top {first} chair from left {fourth} column", "raw": "from top {first} chair from left {fourth} column"}
+{"id": "dev:train:ordinal:07593#P4", "expression": "the topmost chair of the fourth column from the left", "normalised": "from left {fourth} column from top {first} chair", "raw": "from left {fourth} column from top {first} chair"}
+{"id": "dev:train:ordinal:07594#P1", "expression": "the first chair from the right in the second row from the bottom", "normalised": "from right {first} chair from bottom {second} row", "raw": "from right {first} chair from bottom {second} row"}
+{"id": "dev:train:ordinal:07594#P2", "expression": "in the second row from the bottom, the first chair from the right", "normalised": "from bottom {second} row from right {first} chair", "raw": "from bottom {second} row from right {first} chair"}
+{"id": "dev:train:ordinal:07594#P3", "expression": "the 1st chair counting from the right, in the 2nd row counting from the bottom", "normalised": "from right {first} chair from bottom {second} row", "raw": "from right {first} chair from bottom {second} row"}
+{"id": "dev:train:ordinal:07594#P4", "expression": "the rightmost chair of the second row from the bottom", "normalised": "from bottom {second} row from right {first} chair", "raw": "from bottom {second} row from right {first} chair"}
+{"id": "dev:train:ordinal:07595#P1", "expression": "the seventh chair from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {seventh} chair", "raw": "from bottom {first} row from left {seventh} chair"}
+{"id": "dev:train:ordinal:07595#P2", "expression": "in the first row from the bottom, the seventh chair from the left", "normalised": "from bottom {first} row from left {seventh} chair", "raw": "from bottom {first} row from left {seventh} chair"}
+{"id": "dev:train:ordinal:07595#P3", "expression": "the 7th chair counting from the left, in the 1st row counting from the bottom", "normalised": "from left {seventh} chair from bottom {first} row", "raw": "from left {seventh} chair from bottom {first} row"}
+{"id": "dev:train:ordinal:07595#P4", "expression": "the seventh chair from the left of the bottom row", "normalised": "from bottom {first} row from left {seventh} chair", "raw": "from bottom {first} row from left {seventh} chair"}
+{"id": "dev:train:ordinal:07596#P1", "expression": "the fourth chair from the left in the first row from the top", "normalised": "from top {first} row from left {fourth} chair", "raw": "from top {first} row from left {fourth} chair"}
+{"id": "dev:train:ordinal:07596#P2", "expression": "in the first row from the top, the fourth chair from the left", "normalised": "from top {first} row from left {fourth} chair", "raw": "from top {first} row from left {fourth} chair"}
+{"id": "dev:train:ordinal:07596#P3", "expression": "the 4th chair counting from the left, in the 1st row counting from the top", "normalised": "from left {fourth} chair from top {first} row", "raw": "from left {fourth} chair from top {first} row"}
+{"id": "dev:train:ordinal:07596#P4", "expression": "the fourth chair from the left of the top row", "normalised": "from top {first} row from left {fourth} chair", "raw": "from top {first} row from left {fourth} chair"}
+{"id": "dev:train:ordinal:07597#P1", "expression": "the fourth chair from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {fourth} chair", "raw": "from bottom {first} row from left {fourth} chair"}
+{"id": "dev:train:ordinal:07597#P2", "expression": "in the first row from the bottom, the fourth chair from the left", "normalised": "from bottom {first} row from left {fourth} chair", "raw": "from bottom {first} row from left {fourth} chair"}
+{"id": "dev:train:ordinal:07597#P3", "expression": "the 4th chair counting from the left, in the 1st row counting from the bottom", "normalised": "from left {fourth} chair from bottom {first} row", "raw": "from left {fourth} chair from bottom {first} row"}
+{"id": "dev:train:ordinal:07597#P4", "expression": "the fourth chair from the left of the bottom row", "normalised": "from bottom {first} row from left {fourth} chair", "raw": "from bottom {first} row from left {fourth} chair"}
+{"id": "dev:train:ordinal:07598#P1", "expression": "the first chair from the top in the second column from the left", "normalised": "from top {first} chair from left {second} column", "raw": "from top {first} chair from left {second} column"}
+{"id": "dev:train:ordinal:07598#P2", "expression": "in the second column from the left, the first chair from the top", "normalised": "from left {second} column from top {first} chair", "raw": "from left {second} column from top {first} chair"}
+{"id": "dev:train:ordinal:07598#P3", "expression": "the 1st chair counting from the top, in the 2nd column counting from the left", "normalised": "from top {first} chair from left {second} column", "raw": "from top {first} chair from left {second} column"}
+{"id": "dev:train:ordinal:07598#P4", "expression": "the topmost chair of the second column from the left", "normalised": "from left {second} column from top {first} chair", "raw": "from left {second} column from top {first} chair"}
+{"id": "dev:train:ordinal:07600#P1", "expression": "the fifth chair from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {fifth} chair", "raw": "from bottom {first} row from left {fifth} chair"}
+{"id": "dev:train:ordinal:07600#P2", "expression": "in the first row from the bottom, the fifth chair from the left", "normalised": "from bottom {first} row from left {fifth} chair", "raw": "from bottom {first} row from left {fifth} chair"}
+{"id": "dev:train:ordinal:07600#P3", "expression": "the 5th chair counting from the left, in the 1st row counting from the bottom", "normalised": "from left {fifth} chair from bottom {first} row", "raw": "from left {fifth} chair from bottom {first} row"}
+{"id": "dev:train:ordinal:07600#P4", "expression": "the fifth chair from the left of the bottom row", "normalised": "from bottom {first} row from left {fifth} chair", "raw": "from bottom {first} row from left {fifth} chair"}
+{"id": "dev:train:ordinal:07601#P1", "expression": "the second chair from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {second} chair", "raw": "from bottom {first} row from left {second} chair"}
+{"id": "dev:train:ordinal:07601#P2", "expression": "in the first row from the bottom, the second chair from the left", "normalised": "from bottom {first} row from left {second} chair", "raw": "from bottom {first} row from left {second} chair"}
+{"id": "dev:train:ordinal:07601#P3", "expression": "the 2nd chair counting from the left, in the 1st row counting from the bottom", "normalised": "from left {second} chair from bottom {first} row", "raw": "from left {second} chair from bottom {first} row"}
+{"id": "dev:train:ordinal:07601#P4", "expression": "the second chair from the left of the bottom row", "normalised": "from bottom {first} row from left {second} chair", "raw": "from bottom {first} row from left {second} chair"}
+{"id": "dev:train:ordinal:07602#P1", "expression": "the third chair from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {third} chair", "raw": "from bottom {first} row from left {third} chair"}
+{"id": "dev:train:ordinal:07602#P2", "expression": "in the first row from the bottom, the third chair from the left", "normalised": "from bottom {first} row from left {third} chair", "raw": "from bottom {first} row from left {third} chair"}
+{"id": "dev:train:ordinal:07602#P3", "expression": "the 3rd chair counting from the left, in the 1st row counting from the bottom", "normalised": "from left {third} chair from bottom {first} row", "raw": "from left {third} chair from bottom {first} row"}
+{"id": "dev:train:ordinal:07602#P4", "expression": "the third chair from the left of the bottom row", "normalised": "from bottom {first} row from left {third} chair", "raw": "from bottom {first} row from left {third} chair"}
+{"id": "dev:train:ordinal:07604#P1", "expression": "the second chair from the left in the first row from the bottom", "normalised": "from bottom {first} row from left {second} chair", "raw": "from bottom {first} row from left {second} chair"}
+{"id": "dev:train:ordinal:07604#P2", "expression": "in the first row from the bottom, the second chair from the left", "normalised": "from bottom {first} row from left {second} chair", "raw": "from bottom {first} row from left {second} chair"}
+{"id": "dev:train:ordinal:07604#P3", "expression": "the 2nd chair counting from the left, in the 1st row counting from the bottom", "normalised": "from left {second} chair from bottom {first} row", "raw": "from left {second} chair from bottom {first} row"}
+{"id": "dev:train:ordinal:07604#P4", "expression": "the second chair from the left of the bottom row", "normalised": "from bottom {first} row from left {second} chair", "raw": "from bottom {first} row from left {second} chair"}

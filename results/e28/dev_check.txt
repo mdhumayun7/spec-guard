@@ -1,0 +1,4 @@
+route T share {'multi P0': [0, 50], 'multi P0 (as registered)': [29, 50], 'ordinal P0': [50, 50], 'ordinal P0 (as registered)': [50, 50], 'ordinal P1': [40, 40], 'ordinal P1 (as registered)': [40, 40], 'ordinal P2': [40, 40], 'ordinal P2 (as registered)': [40, 40], 'ordinal P3': [40, 40], 'ordinal P3 (as registered)': [40, 40], 'ordinal P4': [40, 40], 'ordinal P4 (as registered)': [40, 40], 'single P0': [0, 50], 'single P0 (as registered)': [26, 50]}
+template exec kinds {'patch': 238, 'none': 27}
+checks {'normaliser': True, 'routes': True, 'template_exec': True, 'C-E28(a)': True}
+E28 dev control passed

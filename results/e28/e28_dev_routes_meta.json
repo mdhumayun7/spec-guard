@@ -1,0 +1,14 @@
+{
+ "manifest": "openref_e28_dev.jsonl",
+ "routes": {
+  "multi P0 registered P, amended P": 21,
+  "multi P0 registered T, amended P": 29,
+  "ordinal P0 registered T, amended T": 50,
+  "ordinal P1 registered T, amended T": 40,
+  "ordinal P2 registered T, amended T": 40,
+  "ordinal P3 registered T, amended T": 40,
+  "ordinal P4 registered T, amended T": 40,
+  "single P0 registered P, amended P": 24,
+  "single P0 registered T, amended P": 26
+ }
+}
