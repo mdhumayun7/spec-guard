@@ -2267,3 +2267,7 @@ made and no result exists. The manifest script stopped at its own check on Ref-A
 (solution and normalized_solution disagree), which was not investigated. The registration, the
 scripts and the tag e30-e31-registered are kept unchanged; if the experiments are taken up later,
 the row-432 question is answered by an amendment before any job.
+
+**E30 resumed (2026-11-22, still before any E30 or E31 job).** The student resumed E30 on testA, as
+registered; testB follows if the queue allows. E31 stays deferred until the Ref-Adv-s row-432 check
+is answered by an amendment. Nothing in the E30 registration, scripts or manifests changes.
