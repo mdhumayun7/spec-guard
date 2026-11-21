@@ -1808,3 +1808,41 @@ Jobs. scripts/run_e25.sh runs generation and then execution, one job per generat
 dev, 50 per category, then the dev control. Then the freeze, tag e25-frozen. Then test, once.
 Analysis: scripts/e25_analyze.py, committed with this registration. Estimated compute: about 3
 GPU-hours.
+
+### E25 result (2026-11-21)
+
+Dev control passed (jobs 33847, 33848; results/e25/dev_check.txt; no F1 computed on dev). Code
+unchanged between e25-registered (e5e08a0) and e25-frozen (ead1803). Test jobs 33849 (Qwen) and
+33850 (DeepSeek), run once. Analysis scripts/e25_analyze.py, unchanged; output
+results/e25/e25_results.json. Tables: results/tables/phase2b_e25.{md,tex} (scripts/make_e25_table.py).
+
+Control C-E25 passed in every part for both generators: (a) 776 of 776 dev ordinal samples equal
+S3; (b) E19 reproduced (ordinal 19.49, two-clause 4.64, C5-O minus S1 as archived); (c) Qwen parses
+1,680 of 1,681 with no marker, DeepSeek 1,679 of 1,681 after stripping; (d) 1,681 records each,
+tau 0.40, primitives grouping, modern stack.
+
+Qwen2.5-Coder-7B, C5-G against C5-O: two-clause 69.54 against 4.64, +64.90 (56.95, 72.85); ordinal
+71.28 against 19.49. Against S1 (Qwen3-VL-8B) on ordinal: +44.62 (35.90, 53.33). Against S3:
+-2.56 (-7.18, +2.05). Multi -1.01 (-2.20, +0.16); single +2.19 (0.91, 3.57). Gap closed 0.95.
+DeepSeek-Coder-V2-Lite (stripped): two-clause 38.48 against 6.62, +31.85 (23.85, 40.02); ordinal
+45.18; against S3 -28.67; single -2.43 (-3.61, -1.40). Gap closed 0.48.
+Execution errors 46 and 53 (C5-O: 93 and 50).
+
+H1 holds. H2 holds. H3 holds. H4 holds. H5 is falsified: Qwen C5-G is not distinguishable from the
+rule S3. H6 holds.
+
+Descriptives as registered. group_lines is called in 150 of 151 (Qwen) and 151 of 151 (DeepSeek)
+two-clause programs. The first group_lines side matches the query's first clause in 27 of 150
+(Qwen) and 151 of 151 (DeepSeek). The Qwen figure reflects a transposed decomposition on column
+templates (rows first, then the column index), analysed under D39.
+
+D39 (post hoc, descriptive; scripts/e25_stratify.py, results/e25/d39_stratification.json). On the
+104 two-clause samples where the literal and transposed readings select the same SAM 3 box, Qwen
+C5-G scores 89.42 against 92.31 for S3; on the 25 where they differ, 36.00 against 48.00. Row
+templates are hard for every system (Qwen 35.71, S3 35.71). DeepSeek groups along the named side
+but binds the ordinal indices to the wrong clause in 119 of 123 column programs.
+
+Reading. One primitive, chosen from the registered E19 taxonomy, repairs most of two-clause
+composition and places programs 44.62 points above Qwen3-VL-8B on ordinal queries without loss on
+multi-target. The program equals the rule on regular grids and stays below it on irregular ones;
+binding of ordinals to clauses remains the failure for DeepSeek.

@@ -1558,3 +1558,30 @@ to completion. Execution job 33821 was cancelled by root after 21 minutes, and t
 resubmitted it as 33822. No run was changed in content: batch, decoding and the executor are as
 registered. The cause of the root cancellations is not established; it is to be asked of the HPC
 administrators.
+
+## 2026-11-21 - E25: a grouping primitive for ordinal composition (jobs 33847, 33848, 33849, 33850)
+
+Registered 2026-11-21 (commit e5e08a0, tag e25-registered) before any job; control C-E25 (a) had
+passed on dev, 776 of 776, and (b) on the archived E19 files. Dev jobs 33847 (Qwen) and 33848
+(DeepSeek), 50 per category: parse 150 of 150 each, Qwen no marker, DeepSeek 98 marked programs
+stripped as registered; group_lines called in 20 of 20 two-clause programs each; dev control passed
+(results/e25/dev_check.txt, commit ead1803). Frozen under tag e25-frozen; git diff from
+e25-registered over src, scripts and prompts empty. Test jobs 33849 (58 min) and 33850 (68 min),
+exit 0, 1,681 records each, 46 and 53 failed executions.
+
+Analysis scripts/e25_analyze.py: control C-E25 passed for both generators. Qwen two-clause 69.54
+(C5-O 4.64), +64.90 (56.95, 72.85); ordinal 71.28, +44.62 (35.90, 53.33) over S1, -2.56 (-7.18,
++2.05) against S3; multi -1.01, single +2.19. DeepSeek two-clause 38.48 (C5-O 6.62), +31.85 (23.85,
+40.02). H1 to H4 and H6 hold; H5 is falsified (program not distinguishable from the rule).
+
+The registered side-match descriptive gave 27 of 150 for Qwen. A first suspicion that the
+descriptive's regex missed keyword arguments was checked on the program text and rejected: every
+Qwen call is positional. Qwen groups rows first on column templates. D39 records the post hoc
+stratification (scripts/e25_stratify.py): regular grids 89.42 against 92.31 for S3, irregular
+36.00 against 48.00; DeepSeek binds indices to the wrong clause in 119 of 123 column programs.
+
+Comparison with published 2026 results (indicative, not same-sample): the best ordinal F1 in the
+OpenRef paper (arXiv 2605.25706, Table 2) is 46.7 (Qwen2.5-VL-32B). Our Qwen3-VL-8B runs agree with
+independent published numbers: OpenRef S1 within 3 points of the paper in every category, and E9
+within 0.1 point of EGM (arXiv 2601.13633, Table 4) on RefCOCO testA, RefCOCO+ testA and RefCOCOg
+test.

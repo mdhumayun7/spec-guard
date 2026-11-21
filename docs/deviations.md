@@ -325,3 +325,16 @@ the testB counts (RefCOCO 5095, RefCOCO+ 4889). scripts/proptest_exec.py takes -
 default is unchanged.
 Effect. No earlier number changes. testB numbers are reported only for the E24 cells; D23
 otherwise stands.
+
+## D39 - E25 post hoc stratification by grid regularity, template type and index binding (2026-11-21)
+
+What. After the E25 test result, the registered descriptive "first group_lines side matches the
+query's first clause" (27 of 150 for Qwen) was inspected. Qwen groups rows first on column
+templates and indexes the transposed positions. scripts/e25_stratify.py stratifies the 151
+two-clause test samples by template type (row or column), by grid regularity (whether the literal
+and transposed readings select the same box among the SAM 3 candidates S3 uses, at the E17 tau,
+alpha and duplicate threshold) and classifies each C5-G program's side and indices.
+Why. The registered descriptive could not distinguish a wrong decomposition from an equivalent
+transposed one; the stratification shows where the E25 gain depends on layout.
+Effect. Descriptive only. No registered hypothesis, number or verdict of E25 changes. Output
+results/e25/d39_stratification.json.
