@@ -208,9 +208,9 @@ docs/experiments.md, docs/licences.md, docs/phase2a_handover.md and the
 2026-10-28 entries of docs/research_log.md) refer to facebook/sam3 and are kept
 as written; docs/decisions.md recorded the supersession on 2026-11-18.
 Licence: the licence recorded for SAM 3.1 was read from the facebook/sam3.1
-repository. The licence file of facebook/sam3 is to be read from the cluster
-cache and recorded in docs/licences.md; until then no licence claim is made for
-facebook/sam3 beyond the gated access granted on 2026-10-28.
+repository. The LICENSE file of facebook/sam3 in the cluster cache, read the
+same day, is the same SAM License (Last Updated November 19, 2025); recorded in
+docs/licences.md.
 
 ## D29 - The legacy and the modern stack run in separate conda environments
 **Paper / official configuration:** Roadmap Section 16 requires one codebase for the experiments and the demo. The roadmap assumes a single execution environment.
