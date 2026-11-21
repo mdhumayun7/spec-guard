@@ -257,3 +257,56 @@ Open after E24:
 - Supervisor decisions: gate, venue (ACL 2027 ARR proposed against the roadmap's workshop or ICVGIP), date and topic.
 - Deployment D1.
 - The Section 18 literature check, including arXiv 2606.13156, read before citing.
+
+## Addendum, 2026-11-21: E25 (grouping primitive), D39 and E27 (robustness to phrasing)
+
+**Date:** 2026-11-21   **Chat:** Phase 2B continuation   **Repository tags:** e25-registered, e25-frozen, e25-final, e27-registered, e27-frozen, e27-final (HEAD e6439a5)
+
+### 1. What was done
+- E25 registered (e5e08a0), dev control (ead1803, tag e25-frozen), test run once, closed (4d43183, tag e25-final). New API module src/specguard/api/grouping.py (group_lines, order_from), prompt C5-G (prompts/api_depth_desc_c5g.prompt, sha256 prefix 99679822490b), executor flag --primitives grouping (default unchanged).
+- D39: post hoc, descriptive stratification of E25 two-clause samples by grid regularity, template type and index binding (scripts/e25_stratify.py, results/e25/d39_stratification.json).
+- E27 registered (24174fc), dev control and amendment 1 (606fcff, tag e27-frozen), test run once, closed (e6439a5, tag e27-final). Deterministic paraphrase grammar (scripts/e27_paraphrase.py), new baseline S3-N (prompts/e27_normalise.prompt, scripts/e27_normalise.py, scripts/e27_rule.py), option --manifest for openref_codegen.py, openref_execute.py and openref_qwen3vl.py (defaults unchanged).
+- Progress report (Claude Docs) extended: B.4i, B.4j, Master comparison (Tables M1 to M5, published 2026 rows from OpenRef arXiv 2605.25706 and EGM arXiv 2601.13633), Contribution register (R1 to R8, K-7).
+
+### 2. Final results
+E25 (OpenRef test, 1,681 samples; paired bootstrap over samples, 10,000 draws, seed 4; jobs 33849, 33850). Control C-E25 passed.
+- Qwen2.5-Coder-7B, C5-G against C5-O: two-clause 69.54 against 4.64, +64.90 (56.95, 72.85); ordinal 71.28, +44.62 (35.90, 53.33) over Qwen3-VL-8B (S1), -2.56 (-7.18, +2.05) against the rule S3; multi -1.01; single +2.19 (0.91, 3.57).
+- DeepSeek-Coder-V2-Lite: two-clause 38.48 against 6.62, +31.85 (23.85, 40.02); single -2.43 (-3.61, -1.40).
+- H1 to H4 and H6 hold; H5 falsified (program not distinguishable from the rule).
+- D39: regular grids, Qwen 89.42 against 92.31 for S3; irregular, 36.00 against 48.00. Qwen groups rows first on column templates (transposed reading, exact only on regular grids); DeepSeek binds indices to the wrong clause in 119 of 123 column programs.
+
+E27 (192 OpenRef test ordinal samples x template P0 and paraphrases P1 to P4; unit the sample; jobs 33859, 33860, 33871, 33872). Control C-E27 passed.
+- Paraphrase F1 (P0): C5-G Qwen 54.17 (71.88); C5-G DeepSeek 41.71 (43.47); S1 41.93 (26.04); S3 0.00 (75.00); S3-N 74.09 (75.00).
+- H1 holds +54.17 (48.70, 59.64); H2 falsified -17.71 (-23.18, -12.37); H3 holds +12.24 (5.73, 18.75); H4 holds; H5 holds +41.71.
+- No direction predicted: C5-G Qwen minus S3-N on paraphrases -19.92 (-24.22, -15.76); S3-N paraphrase minus P0 -0.91 (-2.47, +0.26). Descriptive: S1 paraphrase minus P0 +15.89 (9.77, 22.14).
+- The program's loss is all on two-clause expressions (70.20 to 47.68); one-clause unchanged (78.05).
+Research log entries 2026-11-21 (E25, E27); docs/experiments.md (E25 result, E27 result, E27 amendment 1); tables results/tables/phase2b_e25.{md,tex}, phase2b_e27.{md,tex}.
+
+### 3. Decisions made, and why
+- E25 design: one primitive chosen from the registered E19 taxonomy, implementing S3's grouping with E17 dev settings (alpha 0.3, duplicate IoU 0.5); nothing tuned for E25. Reason: a causal test of the diagnosis, in contrast to tool libraries grown by agent search (VADAR CVPR 2025; Transductive Visual Programming ICLR 2026; EvoSpatial arXiv 2610.16679).
+- E25 dev outcome (Qwen 12 of 20 side matches) did not change the prompt: tuning on dev after seeing mechanism counts would weaken the test.
+- E27 baseline S3-N added at registration so that the comparison is against the strongest fair alternative; the normaliser is told the target format, the program is not (favours the baseline).
+- E27 amendment 1 (before the freeze): S3-N reads clauses in either order, because dev lines had correct content in the paraphrase's order. Conservative for every hypothesis.
+- Reading recorded: for ordinal queries, an LLM constrained to a specified format with a decidable parser is more robust than free program generation; programs keep their advantage on multi-target and over the VLM. Paper 1 framing proposed: specification-constrained parsing where a format exists, guarded programs where it does not (to be confirmed by E28 and the supervisor).
+
+### 4. Deviations added
+- D39: E25 post hoc stratification (descriptive only; no registered outcome changed). Next free number: D40.
+
+### 5. Problems found and how they were diagnosed
+- E25 registered descriptive "first group_lines side matches" gave 27 of 150 for Qwen with high F1. A regex defect was suspected and rejected by inspecting program text: Qwen transposes the decomposition on column templates. Recorded as D39.
+- A progress-report line quoted 37.04 as Qwen's row-template F1; it was the F1 of side-matching programs. Corrected to 35.71 from the D39 file.
+- E27 analysis was first started before job 33871 finished; it stopped at the missing file before writing anything; its control (a) regenerated the manifest identically. Re-run after all jobs.
+- E27 dev: the normaliser's clause order made 14 of 40 P1 and 30 of 40 P3 lines unreadable by the E17 parser; fixed by amendment 1 before the freeze.
+- Upload paths: packages landed in the repository root; duplicate copies were moved to ~/e25close/stray_copies, nothing deleted.
+
+### 6. Open items
+- E28 (proposed, not registered): decidable router. If the normaliser's line parses (E17 parser with amendment 1 reading), execute a deterministic program built from the template (group_lines, order_from) with live SAM 3; otherwise run the C5-G program. Evaluate on all 1,681 OpenRef test samples (template phrasing) and the 960 E27 rows. Removes the E27 caveat that S3 and S3-N used archived template-noun candidates. Reuses frozen C5-G outputs where the route is the program. Hypotheses to write before any job: router not below C5-G in any category; router above Qwen3-VL-8B on ordinal and multi-target; report router against S3-N on ordinals.
+- Independent second coder for the E19 taxonomy.
+- Supervisor confirmation of the gate (diagnosis plus method) and of the reframing above; venue proposal ACL 2027 ARR (4 January 2027) unchanged.
+- Section 18 literature check before Phase 3, including arXiv 2606.13156; deployment D1; ask the HPC administrators about root cancellations during E24.
+
+### 7. Entry conditions for the next step
+E28 registration: met (all inputs archived and tagged; next deviation D40). Phase 3 (Paper 1): evidence sufficient for a method paper once E28 is run or explicitly deferred; supervisor decision pending.
+
+### 8. Files changed or created
+src/specguard/api/grouping.py; prompts/api_depth_desc_c5g.prompt, prompts/e27_normalise.prompt; scripts/test_e25_grouping.py, make_c5g_prompt.py, e25_analyze.py, run_e25.sh, e25_dev_check.py, e25_stratify.py, make_e25_table.py, e27_paraphrase.py, e27_normalise.py, e27_rule.py, e27_dev_check.py, e27_analyze.py, run_e27.sh, make_e27_table.py; modified scripts/openref_execute.py (--primitives, --manifest), openref_codegen.py and openref_qwen3vl.py (--manifest); eval/sample_ids/openref_e27_{dev,test}.jsonl; results/e25/*, results/e27/*, results/tables/phase2b_e25.*, phase2b_e27.*; docs/experiments.md, deviations.md (D39), research_log.md, phase2b_handover.md (this addendum).
