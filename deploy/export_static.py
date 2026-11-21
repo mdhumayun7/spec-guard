@@ -1,0 +1,165 @@
+#!/usr/bin/env python
+"""Export the offline showcase as a static site for GitHub Pages (no server, no GPU).
+
+Every API answer the interface needs in offline mode is written once as a JSON file; the page
+detects the static build (data-static on <html>) and reads these files instead of calling the
+service, filtering row lists in the browser. Same code, same archived numbers, no new computation
+beyond what the service computes at start-up (including the 77 reproduction controls).
+
+Run on the cluster login node from the repository itself: the images, the RefCOCO annotations and
+the E18 post-D34 records are found through configs/deploy.yaml, exactly as the service finds them.
+OpenRef images are copied as they are; COCO images as reduced JPEG copies
+(longest side 640 px); every archived RefCOCO program and property test is included, in small files
+the page loads when a row is opened. About 0.6 GB in all; the same folder serves GitHub Pages and a
+static Hugging Face Space (both limited to 1 GB).
+Usage: python deploy/export_static.py --out ~/hpc-prog/humayun/specguard_site [--no-coco] [--no-programs]
+"""
+import argparse
+import importlib
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+CHUNK = 250    # rows per detail file
+PCHUNK = 50    # rows per program file (every archived program and test of those rows)
+
+
+def safe(s):
+    return re.sub(r"[^A-Za-z0-9_-]", "_", s)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bundle", default=str(Path(__file__).resolve().parents[1]), help="repository root (default: this one)")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--no-images", action="store_true", help="no OpenRef or COCO images")
+    ap.add_argument("--no-coco", action="store_true", help="no COCO images (RefCOCO rows show boxes only)")
+    ap.add_argument("--no-programs", action="store_true", help="no RefCOCO program and test text")
+    ap.add_argument("--coco-side", type=int, default=640, help="longest side of the exported COCO copies (px)")
+    a = ap.parse_args()
+    root, out = Path(a.bundle).expanduser().resolve(), Path(a.out).expanduser().resolve()
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"{out} is not empty; choose a new folder")
+    sys.path.insert(0, str(root / "deploy"))
+    app = importlib.import_module("app")
+    from pipeline import git_commit, load_config
+    from refcoco import RefcocoReplay
+    from replay import Replay
+    import results as RES
+
+    cfg = load_config()
+    data_root = root / "data/openref"
+    rp = Replay(str(data_root) if data_root.exists() else cfg.get("data_root"))
+    rc = RefcocoReplay(str(root / "store") if (root / "store").exists() else cfg.get("store"))
+    d = out / "data"
+    (d / "or").mkdir(parents=True)
+    w = lambda p, obj: (p.parent.mkdir(parents=True, exist_ok=True), p.write_text(json.dumps(obj, separators=(",", ":"))))  # noqa: E731
+
+    summary = RES.summary()
+    summary["refcoco_controls"] = app.refcoco_controls(rc)
+    w(d / "summary.json", summary)
+    commit = git_commit()
+    w(d / "version.json", {"commit": commit, "python": "static", "models": cfg["models"],
+                           "coders": {k: v["label"] for k, v in cfg["coders"].items()}, "coders_loaded": [],
+                           "refcoco": cfg["refcoco"], "prompts": cfg["prompts"], "tau": cfg["tau"],
+                           "limits": cfg["limits"], "timeout_s": cfg["execution"]["timeout_s"], "mode": "offline"})
+
+    # OpenRef rows: one list for filtering, one file per row, images copied next to them
+    recs = rp.all_records()
+    lst = []
+    for rid, r in recs.items():
+        row = dict(r)
+        row["siblings"] = rp.siblings(rid)
+        p = rp.image_path(rid)
+        row["has_image"] = bool(p) and not a.no_images
+        if row["has_image"]:
+            rel = f"img/or/{safe(r['image'])}{p.suffix}"
+            if not (d / rel).exists():
+                (d / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(p, d / rel)
+            row["static_img"] = f"data/{rel}"
+        w(d / "or" / f"{safe(rid)}.json", row)
+        lst.append({k: r[k] for k in ("id", "category", "variant", "expression", "route", "f1_router", "f1_c5g", "f1_s1")})
+    w(d / "or_rows.json", lst)
+    ex = []
+    for e in cfg.get("examples", []):
+        mid = e["manifest_id"]
+        rid = next((i for i, r in rp.rows.items() if r["category"] == mid.split("_")[1]), None) if mid.startswith("first_") else mid
+        if rid in recs:
+            j = json.loads((d / "or" / f"{safe(rid)}.json").read_text())
+            ex.append({"id": rid, "expression": j["expression"], "note": e.get("note", ""), "category": j["category"],
+                       "has_image": j["has_image"], "static_img": j.get("static_img"), "width": j["width"], "height": j["height"]})
+    w(d / "examples.json", {"openref": ex, "refcoco": []})
+
+    # RefCOCO family: split catalogue, per-split filter lists, row details in chunks of CHUNK rows,
+    # programs and tests in chunks of PCHUNK rows, COCO images as reduced copies (boxes stay in the
+    # original pixel coordinates; the page scales the picture to them)
+    from PIL import Image
+    splits, n_coco, n_prog = [], 0, 0
+
+    def coco_copy(p):
+        nonlocal n_coco
+        rel = f"img/rc/{p.stem}.jpg"
+        if not (d / rel).exists():
+            (d / rel).parent.mkdir(parents=True, exist_ok=True)
+            im = Image.open(p).convert("RGB")
+            im.thumbnail((a.coco_side, a.coco_side), Image.LANCZOS)
+            im.save(d / rel, "JPEG", quality=82, optimize=True)
+            n_coco += 1
+        return f"data/{rel}"
+
+    for x in rc.splits():
+        key = x["key"]
+        dd = rc.load(key)
+        splits.append({**x, "n": len(dd["rows"]), "systems": [{k: e.get(k) for k in ("id", "label", "kind", "exp", "source", "stack", "cond", "coder")}
+                                                               for e in dd["systems"]]})
+        sg = next((e for e in dd["systems"] if e["id"] in ("specguard", "c5_ds_specguard")), None)
+        flags = []
+        for item in rc.query(key, "all", ""):
+            if sg:
+                item["routed"] = bool((rc.answer(sg, item["index"]) or {}).get("routed"))
+            flags.append(item)
+        w(d / f"rc_rows_{key}.json", flags)
+        psys = [e["id"] for e in dd["systems"] if e.get("_prog") or e.get("_tests")]
+        buckets, pbuckets = {}, {}    # file number -> rows; the page asks for floor(index / chunk)
+        for i in sorted(dd["rows"]):
+            r = rc.row(key, i)
+            p = None if (a.no_images or a.no_coco) else rc.image_path(key, i)
+            r["has_image"] = p is not None
+            if p is not None:
+                r["static_img"] = coco_copy(p)
+            buckets.setdefault(i // CHUNK, {})[i] = r
+            if not a.no_programs:
+                progs = {s: v for s in psys if (v := rc.program(key, i, s))}
+                if progs:
+                    pbuckets.setdefault(i // PCHUNK, {})[i] = progs
+                    n_prog += len(progs)
+        for b, rows in buckets.items():
+            w(d / "rc" / key / f"{b}.json", rows)
+        for b, rows in pbuckets.items():
+            w(d / "rcp" / key / f"{b}.json", rows)
+        print("exported", key, len(dd["rows"]), flush=True)
+    w(d / "rc_splits.json", splits)
+    print("COCO copies:", n_coco, " archived programs and tests:", n_prog, flush=True)
+
+    w(d / "health.json", {"status": "ok", "mode": "offline", "static": True, "programs": not a.no_programs, "commit": commit, "started": "static build",
+                          "gpu": None, "vlm": False, "coders": [], "busy": False, "queries_served": 0,
+                          "archived_files": rp.integrity, "archived_files_refcoco": rc.integrity,
+                          "refcoco_image_join": {}, "refcoco_controls": summary["refcoco_controls"]})
+
+    st = root / "deploy/static"
+    shutil.copytree(st, out / "static", ignore=shutil.ignore_patterns("index.html"))
+    html = (st / "index.html").read_text().replace('<html lang="en">', '<html lang="en" data-static="1">')
+    html = html.replace('href="/static/', 'href="static/').replace('src="/static/', 'src="static/')
+    (out / "index.html").write_text(html)
+    (out / ".nojekyll").write_text("")
+    shutil.copy2(root / "deploy/pages/README_SITE.md", out / "README.md")   # Hugging Face Space card (static SDK)
+    n = sum(1 for _ in out.rglob("*") if _.is_file())
+    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) / 2**20
+    print(f"static site: {out} ({n} files, {size:.0f} MiB); commit {commit}")
+
+
+if __name__ == "__main__":
+    main()

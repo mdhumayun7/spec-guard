@@ -25,7 +25,54 @@ const f2 = (x, d = 2) => (x === null || x === undefined ? "n/a" : Number(x).toFi
 const sg = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d);
 const pct = x => (100 * x).toFixed(0);
 
+// Static build (GitHub Pages, deploy/export_static.py): the same answers, read from exported JSON.
+const STATIC = document.documentElement.dataset.static === "1";
+const SCACHE = {};
+async function sget(rel) {
+  if (!(rel in SCACHE)) SCACHE[rel] = fetch(rel).then(r => { if (!r.ok) throw new Error("This item is not part of the static showcase."); return r.json(); });
+  return SCACHE[rel];
+}
+const sid = s => s.replace(/[^A-Za-z0-9_-]/g, "_");
+const OR_OUT = { all: () => true, router_right_vlm_wrong: r => r.f1_router === 1 && r.f1_s1 < 1, router_wrong: r => r.f1_router < 1,
+  both_right: r => r.f1_router === 1 && r.f1_s1 === 1, route_P: r => r.route === "P" };
+const RC_OUT = { all: () => true, sg_right_program_wrong: r => r.sg && r.program === false, sg_routed: r => r.routed,
+  program_right_b0_wrong: r => r.program && r.b0 === false, program_wrong: r => r.program === false, vlm_wrong: r => r.vlm === false };
+async function staticApi(path) {
+  const u = new URL(path, location.href), p = decodeURIComponent(u.pathname.replace(/^.*?\/(health|api\/)/, "/$1")), q = u.searchParams;
+  const page = list => { const off = +(q.get("offset") || 0), lim = Math.min(+(q.get("limit") || 60), 200); return { total: list.length, offset: off, rows: list.slice(off, off + lim) }; };
+  const text = (q.get("q") || "").toLowerCase().trim();
+  if (p === "/health") return sget("data/health.json");
+  if (p === "/api/version") return sget("data/version.json");
+  if (p === "/api/summary") return sget("data/summary.json");
+  if (p === "/api/examples") return sget("data/examples.json");
+  if (p === "/api/rows") {
+    const rows = (await sget("data/or_rows.json")).filter(r => (q.get("category") || "all") === "all" || r.category === q.get("category"))
+      .filter(r => (q.get("variant") || "all") === "all" || r.variant === q.get("variant"))
+      .filter(OR_OUT[q.get("outcome") || "all"] || OR_OUT.all).filter(r => !text || r.expression.toLowerCase().includes(text) || r.id.includes(text));
+    return page(rows);
+  }
+  if (p.startsWith("/api/rows/")) return sget(`data/or/${sid(p.slice(10))}.json`);
+  if (p === "/api/refcoco/splits") return sget("data/rc_splits.json");
+  if (p === "/api/refcoco/rows") {
+    const rows = (await sget(`data/rc_rows_${q.get("split")}.json`)).filter(RC_OUT[q.get("outcome") || "all"] || RC_OUT.all)
+      .filter(r => !text || r.query.toLowerCase().includes(text));
+    return page(rows);
+  }
+  let m = p.match(/^\/api\/refcoco\/rows\/([^/]+)\/(\d+)$/);
+  if (m) { const i = +m[2]; const ch = await sget(`data/rc/${m[1]}/${Math.floor(i / 250)}.json`); if (!ch[i]) throw new Error("No such row."); return ch[i]; }
+  m = p.match(/^\/api\/refcoco\/program\/([^/]+)\/(\d+)\/(.+)$/);
+  if (m) {
+    const i = +m[2], none = { program: "# No program or property test is archived for this system on this row." };
+    if (!(await sget("data/health.json")).programs) return { program: "# This export was made without program text (--no-programs)." };
+    try { const ch = await sget(`data/rcp/${m[1]}/${Math.floor(i / 50)}.json`); return (ch[i] || {})[m[3]] || none; } catch { return none; }
+  }
+  if (p === "/api/run") throw new Error("This is the static showcase: live queries run only on the GPU service.");
+  throw new Error("Not available in the static showcase.");
+}
+const rcImg = (r, split, i) => STATIC ? (r && r.static_img) || null : `/api/refcoco/image/${split}/${i}`;
+const orImg = r => STATIC ? (r && r.static_img) || null : `/api/image/${encodeURIComponent(r.id)}`;
 async function api(path, opt) {
+  if (STATIC) return staticApi(path);
   const r = await fetch(path, opt);
   let body = null;
   try { body = await r.json(); } catch { /* not JSON */ }
@@ -241,7 +288,7 @@ async function loadHealth() {
   try {
     S.health = await api("/health");
     const st = $("#status"), m = S.health.mode;
-    const txt = m === "live" ? `Live on ${S.health.gpu ? S.health.gpu.name : "GPU"}` : m === "offline" ? "Offline: archived runs only" : "Interface test: models mocked";
+    const txt = m === "live" ? `Live on ${S.health.gpu ? S.health.gpu.name : "GPU"}` : S.health.static ? "Static showcase: archived runs" : m === "offline" ? "Offline: archived runs only" : "Interface test: models mocked";
     st.innerHTML = `<span class="dot ${m === "live" ? "live" : "off"}"></span><span class="txt">${esc(txt)}${S.health.busy ? ", running a query" : ""}</span>`;
     st.title = `Code ${S.health.commit}, started ${S.health.started}`;
     $("#foot-ver").textContent = `Code ${S.health.commit}. Service started ${S.health.started}.`;
@@ -288,7 +335,7 @@ async function initOverview() {
       h("p", { class: "q" }, `“${r.expression}”`),
       h("code", { class: "line" }, r.normalised || ""),
       rail({ route: r.route, guard: null, animate: true }),
-      stage({ W: r.width, H: r.height, src: r.has_image ? `/api/image/${encodeURIComponent(r.id)}` : null, gt: r.gt, sgBoxes: r.router_boxes, vl: r.s1_boxes }),
+      stage({ W: r.width, H: r.height, src: r.has_image ? orImg(r) : null, gt: r.gt, sgBoxes: r.router_boxes, vl: r.s1_boxes }),
       h("div", { class: "scores" },
         h("div", { class: "t" }, h("b", { class: "num" }, f2(r.f1_router)), h("span", {}, "Spec-Guard, route " + r.route)),
         h("div", { class: "p" }, h("b", { class: "num" }, f2(r.f1_c5g)), h("span", {}, "Generated program alone")),
@@ -389,7 +436,7 @@ function setMode(m) {
   const box = $("#examples"); box.replaceChildren();
   const list = m === "openref" ? S.examples.openref : S.examples.refcoco;
   for (const ex of list) {
-    const src = m === "openref" ? `/api/image/${encodeURIComponent(ex.id)}` : `/api/refcoco/image/${ex.split}/${ex.index}`;
+    const src = m === "openref" ? orImg(ex) : `/api/refcoco/image/${ex.split}/${ex.index}`;
     const img = ex.has_image ? h("img", { src, alt: "" }) : h("span", { class: "ph" });
     const b = h("button", { type: "button", class: "ex", "aria-pressed": "false" }, img, h("span", { class: "ext" }, h("b", {}, ex.note || ex.category), h("span", {}, ex.expression)));
     if (!ex.has_image) { b.disabled = true; b.title = "Image not stored on this machine"; }
@@ -783,7 +830,7 @@ async function showRow(id) {
       h("span", { class: `tag ${r.route === "T" ? "t" : "p"}` }, r.route === "T" ? "Route T: template program" : "Route P: generated program"),
       h("span", { class: "tag" }, r.id)),
     h("div", { class: "detail-grid" },
-      h("div", {}, stage({ W: r.width, H: r.height, src: r.has_image ? `/api/image/${encodeURIComponent(r.id)}` : null, gt: r.gt, sgBoxes: r.router_boxes, vl: r.s1_boxes })),
+      h("div", {}, stage({ W: r.width, H: r.height, src: r.has_image ? orImg(r) : null, gt: r.gt, sgBoxes: r.router_boxes, vl: r.s1_boxes })),
       h("div", {},
         h("div", { class: "scores" },
           h("div", { class: "t" }, h("b", { class: "num" }, f2(r.f1_router)), h("span", {}, "Spec-Guard router")),
@@ -869,7 +916,7 @@ async function rcShowRow(i) {
   if (!RX.sel || !by[RX.sel]) RX.sel = prog ? prog.id : r.systems[0].id;
   const sel = by[RX.sel];
   const vlm = by.qwen3vl, b0 = by.modern_b0;
-  const st = stage({ W: r.W, H: r.H, src: r.has_image ? `/api/refcoco/image/${RX.split}/${i}` : null, gt: [r.gt],
+  const st = stage({ W: r.W, H: r.H, src: r.has_image ? rcImg(r, RX.split, i) : null, gt: [r.gt],
     sgBoxes: reg && reg.box ? [reg.box] : [], vl: vlm && vlm.box ? [vlm.box] : [], vlOn: true,
     labels: { sg: "Spec-Guard", noSg: !reg },
     extra: [{ cls: "pg", name: sel.label.split(" (")[0], boxes: sel.box ? [sel.box] : [] },
@@ -1292,7 +1339,7 @@ async function initAbout() {
         h("dt", {}, h("code", {}, "GET /health")), h("dd", {}, "mode, GPU, archive integrity"),
         h("dt", {}, h("code", {}, "POST /api/run")), h("dd", {}, "image and query in, audit record out"),
         h("dt", {}, h("code", {}, "GET /api/rows")), h("dd", {}, "archived test rows with filters"),
-        h("dt", {}, h("a", { href: "/api/docs" }, "/api/docs")), h("dd", {}, "interactive API documentation")))
+        STATIC ? null : h("dt", {}, h("a", { href: "/api/docs" }, "/api/docs")), STATIC ? null : h("dd", {}, "interactive API documentation")))
   );
 }
 

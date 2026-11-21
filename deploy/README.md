@@ -143,6 +143,33 @@ control has run.
 5. Scope: a research prototype for referring-expression grounding; not for identifying or tracking
    people.
 
+## Public showcase (GitHub Pages and Hugging Face Space)
+
+The live demo needs about 54 GB of GPU memory (job 33913 peak), so no free host can run it; it is
+shown from the cluster through the tunnel. Everything else is published as a static site with the
+same interface and the same archived numbers: `deploy/export_static.py` writes every answer the
+offline service gives as JSON, and `app.js` reads those files when `<html data-static="1">`. The Live
+page says that live queries need the GPU service.
+
+```bash
+PY=/home/mazaveri/.conda/envs/specguard/bin/python
+$PY deploy/export_static.py --out ~/hpc-prog/humayun/specguard_site   # login node; about 0.6 GB
+```
+
+The export holds OpenRef images, reduced COCO copies (longest side 640 px; boxes stay in original
+coordinates), every archived RefCOCO program and property test, the 77 reproduction controls, and
+`README.md` (the Hugging Face Space card). Options: `--no-coco`, `--no-programs`, `--no-images`.
+
+1. GitHub Pages: a separate public repository (spec-guard stays private) with the export in `site/`
+   and `deploy/pages/pages.yml` as `.github/workflows/pages.yml`; Settings, Pages, Source: GitHub
+   Actions. The workflow refuses to publish if a reproduction control failed.
+2. Hugging Face Space: a Space with the static SDK; upload the export folder with
+   `hf upload <user>/spec-guard <folder> . --repo-type space`. Space repositories are limited to 1 GB.
+3. Offline fallback on any laptop: `python -m http.server 8000` inside the export folder, then
+   `http://127.0.0.1:8000/`.
+
+Publishing makes the archived results public; do it only when that is intended.
+
 ## Files
 
 | File | Role |
@@ -157,4 +184,6 @@ control has run.
 | `deploy/published_2026.json` | numbers other papers report, each with its source |
 | `deploy/bench.py`, `deploy/run_d1_bench.sh` | latency table and parity control |
 | `deploy/start_demo.sh` | start script with the GPU assertion |
+| `deploy/export_static.py` | static export of the offline service for public hosting |
+| `deploy/pages/pages.yml`, `deploy/pages/README_SITE.md` | GitHub Pages workflow and Hugging Face Space card for the export |
 | `configs/deploy.yaml` | models, prompts, decoding, limits, examples |
