@@ -369,7 +369,6 @@ function setMode(m) {
     });
     box.append(b);
   }
-  if (L.sel && (L.sel.kind === "example" || L.sel.kind === "rcexample")) { L.sel = null; $("#drop-inner").replaceChildren("Drop an image here, or click to choose a file", h("br"), h("span", { class: "small muted" }, "JPEG or PNG, up to 4096 px per side")); }
   renderLiveIdle();
 }
 function qcount() { $("#qcount").textContent = `${$("#query").value.length} / 200`; }
@@ -455,7 +454,25 @@ function renderRun(run, animate) {
     ["Perception calls", () => tracePanel(r)],
     ["Record", () => recordPanel(r)]
   ];
-  $("#live-body").replaceChildren(h("p", { class: "qecho" }, `“${r.query}”`), head, st, tabset(tabs));
+  $("#live-body").replaceChildren(...[h("p", { class: "qecho" }, `“${r.query}”`), head, explainOpenref(r), st, tabset(tabs)].filter(Boolean));
+}
+function explainOpenref(r) {
+  // A plain-language reading of the record: what went wrong, and the one-click next step.
+  const empty = r.trace.filter(t => t.call === "find" && t.n_out === 0).map(t => `find("${t.argument}")`);
+  const whole = Object.values(r.spec_guard).some(v => v.fires && /whole image/.test(v.reason));
+  const g2 = r.spec_guard["G2 query preservation in find()"];
+  let msg = null;
+  if (whole && empty.length) msg = `${empty.join(", ")} found nothing above the detector threshold (${S.version.tau}), so the program returned the whole image instead of an object. Spec-Guard flags this (G4). OpenRef reports the checks without acting on them; the RefCOCO single-object mode, or the fallback switch, answers with the detector’s top box instead.`;
+  else if (whole) msg = "The program returned the whole image, which Spec-Guard flags (G4). The RefCOCO single-object mode, or the fallback switch, replaces such an answer with the detector’s top box.";
+  else if (!r.answer_boxes.length) msg = "The program returned no box. The RefCOCO single-object mode always returns one box, falling back to the detector when a check fails.";
+  if (!msg) return null;
+  const again = (fn) => () => { fn(); $("#live-form").requestSubmit(); };
+  return h("div", { class: "decision fb" },
+    h("b", {}, "What happened. "), msg,
+    g2 && g2.fires ? h("div", { class: "small", style: "margin-top:6px" }, `G2 also fired (${g2.reason}): some words of the expression never reached a detector call.`) : null,
+    h("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin-top:10px" },
+      h("button", { type: "button", class: "btn", onclick: again(() => { const q = $("#query").value; setMode("refcoco"); $("#query").value = q; qcount(); }) }, "Run in RefCOCO single-object mode"),
+      h("button", { type: "button", class: "btn", onclick: again(() => { $("#opt-fb").checked = true; }) }, "Run again with the fallback")));
 }
 function renderRunRefcoco(run, animate) {
   const r = run.rec;
