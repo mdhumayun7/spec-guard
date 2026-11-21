@@ -36,6 +36,14 @@ async function api(path, opt) {
 const S = { health: null, version: null, summary: null, examples: [], inited: {} };
 
 /* ------------------------------------------------------------------ theme, tooltip */
+function initPresent() {
+  let on = false;
+  try { on = localStorage.getItem("sg-present") === "1"; } catch { /* storage blocked */ }
+  const b = $("#present");
+  const set = v => { document.documentElement.classList.toggle("present", v); b.setAttribute("aria-pressed", String(v)); try { localStorage.setItem("sg-present", v ? "1" : "0"); } catch { /* blocked */ } };
+  set(on);
+  b.addEventListener("click", () => set(!document.documentElement.classList.contains("present")));
+}
 function initTheme() {
   let saved = null;
   try { saved = localStorage.getItem("sg-theme"); } catch { /* storage blocked */ }
@@ -121,7 +129,7 @@ function rail(state = {}) {
   s.append(node(112, 57, 112, "Normaliser", "template line", (busy ? "busy " : "") + on));
   s.append(node(290, 6, 180, "Template program", "no language model", route === "T" ? "t on" : route ? "dim" : ""));
   s.append(node(290, 108, 180, "Program writer", "Qwen2.5-Coder-7B", route === "P" ? "p on" : route ? "dim" : ""));
-  s.append(node(504, 57, 124, "Execution", "sandbox, SAM 3.1", on));
+  s.append(node(504, 57, 124, "Execution", "sandbox, SAM 3", on));
   s.append(node(642, 57, 118, "Spec-Guard", guard === "warn" ? "a check fired" : guard === "ok" ? "checks pass" : "checks, answer",
     guard === "warn" ? "warn" : guard === "ok" ? "ok" : ""));
   const ang = route === "T" ? -40 : route === "P" ? 40 : 0;
@@ -222,7 +230,7 @@ async function loadHealth() {
   }
 }
 
-const VIEWS = ["overview", "live", "explorer", "results", "architecture", "about"];
+const VIEWS = ["overview", "live", "explorer", "results", "models", "architecture", "about"];
 function route() {
   const raw = location.hash.slice(1) || "overview";
   const [view, qs] = raw.split("?");
@@ -230,7 +238,7 @@ function route() {
   for (const x of VIEWS) $(`#v-${x}`).classList.toggle("on", x === v);
   $$("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === `#${v}` ? "page" : "false"));
   const params = new URLSearchParams(qs || "");
-  ({ overview: initOverview, live: initLive, explorer: () => initExplorer(params), results: initResults,
+  ({ overview: initOverview, live: initLive, explorer: () => initExplorer(params), results: initResults, models: initModels,
      architecture: initArch, about: initAbout })[v]();
   if (!params.get("row")) scrollTo({ top: 0 });
 }
@@ -245,6 +253,12 @@ async function initOverview() {
     const [sum, list] = await Promise.all([S.summary || api("/api/summary"), api("/api/rows?category=ordinal&variant=P4&outcome=router_right_vlm_wrong&limit=200")]);
     S.summary = sum;
     renderEvidence(sum);
+    if (sum.by_model && !$("#ov-models")) {
+      $(".steps").after(h("div", { id: "ov-models", class: "ovm" },
+        h("h3", {}, "Every model in the work"),
+        h("div", { class: "chips" }, ...sum.by_model.models.map(m => h("a", { class: "chip", href: "#models" }, h("b", {}, m.name), h("span", {}, m.family)))),
+        h("a", { class: "linkbtn", href: "#results" }, "See the best result of every model")));
+    }
     const pick = list.rows.find(r => r.f1_c5g < 1) || list.rows[0];
     if (!pick) { card.textContent = ""; return; }
     const r = await api(`/api/rows/${encodeURIComponent(pick.id)}`);
@@ -490,7 +504,7 @@ function rail2(state = {}) {
   s.append(node(0, 57, 92, "Input", "image, text", on));
   const short = { "Qwen2.5-Coder-7B": "Qwen 7B", "DeepSeek-Coder-V2-Lite": "DeepSeek Lite", "Yi-Coder-9B": "Yi 9B" }[writer] || "code model";
   s.append(node(108, 57, 124, "Program", cond ? `${short}, ${cond.toUpperCase()}` : "code model", (busy ? "busy " : "") + on));
-  s.append(node(246, 57, 108, "Execution", "sandbox, SAM 3.1", on));
+  s.append(node(246, 57, 108, "Execution", "sandbox, SAM 3", on));
   s.append(node(368, 57, 132, "Spec-Guard", guard === "warn" ? "a check failed" : guard === "ok" ? "checks pass" : "rule, property test", guard === "warn" ? "warn" : guard === "ok" ? "ok" : ""));
   s.append(node(556, 6, 204, "Program answer", "kept when every check passes", routed === false ? "t on" : routed ? "dim" : ""));
   s.append(node(556, 108, 204, "Detector only (B0)", "top box for the full expression", routed ? "p on" : routed === false ? "dim" : ""));
@@ -690,7 +704,14 @@ async function initRcx(params) {
     $("#r-split").replaceChildren(...RX.splits.map(x => h("option", { value: x.key }, `${x.label} (${x.n.toLocaleString("en")} expressions)`)));
     if (params.get("split")) RX.split = params.get("split");
     $("#r-split").value = RX.split;
-    $("#r-split").addEventListener("change", e => { RX.split = e.target.value; RX.sel = null; loadRcRows(true); });
+    const syncOutcome = () => {
+      const sp = RX.splits.find(x => x.key === RX.split);
+      const hasSg = sp.systems.some(x => x.kind === "specguard"), hasVlm = sp.systems.some(x => x.kind === "vlm");
+      $$("#r-out option").forEach(o => { o.disabled = (o.value.startsWith("sg_") && !hasSg) || (o.value === "vlm_wrong" && !hasVlm); });
+      if ($("#r-out").selectedOptions[0].disabled) { $("#r-out").value = "program_right_b0_wrong"; RX.outcome = "program_right_b0_wrong"; }
+    };
+    syncOutcome();
+    $("#r-split").addEventListener("change", e => { RX.split = e.target.value; RX.sel = null; syncOutcome(); loadRcRows(true); });
     $("#r-out").addEventListener("change", e => { RX.outcome = e.target.value; loadRcRows(true); });
     let t; $("#r-q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { RX.q = e.target.value; loadRcRows(true); }, 220); });
     $("#r-more").addEventListener("click", () => loadRcRows(false));
@@ -727,8 +748,8 @@ function rcStep(d) {
   const n = RX.rows[Math.min(RX.rows.length - 1, Math.max(0, i + d))];
   if (n) rcShowRow(n.index);
 }
-const RC_GROUPS = [["Spec-Guard", e => e.kind === "specguard"], ["Programs, modern stack (SAM 3.1, SigLIP 2, Depth Anything 3)", e => e.kind === "program" && e.stack === "modern"],
-  ["Programs, legacy stack (GLIP and the original ViperGPT tools)", e => e.kind === "program" && e.stack === "legacy"], ["Baselines", e => e.kind === "b0" || e.kind === "vlm"]];
+const RC_GROUPS = [["Spec-Guard", e => e.kind === "specguard"], ["Programs, modern stack (SAM 3, SigLIP 2, Depth Anything V2 Large)", e => e.kind === "program" && e.stack === "modern"],
+  ["Programs, legacy stack (GLIP-L, CLIP ViT-L/14, MiDaS DPT hybrid)", e => e.kind === "program" && e.stack === "legacy"], ["Baselines", e => e.kind === "b0" || e.kind === "vlm"]];
 async function rcShowRow(i) {
   RX.cur = i;
   $$("#r-rows .rowi").forEach(b => b.setAttribute("aria-current", +b.dataset.i === i ? "true" : "false"));
@@ -769,14 +790,14 @@ async function rcShowRow(i) {
   const table = h("div", { class: "scroll", style: "max-height:520px;overflow:auto" }, h("table", { class: "tbl systbl" },
     h("thead", {}, h("tr", {}, h("th", {}, "System (select to draw it and show its program)"), h("th", {}, "Run"), h("th", { class: "n" }, "IoU"), h("th", {}, "At 0.5"))), tbody));
   const codeWrap = h("div", { class: "two-code" }, h("p", { class: "muted small" }, "Loading the program"));
-  $("#r-detail").replaceChildren(
+  $("#r-detail").replaceChildren(...[
     h("p", { class: "expr" }, `“${r.query}”`),
     h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" },
       h("span", { class: "tag" }, r.split_label), h("span", { class: "tag" }, `row ${r.index}`), r.ref_id != null ? h("span", { class: "tag" }, `ref ${r.ref_id}`) : null),
     dec,
     h("div", { class: "detail-grid" }, h("div", {}, st), h("div", {}, table)),
     codeWrap,
-    h("p", { class: "note" }, "IoU with the ground-truth box; a row counts as correct at IoU 0.5. E7 rows are the archived runs before the D34 execution fix; the reported RefCOCO tables use the post-D34 re-run (E18), which the service reads instead whenever that file is present on the machine."));
+    h("p", { class: "note" }, "IoU with the ground-truth box; a row counts as correct at IoU 0.5. E7 rows are the archived runs before the D34 execution fix; the reported RefCOCO tables use the post-D34 re-run (E18), which the service reads instead whenever that file is present on the machine.")].filter(Boolean));
   if (sel.kind === "program" || sel.kind === "specguard") {
     const p = await api(`/api/refcoco/program/${RX.split}/${i}/${sel.id}`);
     if (RX.cur !== i) return;
@@ -784,6 +805,58 @@ async function rcShowRow(i) {
       codeBlock(`Program: ${sel.label}`, p.program || "(not archived)", sel.cond ? `Prompt ${sel.cond.toUpperCase()}` : ""),
       p.test ? codeBlock("Property test for this expression", p.test, sel.test_outcome ? `Outcome on this program: ${sel.test_outcome}` : "Written from the expression alone; its outcome is shown on the Spec-Guard row of the same program.") : h("div"));
   } else codeWrap.replaceChildren(h("p", { class: "muted small" }, sel.kind === "vlm" ? "Qwen3-VL-8B answers directly; there is no program." : "The detector-only baseline takes the top detection for the full expression; there is no program."));
+}
+
+/* ------------------------------------------------------------------ best result per model */
+function bestMatrix(bm) {
+  if (!bm) return null;
+  const cols = bm.columns, scored = bm.models.filter(m => Object.keys(m.best).length);
+  const head1 = h("tr", {}, h("th", { rowspan: 2 }, "Model"),
+    h("th", { colspan: 3, class: "grp" }, "OpenRef, F1 at IoU 0.5"), h("th", { colspan: 5, class: "grp" }, "RefCOCO family, accuracy at IoU 0.5"));
+  const head2 = h("tr", {}, ...cols.map(c => h("th", { class: "n" }, c.label.replace("OpenRef, ", ""))));
+  const body = h("tbody", {}, ...scored.map(m => h("tr", {},
+    h("th", { scope: "row" }, h("div", { class: "mname" }, m.name), h("div", { class: "mfam" }, m.family)),
+    ...cols.map(c => {
+      const b = m.best[c.id];
+      if (!b) return h("td", { class: "mx empty" }, "not run");
+      const top = Math.abs(b.value - bm.column_max[c.id]) < 1e-9;
+      const td = h("td", { class: `mx${top ? " top" : ""}`, style: `--v:${(b.value / 100).toFixed(3)}`, tabindex: 0 },
+        h("div", { class: "mv num" }, f2(b.value)), h("div", { class: "mc" }, b.config.split(" (")[0]), top ? h("span", { class: "best" }, "best") : null);
+      hover(td, `<b>${esc(m.name)}</b>, ${esc(c.label)}<br>${f2(b.value)}: ${esc(b.config)}<br><span style="opacity:.75">best of ${b.n_configs} archived configuration${b.n_configs > 1 ? "s" : ""}; ${esc(b.source)}</span>`);
+      return td;
+    }))));
+  return h("figure", { class: "chart", id: "res-best" },
+    h("figcaption", {}, h("h3", {}, "Best result of every model"), h("span", { class: "src" }, "e17, e18_e7, e23, e24, e28, e29, phase2a_qwen3vl")),
+    h("p", { class: "note", style: "margin:0 0 14px" }, "Each cell is the model’s highest archived score on that split and names the configuration that reached it: the program alone (any prompt, either stack), the OpenRef router it writes for, or Spec-Guard built on its programs. The highest value in each column is outlined. Hover a cell for its source."),
+    h("div", { class: "scroll" }, h("table", { class: "matrix" }, h("thead", {}, head1, head2), body)),
+    h("p", { class: "note" }, "Detectors appear alone as the corrected detector-only baseline. Spec-Guard on C1 programs is not counted for a code model: every C1 program fails, so that cell is the detector itself. Empty cells were not run (Yi-Coder-9B: E7 scope, D27). SigLIP 2, Depth Anything V2, CLIP and MiDaS are components inside programs and have no standalone score; see the Models page."));
+}
+
+const S_MODELS = { inited: false };
+async function initModels() {
+  if (S_MODELS.inited) return;
+  S_MODELS.inited = true;
+  const R = S.summary || (S.summary = await api("/api/summary"));
+  const bm = R.by_model, cols = Object.fromEntries(bm.columns.map(c => [c.id, c]));
+  const grid = $("#models");
+  const fams = [["Code models: write the programs", m => m.family === "Code model"], ["Vision-language model: the end-to-end baseline", m => m.family.startsWith("Vision")],
+    ["Detectors: find() inside programs, and the detector-only baseline", m => m.family.startsWith("Detector")], ["Perception components inside programs", m => m.component]];
+  for (const [title, test] of fams) {
+    const ms = bm.models.filter(test);
+    grid.append(h("h3", { class: "famh" }, title));
+    grid.append(h("div", { class: "mcards" }, ...ms.map(m => {
+      const best = Object.entries(m.best).sort((a, b) => b[1].value - a[1].value);
+      return h("article", { class: "mcard panel" },
+        h("div", { class: "mtop" }, h("span", { class: "tag" }, m.family), h("span", { class: "small muted" }, m.used)),
+        h("h4", {}, m.name), h("code", { class: "small muted" }, m.hf),
+        h("p", {}, m.role),
+        best.length ? h("table", { class: "tbl mini" }, h("tbody", {}, ...best.map(([cid, b]) => {
+          const top = Math.abs(b.value - bm.column_max[cid]) < 1e-9;
+          return h("tr", {}, h("td", {}, cols[cid].label, h("div", { class: "small muted" }, b.config)),
+            h("td", { class: "n" }, h("b", { class: `num${top ? " topv" : ""}` }, f2(b.value)), top ? h("div", { class: "small", style: "color:var(--t)" }, "best on split") : null));
+        }))) : h("p", { class: "small muted" }, "A component called by programs; its effect is inside every program result, with no standalone score."));
+    })));
+  }
 }
 
 /* ------------------------------------------------------------------ results */
@@ -796,8 +869,10 @@ async function initResults() {
   const hd = R.headline;
   box.append(
     h("nav", { class: "seg", "aria-label": "Results sections", style: "justify-self:start" },
+      h("a", { href: "#results", class: "linkbtn", style: "padding:6px 12px", onclick: e => { e.preventDefault(); $("#res-best").scrollIntoView({ behavior: "smooth" }); } }, "Best per model"),
       h("a", { href: "#results", class: "linkbtn", style: "padding:6px 12px", onclick: e => { e.preventDefault(); $("#res-or").scrollIntoView({ behavior: "smooth" }); } }, "OpenRef"),
       h("a", { href: "#results", class: "linkbtn", style: "padding:6px 12px", onclick: e => { e.preventDefault(); $("#res-rc").scrollIntoView({ behavior: "smooth" }); } }, "RefCOCO family")),
+    h("div", { class: "panel pad", style: "scroll-margin-top:80px" }, bestMatrix(R.by_model)),
     h("h2", { id: "res-or", style: "scroll-margin-top:80px" }, "OpenRef"),
     h("div", { class: "panel pad" }, h("p", { style: "font-size:18px;line-height:1.55;max-width:80ch" },
       `The router scores ${f2(hd.router_all)} F1 on all ${hd.n_all.toLocaleString("en")} OpenRef test expressions against ${f2(hd.s1_all)} for Qwen3-VL-8B, `,
@@ -995,9 +1070,9 @@ const ARCH = [
   { id: "gen", x: 580, y: 290, w: 320, t: "Program writer", s: "Qwen2.5-Coder-7B, prompt C5-G", cls: "p", d: { Role: "Writes a Python program against the visual API with the grouping primitives.", Model: "Qwen2.5-Coder-7B-Instruct, greedy, 320 new tokens.", Prompt: "prompts/api_depth_desc_c5g.prompt, frozen in E25." } },
   { id: "g12", x: 610, y: 380, w: 260, t: "Spec-Guard G1, G2", s: "checks before execution", cls: "g", d: { G1: "Output contract: the program returns an image patch or a list of patches.", G2: "Query preservation: every content word of the expression reaches some find() call.", Specified: "2 November, before any check was measured.", Code: "src/specguard/guard/checks.py" } },
   { id: "exec", x: 330, y: 470, w: 300, t: "Sandboxed executor", s: "restricted namespace, timeout", d: { Role: "Runs the program with API functions only: no imports, no file or network access.", Timeout: "60 s in the demo, enforced by a watchdog thread.", Code: "src/specguard/api/executor.py" } },
-  { id: "sam", x: 40, y: 566, w: 205, t: "find()", s: "SAM 3.1", cls: "m", d: { Model: "SAM 3.1 detector.", Threshold: "0.40, chosen on OpenRef dev (results/e17/selection.json).", Code: "src/specguard/api/vision_bus.py" } },
+  { id: "sam", x: 40, y: 566, w: 205, t: "find()", s: "SAM 3", cls: "m", d: { Model: "SAM 3 detector.", Threshold: "0.40, chosen on OpenRef dev (results/e17/selection.json).", Code: "src/specguard/api/vision_bus.py" } },
   { id: "sig", x: 260, y: 566, w: 205, t: "verify, match", s: "SigLIP 2", cls: "m", d: { Model: "SigLIP 2 for attribute verification and text matching.", Code: "src/specguard/api/vision_bus.py" } },
-  { id: "dep", x: 480, y: 566, w: 205, t: "depth", s: "Depth Anything 3", cls: "m", d: { Model: "Depth Anything 3 Mono Large (deviation D26).", Code: "src/specguard/api/vision_bus.py" } },
+  { id: "dep", x: 480, y: 566, w: 205, t: "depth", s: "Depth Anything V2", cls: "m", d: { Model: "Depth Anything V2 Large (depth-anything/Depth-Anything-V2-Large-hf), the D26 revision; Depth Anything 3 was rejected before any run.", Code: "src/specguard/api/vision_bus.py" } },
   { id: "grp", x: 700, y: 566, w: 205, t: "group_lines, order_from", s: "grouping primitives", d: { Role: "Group detections into rows or columns and order them from a side.", Added: "E25.", Code: "src/specguard/api/grouping.py" } },
   { id: "g4", x: 250, y: 666, w: 460, t: "Spec-Guard G4 and answer", s: "boxes, latency, audit record", cls: "g", d: { G4: "Single-referent fallback condition: no box, or a box covering the whole image.", Fallback: "Optional: answer with the detector’s top box when a check fires (RefCOCO setting, E21 to E24). Off for OpenRef.", Record: "Every stage, every perception call, latency and peak GPU memory, downloadable as JSON." } },
   { id: "vlm", x: 720, y: 10, w: 200, t: "Comparison", s: "Qwen3-VL-8B", cls: "m", d: { Role: "Answers the same image and expression directly, for comparison.", Model: "Qwen3-VL-8B-Instruct with the frozen S1 prompt and parser (E17).", Code: "scripts/openref_qwen3vl.py" } }
@@ -1006,7 +1081,7 @@ const LINKS = [["in", "norm"], ["norm", "route"], ["route", "tmpl", "route T"], 
 const ARCH_RC = [
   { id: "in", x: 360, y: 10, w: 240, t: "Input", s: "image and expression", d: { Role: "One image and one expression that names a single object (RefCOCO, RefCOCO+, RefCOCOg)." } },
   { id: "gen", x: 300, y: 96, w: 360, t: "Program writer", s: "three code models, prompts C1 to C5", cls: "p", d: { Models: "Qwen2.5-Coder-7B, DeepSeek-Coder-V2-Lite, Yi-Coder-9B (E7 grid).", Prompts: "C1 API only, C2 grounding notes, C3 depth API, C4 conditional depth, C5 full specification (prompts/api*.prompt).", Decoding: "Greedy, 320 new tokens.", Registered: "C5 with DeepSeek-Coder-V2-Lite is the registered Spec-Guard cell (E24)." } },
-  { id: "exec", x: 300, y: 190, w: 360, t: "Sandboxed executor", s: "modern stack or legacy stack", d: { Modern: "SAM 3.1 at threshold 0.3, SigLIP 2, Depth Anything 3 (E7 modern, E24).", Legacy: "GLIP and the original ViperGPT tools (E7 legacy, Phase 1).", Fix: "D34 execution fix re-run in E18; the tables use the post-D34 values.", Code: "src/specguard/api/executor.py" } },
+  { id: "exec", x: 300, y: 190, w: 360, t: "Sandboxed executor", s: "modern stack or legacy stack", d: { Modern: "SAM 3 at threshold 0.3, SigLIP 2, Depth Anything V2 (E7 modern, E24).", Legacy: "GLIP-L, CLIP ViT-L/14 and MiDaS DPT hybrid, the original ViperGPT tools (E7 legacy, Phase 1).", Fix: "D34 execution fix re-run in E18; the tables use the post-D34 values.", Code: "src/specguard/api/executor.py" } },
   { id: "rule", x: 60, y: 300, w: 300, t: "Whole-image rule", s: "G4, E21", cls: "g", d: { Rule: "An answer within 1 px of the whole image is rejected.", Source: "Spec-Guard specification of 2 November; confirmed on val in E21." } },
   { id: "pt", x: 600, y: 300, w: 300, t: "Property test", s: "DeepSeek-Coder-V2-Lite writes, sandbox runs", cls: "g", d: { Role: "A test written from the expression alone, such as exists(\"darkness\") and verify_property(...), run on the program’s answer.", Prompt: "prompts/proptest_refcoco.prompt, greedy, 192 new tokens (E22, D36).", Outcomes: "pass, assert_fail, test_error, no_test, program_fail; every outcome except pass rejects the answer.", Code: "scripts/proptest_gen.py, scripts/proptest_exec.py" } },
   { id: "sw", x: 330, y: 400, w: 300, t: "Spec-Guard decision", s: "route rule of scripts/e24_analyze.py", cls: "g", d: { Rule: "Keep the program’s answer only if the test passes and the answer is not the whole image.", Check: "The explorer recomputes this decision for every archived row and reproduces the archived E23 and E24 accuracies." } },
@@ -1117,6 +1192,7 @@ async function initAbout() {
 
 /* ------------------------------------------------------------------ start */
 initTheme();
+initPresent();
 await loadHealth();
 addEventListener("hashchange", route);
 route();

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="100%" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
   <title id="t">Spec-Guard architecture</title>
-  <desc id="d">Image and referring expression pass through a normaliser, a decidable route with a query-preservation check, either a deterministic template program or a generated program checked by G1 and G2, a sandboxed executor over SAM 3.1, SigLIP 2 and Depth Anything 3 with the grouping primitives, a G4 check, and an answer with an audit log. Qwen3-VL-8B runs alongside as a comparison.</desc>
+  <desc id="d">Image and referring expression pass through a normaliser, a decidable route with a query-preservation check, either a deterministic template program or a generated program checked by G1 and G2, a sandboxed executor over SAM 3, SigLIP 2 and Depth Anything V2 with the grouping primitives, a G4 check, and an answer with an audit log. Qwen3-VL-8B runs alongside as a comparison.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -72,13 +72,13 @@
   <path class="ln" d="M580 516 L790 538" marker-end="url(#a)"/>
   <rect class="mdl" x="70" y="540" width="200" height="42" rx="7"/>
   <text class="ttl" x="170" y="558" text-anchor="middle">find()</text>
-  <text class="sub" x="170" y="574" text-anchor="middle">SAM 3.1, tau 0.40</text>
+  <text class="sub" x="170" y="574" text-anchor="middle">SAM 3, tau 0.40</text>
   <rect class="mdl" x="290" y="540" width="200" height="42" rx="7"/>
   <text class="ttl" x="390" y="558" text-anchor="middle">verify / match</text>
   <text class="sub" x="390" y="574" text-anchor="middle">SigLIP 2</text>
   <rect class="mdl" x="510" y="540" width="200" height="42" rx="7"/>
   <text class="ttl" x="610" y="558" text-anchor="middle">depth</text>
-  <text class="sub" x="610" y="574" text-anchor="middle">Depth Anything 3</text>
+  <text class="sub" x="610" y="574" text-anchor="middle">Depth Anything V2</text>
   <rect class="box" x="730" y="540" width="170" height="42" rx="7"/>
   <text class="ttl" x="815" y="558" text-anchor="middle">grouping</text>
   <text class="sub" x="815" y="574" text-anchor="middle">group_lines, order_from</text>

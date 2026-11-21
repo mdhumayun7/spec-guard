@@ -21,10 +21,12 @@
       <a href="#live">Live demo</a>
       <a href="#explorer">Test set explorer</a>
       <a href="#results">Results</a>
+      <a href="#models">Models</a>
       <a href="#architecture">Architecture</a>
       <a href="#about">About</a>
     </nav>
     <div class="status" id="status" role="status"><span class="dot"></span><span class="txt">Connecting</span></div>
+    <button class="pbtn" id="present" type="button" aria-pressed="false" title="Larger text and controls for a projector">Presenter view</button>
     <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
     </button>
@@ -51,7 +53,7 @@
     <ol class="steps">
       <li><h3>Normalise</h3><p>Qwen2.5-Coder-7B rewrites the expression into the template line the rule parser reads.</p></li>
       <li><h3>Route</h3><p>If the line parses and every part of it is stated in the expression, a template program answers with no language model. Otherwise a program is generated.</p></li>
-      <li><h3>Execute and check</h3><p>The program runs over SAM 3.1, SigLIP 2 and Depth Anything 3 in a restricted sandbox. Spec-Guard checks the program and its answer.</p></li>
+      <li><h3>Execute and check</h3><p>The program runs over SAM 3, SigLIP 2 and Depth Anything V2 in a restricted sandbox. Spec-Guard checks the program and its answer.</p></li>
     </ol>
   </section>
 
@@ -158,6 +160,16 @@
         <p>Registered results on OpenRef (arXiv 2605.25706) and on RefCOCO, RefCOCO+ and RefCOCOg. Every number on this page is read from the archived result files when the service starts; the file is named on each figure.</p></div>
     </div>
     <div class="res-grid" id="res"></div>
+  </section>
+
+  <!-- Models -->
+  <section class="view" id="v-models" aria-labelledby="h-models">
+    <div class="view-head">
+      <div><h2 id="h-models">Models</h2>
+        <p>Every model used in the dissertation, what it does in the system, and its best archived result on each split. Checkpoints are named as loaded from the local cache.</p></div>
+      <a class="btn" href="#results">Compare all models on one table</a>
+    </div>
+    <div id="models"></div>
   </section>
 
   <!-- Architecture -->
