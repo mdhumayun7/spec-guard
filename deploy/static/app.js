@@ -193,6 +193,26 @@ function stage({ W, H, src, gt = [], sgBoxes = [], vl = [], vlOn = true, labels 
     });
     toggles.append(b);
   }
+  const dl = h("button", { type: "button", class: "layer", "aria-pressed": "false", title: "Save the image with the boxes that are switched on" }, "Download image");
+  dl.addEventListener("click", () => {
+    const img = $("img", wrap);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    if (img && img.complete && img.naturalWidth) g.drawImage(img, 0, 0, W, H); else { g.fillStyle = "#eaeff2"; g.fillRect(0, 0, W, H); }
+    const cs = getComputedStyle(document.documentElement);
+    const col = { gt: cs.getPropertyValue("--gt"), sg: cs.getPropertyValue("--t"), vl: cs.getPropertyValue("--vlm"), pg: cs.getPropertyValue("--p"), b0: cs.getPropertyValue("--ink-2"), cand: cs.getPropertyValue("--warn") };
+    const lw = Math.max(2, Math.round(Math.max(W, H) / 300));
+    g.font = `600 ${Math.round(fs)}px sans-serif`;
+    for (const [cls, boxes, name, , perBox] of layers) {
+      if (groups[cls].classList.contains("hide")) continue;
+      g.strokeStyle = g.fillStyle = (col[cls] || "#000").trim(); g.lineWidth = lw;
+      g.setLineDash(cls === "gt" ? [lw * 3, lw * 2] : cls === "b0" || cls === "cand" ? [lw, lw * 2] : []);
+      boxes.forEach((b, i) => { g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); g.fillText(perBox ? perBox[i] : name, b[0] + 2, Math.max(fs, b[1] - fs * .3)); });
+    }
+    try { const a = document.createElement("a"); a.download = "specguard_answer.png"; a.href = c.toDataURL("image/png"); a.click(); }
+    catch { liveError("The browser blocked saving this image."); }
+  });
+  toggles.append(dl);
   const all = layers.flatMap(l => l[1]);
   if (!all.length) toggles.append(h("span", { class: "small muted" }, "No boxes in this answer."));
   else {
@@ -343,11 +363,22 @@ async function initLive() {
   $("#query").addEventListener("input", qcount);
   $("#query").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("#live-form").requestSubmit(); } });
   $("#live-form").addEventListener("submit", e => { e.preventDefault(); runLive(); });
+  $("#runall").addEventListener("click", runAll);
+  if (off) $("#runall").disabled = true;
+}
+const SUGG = {
+  openref: ["the third person from the left", "the first person from the right", "person", "the second bottle from the left in the top row", "the topmost apple of the first column from the left"],
+  refcoco: ["man holding the framed photo", "bouquet of flowers", "person on the far left", "the man in the middle", "framed certificate on the wall"]
+};
+function renderSugg() {
+  $("#sugg").replaceChildren(h("span", { class: "small muted" }, "Try:"), ...SUGG[L.mode].map(q =>
+    h("button", { type: "button", class: "sg-chip", onclick: () => { $("#query").value = q; qcount(); $("#query").focus(); } }, q)));
 }
 function setMode(m) {
   L.mode = m;
   $$("#live-mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === m)));
   $("#mode-note").textContent = MODE_NOTE[m];
+  renderSugg();
   $("#cond-wrap").hidden = m !== "refcoco";
   $("#pt-wrap").hidden = m !== "refcoco";
   $("#fb-wrap").hidden = m !== "openref";
@@ -422,6 +453,57 @@ async function runLive() {
   } finally {
     clearInterval(L.timer); btn.disabled = S.health && S.health.mode === "offline"; loadHealth();
   }
+}
+function formFor(mode, q, extra = {}) {
+  const fd = new FormData();
+  fd.append("query", q); fd.append("mode", mode);
+  if (L.sel.kind === "example") fd.append("example_id", L.sel.id);
+  else if (L.sel.kind === "rcexample") { fd.append("example_split", L.sel.split); fd.append("example_index", L.sel.index); }
+  else fd.append("image", L.sel.file);
+  for (const [k, v] of Object.entries(extra)) fd.append(k, v);
+  return fd;
+}
+async function runAll() {
+  liveError("");
+  const q = $("#query").value.trim();
+  if (!L.sel) return liveError("Add an image first: pick an example or upload one.");
+  if (!q) return liveError("Type a referring expression.");
+  const loaded = new Set(S.version.coders_loaded || []);
+  const vlm = !!(S.health && S.health.vlm);
+  const plan = [
+    { key: "or", title: "OpenRef router (E28)", mode: "openref", extra: { writer: "qwen" } },
+    { key: "rc", title: "RefCOCO Spec-Guard (E24)", mode: "refcoco", extra: { writer: loaded.has("deepseek") ? "deepseek" : "qwen", condition: "c5", proptest: "true", vlm: vlm ? "true" : "false" } }
+  ];
+  $("#run").disabled = $("#runall").disabled = true;
+  const cards = {};
+  const grid = h("div", { class: "cmpgrid" });
+  for (const p of plan) { cards[p.key] = h("div", { class: "cmpcard" }, h("h3", {}, p.title), h("div", { class: "placeholder", style: "min-height:200px" }, h("div", {}, h("span", { class: "spin" }), " waiting"))); grid.append(cards[p.key]); }
+  if (vlm) { cards.vl = h("div", { class: "cmpcard" }, h("h3", {}, "Qwen3-VL-8B (end to end)"), h("div", { class: "placeholder", style: "min-height:200px" }, "comes with the RefCOCO run")); grid.append(cards.vl); }
+  $("#live-rail").replaceChildren();
+  $("#live-body").replaceChildren(h("p", { class: "qecho" }, `\u201c${q}\u201d`), h("p", { class: "small muted", style: "margin-bottom:12px" }, "The same image and expression through every method loaded in this session. Select a card to open its full record."), grid);
+  const src = L.sel.src;
+  try {
+    for (const p of plan) {
+      $(".placeholder", cards[p.key]).replaceChildren(h("div", {}, h("span", { class: "spin" }), " running on the GPU"));
+      const rec = await api("/api/run", { method: "POST", body: formFor(p.mode, q, p.extra) });
+      const run = { rec, src, query: q, at: new Date() };
+      L.runs.unshift(run);
+      const [W, H] = rec.image_size;
+      const fired = Object.entries(rec.spec_guard).filter(([, v]) => v.fires).length;
+      const verdict = rec.mode === "refcoco" ? (rec.routed ? "Fell back to the detector" : "Program answer kept") : `Route ${rec.route}, ${rec.answer_boxes.length} box${rec.answer_boxes.length === 1 ? "" : "es"}`;
+      cards[p.key].replaceChildren(h("h3", {}, p.title),
+        h("div", { class: "cmpmeta" }, h("span", { class: `tag ${fired ? "warn" : "ok"}` }, fired ? `${fired} check${fired > 1 ? "s" : ""} fired` : "checks pass"), h("span", { class: "small" }, verdict), h("span", { class: "small muted num" }, `${(rec.total_ms / 1000).toFixed(1)} s`)),
+        stage({ W, H, src, gt: rec.example ? rec.example.gt : [], sgBoxes: rec.answer_boxes, labels: { sg: p.key === "or" ? "Router" : "Spec-Guard" } }),
+        h("button", { type: "button", class: "linkbtn", onclick: () => renderRun(run, false) }, "Open the full record"));
+      if (p.key === "rc" && cards.vl) {
+        cards.vl.replaceChildren(h("h3", {}, "Qwen3-VL-8B (end to end)"),
+          h("div", { class: "cmpmeta" }, h("span", { class: "tag vlm" }, "no program, no checks"), h("span", { class: "small muted num" }, rec.stages_ms.vlm ? `${(rec.stages_ms.vlm / 1000).toFixed(1)} s` : "")),
+          stage({ W, H, src, gt: rec.example ? rec.example.gt : [], sgBoxes: [], vl: (rec.vlm || {}).boxes || [], labels: { noSg: true, forceVl: true } }));
+      }
+    }
+    renderHistory();
+  } catch (e) { liveError(e.message); }
+  finally { $("#run").disabled = $("#runall").disabled = S.health && S.health.mode === "offline"; loadHealth(); }
 }
 function renderHistory() {
   $("#hist-wrap").hidden = L.runs.length < 2;
