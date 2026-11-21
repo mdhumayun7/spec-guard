@@ -1649,3 +1649,17 @@ Large). Live use on a group photograph: "the old man" fails on SAM 3 (no detecti
 top-1 at 0.0 is another person), while ordinal queries succeed; the interface explains such
 failures and shows the detector's top five candidates. Next: OpenRef bench (deploy/run_d1_bench.sh,
 with the demo stopped), push and tag d1-live, then the literature check.
+
+## 2026-11-22 - D1: OpenRef latency and parity bench; recorded runs for the public showcase
+
+deploy/run_d1_bench.sh at code 726f184 on one H100 NVL shard allocation, 100 fixed E28 test rows
+(25 per query type, seed 4). Parity with the archived E28 run: route 100 of 100, route-T answer
+boxes 50 of 50, normaliser line 92 of 100 (the 8 differing lines are multi-target and single-target
+rows, each still routed as archived; generated text is reported, not required to match, D28). The
+control passed. End to end 2,957 / 2,114 ms (mean / median), Qwen3-VL-8B 5,748 / 2,363 ms on the
+same rows, peak GPU memory 40,950 MiB, cold start 14.39 s. Table: results/tables/d1_latency.md.
+
+deploy/record_runs.py recorded 48 runs of the live service (examples and one group photograph,
+both task modes; H100 NVL, Qwen3-VL-8B loaded), 0 errors, for the static public showcase
+(deploy/export_static.py, 854 MiB). The recording was split across two folders by a folder move
+during the run; the 13 files were moved into place after a check of each request against the index.
