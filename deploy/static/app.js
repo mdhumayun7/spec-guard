@@ -466,7 +466,7 @@ function setMode(m) {
   for (const ex of list) {
     const src = ex.recorded ? ex.static_img : m === "openref" ? orImg(ex) : rcImg(ex, ex.split, ex.index);
     const img = ex.has_image ? h("img", { src, alt: "" }) : h("span", { class: "ph" });
-    const b = h("button", { type: "button", class: "ex", "aria-pressed": "false" }, img, h("span", { class: "ext" }, h("b", {}, ex.note || ex.category), h("span", {}, ex.expression)));
+    const b = h("button", { type: "button", class: "ex", "aria-pressed": "false", "data-key": ex.recorded ? ex.key : null }, img, h("span", { class: "ext" }, h("b", {}, ex.note || ex.category), h("span", {}, ex.expression)));
     if (!ex.has_image) { b.disabled = true; b.title = "Image not stored on this machine"; }
     b.addEventListener("click", () => {
       $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
@@ -481,11 +481,27 @@ function qcount() { $("#qcount").textContent = `${$("#query").value.length} / 20
 function showThumb(src) {
   $("#drop-inner").replaceChildren(h("img", { class: "thumb", src, alt: "Selected image" }), h("span", { class: "small" }, "Click or drop to replace"));
 }
-function useFile(f) {
-  if (!f.type.startsWith("image/")) { liveError("Choose a JPEG or PNG image."); return; }
+async function useFile(f) {
+  if (!f.type.startsWith("image/") && !/\.(jfif|jpe?g|png|webp)$/i.test(f.name)) { liveError("Choose a JPEG or PNG image."); return; }
+  liveError("");
   $$(".ex").forEach(x => x.setAttribute("aria-pressed", "false"));
   const src = URL.createObjectURL(f);
   L.sel = { kind: "file", file: f, src };
+  if (L.replay) {
+    // On the public page an upload can be replayed only if it is the same file as a recorded photograph.
+    let hit = null;
+    try {
+      const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", await f.arrayBuffer()))].map(b => b.toString(16).padStart(2, "0")).join("");
+      hit = (S.examples.recorded || []).find(x => x.sha256 === hex);
+    } catch { /* no Web Crypto (plain http): treated as a new image */ }
+    if (hit) {
+      L.sel = { kind: "recorded", key: hit.key, src };
+      $$(".ex").forEach(x => { if (x.dataset.key === hit.key) x.setAttribute("aria-pressed", "true"); });
+      $("#query").value = ((L.rec.queries[hit.key] || {})[L.mode] || [""])[0]; qcount();
+    } else {
+      liveError("This image was not recorded on the live service, so this public page cannot answer for it. Choose one of the images above, or use the live service for a new image.");
+    }
+  }
   showThumb(src); renderSugg();
 }
 function liveError(msg) { $("#live-err").replaceChildren(msg ? h("div", { class: "notice err" }, msg) : ""); }

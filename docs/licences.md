@@ -100,3 +100,17 @@ depth model.
 Consequence to state in the paper: the depth component is licensed for
 non-commercial use only. Any commercial deployment would require substituting
 Depth Anything V2 Small or another permissively licensed depth model.
+
+## 2026-11-22 - SAM 3 (facebook/sam3), the detector every image run used
+
+| Model | HF ID | Licence | Source of the licence |
+|---|---|---|---|
+| SAM 3 | facebook/sam3 | SAM License, Last Updated November 19, 2025 | LICENSE file in the cluster cache (hf_cache/hub/models--facebook--sam3), read 2026-11-22 |
+
+Every modern-stack image run used facebook/sam3, not facebook/sam3.1 (D25
+revision). Its LICENSE file carries the same SAM License as the one recorded
+above for SAM 3.1 from that repository: a custom Meta licence, not an OSI
+licence, gated, and asking that use of the SAM Materials be acknowledged in
+published research. The papers and the public demo acknowledge SAM 3 (Carion et
+al., arXiv:2511.16719) accordingly. The statement above that the stack contains
+one non-OSI licence "in SAM 3.1" applies to SAM 3.
