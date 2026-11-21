@@ -2130,3 +2130,31 @@ robustness to phrasing, and the program's accuracy on multi-target and single-ta
 points above Qwen3-VL-8B on all OpenRef test rows and within 1.7 points of the oracle bound. The
 query-preservation check of amendment 1 is necessary: without it the router loses 24.24 points on
 multi-target and only equals the VLM overall. Qwen3-VL-8B remains best on single-target queries.
+
+## E29 - The E28 router with a second program generator (registered 2026-11-21, before the analysis is run)
+
+Question. E28 used one program generator (Qwen2.5-Coder-7B) on route P. Does the router's result
+depend on that generator? E29 answers route-P rows with the frozen C5-G DeepSeek-Coder-V2-Lite
+executions instead, keeping the E28 routes and template executions unchanged.
+
+Design. Offline; no new run and no GPU. Inputs, all archived and hashed before this registration:
+E28 test routes (amended, 952 rows routed T) and template executions; C5-G DeepSeek executions
+(E25 for template rows, E27 for paraphrase rows, strip rule); S1 (E17, E27). The marginal F1 of
+each input is known from E25, E27 and E28; E29 computes the combination and its paired intervals,
+which have not been computed. Analysis scripts/e29_analyze.py, committed with this registration and
+not run before the commit. Paired bootstrap over samples, 10,000 draws, seed 4.
+
+Control C-E29. (a) Every input matches its archived SHA-256. (b) The routes are the E28 test routes
+with 952 rows routed T. (c) Recomputing the E28 Qwen router from the same files gives 63.45 on all
+template rows and 74.61 on ordinal paraphrases (to 0.01).
+
+Hypotheses (DeepSeek router).
+H1. Minus C5-G DeepSeek on ordinal paraphrases: lower bound above zero.
+H2. Minus C5-G DeepSeek on multi-target and on single-target: not below -1 point each.
+H3. Minus Qwen3-VL-8B on all 1,681 template rows: lower bound above zero.
+H4. Minus Qwen3-VL-8B on multi-target: lower bound above zero.
+Reported, no direction predicted: DeepSeek router minus Qwen router on all template rows and on
+ordinal paraphrases.
+
+What a result means. If H1 to H4 hold, the router's advantage does not depend on one generator.
+If H3 fails, the overall gain over the VLM depends on the stronger program writer.
