@@ -2261,3 +2261,9 @@ its outputs are written to *_smoke files, are not scored and are not reused.
 **Cost.** About 1,142 x 13 s (E31) and 19,200 x 9 s (E30 testA, two shards) on H100 NVL shard
 allocations; outputs are JSON lines (no images written except the 1,142 Ref-Adv-s images, about
 0.2 GB).
+
+**E30 and E31 status (2026-11-22).** Deferred by decision of the student before any job: no run was
+made and no result exists. The manifest script stopped at its own check on Ref-Adv-s row 432
+(solution and normalized_solution disagree), which was not investigated. The registration, the
+scripts and the tag e30-e31-registered are kept unchanged; if the experiments are taken up later,
+the row-432 question is answered by an amendment before any job.
