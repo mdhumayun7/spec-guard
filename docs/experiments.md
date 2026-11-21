@@ -1987,3 +1987,77 @@ For ordinal queries, constraining the LLM's output to a specified format is more
 program generation. Qwen3-VL-8B gains 15.89 points when the template is replaced by natural
 phrasing, so OpenRef's template understates the VLM on ordinals. S3-N covers only the ordinal
 grammar; it cannot express multi-target or single-target queries.
+
+## E28 - A decidable router between the specified-format path and the program (registered 2026-11-21, before any E28 job)
+
+Question. E27 showed that on ordinal queries an LLM constrained to the E17 template, read by a
+decidable parser and executed by the rule, is robust to phrasing (74.09 on paraphrases), while free
+C5-G programs lose 17.71 points; the template path cannot express multi-target or single-target
+queries, where programs lead the 2026 VLM (E17, E25). E28 asks whether one system that uses the
+specified format where its output parses, and the program otherwise, keeps the best of both on all
+of OpenRef. The route is decided from the normaliser's output alone: no label, category or answer
+is used. E28 also removes the E27 caveat that S3 and S3-N used archived template-noun detections:
+the template path here runs with live SAM 3 on the noun the normaliser wrote.
+
+Position in 2026 work. Tool-using agents choose among tools by model judgement (VADAR, CVPR 2025;
+Transductive Visual Programming, ICLR 2026; EvoSpatial, arXiv 2610.16679). OpenRef's own checker
+(MCC, arXiv 2605.25706) post-processes VLM outputs. E28's route is a decidable check, the parse of a
+specified format, in the Spec-Guard sense: it can be verified without the answer.
+
+System (all parts frozen before this registration).
+- Normaliser: scripts/e27_normalise.py with the frozen E27 prompt (prompts/e27_normalise.prompt),
+  Qwen2.5-Coder-7B, greedy, 48 tokens, on every row.
+- Route T: the line is read by the E17 parser, directly or with clauses in either order (E27
+  amendment 1, scripts/e27_rule.read_normalised). Answer: a deterministic program written from
+  the parsed template by scripts/e28_route.template_program (find(noun), group_lines, order_from;
+  None where S3 selects nothing), executed by scripts/openref_execute.py with live SAM 3 at tau 0.40
+  and the E25 primitives. No language model writes this program.
+- Route P: otherwise. Answer: the frozen C5-G Qwen2.5-Coder-7B execution (E25 for template rows,
+  E27 for paraphrase rows), reused unchanged.
+DeepSeek is not part of E28.
+
+Data. eval/sample_ids/openref_e28_test.jsonl (scripts/e28_manifest.py, SHA-256 prefix 12e5291abcbd):
+the 1,681 OpenRef test samples in template phrasing (ordinal 195, multi 983, single 503) and the 768
+E27 paraphrase rows (192 samples x P1 to P4). Dev: 310 rows (the 150 E25 dev rows and the 160 E27
+dev paraphrase rows), control only.
+
+Comparators on the same rows: C5-G Qwen alone; S1 Qwen3-VL-8B (E17 for template rows, E27 for
+paraphrases); S3 (E17, template ordinals); S3-N (E27, offline, ordinals). Per-sample F1 at IoU 0.5;
+paired bootstrap over samples (paraphrase F1 = mean over P1 to P4 of each sample), 10,000 draws,
+seed 4.
+
+Control C-E28, before any hypothesis; if any part fails, no hypothesis is evaluated.
+(a) The manifest regenerates identically, and the template program equals S3 on every dev ordinal
+    template with the archived detections (scripts/test_e28_template.py). Checked before
+    registration: 776 of 776 (both empty on 143).
+(b) Every reused file has the SHA-256 recorded when it was archived (results/e25/test_sha256.txt,
+    results/e27/test_sha256.txt).
+(c) The normaliser answered every row and every row has a route. Checked on dev first
+    (scripts/e28_dev_check.py, no F1); a dev failure stops the test run until an amendment.
+(d) Template execution: one record per route-T row, tau 0.40, primitives grouping, E28 manifest.
+(e) The live template path reproduces S3: on template-phrased ordinal rows routed T whose parsed
+    template equals the E17 template, F1 equals archived S3 on at least 95 percent of rows.
+
+Hypotheses.
+H1. Router minus C5-G on ordinal paraphrases: lower bound above zero.
+H2. Router minus C5-G on multi-target and on single-target: not below -1 point each (point
+    estimate); misrouting must not cost the program's strengths.
+H3. Router minus S1 on ordinals, template (n 195) and paraphrase (n 192): both lower bounds above zero.
+H4. Router minus S1 on multi-target: lower bound above zero.
+H5. Router minus S1 on all 1,681 template rows: lower bound above zero.
+Reported, no direction predicted: router minus S3-N on ordinal paraphrases (live against archived
+detections); router minus S1 on single-target; router minus C5-G on template ordinals.
+Descriptive: route-T share per category and variant; number and F1 of multi-target and
+single-target rows routed T.
+
+What a result means. If H1 to H5 hold, the paper's system is one decidable rule: a specified format
+where the LLM's output satisfies it, a guarded program where it does not; it beats the 2026 VLM on
+ordinal, multi-target and overall OpenRef F1 and is robust to phrasing. If H2 fails, the
+normaliser routes non-ordinal queries into the template and the route needs a stricter check. If
+single-target stays below S1, the paper states that the VLM remains best for single referents.
+
+Not done. No change to any prompt, primitive, parser, executor or program; no DeepSeek; no
+RefCOCO; no retraining.
+
+Jobs. scripts/run_e28.sh dev, then scripts/e28_dev_check.py, the freeze tag e28-frozen, then
+scripts/run_e28.sh test once, then scripts/e28_analyze.py. Estimated compute under 1 GPU-hour.
