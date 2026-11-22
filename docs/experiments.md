@@ -2271,3 +2271,18 @@ the row-432 question is answered by an amendment before any job.
 **E30 resumed (2026-11-22, still before any E30 or E31 job).** The student resumed E30 on testA, as
 registered; testB follows if the queue allows. E31 stays deferred until the Ref-Adv-s row-432 check
 is answered by an amendment. Nothing in the E30 registration, scripts or manifests changes.
+
+**E30 amendment 1 (2026-11-22, after the smoke run, before any full-run row was scored).** (a) The two
+testA shards run at 47 GPU shards each, so both fit one 94-shard H100 NVL (the router with
+Qwen3-VL-8B peaked at 40,950 MiB in the D1 bench); shard 0, started at 70, is cancelled and resubmitted
+and resumes from its own file. (b) Because two processes now share one GPU, a CUDA out-of-memory or
+CUDA error is an infrastructure failure, not an answer: the run script writes nothing for that row and
+stops, and the watcher resubmits the shard, so the row is run again. Any other exception is recorded
+and scored as an empty answer, as registered. (c) The watcher continues with testB (secondary split)
+after testA is complete. Nothing about systems, data, metric or hypotheses changes.
+
+**E30 amendment 1, correction (2026-11-22, 02:21).** Part (a) was not applied: the student kept shard
+0 running at 70 GPU shards (job 33936) and shard 1 (job 33937, 70 shards) waits for it, so the testA
+shards run one after the other. Parts (b) and (c) stand: the out-of-memory rule and the resume check
+are in the run script from commits a757ac1 and 6677fe8 and apply to any shard started with it; testB
+is run after testA by the updated watcher.
