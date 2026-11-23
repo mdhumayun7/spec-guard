@@ -1731,3 +1731,9 @@ Figure audit (docs/figure_audit.md): Type 3 fonts in three figures; printed text
 risk-coverage points were joined by a line although they are four acceptance rules. Fixed and regenerated
 where the data are here; qualitative figures and walkthrough figures to be rendered on the cluster;
 fig_architecture to be redesigned in Phase 3 (it predates the router).
+Second walkthrough run (job 33992, 6c3a9b4 code with every box kept): control passed on all four cases;
+find("drink") logged 108 of 108 boxes and the recomputed grouping returns the recorded answer. The first
+cluster render (88e1bd1) drew grey panels: the run JSON stores no image path and the figure script fell back
+to a placeholder. The script now resolves images by the runner's own case rule, checks each image's size
+against the run, and stops instead of drawing a placeholder; rendered again with the real images (93f2f2c),
+with fig_qualitative_v2 (titles on one baseline) and fig_qualitative (6.3 in) from the same session.

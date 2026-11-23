@@ -106,6 +106,8 @@ Every table and figure is generated from archived files under results/; no numbe
 | fig_qualitative | scripts/make_qualitative_figure.py | E18/E23 records; images on the cluster |
 | fig_qualitative_v2 | scripts/make_qualitative_v2.py (--select, then --render on the cluster) | E30, E31, E33 records, manifests; images on the cluster |
 | results/tables/d1_latency, d1_refcoco_parity | deploy/bench.py | results/deploy |
+| results/walkthrough/walkthrough.json | scripts/walkthrough_run.py (GPU job scripts/run_walkthrough.sh) | the pipeline on four cases fixed by rule |
+| fig_walkthrough_router, fig_walkthrough_specguard | scripts/make_walkthrough_figure.py | results/walkthrough/walkthrough.json; images on the cluster |
 
 ### 3.2 Re-running an experiment
 1. Environment: create the specguard environment from environment/requirements.lock.txt; model weights are read from the Hugging Face cache on the cluster (no download on compute nodes).

@@ -38,3 +38,18 @@ is present and the router answers nothing (a limitation); (d) Ref-Adv-s, Spec-Gu
 program where Qwen3-VL-8B is wrong; (e) Ref-Adv-s, Qwen3-VL-8B is right and Spec-Guard is wrong (a
 limitation). Dashed: ground truth. Source: results/figures/qualitative_v2_selection.json,
 scripts/make_qualitative_v2.py.
+
+**fig_walkthrough_router.** The decidable router running on two inputs. Columns: (1) the normaliser's line and
+the program (a template program written by code for route T; a C5-G program by Qwen2.5-Coder-7B for route P);
+(2) the patches find() returned on the image (route T: every detection in white, the row selected by
+group_lines in blue, the element selected by order_from in orange); (3) the checks; (4) the answer against the
+ground truth and Qwen3-VL-8B (S1), with each system's IoU (zoomed where the target is small). (a) An ordinal
+query answered by route T. (b) A query whose referent is absent: find() returns nothing, so the answer is
+empty, while Qwen3-VL-8B returns a box. Cases chosen by a rule fixed before the run, one per path
+(scripts/walkthrough_run.py); illustrative, not evidence. Source: results/walkthrough/walkthrough.json.
+
+**fig_walkthrough_specguard.** Spec-Guard on two queries over the same image (RefCOCO testB). Columns as in
+fig_walkthrough_router; column 1 also shows the property test written by DeepSeek-Coder-V2-Lite. (a) Every
+check passes and the program's patch is the answer. (b) The program returns the cab; the property test,
+run on that patch, finds no van, so the answer falls back to the detector's top box (B0). Cases chosen by the
+same rule; illustrative. Source: results/walkthrough/walkthrough.json.

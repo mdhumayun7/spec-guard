@@ -14,9 +14,9 @@ was run through the dataviz validator); encoding that could mislead; naming cons
 | fig_no_target | Type 3 fonts; 4.2 in wide, about 5.8 pt in a column; "Confirmation sample" unclear | TrueType; 3.2 in; label "gRefCOCO train sample (untouched)" | Fixed, regenerated |
 | fig_openref | 7.6 in wide, about 5.8 pt at text width | 6.6 in (6.7 pt) | Fixed, regenerated (62 cross-checks pass; tables and captions unchanged) |
 | fig_router | 5.0 pt text, layout drawn at 78% of its grid | Canvas fills a 6.3 in figure; 6 to 6.6 pt; S1 named "original" as elsewhere | Fixed, regenerated |
-| fig_walkthrough_* | Width 7.2 in; small target invisible; code broken inside string literals and a character dropped at a bracket break; titles overlapping; IoU text in series colours | Two 6.3 in figures; zoomed answer panel; breaks only outside literals with a control that the wrapped code equals the program; measured title placement; text in ink | Fixed; final render on the cluster after the re-run |
-| fig_qualitative_v2 | 13.4 in wide, 3.8 pt at text width | 6.3 in, titles in three lines, 6 to 6.6 pt | Script fixed; render on the cluster |
-| fig_qualitative | 5.2 pt at text width | 6.3 in, 6.2 to 6.6 pt | Script fixed; render on the cluster |
+| fig_walkthrough_* | Width 7.2 in; small target invisible; code broken inside string literals and a character dropped at a bracket break; titles overlapping; IoU text in series colours | Two 6.3 in figures; zoomed answer panel; breaks only outside literals with a control that the wrapped code equals the program; measured title placement; text in ink | Fixed; rendered on the cluster with the real images (93f2f2c) after a first render drew grey panels, now an error instead |
+| fig_qualitative_v2 | 13.4 in wide, 3.8 pt at text width | 6.3 in, titles in three lines on one baseline, 6 to 6.6 pt | Fixed, rendered on the cluster (93f2f2c) |
+| fig_qualitative | 5.2 pt at text width | 6.3 in, 6.2 to 6.6 pt | Fixed, rendered on the cluster (88e1bd1); selection file unchanged |
 | fig_architecture | 4.4 pt at text width; drawn before E28, so it shows neither the router nor gRefCOCO and Ref-Adv-s | Not patched: redesign as the paper's overview figure in Phase 3 together with fig_router | Open |
 | fig_gap, fig_rescue, fig_val, fig_cost_accuracy | Sizes and fonts acceptable (6.6 to 8.9 pt at their width); values guarded by cross-checks or controls | None | Pass |
 
