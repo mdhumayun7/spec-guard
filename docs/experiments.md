@@ -2320,7 +2320,7 @@ expressions take the program route, and the program localises a single referent 
 VLM (-41 points), which is the E23 gap again. What transfers is the property the decidable design
 predicts: when nothing matches, the program returns an empty answer, while Qwen3-VL-8B with the S1
 prompt answers with a box on 99.3 percent (testA) and 95.8 percent (testB) of no-target expressions.
-On multiple-target expressions the router recovers the complete target set exactly 50 to 75 times as
+On multiple-target expressions the router recovers the complete target set exactly about 50 (testA) and 76 (testB) times as
 often as the VLM (18.92 against 0.38; 21.19 against 0.28), although the VLM's partial recovery gives
 it the higher F1. No claim over VGE or any trained system is made. The registered falsifier of H1 (the
 program returning the whole image when find() is empty) did not occur at a rate that removes the
