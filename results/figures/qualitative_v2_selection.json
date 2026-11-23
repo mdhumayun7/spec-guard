@@ -1,0 +1,33 @@
+{
+ "rule": "random.Random(4).sample(sorted eligible ids, 2) per category; see module docstring",
+ "eligible": {
+  "a": 992,
+  "b": 1661,
+  "c": 2637,
+  "d": 14,
+  "e": 360
+ },
+ "picked": {
+  "a": [
+   "grefcoco_testA_30098_82800",
+   "grefcoco_testA_3736_10346"
+  ],
+  "b": [
+   "grefcoco_testA_36169_99569",
+   "grefcoco_testA_42266_116382"
+  ],
+  "c": [
+   "grefcoco_testA_43216_119018",
+   "grefcoco_testA_52481_144534"
+  ],
+  "d": [
+   "refadv_0177",
+   "refadv_0352"
+  ],
+  "e": [
+   "refadv_0455",
+   "refadv_0555"
+  ]
+ },
+ "control": "passed"
+}

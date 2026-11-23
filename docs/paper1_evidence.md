@@ -52,3 +52,25 @@ RefCOCO testA 71.9 with a 72B writer. Positioning: Table M4 of the progress repo
 ## Before submission
 Re-run the literature search (roadmap Section 18); confirm no 2026 paper claims decidable specification
 checks of visual programs with fallback; update Table M4.
+
+## Dated notes
+
+**2026-11-23, after the cost analysis (results/analysis/cost_accuracy.json, fig_cost_accuracy).**
+Claim 12 is narrowed. The D1 latency (2,114 ms median per OpenRef query) stands, but the per-row stage
+timings of E30 and E31, recorded in the same process on the same rows, show that the program systems are
+slower per query than Qwen3-VL-8B in this implementation: on gRefCOCO testA the router's median is
+1.84 s against 1.10 s for Qwen3-VL-8B (S1); on Ref-Adv-s Spec-Guard's median is 7.25 s against 1.42 s,
+and the detector-only answer 0.60 s. The paper may claim "training-free, runs on one GPU, cost measured";
+it may not claim that the checked programs are cheaper than a 2026 VLM. Added as limit L8.
+
+| # | Limit | Evidence | Source |
+|---|---|---|---|
+| L8 | Not cheaper per query than an 8B VLM | median s per query: router 1.84 vs Qwen3-VL-8B 1.10 (gRefCOCO testA); Spec-Guard 7.25 vs 1.42 (Ref-Adv-s) | results/analysis/cost_accuracy.json |
+
+Figures now available (in addition to the list above): fig_cost_accuracy (scripts/make_cost_figure.py);
+fig_router, the router half of the study overview, read with fig_architecture
+(scripts/make_router_figure.py); fig_qualitative_v2, selection fixed and written
+(results/figures/qualitative_v2_selection.json), rendering to be run on the cluster because the images
+are there (scripts/make_qualitative_v2.py --render). The earlier fig_qualitative (RefCOCO testA) is kept.
+Captions: results/figures/captions_phase2b_final.md. Setup, datasets and reproducibility are
+consolidated in docs/paper_setup.md.

@@ -1,0 +1,106 @@
+{
+ "role": "descriptive, post hoc (no hypothesis); cost is median wall-clock seconds per row",
+ "settings": {
+  "grefcoco_testA": {
+   "label": "gRefCOCO testA (E30)",
+   "metric": "sample_f1",
+   "rows": 19200,
+   "rows_timed": 19200,
+   "rows_without_timing": [],
+   "systems": {
+    "Decidable router": {
+     "result_key": "router",
+     "stages": [
+      "normaliser",
+      "route",
+      "program",
+      "execution"
+     ],
+     "median_s": 1.837,
+     "p10_s": 1.32,
+     "p90_s": 3.941,
+     "mean_s": 2.335,
+     "accuracy": 43.14,
+     "colour": 0
+    },
+    "Qwen3-VL-8B, S1": {
+     "result_key": "qwen3vl",
+     "stages": [
+      "vlm"
+     ],
+     "median_s": 1.099,
+     "p10_s": 1.006,
+     "p90_s": 1.317,
+     "mean_s": 1.158,
+     "accuracy": 53.08,
+     "colour": 2
+    }
+   }
+  },
+  "refadv_s": {
+   "label": "Ref-Adv-s (E31)",
+   "metric": "acc@0.5",
+   "rows": 1142,
+   "rows_timed": 1141,
+   "rows_without_timing": [
+    "refadv_0051"
+   ],
+   "systems": {
+    "Detector only (B0)": {
+     "result_key": "b0",
+     "stages": [
+      "detector only"
+     ],
+     "median_s": 0.601,
+     "p10_s": 0.271,
+     "p90_s": 0.739,
+     "mean_s": 0.545,
+     "accuracy": 29.68,
+     "colour": 1
+    },
+    "Program alone": {
+     "result_key": "program",
+     "stages": [
+      "program",
+      "execution"
+     ],
+     "median_s": 3.893,
+     "p10_s": 2.399,
+     "p90_s": 7.596,
+     "mean_s": 4.765,
+     "accuracy": 25.48,
+     "colour": 3
+    },
+    "Spec-Guard": {
+     "result_key": "specguard",
+     "stages": [
+      "program",
+      "execution",
+      "test generation",
+      "test execution",
+      "detector only"
+     ],
+     "median_s": 7.249,
+     "p10_s": 5.429,
+     "p90_s": 11.133,
+     "mean_s": 8.314,
+     "accuracy": 32.31,
+     "colour": 4
+    },
+    "Qwen3-VL-8B, S1": {
+     "result_key": "qwen3vl",
+     "stages": [
+      "vlm"
+     ],
+     "median_s": 1.418,
+     "p10_s": 1.249,
+     "p90_s": 2.298,
+     "mean_s": 2.166,
+     "accuracy": 57.09,
+     "colour": 2
+    }
+   }
+  }
+ },
+ "control": "passed"
+}

@@ -1695,3 +1695,21 @@ router answers empty on 17.5% of target-present rows. E33 H1 holds on testA (rou
 prompt on no-target accuracy, +17.63) and H2 holds (S1E +12.34 over S1, no cost where a target exists).
 E31 H1 holds (Spec-Guard +6.83 over its program; +2.63 over B0) and H2 holds (Qwen3-VL-8B +24.78).
 Tables results/tables/e32_e33.md and e31.md; details in docs/experiments.md.
+
+## 2026-11-23 - Paper material: setup, datasets, reproducibility, remaining figures (no GPU job)
+
+Checked the paper checklist (ten items) against the record: setup, datasets, figures and
+reproducibility were complete but scattered. Consolidated in docs/paper_setup.md (no new result).
+Cost against accuracy (scripts/make_cost_figure.py, descriptive, post hoc): from the stage timings of
+every E30 testA and E31 row; control passed (total equals the sum of stages on every row; one E31 row
+without timings). Median s per query: router 1.84, Qwen3-VL-8B 1.10 (gRefCOCO testA); B0 0.60, program
+3.89, Spec-Guard 7.25, Qwen3-VL-8B 1.42 (Ref-Adv-s). The checked programs are slower than the 8B VLM;
+evidence-map claim 12 narrowed and limit L8 added (docs/paper1_evidence.md, dated note).
+Router schematic fig_router (scripts/make_router_figure.py). Qualitative v2: rule committed first
+(31589b5), then selection written (results/figures/qualitative_v2_selection.json; eligible a 992,
+b 1,661, c 2,637, d 14, e 360); rendering needs the images on the cluster.
+Found that scripts/make_paper_figures.py had been replaced in 89a9dd0, so fig_gap, fig_rescue, fig_val,
+fig_openref and the latency table could not be regenerated from HEAD. Restored from 8bd4e50 as
+scripts/make_paper_figures_e23.py: 62 cross-checks pass, captions and latency table byte-identical;
+PNGs differ only by a few pixels of bounding box (matplotlib 3.11.2 against 3.11.1), committed files
+kept.
