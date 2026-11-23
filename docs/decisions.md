@@ -133,3 +133,9 @@ Not claimed:
 - that the method's gain is large.
 This entry updates the Paper 1 framing of 2026-11-18, which stays unchanged.
 Status: proposed; supervisor confirmation pending.
+
+## 2026-11-23 - Phase 2B close: decisions after E30 to E33 and analyses A1, A2
+- E32 is confirmed on 4,000 untouched gRefCOCO train expressions, not on gRefCOCO val: val holds no single-target expression (8,905 no-target, 5,324 multiple-target), so it would show the rule's gain and hide its cost.
+- E34 (a calibrated rejection rule over the VLM) is not registered: A1 showed that no signal available without a new model improves on Qwen3-VL-8B with the S1E prompt even in-sample.
+- S1E (the S1 prompt plus one sentence allowing an empty answer) is the main VLM baseline of Paper 1: it is the strongest same-run system on gRefCOCO.
+- Paper 1 framing (proposed, supervisor confirmation pending): diagnosis plus decidable checks. Claimed: programs lose to their own detector, and why; decidable checks with fallback improve on the unchecked program on every benchmark tested, and the programs they accept are far more precise (selective prediction, A2); decidable programs reject absent referents far more often than a 2026 VLM, even one allowed to answer empty (E30, E33). Not claimed: beating 2026 VLMs or trained 2026 systems on any benchmark; a combination that improves on the VLM (E32 falsified).

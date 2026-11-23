@@ -347,3 +347,65 @@ Evidence: met for a method paper, pending the supervisor's decision and the lite
 
 ### 8. Files changed or created
 scripts/e28_manifest.py, e28_route.py, test_e28_template.py, run_e28.sh, e28_dev_check.py, e28_analyze.py, make_e28_table.py; eval/sample_ids/openref_e28_{dev,test}.jsonl; results/e28/*; results/tables/phase2b_e28.*; docs/experiments.md, docs/research_log.md, docs/phase2b_handover.md (this addendum).
+
+---
+
+## Phase 2B Final Handover - E29, deployment D1, literature check, E30 to E33, analyses A1 and A2, Phase 2B close
+
+**Date:** 2026-11-23   **Chat:** Phase 2B continuation and D1   **Repository:** `main` de0897a (E31 to E33 results); branch `d1-ui` 89a9dd0 (analyses A1, A2, figures; to be merged into `main`)   **Tags:** e29-registered, d1-live (57ddcee), e30-e31-registered, e30-final, e31-e33-registered, e31-final, e32-final, e33-final; phase2b-final to be created on `main` after the merge
+
+### 1. What was done
+- E29: the E28 router with DeepSeek-Coder-V2-Lite on route P (offline, archived inputs); registered a872d10, result 5f43d47.
+- Deployment D1 (roadmap Section 16): FastAPI service with a custom interface, live on the cluster through an SSH tunnel; same `src/specguard` code as the experiments; start-up reproduction controls; RefCOCO and OpenRef parity and latency benches; public static showcase on GitHub Pages (mdhumayun7/spec-guard-demo) and a Hugging Face Space (humayunrahi739/spec-guard) with 48 runs recorded from the live service.
+- D25 revision: every modern-stack run used facebook/sam3, not facebook/sam3.1 (eee08f7); facebook/sam3 licence recorded (61e3d24).
+- Literature check (roadmap Section 18), 22 November: arXiv 2606.13156, VisualCoding (2610.14403), PROVE (2610.32440), VGE (2611.22625, read in full); docs/literature_watch.md; Table M4 of the progress report.
+- E30 to E33 and E31 amendment 1: two 2026 comparison benchmarks (gRefCOCO, Ref-Adv-s), a combination rule, and a prompt control; D40.
+- Post hoc analyses A1 and A2 (descriptive) and three paper figures from archived JSON.
+- Cluster housekeeping: 43 loose files of this project moved from the home folder into Dessertation/archive_home_2026-11-22/; nothing deleted.
+
+### 2. Final results (95% intervals; details in docs/experiments.md and docs/research_log.md)
+- E29: router with DeepSeek on route P 63.71 against 63.45 with Qwen (not distinguishable) and 47.73 for Qwen3-VL-8B, all OpenRef template rows. H1 to H4 hold.
+- D1 controls: 77 of 77 start-up reproductions; RefCOCO parity (job 33913) execution 50 of 50, B0 50 of 50, regenerated programs 38 of 50 and decisions 47 of 50 (D28); OpenRef bench (code 726f184) route 100 of 100, route-T boxes 50 of 50, normaliser 92 of 100; latency 2,957 / 2,114 ms mean / median; peak 40,950 MiB.
+- E30, gRefCOCO testA (19,200; jobs 33936, 33937), router against Qwen3-VL-8B (S1): sample F1 43.14 against 53.08 (H3 falsified, -9.94); no-target accuracy 30.69 against 0.72 (H1 holds, +29.97, +28.54 to +31.44); multiple-target F1 43.91 against 53.28 (H2 falsified). testB (16,063; jobs 33946, 33948) repeats the pattern (no-target +27.67).
+- E32, confirmation sample of 4,000 untouched gRefCOCO train expressions (job 33950): rule C 51.00 against Qwen3-VL-8B 55.19; H1 falsified (-4.20, -5.25 to -3.17); H2 holds (+13.85 over the router).
+- E33, prompt allowing an empty answer (S1E; jobs 33951/33970, 33974, 33975): on testA the router stays above S1E on no-target accuracy (H1, +17.63, +16.11 to +19.22); S1E rejects more than S1 (H2, +12.34) at no cost where a target exists (+0.52 target-present F1). S1E is the strongest same-run system: F1 56.34 (testA), 58.81 (confirmation sample).
+- E31, Ref-Adv-s (1,142; jobs 33978, 33986, 33989, 33990): Spec-Guard 32.31, program 25.48, B0 29.68, Qwen3-VL-8B 57.09 (Acc@0.5). H1 holds (+6.83, +4.12 to +9.63); H2 holds (+24.78, expected); Spec-Guard minus B0 +2.63 (+1.40 to +3.94).
+- A1 (post hoc): 26 to 41% of the router's false rejections are programs that raised an error; no signal available without a new model beats S1E even in-sample (disagreement AUROC 0.63 to 0.67; "clean empty" rule 56.23 against 56.34 on testA). A2: programs accepted by both Spec-Guard checks are correct 70.58% (RefCOCO testB, 40.3% coverage), 59.07% (RefCOCO+ testB, 33.5%) and 45.03% (Ref-Adv-s, 13.2%), against 48.62, 39.68 and 25.48 for all programs.
+
+### 3. Decisions made (copied to docs/decisions.md)
+- E32 confirmed on a train sample, not on gRefCOCO val, because val holds no single-target expression.
+- E34 (a calibrated rejection rule over the VLM) not registered, because A1 showed no available signal improves on S1E even in-sample.
+- S1E becomes the main VLM baseline of Paper 1 (strongest same-run system).
+- Paper 1 framing proposed: diagnosis plus decidable checks, with selective prediction (accepted-program accuracy) as the central figure and no claim of beating 2026 VLMs; supervisor confirmation pending.
+
+### 4. Deviations added
+- D40: gRefCOCO and Ref-Adv-s beyond the roadmap (E30, E31). D25 revision (2026-11-22). Next deviation: D41.
+
+### 5. Problems found and how they were diagnosed
+- docs/deviations.md D25 named SAM 3.1 although every run used facebook/sam3: checked against the wrapper's first commit, the job scripts and the E8 record; revision appended.
+- Ref-Adv-s manifest check stopped at row 432: pixel box and 0-1000 copy differ by up to 2.40 units through rounding; amendment 1 (tolerance 2.5, clip) before any job.
+- gRefCOCO val has no single-target expression: found by counting before E32 was registered; confirmation moved to a train sample.
+- A watcher restarted under a new job-name scheme submitted a duplicate shard (33940); cancelled while pending, nothing written. E31 jobs cancelled on node1 while the other user of the account waited for the node; resumed from their files.
+- A rebase of already-pushed `main` commits made `main` diverge; repaired by resetting to origin/main and merging (no history rewritten). Standing rule: merge origin/d1-ui into main, never rebase.
+- The first public export was 1.4 GB (full-size images); reduced copies fixed it.
+
+### 6. Open items
+- Supervisor confirmation of the gate, the framing and the venue (ACL 2027 ARR, 4 January 2027, proposed).
+- Paper figures still to make: study overview, cost against accuracy, qualitative examples chosen by a rule fixed in advance.
+- Backup screen recording of one live walkthrough (roadmap 16.7: demo video for Paper 1 supplementary material).
+- Merge d1-ui into main (A1, A2, figures) and tag phase2b-final.
+- Disk: 490 of 500 GB used on the shared account; any cleanup per roadmap 15.4 and agreed with the other user.
+- Project knowledge: add this handover; remove claude/Phase2A_Handover.md and the duplicate claude/phase1_handover.md (roadmap 17.2).
+- Calibrated rejection remains an open research gap (A1); a new signal would need its own registration and development data.
+
+### 7. Entry conditions for Phase 3 (Paper 1)
+| Condition | Status |
+|---|---|
+| All tables final and traceable to archived JSON | Met |
+| Deployment D1 on images with latency table | Met |
+| Literature check (Section 18) before writing | Met (22 November; re-run before submission) |
+| Comparison with 2026 systems on the same samples (Section 18) | Met: Qwen3-VL-8B with S1 and S1E on every benchmark; published 2026 numbers labelled not same-run |
+| Gate decision and framing confirmed by the supervisor | Not met |
+
+### 8. Files changed or created (since the 21 November addendum)
+deploy/ (app, pipeline, refcoco, results, bench, static interface, export_static.py, record_runs.py, pages/); configs/deploy.yaml, configs/recorded_runs.yaml; scripts/e30_e31_manifest.py, e30_e31_run.py, e30_e31_analyze.py, run_e30_e31.sh, e30_watch.sh, e30_after_testA.sh, make_e30_table.py, e32_manifests.py, e33_vlm_prompt.py, run_e33.sh, e32_e33_analyze.py, e31_e33_watch.sh, make_e31_e33_tables.py, a1_a2_analysis.py, make_paper_figures.py; eval/sample_ids/e30_grefcoco_{testA,testB,val}.jsonl, e31_refadv_s.jsonl, e32_grefcoco_conf.jsonl; results/deploy/, results/e30 to e33/, results/analysis/a1_a2.json, results/figures/, results/tables/{d1_latency,d1_refcoco_parity,e30,e31,e32_e33}.md; docs/experiments.md, deviations.md (D25 revision, D40), licences.md, literature_watch.md, decisions.md, research_log.md, phase2b_handover.md (this section).
