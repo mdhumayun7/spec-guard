@@ -2497,6 +2497,6 @@ RefCOCO testB, C5 DeepSeek: program 48.62; whole-image rule only 55.13; property
 programs. RefCOCO+ testB, C5 DeepSeek: 39.68, 46.64, 49.11, 49.89; B0 49.66; accepted 59.07% at 33.5%.
 C5 Qwen gives the same ordering on both splits. Ref-Adv-s: program 25.48, whole-image only 30.21, test
 only 31.44, both 32.31, B0 29.68; accepted programs 45.03% correct at 13.2% coverage. Both checks together
-are above either alone in every cell; the property test carries most of the gain; the whole-image rule
-adds 0.8 to 0.9 points on top of it. For C1 the program is never correct (D19) and every row is routed,
+are above either alone in every C5 cell and on Ref-Adv-s; the property test carries most of the gain;
+the whole-image rule adds 0.76 to 0.94 points on top of it. For C1 the program is never correct (D19) and every row is routed,
 so Spec-Guard equals B0.
