@@ -11,7 +11,7 @@ Answers per row, all read from archived run files:
 An unparsable VLM output gives no box (as in E30); E33 also reports the stricter VGE convention, where
 an unparsable output scores 0 on every row ("vlm_e_strict").
 Metrics, matching and intervals are those of scripts/e30_e31_analyze.py (imported, unchanged).
-Usage: python scripts/e32_e33_analyze.py --split val      (also testA, testB)
+Usage: python scripts/e32_e33_analyze.py --split conf     (confirmation; testA and testB are post hoc)
 """
 import argparse
 import json
@@ -36,11 +36,13 @@ def load_e33(split):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", required=True, choices=["testA", "testB", "val"])
+    ap.add_argument("--split", required=True, choices=["testA", "testB", "conf"])
     a = ap.parse_args()
-    role = "confirmation" if a.split == "val" else "post hoc (the rule was proposed after E30 testA and testB were seen)"
-    rows = [json.loads(l) for l in open(REPO / f"eval/sample_ids/e30_grefcoco_{a.split}.jsonl")]
-    rr, ee = load("e30", f"e30_{a.split}"), load_e33(a.split)
+    role = "confirmation" if a.split == "conf" else "post hoc (the rule was proposed after E30 testA and testB were seen)"
+    man = "e32_grefcoco_conf.jsonl" if a.split == "conf" else f"e30_grefcoco_{a.split}.jsonl"
+    rows = [json.loads(l) for l in open(REPO / "eval/sample_ids" / man)]
+    rr = load("e32", "e32_conf") if a.split == "conf" else load("e30", f"e30_{a.split}")
+    ee = load_e33(a.split)
     ctrl = {"metric_self_test": self_test(), "rows": len(rows),
             "e30_missing": sum(1 for r in rows if r["id"] not in rr), "e30_errors": sum(1 for r in rows if (rr.get(r["id"]) or {}).get("error")),
             "e33_present": bool(ee), "e33_missing": sum(1 for r in rows if r["id"] not in ee) if ee else None,

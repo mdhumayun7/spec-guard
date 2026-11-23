@@ -58,7 +58,7 @@ def refadv(store, out):
     d = store / "data/refadv_s"
     df = pd.read_parquet(d / "data/train-00000-of-00001.parquet")
     (d / "images").mkdir(exist_ok=True)
-    rows = []
+    rows, maxdev = [], 0.0
     for _, r in df.iterrows():
         f = d / "images" / r["image_file"]
         if not f.exists():
@@ -66,7 +66,14 @@ def refadv(store, out):
         W, H = int(r["width"]), int(r["height"])
         box = [float(v) for v in r["solution"]]
         ns = [float(v) for v in r["normalized_solution"]]
-        assert all(abs(box[i] / (W if i % 2 == 0 else H) * 1000 - ns[i]) <= 1.5 for i in range(4)), r["row_idx"]
+        # E31 amendment 1: normalized_solution is a rounded 0-1000 copy made with a slightly different
+        # scale (up to about 2 units, about 2 px, on 91 rows); solution is the pixel box. Tolerance 2.5
+        # units; the box is clipped to the image to remove float overshoot (e.g. 768.0000000000001).
+        dev = max(abs(box[i] / (W if i % 2 == 0 else H) * 1000 - ns[i]) for i in range(4))
+        maxdev = max(maxdev, dev)
+        assert dev <= 2.5, (r["row_idx"], dev)
+        box = [min(max(box[0], 0.0), W), min(max(box[1], 0.0), H), min(max(box[2], 0.0), W), min(max(box[3], 0.0), H)]
+        assert box[0] < box[2] and box[1] < box[3], r["row_idx"]
         rows.append({"id": f"refadv_{int(r['row_idx']):04d}", "image": str(f), "width": W, "height": H,
                      "expression": r["normal_caption"], "gt": [box], "n_targets": 1, "distractors": int(r["distractors"]),
                      "negation": bool(r["use_negation"]), "source": r["image_source"], "human_authored": bool(r["human_authored"])})
@@ -74,6 +81,7 @@ def refadv(store, out):
     with open(p, "w") as fh:
         for x in rows:
             fh.write(json.dumps(x) + "\n")
+    print(f"E31: largest box vs normalized_solution deviation {maxdev:.2f} units of 1000")
     print(f"E31: {len(rows)} rows, negation {sum(x['negation'] for x in rows)}, sources {dict(Counter(x['source'] for x in rows))} -> {p}")
 
 

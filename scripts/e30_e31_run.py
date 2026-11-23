@@ -30,19 +30,20 @@ KEEP = ("route", "route_reason", "normalised", "program_source", "answer_boxes",
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exp", choices=["e30", "e31"], required=True)
+    ap.add_argument("--exp", choices=["e30", "e31", "e32"], required=True, help="e32: the E30 systems on the E32 confirmation sample")
     ap.add_argument("--split", default="testA", help="E30 only: testA or testB")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--no-vlm", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="first N rows of the shard (smoke test only)")
     a = ap.parse_args()
-    man = REPO / ("eval/sample_ids/" + (f"e30_grefcoco_{a.split}.jsonl" if a.exp == "e30" else "e31_refadv_s.jsonl"))
+    man = REPO / ("eval/sample_ids/" + {"e30": f"e30_grefcoco_{a.split}.jsonl", "e31": "e31_refadv_s.jsonl",
+                                         "e32": "e32_grefcoco_conf.jsonl"}[a.exp])
     rows = [json.loads(l) for l in open(man)]
     rows = [r for i, r in enumerate(rows) if i % a.nshards == a.shard]
     if a.limit:
         rows = rows[:a.limit]
-    tag = f"{a.exp}_{a.split}" if a.exp == "e30" else a.exp
+    tag = {"e30": f"e30_{a.split}", "e31": "e31", "e32": "e32_conf"}[a.exp]
     out = REPO / f"results/{a.exp}/runs/{tag}_shard{a.shard}of{a.nshards}{'_smoke' if a.limit else ''}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     done = set()
@@ -61,7 +62,7 @@ def main():
 
     from PIL import Image
     cfg = load_config()
-    coders = ("qwen",) if a.exp == "e30" else ("qwen", "deepseek")
+    coders = ("qwen", "deepseek") if a.exp == "e31" else ("qwen",)
     pipe = Pipeline(cfg, with_vlm=not a.no_vlm, coders=coders)
     print("cold start", pipe.cold, "commit", git_commit(), flush=True)
     t0, n = time.time(), 0
@@ -72,7 +73,7 @@ def main():
             rec, err = {}, None
             try:
                 pil = Image.open(r["image"])
-                if a.exp == "e30":
+                if a.exp in ("e30", "e32"):
                     full = pipe.run(pil, r["expression"], spec_guard_fallback=False, compare_vlm=not a.no_vlm, writer="qwen")
                 else:
                     full = pipe.run_refcoco(pil, r["expression"], writer="deepseek", condition="c5", proptest=True, compare_vlm=not a.no_vlm)
