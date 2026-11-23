@@ -1663,3 +1663,20 @@ deploy/record_runs.py recorded 48 runs of the live service (examples and one gro
 both task modes; H100 NVL, Qwen3-VL-8B loaded), 0 errors, for the static public showcase
 (deploy/export_static.py, 854 MiB). The recording was split across two folders by a folder move
 during the run; the 13 files were moved into place after a check of each request against the index.
+
+## 2026-11-22 to 2026-11-23 - E30: the registered router on gRefCOCO (registered ee000bc, tag e30-e31-registered)
+
+Two 2026 comparison benchmarks registered before any job (D40): E30 gRefCOCO testA and testB, E31
+Ref-Adv-s. E31 deferred: its manifest check stopped at row 432 (box and normalised box disagree).
+E30 smoke run passed (job 33935); amendment 1 (out-of-memory rule, resume check, testB after testA);
+its 47-shard part was not applied (correction recorded). Watcher scripts/e30_watch.sh submitted and
+resubmitted the shards; scripts/e30_after_testA.sh ran the testA analysis once when testA was complete.
+A second watcher started too early submitted a duplicate testA shard-1 job (33940); it was cancelled
+while pending and wrote nothing.
+
+Control passed on both splits (every row one record, 0 errors). testA, router against Qwen3-VL-8B:
+sample F1 43.14 against 53.08 (H3 falsified, -9.94); no-target accuracy 30.69 against 0.72 (H1 holds,
++29.97, +28.54 to +31.44); multiple-target F1 43.91 against 53.28 (H2 falsified); single-target 51.36
+against 92.16. testB repeats the pattern (no-target +27.67). Below every published 2026 system on F1
+(VGE 80.6, zero-shot Qwen3.5-9B 71.1, Groma 52.6, not same-run). Table results/tables/e30.md;
+details in docs/experiments.md (E30 result).

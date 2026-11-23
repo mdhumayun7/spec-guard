@@ -1,0 +1,92 @@
+{
+ "experiment": "e30",
+ "split": "testB",
+ "control": {
+  "metric_self_test": "passed",
+  "rows": 16063,
+  "records": 16063,
+  "missing": 0,
+  "errors": 0,
+  "extra_records": 0,
+  "passed": true
+ },
+ "scores": {
+  "router": {
+   "all": {
+    "n": 16063,
+    "sample_f1": 39.54,
+    "exact_set": 30.82
+   },
+   "none": {
+    "n": 4673,
+    "sample_f1": 31.89,
+    "exact_set": 31.89
+   },
+   "single": {
+    "n": 5646,
+    "sample_f1": 41.27,
+    "exact_set": 39.73
+   },
+   "multiple": {
+    "n": 5744,
+    "sample_f1": 44.08,
+    "exact_set": 21.19
+   }
+  },
+  "qwen3vl": {
+   "all": {
+    "n": 16063,
+    "sample_f1": 47.75,
+    "exact_set": 30.24
+   },
+   "none": {
+    "n": 4673,
+    "sample_f1": 4.22,
+    "exact_set": 4.22
+   },
+   "single": {
+    "n": 5646,
+    "sample_f1": 82.26,
+    "exact_set": 82.25
+   },
+   "multiple": {
+    "n": 5744,
+    "sample_f1": 49.23,
+    "exact_set": 0.28
+   }
+  }
+ },
+ "hypotheses": {
+  "H1 router above Qwen3-VL-8B on no-target accuracy": {
+   "diff": 27.67,
+   "ci95": [
+    26.22,
+    29.07
+   ],
+   "holds": true
+  },
+  "H2 router above Qwen3-VL-8B on multiple-target sample F1": {
+   "diff": -5.15,
+   "ci95": [
+    -7.05,
+    -3.22
+   ],
+   "holds": false
+  },
+  "H3 router above Qwen3-VL-8B on sample F1, all rows": {
+   "diff": -8.2,
+   "ci95": [
+    -9.7,
+    -6.73
+   ],
+   "holds": false
+  },
+  "reported: single-target sample F1, router minus Qwen3-VL-8B": {
+   "diff": -41.0,
+   "ci95": [
+    -43.11,
+    -38.89
+   ]
+  }
+ }
+}
