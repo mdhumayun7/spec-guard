@@ -21,14 +21,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 
-def grefcoco(store, out):
+def grefcoco(store, out, splits=("testA", "testB")):
     d = store / "data/grefcoco"
     refs = json.load(open(d / "grefs(unc).json"))
     inst = json.load(open(d / "instances.json"))
     anns = {a["id"]: a for a in inst["annotations"]}
     imgs = {i["id"]: i for i in inst["images"]}
     coco = store / "data/coco/train2014"
-    for split in ("testA", "testB"):
+    for split in splits:
         rows, c = [], Counter()
         for r in refs:
             if r["split"] != split:
@@ -80,10 +80,13 @@ def refadv(store, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--store", required=True)
+    ap.add_argument("--grefcoco-splits", default="testA,testB", help="E32 adds val (confirmation split)")
+    ap.add_argument("--skip-refadv", action="store_true")
     a = ap.parse_args()
     out = REPO / "eval/sample_ids"
-    grefcoco(Path(a.store), out)
-    refadv(Path(a.store), out)
+    grefcoco(Path(a.store), out, a.grefcoco_splits.split(","))
+    if not a.skip_refadv:
+        refadv(Path(a.store), out)
 
 
 if __name__ == "__main__":
