@@ -35,11 +35,14 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.patches import Circle, FancyBboxPatch, Rectangle  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from specguard.api.grouping import group_lines, order_from  # noqa: E402
+
+sys.path.insert(0, str(REPO / "scripts"))
+from e30_e31_analyze import iou  # noqa: E402  (the registered scorer's IoU)
 
 SRC = REPO / "results/walkthrough/walkthrough.json"
 INK, MUTED, FAINT = "#1a1a19", "#5c5b55", "#b9b7b0"
@@ -105,6 +108,7 @@ WIDTH = 6.3                            # ACL text width (in)
 FS, CS, TS, HS = 6.5, 6.0, 7.0, 7.4    # text, code, row-title and header sizes (pt)
 IMG_H = 1.6                            # tallest image (in)
 GAP = 0.12
+MX = 0.06                              # side margin, so no frame touches the edge of the figure
 GROUPS = (("router", ("T", "E"), "a"), ("specguard", ("A", "F"), "a"))
 LETTER = {"T": "a", "E": "b", "A": "a", "F": "b"}
 
@@ -165,11 +169,11 @@ def layout(cases):
     """column x ranges for one figure, from the widest image of its cases"""
     aspect = max(c["image_size"][0] / c["image_size"][1] for c in cases)
     iw = min(1.3, IMG_H * aspect)
-    rest = WIDTH - 2 * iw - 3 * GAP
+    rest = WIDTH - 2 * MX - 2 * iw - 3 * GAP
     pw = rest * 0.6
-    x = 0.0
+    x = MX
     cols = {}
-    for k, w in (("img", iw), ("prog", pw), ("chk", rest - pw), ("ans", iw)):
+    for k, w in (("prog", pw), ("img", iw), ("chk", rest - pw), ("ans", iw)):
         cols[k] = (x, x + w)
         x += w + GAP
     return cols
@@ -233,13 +237,34 @@ def build(c, cols):
         items.append(("fail" if v["fires"] else "pass", "Property test", f"{why} ({v['reason']})" if why else v["reason"]))
     items = [(st, textwrap.wrap(lab, wc), textwrap.wrap(why, wc)[:3]) for st, lab, why in items]
     if c["mode"] == "refcoco":
-        what = "the program's patch (every check passed)" if r["route"] == "program" else "B0, the detector's top box (the property test failed)"
+        what = "the program's patch" if r["route"] == "program" else "B0, the detector's top box"
     else:
-        what = "the program's patch" if r["answer_boxes"] else "empty, no such object"
-    if not c["gt"]:
-        what += "; the image has no target"
-    ans = [(x, FS - 0.5, INK, None, 0) for x in textwrap.wrap("Answer: " + what, chars(width("ans"), FS - 0.5, False))]
+        what = "the program's patch" if r["answer_boxes"] else "empty (no such object)"
+    wa = chars(width("ans"), FS - 0.5, False)
+    ans = [(x, FS - 0.5, INK, None, 0) for x in textwrap.wrap("Answer: " + what, wa)]
+    vb = (r.get("vlm") or {}).get("boxes") or []
+    if c["gt"]:
+        best = lambda bs: max((iou(b, g) for b in bs for g in c["gt"]), default=0.0)
+        ans += [(f"system: IoU {best(r['answer_boxes']):.2f}", FS - 0.5, BLUE, None, 0),
+                (f"Qwen3-VL-8B: IoU {best(vb):.2f}", FS - 0.5, GREEN, None, 0)]
+    else:
+        ans += [("no target in the image", FS - 0.5, MUTED, None, 0),
+                (f"system: {len(r['answer_boxes'])} boxes", FS - 0.5, BLUE, None, 0),
+                (f"Qwen3-VL-8B: {len(vb)} box{'es' if len(vb) != 1 else ''}", FS - 0.5, GREEN, None, 0)]
     return left, prog, code, thead, tcode, items, ans
+
+
+def outcome(c):
+    """the row's outcome tag, from the registered scorer's IoU (or an empty answer on a no-target row)"""
+    r = c["response"]
+    if not c["gt"]:
+        ok = not r["answer_boxes"]
+    elif c["mode"] == "openref":
+        ok = len(r["answer_boxes"]) == len(c["gt"]) and all(max(iou(b, g) for b in r["answer_boxes"]) >= 0.5 for g in c["gt"])
+    else:
+        ok = bool(r["answer_boxes"]) and iou(r["answer_boxes"][0], c["gt"][0]) >= 0.5
+    path = {"T": "route T", "E": "empty answer", "A": "program accepted", "F": "fallback to B0"}[c["key"]]
+    return f"{path}, {'correct' if ok else 'wrong'}", ok
 
 
 def height_of(lines):
@@ -283,7 +308,7 @@ def draw_group(d, keys, name, prev):
         ph = height_of(prog) + height_of(code) + 0.06 + (height_of(thead) + height_of(tcode) + 0.1 if tcode else 0)
         h = max(H * s + 0.05 + height_of(left), ph, items_height(items), H * s + 0.05 + height_of(ans))
         rows.append((c, s, h, left, prog, code, thead, tcode, items, ans))
-    head_h, title_h, gap, legend_h = 0.2, 0.2, 0.14, 0.24
+    head_h, title_h, gap, legend_h = 0.22, 0.22, 0.14, 0.24
     total = head_h + sum(title_h + r[2] + gap for r in rows) + legend_h
     fig = plt.figure(figsize=(WIDTH, total))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, WIDTH); ax.set_ylim(total, 0); ax.axis("off")
@@ -301,9 +326,17 @@ def draw_group(d, keys, name, prev):
         ax.add_patch(Rectangle((x + (b[0] - off[0]) * s, y + (b[1] - off[1]) * s), (b[2] - b[0]) * s, (b[3] - b[1]) * s,
                                fill=False, ec=colour, lw=lw, ls=ls, zorder=z, alpha=alpha, clip_on=True))
 
-    for k, nm in (("img", "Execution"), ("prog", "Program"), ("chk", "Checks"), ("ans", "Answer")):
-        T(cols[k][0], 0.02, nm, HS, weight="bold")
-    ax.plot([0, WIDTH], [head_h - 0.03, head_h - 0.03], color=FAINT, lw=0.6)
+    steps = (("prog", "Program"), ("img", "Execution"), ("chk", "Checks"), ("ans", "Answer"))
+    for n, (k, nm) in enumerate(steps, 1):
+        x0 = cols[k][0]
+        ax.add_patch(Circle((x0 + 0.06, 0.085), 0.058, fc=INK, ec="none", zorder=3))
+        ax.text(x0 + 0.06, 0.087, str(n), fontsize=6, color="white", fontweight="bold", ha="center", va="center", zorder=4)
+        T(x0 + 0.15, 0.02, nm, HS, weight="bold")
+        if n < len(steps):
+            nx = cols[steps[n][0]][0]
+            ax.annotate("", xy=(nx - 0.04, 0.085), xytext=(nx - GAP + 0.0, 0.085),
+                        arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.7, mutation_scale=6))
+    ax.plot([MX, WIDTH - MX], [head_h - 0.03, head_h - 0.03], color=FAINT, lw=0.6)
     y = head_h
     for i, (c, s, h, left, prog, code, thead, tcode, items, ans) in enumerate(rows):
         r = c["response"]
@@ -314,9 +347,12 @@ def draw_group(d, keys, name, prev):
         except Exception:
             img = Image.new("RGB", (W, H), "#e9e8e4")
         f = img.size[0] / W
-        t = ax.text(0, y, f"({LETTER[c['key']]}) {TITLES[c['key']]}:", fontsize=TS, color=INK, fontweight="bold", va="top")
+        t = ax.text(MX, y, f"({LETTER[c['key']]}) {TITLES[c['key']]}:", fontsize=TS, color=INK, fontweight="bold", va="top")
         bb = t.get_window_extent(renderer=fig.canvas.get_renderer()).transformed(ax.transData.inverted())
         T(bb.x1 + 0.06, y, "\u201c" + c["query"] + "\u201d", TS, style="italic")
+        tag, ok = outcome(c)
+        ax.text(WIDTH - MX - 0.05, y + 0.005, tag, fontsize=FS - 0.5, color="white", fontweight="bold", va="top", ha="right",
+                bbox=dict(boxstyle="round,pad=0.25,rounding_size=0.35", fc=PASS if ok else RED, ec="none"))
         y0 = y + title_h
         exe, test, b0 = split_calls(c)
         # execution
@@ -346,13 +382,16 @@ def draw_group(d, keys, name, prev):
         yy = lines_at(x, y0, prog) + 0.015
         for blk in ([code] + ([tcode] if tcode else [])):
             ch = height_of(blk) + 0.04
-            ax.add_patch(Rectangle((x, yy), cols["prog"][1] - x, ch, fc="#f4f3f0", ec=FAINT, lw=0.5, zorder=0))
+            ax.add_patch(FancyBboxPatch((x, yy), cols["prog"][1] - x, ch, boxstyle="round,pad=0,rounding_size=0.04",
+                                        fc="#f4f3f0", ec=FAINT, lw=0.5, zorder=0))
             lines_at(x, yy + 0.02, blk)
             yy += ch + 0.04
             if blk is code and tcode:
                 yy = lines_at(x, yy, thead) + 0.015
         # checks
         x = cols["chk"][0]
+        ax.add_patch(FancyBboxPatch((x - 0.04, y0 - 0.03), cols["chk"][1] - x + 0.06, items_height(items) + 0.03,
+                                    boxstyle="round,pad=0,rounding_size=0.04", fc="#f7f9fc", ec="#dfe6ef", lw=0.5, zorder=0))
         yy = y0
         for state, lab, why in items:
             m, col = mark(state)
@@ -386,7 +425,7 @@ def draw_group(d, keys, name, prev):
         lines_at(x, y0 + ah + 0.05, ans)
         y = y0 + h + gap
         if i < len(rows) - 1:
-            ax.plot([0, WIDTH], [y - gap / 2, y - gap / 2], color=FAINT, lw=0.4)
+            ax.plot([MX, WIDTH - MX], [y - gap / 2, y - gap / 2], color=FAINT, lw=0.4)
     hs = [Line2D([], [], color="black", ls=(0, (2, 2)), lw=1.4, label="ground truth"),
           Line2D([], [], color=BLUE, lw=1.4, label="system answer"),
           Line2D([], [], color=GREEN, lw=1.4, label="Qwen3-VL-8B (S1)")]
