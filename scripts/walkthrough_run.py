@@ -26,6 +26,10 @@ Cases, fixed by this rule before the run (committed with this file); one per pat
 Settings: router cases as in E30 (writer qwen, no Spec-Guard fallback); Spec-Guard cases as in E31 and the
 D1 page (writer deepseek, C5, property test); Qwen3-VL-8B (S1) on every case.
 
+Amendment (23 November, after the first run, 5b48e3d): that run kept only the first 60 boxes of a call, and
+find("drink") in case T returned 108, so the grouping could not be recomputed from the log. Every box is now
+kept and the job is run again; the case rule, the pipeline and the control are unchanged.
+
 Stages in the log: the first len(response["trace"]) calls are the program's execution (the pipeline copies
 its trace right after execution); in Spec-Guard cases the property test's calls follow, then the detector-only
 find() on the whole query (B0). Qwen3-VL-8B does not use the bus.
@@ -105,7 +109,7 @@ def main():
         e["image_hw"] = [int(v) for v in shp[-2:]] if shp is not None and len(shp) >= 2 else None
         if isinstance(out, (list, tuple)) and all(hasattr(b, "__len__") and len(b) >= 4 for b in out):
             e["n_out"] = len(out)
-            e["boxes_bus"] = [[float(v) for v in b[:4]] for b in list(out)[:60]]
+            e["boxes_bus"] = [[float(v) for v in b[:4]] for b in list(out)]
         elif isinstance(out, bool):
             e["result"] = out
         elif isinstance(out, (int, float)):
