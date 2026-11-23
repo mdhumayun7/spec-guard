@@ -2397,8 +2397,9 @@ same-run, as in E30.
 Runs (scripts/e31_e33_watch.sh, all at commit 7af3ad9 or later with the same systems): E33 smoke (job
 33949), E32 confirmation run (33950, 4,000 rows), E33 testA (33951 cancelled at 1,410 rows to lend a
 job slot, resumed as 33970; shard 1 33974), E33 confirmation sample (33975), E31 smoke (33977) and E31
-(33978, 33986 and 33989 cancelled on node1 by the account's other user to free the node, resumed as
-33990). Every resumption continued from the run file; no row was run twice. The watcher ran each
+(33978, 33986 and 33989 cancelled on node1 while a 90-shard job of the account's other user waited
+for that node; sacct does not record who cancelled 33978 and 33986; 33989 was cancelled by the student;
+resumed as 33990). Every resumption continued from the run file; no row was run twice. The watcher ran each
 registered analysis once, at 21:27:51, with stdout archived in results/e32/ and results/e31/. Control
 passed for every analysis: every manifest row has exactly one record; errors 0 in E32 and E33, 1 of
 1,142 in E31 (within the 1% bound, scored as an empty answer); metric self-test passed. E31
@@ -2429,8 +2430,8 @@ Sample F1, all rows: rule C 51.00, Qwen3-VL-8B (S1) 55.19, router 37.14.
 - S1E costs nothing where a target exists: target-present F1 +0.52 (+0.33, +0.72) on testA, -0.02 (-0.34,
   +0.33) on the confirmation sample. S1E sample F1 on all rows: 56.34 testA (S1 53.08), 58.81
   confirmation sample (S1 55.19).
-- Every S1E output was parsable, so the VGE convention (an unparsable output scores 0) gives identical
-  numbers.
+- The VGE convention (an unparsable output scores 0) gives identical numbers: no unparsable S1E output
+  fell on a no-target row, where the two conventions differ.
 - The E32 rule with S1E is also below S1E: -3.05 (-3.76, -2.35) testA, -5.70 (-6.64, -4.77) confirmation
   sample.
 
