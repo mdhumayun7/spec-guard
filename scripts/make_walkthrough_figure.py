@@ -220,7 +220,7 @@ def build(c, cols):
         body = "\n".join(l.strip() for l in pt["code"].rstrip().split("\n")[1:])
         tcode = [(x, CS, INK, MONO, 0.05) for x in wrap_code(body, wpm)]
 
-    wc = chars(width("chk") - 0.13, FS, False)
+    wc = chars(width("chk") - 0.23, FS, False)
     sg = r["spec_guard"]
     items = []
     if c["mode"] == "openref":
@@ -235,7 +235,7 @@ def build(c, cols):
         finds = [e for e in test if e["call"] == "find"]
         why = "; ".join(f'"{e["argument"]}" searched in the returned patch: {e["n_out"]} found' for e in finds)
         items.append(("fail" if v["fires"] else "pass", "Property test", f"{why} ({v['reason']})" if why else v["reason"]))
-    items = [(st, textwrap.wrap(lab, wc), textwrap.wrap(why, wc)[:3]) for st, lab, why in items]
+    items = [(st, textwrap.wrap(lab, wc), textwrap.wrap(why, wc)) for st, lab, why in items]
     if c["mode"] == "refcoco":
         what = "the program's patch" if r["route"] == "program" else "B0, the detector's top box"
     else:
@@ -308,7 +308,7 @@ def draw_group(d, keys, name, prev):
         ph = height_of(prog) + height_of(code) + 0.06 + (height_of(thead) + height_of(tcode) + 0.1 if tcode else 0)
         h = max(H * s + 0.05 + height_of(left), ph, items_height(items), H * s + 0.05 + height_of(ans))
         rows.append((c, s, h, left, prog, code, thead, tcode, items, ans))
-    head_h, title_h, gap, legend_h = 0.22, 0.22, 0.14, 0.24
+    head_h, title_h, gap, legend_h = 0.27, 0.22, 0.14, 0.24
     total = head_h + sum(title_h + r[2] + gap for r in rows) + legend_h
     fig = plt.figure(figsize=(WIDTH, total))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, WIDTH); ax.set_ylim(total, 0); ax.axis("off")
@@ -327,16 +327,23 @@ def draw_group(d, keys, name, prev):
                                fill=False, ec=colour, lw=lw, ls=ls, zorder=z, alpha=alpha, clip_on=True))
 
     steps = (("prog", "Program"), ("img", "Execution"), ("chk", "Checks"), ("ans", "Answer"))
+    rend = fig.canvas.get_renderer()
+    py0, py1 = 0.02, 0.17                                   # header pill, one per column, exactly its width
+    pc = (py0 + py1) / 2
     for n, (k, nm) in enumerate(steps, 1):
-        x0 = cols[k][0]
-        ax.add_patch(Circle((x0 + 0.06, 0.085), 0.058, fc=INK, ec="none", zorder=3))
-        ax.text(x0 + 0.06, 0.087, str(n), fontsize=6, color="white", fontweight="bold", ha="center", va="center", zorder=4)
-        T(x0 + 0.15, 0.02, nm, HS, weight="bold")
+        x0, x1 = cols[k]
+        ax.add_patch(FancyBboxPatch((x0, py0), x1 - x0, py1 - py0, boxstyle="round,pad=0,rounding_size=0.05",
+                                    fc="#eef2f7", ec="#d5deea", lw=0.5, zorder=1))
+        t = ax.text((x0 + x1) / 2 + 0.07, pc, nm, fontsize=HS, color=INK, fontweight="bold", ha="center", va="center", zorder=3)
+        tb = t.get_window_extent(renderer=rend).transformed(ax.transData.inverted())
+        cx = tb.x0 - 0.09
+        ax.add_patch(Circle((cx, pc), 0.052, fc=INK, ec="none", zorder=3))
+        ax.text(cx, pc, str(n), fontsize=5.8, color="white", fontweight="bold", ha="center", va="center", zorder=4)
         if n < len(steps):
-            nx = cols[steps[n][0]][0]
-            ax.annotate("", xy=(nx - 0.04, 0.085), xytext=(nx - GAP + 0.0, 0.085),
-                        arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.7, mutation_scale=6))
-    ax.plot([MX, WIDTH - MX], [head_h - 0.03, head_h - 0.03], color=FAINT, lw=0.6)
+            nx0 = cols[steps[n][0]][0]
+            ax.annotate("", xy=(nx0 - 0.015, pc), xytext=(x1 + 0.015, pc),
+                        arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.8, mutation_scale=7, shrinkA=0, shrinkB=0))
+
     y = head_h
     for i, (c, s, h, left, prog, code, thead, tcode, items, ans) in enumerate(rows):
         r = c["response"]
@@ -390,8 +397,9 @@ def draw_group(d, keys, name, prev):
                 yy = lines_at(x, yy, thead) + 0.015
         # checks
         x = cols["chk"][0]
-        ax.add_patch(FancyBboxPatch((x - 0.04, y0 - 0.03), cols["chk"][1] - x + 0.06, items_height(items) + 0.03,
+        ax.add_patch(FancyBboxPatch((x, y0 - 0.03), cols["chk"][1] - x, items_height(items) + 0.03,
                                     boxstyle="round,pad=0,rounding_size=0.04", fc="#f7f9fc", ec="#dfe6ef", lw=0.5, zorder=0))
+        x += 0.05
         yy = y0
         for state, lab, why in items:
             m, col = mark(state)
