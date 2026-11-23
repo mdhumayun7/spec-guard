@@ -2459,3 +2459,44 @@ Spec-Guard 32.31, program alone 25.48, corrected B0 29.68, Qwen3-VL-8B 57.09.
 4. No system in this project beats the 2026 VLM baselines on these benchmarks. The claims that stand are
    the measured properties of decidable checks (rejection, complete-set recovery, improvement over the
    unchecked program), each with its cost stated.
+
+## Post hoc analyses A1 and A2 (2026-11-23; descriptive, no hypothesis tested; decides whether E34 is registered)
+
+scripts/a1_a2_analysis.py reads archived records only (E24, E30 to E33 at main de0897a) and writes
+results/analysis/a1_a2.json. Every split used has been seen, so every threshold is in-sample unless
+marked. Reproduction checks: A2's "both" variant equals the registered Spec-Guard values (RefCOCO
+testB C5 DeepSeek 64.61 against B0 67.85, i.e. E24 H4 -3.24; RefCOCO+ 49.89 against 49.66, E24 H3
++0.22; Ref-Adv-s 32.31, E31).
+
+A1, why the router answers empty when a target exists (gRefCOCO). On testA, 2,637 target-present rows
+received an empty answer. In 99% of them the program returned no item; 26.2% are programs that raised
+an error (testB 40.9%, confirmation sample 36.0%), against 7.9 to 10.2% among correct rejections of
+absent targets; the output-contract check G1 fired on 18.7 to 25.1% of false rejections against 1.8 to
+6.4% of correct ones. A large share of the false rejections are therefore broken programs, not
+evidence of absence. 96% of all of them took the program route.
+
+A1, can a signal available without a new model separate absent from present targets? AUROC for
+no-target rows: router empty 0.50 to 0.57; VLM empty 0.52 to 0.57; disagreement between the router's
+and the VLM's boxes 0.63 to 0.67. The rule "empty if the boxes disagree, else the VLM's answer" never
+beats the VLM in-sample (best 50.07 against 56.34 on testA, 51.33 against 58.81 on the confirmation
+sample); no threshold keeps the emptied share of target-present rows at or below 5% on either split,
+so a conformal calibration at that level is impossible with this signal. A refined decidable signal
+suggested by the breakdown, "clean empty" (no error, a list returned, G1 passed), flags 26.9% of no-target
+and 9.9% of target-present rows on testA; the rule "empty if clean empty, else the VLM (S1E)" gives
+56.23 against 56.34 on testA and 57.06 against 58.81 on the confirmation sample, in-sample. Against the
+weaker S1 prompt on testB it gives 52.30 against 47.75, which only shows that the comparison depends on
+the baseline prompt. The router with a fallback to the VLM when its program breaks gives 45.76 (testA).
+
+Decision. E34 (a calibrated rejection rule over the VLM) is not registered: no signal available without
+a new model is precise enough to improve on Qwen3-VL-8B with the S1E prompt even in-sample, so a
+registered test would test a rule already known not to work. This is recorded as a negative finding.
+
+A2, what each Spec-Guard check contributes (accuracy at IoU 0.5; coverage = share of programs accepted).
+RefCOCO testB, C5 DeepSeek: program 48.62; whole-image rule only 55.13; property test only 63.67; both
+64.61; B0 67.85. Accepted programs: 70.58% correct at 40.3% coverage (both checks), against 48.62% for all
+programs. RefCOCO+ testB, C5 DeepSeek: 39.68, 46.64, 49.11, 49.89; B0 49.66; accepted 59.07% at 33.5%.
+C5 Qwen gives the same ordering on both splits. Ref-Adv-s: program 25.48, whole-image only 30.21, test
+only 31.44, both 32.31, B0 29.68; accepted programs 45.03% correct at 13.2% coverage. Both checks together
+are above either alone in every cell; the property test carries most of the gain; the whole-image rule
+adds 0.8 to 0.9 points on top of it. For C1 the program is never correct (D19) and every row is routed,
+so Spec-Guard equals B0.
