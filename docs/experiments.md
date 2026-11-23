@@ -2391,3 +2391,70 @@ arguments (argument handling only).
 **Not done, by decision.** No threshold, prompt or rule is tuned on any split. gRefCOCO val is not run.
 No comparison with VGE or another trained system is claimed; published numbers are shown as not
 same-run, as in E30.
+
+## E31, E32 and E33 results (2026-11-23). E32 H1 falsified on the confirmation sample; E33 H1 and H2 hold; E31 H1 and H2 hold
+
+Runs (scripts/e31_e33_watch.sh, all at commit 7af3ad9 or later with the same systems): E33 smoke (job
+33949), E32 confirmation run (33950, 4,000 rows), E33 testA (33951 cancelled at 1,410 rows to lend a
+job slot, resumed as 33970; shard 1 33974), E33 confirmation sample (33975), E31 smoke (33977) and E31
+(33978, 33986 and 33989 cancelled on node1 by the account's other user to free the node, resumed as
+33990). Every resumption continued from the run file; no row was run twice. The watcher ran each
+registered analysis once, at 21:27:51, with stdout archived in results/e32/ and results/e31/. Control
+passed for every analysis: every manifest row has exactly one record; errors 0 in E32 and E33, 1 of
+1,142 in E31 (within the 1% bound, scored as an empty answer); metric self-test passed. E31
+amendment 1: the largest deviation between solution and normalized_solution over all 1,142 rows was
+2.40 units (the amendment had quoted 1.5 to 1.9 from the first rows inspected); the 2.5 tolerance held.
+Tables: results/tables/e32_e33.md and results/tables/e31.md, generated from the archived JSON.
+
+### E32 (confirmation sample, 4,000 untouched gRefCOCO train expressions)
+Sample F1, all rows: rule C 51.00, Qwen3-VL-8B (S1) 55.19, router 37.14.
+- H1, C above Qwen3-VL-8B: -4.20 (-5.25, -3.17). Falsified.
+- H2, C above the router: +13.85 (+12.60, +15.12). Holds.
+- Gain on no-target rows: +17.88 (C 18.08 against 0.19). Cost on target-present rows: -11.95 (62.56
+  against 74.52). The router returns an empty answer on 17.53% of target-present rows (8.24% of single,
+  24.91% of multiple) and on only 17.98% of no-target rows, so its emptiness is a poor signal of absence
+  here, and the registered falsifier occurred: its false rejections remove more correct VLM answers than
+  its true rejections add.
+- Post hoc (testA, testB; the rule was proposed after these were seen): -1.20 (-1.98, -0.35) on testA,
+  +1.33 (+0.43, +2.21) on testB. Not evidence: the confirmation sample decides, and it says no.
+- The router rejects less often on the confirmation sample (no-target accuracy 17.98) than on testA
+  and testB (30.69, 31.89). The confirmation sample is drawn from train, whose no-target expressions
+  may differ in kind from the test splits'; this is reported, not explained.
+
+### E33 (testA, paired with E30; the confirmation sample is secondary)
+- H1, router above Qwen3-VL-8B S1E on no-target accuracy: +17.63 (+16.11, +19.22) on testA (30.69 against
+  13.06). Holds. Secondary, confirmation sample: +3.85 (+1.15, +6.54) (17.98 against 14.13).
+- H2, S1E above S1 on no-target accuracy: +12.34 (+11.31, +13.37) on testA (13.06 against 0.72). Holds;
+  confirmation sample +13.94 (+11.83, +16.06).
+- S1E costs nothing where a target exists: target-present F1 +0.52 (+0.33, +0.72) on testA, -0.02 (-0.34,
+  +0.33) on the confirmation sample. S1E sample F1 on all rows: 56.34 testA (S1 53.08), 58.81
+  confirmation sample (S1 55.19).
+- Every S1E output was parsable, so the VGE convention (an unparsable output scores 0) gives identical
+  numbers.
+- The E32 rule with S1E is also below S1E: -3.05 (-3.76, -2.35) testA, -5.70 (-6.64, -4.77) confirmation
+  sample.
+
+### E31 (Ref-Adv-s, 1,142 cases, Acc@0.5)
+Spec-Guard 32.31, program alone 25.48, corrected B0 29.68, Qwen3-VL-8B 57.09.
+- H1, Spec-Guard above its program alone: +6.83 (+4.12, +9.63). Holds.
+- H2, Qwen3-VL-8B above Spec-Guard: +24.78 (+21.54, +28.02). Holds (registered as expected).
+- Reported: Spec-Guard minus B0 +2.63 (+1.40, +3.94). On negation expressions Spec-Guard 28.45, B0 22.10,
+  program 26.70; Qwen3-VL-8B 59.30.
+- Published, not same-run, same 1,142 cases and metric: Qwen2.5-VL-72B 54.0, Qwen3-VL-32B-Thinking 65.6,
+  Qwen3.5-397B-A17B-FP8 68.0, human expert 90.3 (subset).
+
+### Reading
+1. The decidable rejection is real but not precise enough to sit in front of a 2026 VLM. The router's
+   no-target advantage survives a VLM prompt that allows an empty answer (E33 H1, testA), so E30 H1 is
+   not a prompt artefact; but the same empty answers also fall on 17.5% of rows where a target exists,
+   and on the confirmation sample they cost the combined system 4.2 F1 points (E32 H1 falsified).
+2. The cheapest improvement found is the prompt, not the program: one sentence allowing an empty answer
+   raises Qwen3-VL-8B's no-target accuracy by 12 to 14 points at no cost on target-present rows. This
+   is an observation about the baseline, reported because it changes the fair comparison: against S1E
+   the router's no-target margin is 17.6 points on testA and 3.9 on the confirmation sample.
+3. The Spec-Guard method (checks with fallback) improves on its own program on a fourth benchmark with
+   adversarial distractors and negation (E31 H1, +6.8), and is above the detector-only answer there
+   (+2.6), but stays about 25 points below an 8B VLM.
+4. No system in this project beats the 2026 VLM baselines on these benchmarks. The claims that stand are
+   the measured properties of decidable checks (rejection, complete-set recovery, improvement over the
+   unchecked program), each with its cost stated.
