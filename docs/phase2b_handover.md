@@ -409,3 +409,20 @@ scripts/e28_manifest.py, e28_route.py, test_e28_template.py, run_e28.sh, e28_dev
 
 ### 8. Files changed or created (since the 21 November addendum)
 deploy/ (app, pipeline, refcoco, results, bench, static interface, export_static.py, record_runs.py, pages/); configs/deploy.yaml, configs/recorded_runs.yaml; scripts/e30_e31_manifest.py, e30_e31_run.py, e30_e31_analyze.py, run_e30_e31.sh, e30_watch.sh, e30_after_testA.sh, make_e30_table.py, e32_manifests.py, e33_vlm_prompt.py, run_e33.sh, e32_e33_analyze.py, e31_e33_watch.sh, make_e31_e33_tables.py, a1_a2_analysis.py, make_paper_figures.py; eval/sample_ids/e30_grefcoco_{testA,testB,val}.jsonl, e31_refadv_s.jsonl, e32_grefcoco_conf.jsonl; results/deploy/, results/e30 to e33/, results/analysis/a1_a2.json, results/figures/, results/tables/{d1_latency,d1_refcoco_parity,e30,e31,e32_e33}.md; docs/experiments.md, deviations.md (D25 revision, D40), licences.md, literature_watch.md, decisions.md, research_log.md, phase2b_handover.md (this section).
+
+## Addendum, 2026-11-23 (night): paper material, limits L8 to L10, merge and tag
+
+**Repository:** `main` = `d1-ui` (fast-forward on the cluster; e8a8f4d, qualitative figure v2 rendered). **Tag:** `phase2b-complete` on the final Phase 2B commit. The earlier tag `phase2b-final` (732123f) marks the first Phase 2B close, before E25 to E33, and is kept unchanged.
+
+- Paper checklist (ten items) checked against the record; the separate doc "Spec-Guard Paper 1 writing checklist" holds the status and pointers.
+- Consolidated: docs/paper_setup.md (setup; one dataset table, 95,415 test, validation and confirmation rows across six benchmarks; reproducibility map from every table and figure to its script and source).
+- Figures: fig_router (router half of the study overview), fig_cost_accuracy (descriptive, post hoc), fig_qualitative_v2 (rule committed first, 31589b5; selection then render on the cluster; S1E drawn dashed after the first render so that an identical S1 box stays visible, selection unchanged).
+- Reproducibility gap closed: the script for fig_gap, fig_rescue, fig_val, fig_openref and the latency table had been overwritten in 89a9dd0; restored from 8bd4e50 as scripts/make_paper_figures_e23.py (62 cross-checks pass; tables and captions byte-identical).
+- New limits in docs/paper1_evidence.md:
+  - L8: not cheaper per query than an 8B VLM. Median s per query on the same rows: router 1.84 against Qwen3-VL-8B 1.10 (gRefCOCO testA); Spec-Guard 7.25 against 1.42, B0 0.60 (Ref-Adv-s). Claim 12 narrowed to "training-free, one GPU, cost measured".
+  - L9 (Note A, with claim 5): on RefCOCO testB, B0 is 78.62% on the rows whose program the checks accept, against 70.58% for those programs, -8.04 (-10.15, -5.91); RefCOCO+ +0.67 (-1.79, 3.26). The checks select easier rows.
+  - L10 (Note B, with claim 10): router over S1E on no-target accuracy +17.63 on testA but +3.85 (1.15, 6.54) on the untouched confirmation sample.
+
+Open items now: supervisor confirmation (framing, gate, venue ACL 2027 ARR, 4 January 2027); licences of gRefCOCO, Ref-Adv-s and REFER annotations; literature search repeated before submission; backup walkthrough video; disk cleanup with the other user; project knowledge cleanup (claude/Phase2A_Handover.md, claude/phase1_handover.md).
+
+Entry conditions for Phase 3: all met except the supervisor's confirmation.

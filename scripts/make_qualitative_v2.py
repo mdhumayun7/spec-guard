@@ -24,6 +24,8 @@ Step 1, selection (no image is read; runs anywhere the records are):
 Step 2, rendering (reads images; run on the cluster login node, CPU only):
   python scripts/make_qualitative_v2.py --render
   -> results/figures/fig_qualitative_v2.{pdf,png}
+Drawing note (2026-11-23, after the first render, selection unchanged): S1E is drawn dashed so that an S1 box
+under an identical S1E box stays visible.
 """
 import argparse
 import glob
@@ -125,19 +127,19 @@ def render():
             ax = axes[i, j]
             if c in "abc":
                 m, r, s = man_g[rid], e30[rid], e33[rid]
-                drawn = [(r.get("answer_boxes") or [], COL["sys"], "router"), (r.get("vlm_boxes") or [], COL["s1"], "S1"),
-                         (s.get("vlm_boxes") or [], COL["s1e"], "S1E")]
+                drawn = [(r.get("answer_boxes") or [], COL["sys"], "router", "-"), (r.get("vlm_boxes") or [], COL["s1"], "S1", "-"),
+                         (s.get("vlm_boxes") or [], COL["s1e"], "S1E", (0, (4, 3)))]
             else:
                 m, r = man_r[rid], e31[rid]
-                drawn = [(r.get("answer_boxes") or [], COL["sys"], "Spec-Guard"), (r.get("vlm_boxes") or [], COL["s1"], "S1")]
+                drawn = [(r.get("answer_boxes") or [], COL["sys"], "Spec-Guard", "-"), (r.get("vlm_boxes") or [], COL["s1"], "S1", "-")]
             ax.imshow(Image.open(m["image"]).convert("RGB"))
             for g in m["gt"]:
                 box(ax, g, "white", "-", 3.2)
                 box(ax, g, "black", (0, (3, 3)), 3.2)
             empty = []
-            for boxes, colour, name in drawn:
+            for boxes, colour, name, style in drawn:
                 for b in boxes:
-                    box(ax, b, colour)
+                    box(ax, b, colour, style)
                 if not boxes:
                     empty.append(name)
             note = ("no box: " + ", ".join(empty)) if empty else ""
@@ -149,7 +151,7 @@ def render():
     handles = [Line2D([], [], color="black", ls=(0, (3, 3)), lw=2.5, label="ground truth"),
                Line2D([], [], color=COL["sys"], lw=2.5, label="router (a to c) or Spec-Guard (d, e)"),
                Line2D([], [], color=COL["s1"], lw=2.5, label="Qwen3-VL-8B, S1"),
-               Line2D([], [], color=COL["s1e"], lw=2.5, label="Qwen3-VL-8B, S1E")]
+               Line2D([], [], color=COL["s1e"], lw=2.5, ls=(0, (4, 3)), label="Qwen3-VL-8B, S1E")]
     fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=9)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     for ext in ("pdf", "png"):

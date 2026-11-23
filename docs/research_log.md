@@ -1713,3 +1713,8 @@ fig_openref and the latency table could not be regenerated from HEAD. Restored f
 scripts/make_paper_figures_e23.py: 62 cross-checks pass, captions and latency table byte-identical;
 PNGs differ only by a few pixels of bounding box (matplotlib 3.11.2 against 3.11.1), committed files
 kept.
+Later the same night: notes A and B added to the evidence map (limits L9, L10). On the cluster, main
+was fast-forwarded to d1-ui and fig_qualitative_v2 rendered from the committed selection (e8a8f4d).
+On viewing it, an S1 box identical to the S1E box was hidden under it; S1E is now drawn dashed
+(selection unchanged) and the figure is to be rendered again. The tag phase2b-final already existed
+(732123f, the first Phase 2B close); it is kept, and phase2b-complete marks the final Phase 2B commit.
