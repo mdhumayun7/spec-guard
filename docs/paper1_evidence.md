@@ -74,3 +74,20 @@ fig_router, the router half of the study overview, read with fig_architecture
 are there (scripts/make_qualitative_v2.py --render). The earlier fig_qualitative (RefCOCO testA) is kept.
 Captions: results/figures/captions_phase2b_final.md. Setup, datasets and reproducibility are
 consolidated in docs/paper_setup.md.
+
+**2026-11-23, on re-reading the registered outputs while writing the paper checklist.** Two qualifications
+that the claims table above leaves out; the paper must quote them with the claims.
+
+- Note A, with claim 5. On RefCOCO testB the detector alone (B0) is 78.62% on the rows whose C5 DeepSeek
+  program the checks accept, against 70.58% for the accepted programs: program minus B0 on accepted rows
+  -8.04 (-10.15, -5.91). On RefCOCO+ testB +0.67 (-1.79, 3.26), not distinguishable. The checks select
+  easier rows; they do not make the accepted programs better than the detector. Source:
+  results/e24/e24_analysis_stdout.txt, selective_c5_ds (registered E24 analysis).
+- Note B, with claim 10. E33 H1 holds on both splits, but the router's lead over S1E in no-target accuracy is
+  +17.63 (16.11, 19.22) on testA and +3.85 (1.15, 6.54) on the untouched confirmation sample. Source:
+  results/e32/e32_e33_conf_results.json.
+
+| # | Limit | Evidence | Source |
+|---|---|---|---|
+| L9 | Accepted programs are less accurate than B0 on the same rows (RefCOCO testB) | -8.04 (-10.15, -5.91) | results/e24/e24_analysis_stdout.txt |
+| L10 | The absence lead over a prompt that allows empty answers is small on untouched data | E33 H1 conf +3.85 (1.15, 6.54) | results/e32/e32_e33_conf_results.json |
