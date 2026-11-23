@@ -43,11 +43,11 @@ R = REPO / "results"
 SEL = R / "figures/qualitative_v2_selection.json"
 SEED, PER = 4, 2
 RULE = "random.Random(4).sample(sorted eligible ids, 2) per category; see module docstring"
-TITLES = {"a": "(a) No target: router answers\nnothing; the VLM returns a box",
-          "b": "(b) Several targets: router\nreturns the exact set",
-          "c": "(c) Target present: router\nanswers nothing (limit)",
-          "d": "(d) Ref-Adv-s: accepted\nprogram right, VLM wrong",
-          "e": "(e) Ref-Adv-s: VLM right,\nSpec-Guard wrong (limit)"}
+TITLES = {"a": "(a) No target: router\nanswers nothing; the\nVLM returns a box",
+          "b": "(b) Several targets:\nrouter returns the\nexact set",
+          "c": "(c) Target present:\nrouter answers\nnothing (limit)",
+          "d": "(d) Ref-Adv-s: accepted\nprogram right,\nVLM wrong",
+          "e": "(e) Ref-Adv-s: VLM\nright, Spec-Guard\nwrong (limit)"}
 
 
 def jsonl(pattern):
@@ -117,9 +117,9 @@ def render():
     COL = {"sys": "#2a78d6", "s1": "#1baf7a", "s1e": "#eda100"}
     sel = json.load(open(SEL))
     man_g, man_r, e30, e33, e31 = load()
-    fig, axes = plt.subplots(2, 5, figsize=(13.5, 6.4))
+    fig, axes = plt.subplots(2, 5, figsize=(6.3, 3.6))   # ACL text width; text 6 to 6.8 pt
 
-    def box(ax, b, color, ls="-", lw=2.2):
+    def box(ax, b, color, ls="-", lw=1.2):
         ax.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False, ec=color, lw=lw, ls=ls))
 
     for j, c in enumerate("abcde"):
@@ -134,8 +134,8 @@ def render():
                 drawn = [(r.get("answer_boxes") or [], COL["sys"], "Spec-Guard", "-"), (r.get("vlm_boxes") or [], COL["s1"], "S1", "-")]
             ax.imshow(Image.open(m["image"]).convert("RGB"))
             for g in m["gt"]:
-                box(ax, g, "white", "-", 3.2)
-                box(ax, g, "black", (0, (3, 3)), 3.2)
+                box(ax, g, "white", "-", 1.8)
+                box(ax, g, "black", (0, (2, 2)), 1.8)
             empty = []
             for boxes, colour, name, style in drawn:
                 for b in boxes:
@@ -143,16 +143,16 @@ def render():
                 if not boxes:
                     empty.append(name)
             note = ("no box: " + ", ".join(empty)) if empty else ""
-            ax.set_xlabel('"' + textwrap.shorten(m["expression"], 48) + '"' + ("\n" + note if note else ""),
-                          fontsize=8, style="italic")
+            q = "\n".join(textwrap.wrap('"' + textwrap.shorten(m["expression"], 46, placeholder=" ...") + '"', 26)[:2])
+            ax.set_xlabel(q + ("\n" + note if note else ""), fontsize=6, style="italic", labelpad=2)
             ax.set_xticks([]); ax.set_yticks([])
             if i == 0:
-                ax.set_title(TITLES[c], fontsize=9, loc="left", fontweight="bold")
-    handles = [Line2D([], [], color="black", ls=(0, (3, 3)), lw=2.5, label="ground truth"),
-               Line2D([], [], color=COL["sys"], lw=2.5, label="router (a to c) or Spec-Guard (d, e)"),
-               Line2D([], [], color=COL["s1"], lw=2.5, label="Qwen3-VL-8B, S1"),
-               Line2D([], [], color=COL["s1e"], lw=2.5, ls=(0, (4, 3)), label="Qwen3-VL-8B, S1E")]
-    fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=9)
+                ax.set_title(TITLES[c], fontsize=6.4, loc="left", fontweight="bold", pad=3)
+    handles = [Line2D([], [], color="black", ls=(0, (3, 3)), lw=1.5, label="ground truth"),
+               Line2D([], [], color=COL["sys"], lw=1.5, label="router (a to c) or Spec-Guard (d, e)"),
+               Line2D([], [], color=COL["s1"], lw=1.5, label="Qwen3-VL-8B, S1"),
+               Line2D([], [], color=COL["s1e"], lw=1.5, ls=(0, (4, 3)), label="Qwen3-VL-8B, S1E")]
+    fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=6.4)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     for ext in ("pdf", "png"):
         fig.savefig(R / f"figures/fig_qualitative_v2.{ext}", dpi=200, bbox_inches="tight")

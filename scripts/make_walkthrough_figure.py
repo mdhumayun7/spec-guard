@@ -245,12 +245,12 @@ def build(c, cols):
     vb = (r.get("vlm") or {}).get("boxes") or []
     if c["gt"]:
         best = lambda bs: max((iou(b, g) for b in bs for g in c["gt"]), default=0.0)
-        ans += [(f"system: IoU {best(r['answer_boxes']):.2f}", FS - 0.5, BLUE, None, 0),
-                (f"Qwen3-VL-8B: IoU {best(vb):.2f}", FS - 0.5, GREEN, None, 0)]
+        ans += [(f"system (blue): IoU {best(r['answer_boxes']):.2f}", FS - 0.5, INK, None, 0),
+                (f"Qwen3-VL-8B (green): IoU {best(vb):.2f}", FS - 0.5, INK, None, 0)]
     else:
         ans += [("no target in the image", FS - 0.5, MUTED, None, 0),
-                (f"system: {len(r['answer_boxes'])} boxes", FS - 0.5, BLUE, None, 0),
-                (f"Qwen3-VL-8B: {len(vb)} box{'es' if len(vb) != 1 else ''}", FS - 0.5, GREEN, None, 0)]
+                (f"system (blue): {len(r['answer_boxes'])} boxes", FS - 0.5, INK, None, 0),
+                (f"Qwen3-VL-8B (green): {len(vb)} box{'es' if len(vb) != 1 else ''}", FS - 0.5, INK, None, 0)]
     return left, prog, code, thead, tcode, items, ans
 
 

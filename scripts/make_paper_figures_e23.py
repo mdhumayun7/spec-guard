@@ -251,7 +251,7 @@ def fig_openref():
     for cat, _ in cats:
         ns = {S[lab][cat + "_n"] for lab, _, _ in systems if cat + "_n" in S[lab]}
         check(len(ns) == 1, f"F4 {cat}: all systems scored on the same n")
-    fig, axes = plt.subplots(1, 3, figsize=(6.9, 0.22 * len(systems) + 0.75), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(5.65, 0.22 * len(systems) + 0.75), sharey=True)
     ys = list(range(len(systems)))[::-1]
     for ax, (cat, cn) in zip(axes, cats):
         for y, (lab, _, col) in zip(ys, systems):
@@ -358,8 +358,10 @@ def main():
              "fig_cost_accuracy.pdf", "fig_cost_accuracy.png",                          # make_cost_figure.py
              "fig_router.pdf", "fig_router.png",                                        # make_router_figure.py
              "fig_qualitative_v2.pdf", "fig_qualitative_v2.png", "qualitative_v2_selection.json",  # make_qualitative_v2.py
-             "captions_phase2b_final.md"}
-    existing = sorted(p.name for p in FIG.iterdir())
+             "captions_phase2b_final.md",
+             "fig_walkthrough_router.pdf", "fig_walkthrough_router.png",              # make_walkthrough_figure.py
+             "fig_walkthrough_specguard.pdf", "fig_walkthrough_specguard.png"}
+    existing = sorted(p.name for p in FIG.iterdir() if "_preview." not in p.name)   # local previews are git-ignored
     check(set(existing) <= own | other, f"unknown files in results/figures: {sorted(set(existing) - own - other)}")
     fig_gap()
     fig_rescue()

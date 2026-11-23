@@ -103,7 +103,7 @@ def main():
 
     titles = {"a": "(a) Whole image returned;\nG4 routes it to B0", "b": "(b) Program right,\nQwen3-VL-8B wrong",
               "c": "(c) Program right,\nproperty test fails", "d": "(d) Program and B0\nboth wrong"}
-    fig, axes = plt.subplots(2, 4, figsize=(6.9, 3.55))
+    fig, axes = plt.subplots(2, 4, figsize=(6.3, 3.35))
     for col, k in enumerate("abcd"):
         for row, i in enumerate(pick[k]):
             ax = axes[row, col]
@@ -123,14 +123,14 @@ def main():
                     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec="#0b0b0b", lw=2.4, zorder=3))
                 ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=COL[name], lw=lw, ls=ls, zorder=4))
             q = "\n".join(textwrap.wrap('"' + gts[i]["query"] + '"', 30)[:2])
-            ax.set_xlabel(q, fontsize=5.6, color="#0b0b0b", style="italic", labelpad=2)
+            ax.set_xlabel(q, fontsize=6.2, color="#0b0b0b", style="italic", labelpad=2)
             if row == 0:
-                ax.set_title(titles[k], fontsize=6.0, color="#0b0b0b", loc="left", pad=3, fontweight="bold")
+                ax.set_title(titles[k], fontsize=6.6, color="#0b0b0b", loc="left", pad=3, fontweight="bold")
     leg = [Line2D([0], [0], color="#0b0b0b", lw=1.6, ls=(0, (3, 2)), label="ground truth"),
            Line2D([0], [0], color=COL["prog"], lw=2.0, label="C5-DeepSeek program"),
            Line2D([0], [0], color=COL["b0"], lw=1.3, label="B0 (SAM 3 top-1)"),
            Line2D([0], [0], color=COL["vlm"], lw=1.3, label="Qwen3-VL-8B")]
-    fig.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=6.2)
+    fig.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=6.6)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.86, bottom=0.07, wspace=0.06, hspace=0.3)
     for ext in ("pdf", "png"):
         fig.savefig(FIG / f"fig_qualitative.{ext}", dpi=300)

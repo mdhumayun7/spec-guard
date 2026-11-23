@@ -33,24 +33,27 @@ def box(ax, x, y, w, h, title, body, accent=False, mono_line=None):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.04",
                                 fc=ACCENT_FILL if accent else FILL, ec=ACCENT if accent else EDGE,
                                 lw=1.2 if accent else 0.8, zorder=2))
-    ax.text(x + 0.06, y + h - 0.07, title, fontsize=5.9, fontweight="bold", color=ACCENT if accent else INK,
+    ax.text(x + 0.06, y + h - 0.07, title, fontsize=6.6, fontweight="bold", color=ACCENT if accent else INK,
             va="top", zorder=5)
-    ax.text(x + 0.06, y + h - 0.27, body, fontsize=5.3, color=MUTED, va="top", linespacing=1.35, zorder=5)
+    ax.text(x + 0.06, y + h - 0.27, body, fontsize=6.0, color=MUTED, va="top", linespacing=1.35, zorder=5)
     if mono_line:
-        ax.text(x + 0.06, y + 0.08, mono_line, fontsize=5.0, family=MONO, color=INK, va="bottom", zorder=5)
+        ax.text(x + 0.06, y + 0.08, mono_line, fontsize=5.8, family=MONO, color=INK, va="bottom", zorder=5)
 
 
 def arrow(ax, a, b, label=None, rad=0.0, lx=0, ly=0.04):
     ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=7, lw=0.9, color=MUTED,
                                  connectionstyle=f"arc3,rad={rad}", zorder=3))
     if label:
-        ax.text((a[0] + b[0]) / 2 + lx, (a[1] + b[1]) / 2 + ly, label, fontsize=5.3, color=MUTED, style="italic",
+        ax.text((a[0] + b[0]) / 2 + lx, (a[1] + b[1]) / 2 + ly, label, fontsize=6.0, color=MUTED, style="italic",
                 ha="center", va="bottom", zorder=5)
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(6.9, 2.7))
-    ax.set_xlim(0, 6.9); ax.set_ylim(0, 2.7); ax.axis("off")
+    # the drawing is laid out on a 6.9 x 2.7 grid and printed at the ACL text width (6.3 in), axes filling the figure
+    k = 6.3 / 6.9
+    fig = plt.figure(figsize=(6.9 * k, 2.7 * k))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.03, 6.93); ax.set_ylim(-0.03, 2.73); ax.axis("off")
 
     box(ax, 0.0, 1.0, 1.15, 1.65, "Image and query",
         "OpenRef (ordinal,\nmulti-target, single-\ntarget); gRefCOCO\n(none, one or several\ntargets)",
@@ -67,7 +70,7 @@ def main():
     box(ax, 5.75, 1.0, 1.15, 1.65, "Executor, answer",
         "ImagePatch API on\nSAM 3 with grouping\nprimitives; the answer\nis a set of boxes,\nempty when nothing\nmatches")
     box(ax, 1.35, 0.05, 5.55, 0.65, "Comparators on the same rows, same scorer",
-        "Qwen3-VL-8B with prompt S1 (released) and S1E (S1 plus one sentence\nthat allows an empty answer); sample F1, exact set, no-target accuracy")
+        "Qwen3-VL-8B with prompt S1 (original) and S1E (S1 plus one sentence\nthat allows an empty answer); sample F1, exact set, no-target accuracy")
 
     arrow(ax, (1.15, 2.05), (1.35, 2.05))
     arrow(ax, (2.6, 2.05), (2.8, 2.05))
@@ -78,7 +81,7 @@ def main():
     arrow(ax, (0.575, 1.0), (1.35, 0.375), rad=0.25)
     FIG.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "png"):
-        fig.savefig(FIG / f"fig_router.{ext}", dpi=300)
+        fig.savefig(FIG / f"fig_router.{ext}", dpi=300, bbox_inches=None)
     print("written results/figures/fig_router.{pdf,png}")
 
 

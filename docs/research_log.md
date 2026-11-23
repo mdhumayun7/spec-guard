@@ -1718,3 +1718,16 @@ was fast-forwarded to d1-ui and fig_qualitative_v2 rendered from the committed s
 On viewing it, an S1 box identical to the S1E box was hidden under it; S1E is now drawn dashed
 (selection unchanged) and the figure is to be rendered again. The tag phase2b-final already existed
 (732123f, the first Phase 2B close); it is kept, and phase2b-complete marks the final Phase 2B commit.
+
+## 2026-11-23 (night) - Pipeline walkthrough figures and the figure audit
+
+Walkthrough: case rule committed first (0fe8aa1); GPU job 33991 ran the four cases with every perception call
+logged; control passed (route and answer equal the archived runs). The first run kept 60 of the 108 boxes of
+find("drink"), so the runner now keeps every box (231e053) and the job is to be run again. Figure script:
+two figures at the ACL text width (router; Spec-Guard), controls before drawing. While reviewing the preview a
+code-wrapping bug dropped one character at a bracket break ("List[ImagePatch]" drawn as "magePatch"); fixed,
+and a control now requires the wrapped code to equal the program.
+Figure audit (docs/figure_audit.md): Type 3 fonts in three figures; printed text below 6 pt in five; the
+risk-coverage points were joined by a line although they are four acceptance rules. Fixed and regenerated
+where the data are here; qualitative figures and walkthrough figures to be rendered on the cluster;
+fig_architecture to be redesigned in Phase 3 (it predates the router).
