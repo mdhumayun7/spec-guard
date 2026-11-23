@@ -1680,3 +1680,18 @@ sample F1 43.14 against 53.08 (H3 falsified, -9.94); no-target accuracy 30.69 ag
 against 92.16. testB repeats the pattern (no-target +27.67). Below every published 2026 system on F1
 (VGE 80.6, zero-shot Qwen3.5-9B 71.1, Groma 52.6, not same-run). Table results/tables/e30.md;
 details in docs/experiments.md (E30 result).
+
+## 2026-11-23 - E31, E32 and E33 (registered e6c2817, tag e31-e33-registered)
+
+Registered before any job: E31 amendment 1 (Ref-Adv-s tolerance 2.5, clip; largest deviation found
+2.40), E32 (empty if the router is empty, else Qwen3-VL-8B; confirmation on 4,000 untouched gRefCOCO
+train expressions; val not used, it has no single-target row), E33 (one prompt sentence allowing an
+empty answer). Watcher scripts/e31_e33_watch.sh; one job slot lent to the account's other user (hold
+until 11:30); three E31 jobs cancelled on node1 while the other user's job waited for it, resumed from
+their files. Analyses ran once at 21:27; control passed everywhere (E31: 1 error of 1,142).
+
+E32 H1 falsified: rule below Qwen3-VL-8B, -4.20 (-5.25, -3.17); H2 holds (+13.85 over the router). The
+router answers empty on 17.5% of target-present rows. E33 H1 holds on testA (router above the S1E
+prompt on no-target accuracy, +17.63) and H2 holds (S1E +12.34 over S1, no cost where a target exists).
+E31 H1 holds (Spec-Guard +6.83 over its program; +2.63 over B0) and H2 holds (Qwen3-VL-8B +24.78).
+Tables results/tables/e32_e33.md and e31.md; details in docs/experiments.md.

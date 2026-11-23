@@ -1,0 +1,129 @@
+control: {'metric_self_test': 'passed', 'rows': 16063, 'e30_missing': 0, 'e30_errors': 0, 'e33_present': False, 'e33_missing': None, 'e33_errors': None, 'passed': True}
+{
+ "role": "post hoc (the rule was proposed after E30 testA and testB were seen)",
+ "scores": {
+  "router": {
+   "all": {
+    "n": 16063,
+    "sample_f1": 39.54,
+    "exact_set": 30.82
+   },
+   "none": {
+    "n": 4673,
+    "sample_f1": 31.89,
+    "exact_set": 31.89
+   },
+   "present": {
+    "n": 11390,
+    "sample_f1": 42.69,
+    "exact_set": 30.38
+   },
+   "single": {
+    "n": 5646,
+    "sample_f1": 41.27,
+    "exact_set": 39.73
+   },
+   "multiple": {
+    "n": 5744,
+    "sample_f1": 44.08,
+    "exact_set": 21.19
+   }
+  },
+  "vlm": {
+   "all": {
+    "n": 16063,
+    "sample_f1": 47.75,
+    "exact_set": 30.24
+   },
+   "none": {
+    "n": 4673,
+    "sample_f1": 4.22,
+    "exact_set": 4.22
+   },
+   "present": {
+    "n": 11390,
+    "sample_f1": 65.6,
+    "exact_set": 40.91
+   },
+   "single": {
+    "n": 5646,
+    "sample_f1": 82.26,
+    "exact_set": 82.25
+   },
+   "multiple": {
+    "n": 5744,
+    "sample_f1": 49.23,
+    "exact_set": 0.28
+   }
+  },
+  "C": {
+   "all": {
+    "n": 16063,
+    "sample_f1": 49.07,
+    "exact_set": 35.78
+   },
+   "none": {
+    "n": 4673,
+    "sample_f1": 32.29,
+    "exact_set": 32.29
+   },
+   "present": {
+    "n": 11390,
+    "sample_f1": 55.96,
+    "exact_set": 37.21
+   },
+   "single": {
+    "n": 5646,
+    "sample_f1": 74.83,
+    "exact_set": 74.81
+   },
+   "multiple": {
+    "n": 5744,
+    "sample_f1": 37.41,
+    "exact_set": 0.24
+   }
+  }
+ },
+ "router_empty_rate": {
+  "all": 21.92,
+  "none": 31.89,
+  "present": 17.83,
+  "single": 11.3,
+  "multiple": 24.25
+ },
+ "hypotheses": {
+  "E32 H1 C above vlm, sample F1, all rows": {
+   "diff": 1.33,
+   "ci95": [
+    0.43,
+    2.21
+   ],
+   "holds": true
+  },
+  "E32 H2 C above router, sample F1, all rows": {
+   "diff": 9.53,
+   "ci95": [
+    8.49,
+    10.62
+   ],
+   "holds": true
+  },
+  "E32 reported: C minus vlm, sample F1, target-present rows": {
+   "diff": -9.65,
+   "ci95": [
+    -10.24,
+    -9.08
+   ],
+   "holds": false
+  },
+  "E32 reported: C minus vlm, no-target accuracy": {
+   "diff": 28.08,
+   "ci95": [
+    26.67,
+    29.46
+   ],
+   "holds": true
+  }
+ }
+}
+written /home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e32/e32_e33_testB_results.json
