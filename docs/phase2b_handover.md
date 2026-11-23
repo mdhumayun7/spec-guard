@@ -426,3 +426,15 @@ deploy/ (app, pipeline, refcoco, results, bench, static interface, export_static
 Open items now: supervisor confirmation (framing, gate, venue ACL 2027 ARR, 4 January 2027); licences of gRefCOCO, Ref-Adv-s and REFER annotations; literature search repeated before submission; backup walkthrough video; disk cleanup with the other user; project knowledge cleanup (claude/Phase2A_Handover.md, claude/phase1_handover.md).
 
 Entry conditions for Phase 3: all met except the supervisor's confirmation.
+
+## Addendum, 2026-11-23 (late night): walkthrough figures and the figure audit
+
+- Pipeline walkthrough figures (fig_walkthrough_router, fig_walkthrough_specguard): four cases fixed by a rule
+  committed before the run (0fe8aa1); job 33992 logged every perception call; route and answer equal the
+  archived runs on all four; grouping recomputed from the log returns the recorded answer. Illustrative only.
+- Figure audit (docs/figure_audit.md): Type 3 fonts removed; every figure sized for the ACL page with text of
+  about 6 pt or more; risk-coverage redrawn as operating points; qualitative figures resized and re-rendered on
+  the cluster. Two errors found and fixed while building the walkthrough figures (a character dropped by code
+  wrapping; grey placeholder panels in the first cluster render), each now guarded by a check.
+- Open for Phase 3: redesign fig_architecture (predates the router) as the paper's overview figure.
+- Repository: main = d1-ui at 5ae3128. Tag phase2b-complete stays on 6c3a9b4 (close of the research work).
