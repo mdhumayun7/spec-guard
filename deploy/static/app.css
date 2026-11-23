@@ -507,3 +507,21 @@ html.present .wk-q{font-size:24px} html.present .wk-checks li,html.present .wk-c
 #fx>*{min-width:0;max-width:100%}
 .seg.jump{max-width:100%;overflow-x:auto;scrollbar-width:none}
 @media (max-width:760px){.seg.jump{position:static;flex-wrap:nowrap;white-space:nowrap}.wk-code{white-space:pre;font-size:12px}}
+/* People (About) */
+.people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:32px}
+.person{display:grid;grid-template-columns:168px minmax(0,1fr);gap:22px;padding:22px;align-items:start}
+.person img{width:168px;height:210px;object-fit:cover;border-radius:10px;border:1px solid var(--rule-2);background:var(--sunk)}
+.person .role{font-size:13px;font-weight:600;color:var(--t);margin:0 0 2px}
+.person h3{font-size:22px;margin:0 0 12px}
+.person dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px}
+.person dt{color:var(--ink-3)}
+.person dd{margin:0;color:var(--ink-2)}
+.about-sub{margin:0 0 14px}
+.credit{margin-top:18px;color:var(--ink-3)}
+.credit a{color:var(--ink-2)}
+@media (max-width:1000px){.people{grid-template-columns:1fr}}
+@media (max-width:560px){.person{grid-template-columns:1fr}.person img{width:140px;height:175px}.person dl{grid-template-columns:1fr;gap:2px}.person dd{margin-bottom:8px}}
+#about .panel{overflow-x:auto}
+#about .tbl td{overflow-wrap:anywhere}
+.res-grid>*{min-width:0;max-width:100%}
+figure.chart figcaption .src{overflow-wrap:anywhere}
