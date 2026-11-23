@@ -7,7 +7,10 @@ find() on the whole image returned); program (normaliser line for the router, th
 (for Spec-Guard also the property test, run on the returned patch, and what it found); answer against the
 ground truth and Qwen3-VL-8B. Every number and box is read from the JSON; nothing is typed. Stage times are
 not drawn: one run includes warm-up and is not representative (cost: fig_cost_accuracy, medians over every
-row). Laid out in inches on one canvas for a printed width of 7.2 in (text 5 to 7 pt).
+row). Two figures, each laid out in inches for the ACL text width (6.3 in; text 6.5 pt, code 5.8 to 6 pt):
+fig_walkthrough_router (cases T, E) and fig_walkthrough_specguard (cases A, F). The program column holds the
+program and, for Spec-Guard, the property test; code lines break only at spaces outside string literals. An
+answer panel whose boxes cover a small part of the image is cropped around them and labelled "zoomed".
 
 Controls, run before drawing (the script stops if one fails):
   - the run's own control: route and answer equal the archived run for every case;
@@ -19,6 +22,7 @@ Controls, run before drawing (the script stops if one fails):
 Images are read from the paths in the JSON (cluster). --preview maps a case key to another copy of its image
 (for example the reduced copies of the public site); boxes are scaled to that copy, and the output is written
 as fig_walkthrough_preview so it is never mistaken for the figure.
+Outputs: results/figures/fig_walkthrough_router.{pdf,png}, fig_walkthrough_specguard.{pdf,png}
 Usage: python scripts/make_walkthrough_figure.py [--preview T=path E=path ...]
 """
 import argparse
@@ -97,68 +101,122 @@ def controls(d, capped_ok=False):
     return "passed"
 
 
-FS, CS, TS = 6.0, 5.2, 6.8           # text, code and title sizes (pt)
-COLX = {"img": (0.0, 1.40), "prog": (1.52, 3.80), "chk": (3.92, 5.70), "ans": (5.80, 7.20)}
-IMG_H = 1.55                          # tallest image (in)
+WIDTH = 6.3                            # ACL text width (in)
+FS, CS, TS, HS = 6.5, 6.0, 7.0, 7.4    # text, code, row-title and header sizes (pt)
+IMG_H = 1.6                            # tallest image (in)
+GAP = 0.12
+GROUPS = (("router", ("T", "E"), "a"), ("specguard", ("A", "F"), "a"))
+LETTER = {"T": "a", "E": "b", "A": "a", "F": "b"}
 
 
 def lh(size):
-    return size / 72 * 1.3
+    return size / 72 * 1.28
 
 
 def chars(width_in, size, mono):
-    return int(width_in * 72 / (size * (0.60 if mono else 0.52)))
+    return int(width_in * 72 / (size * (0.602 if mono else 0.55)))
 
 
 def mark(state):
     return {"pass": ("✓", PASS), "fail": ("✗", RED), "info": ("•", MUTED), "route": ("→", BLUE)}[state]
 
 
+def safe_breaks(line):
+    """split points outside string literals: at a space, or just after an opening bracket"""
+    out, q = [], None
+    for i, ch in enumerate(line):
+        if q:
+            if ch == q:
+                q = None
+        elif ch in "\"'":
+            q = ch
+        elif ch == " ":
+            out.append(i)
+        elif ch in "([":
+            out.append(i + 1)
+    return out
+
+
 def wrap_code(code, width):
+    """break long lines at a space outside string literals (preferred) or just after an opening bracket;
+    nothing is dropped: the control below compares the result with the original, whitespace aside"""
     out = []
     for ln in code.rstrip().split("\n"):
         ln = ln.replace("    ", "  ")
         lead = ln[:len(ln) - len(ln.lstrip())]
-        out += textwrap.wrap(ln, width, subsequent_indent=lead + "    ") or [""]
+        cont = lead + "    "
+        cur = ln
+        while len(cur) > width:
+            ind = len(cur) - len(cur.lstrip())
+            cand = [b for b in safe_breaks(cur) if ind < b <= width and len(cur[b:].strip()) > 3]
+            spaces = [b for b in cand if cur[b - 1] != "(" and cur[b - 1] != "[" and b < len(cur) and cur[b] == " "]
+            if not cand:
+                raise ValueError(f"code line cannot be broken outside a string literal within {width} characters: {cur!r}")
+            b = (spaces or cand)[-1]
+            out.append(cur[:b].rstrip())
+            rest = cur[b:]
+            cur = cont + (rest[1:] if rest.startswith(" ") else rest)
+        out.append(cur)
+    assert "".join(out).replace(" ", "") == code.rstrip().replace(" ", "").replace("\n", ""), "wrapping changed the code"
     return out
 
 
-def build(c):
-    """Every text block of one row, as lists of (text, size, colour, family, indent) lines, per column."""
+def layout(cases):
+    """column x ranges for one figure, from the widest image of its cases"""
+    aspect = max(c["image_size"][0] / c["image_size"][1] for c in cases)
+    iw = min(1.3, IMG_H * aspect)
+    rest = WIDTH - 2 * iw - 3 * GAP
+    pw = rest * 0.6
+    x = 0.0
+    cols = {}
+    for k, w in (("img", iw), ("prog", pw), ("chk", rest - pw), ("ans", iw)):
+        cols[k] = (x, x + w)
+        x += w + GAP
+    return cols
+
+
+def build(c, cols):
     r = c["response"]
     W, H = c["image_size"]
     exe, test, b0 = split_calls(c)
+    width = lambda k: cols[k][1] - cols[k][0]
     left = []
     full = [e for e in exe if e["call"] == "find" and e["image_hw"] == [H, W]]
     colour = ["blue", "orange"]
     for k, e in enumerate(full):
         if c["key"] == "T":
             g, tm = c["_grouping"], r["template"]["clauses"]
-            left += [f'find("{e["argument"]}"): {e["n_out"]} patches (white)',
-                     f'group_lines: {len(g["lines"])} rows; row {tm[0][1]} (blue)',
-                     f'order_from(row, "{tm[1][0]}")[{tm[1][1] - 1}] (orange)']
+            left += [f'find("{e["argument"]}"): {e["n_out"]} (white)',
+                     f'group_lines: {len(g["lines"])} rows; row {tm[0][1]} blue',
+                     f'order_from(row, "{tm[1][0]}")[{tm[1][1] - 1}]: orange']
         else:
             n = e["n_out"]
-            left.append(f'find("{e["argument"]}"): {n} patch{"es" if n != 1 else ""}' + (f" ({colour[k % 2]})" if n else ""))
-    if any(e["call"] == "compute_depth" for e in exe):
-        left.append(f'compute_depth() on {sum(e["call"] == "compute_depth" for e in exe)} patches')
+            left.append(f'find("{e["argument"]}"): {n}' + (f" ({colour[k % 2]})" if n else ""))
+    nd = sum(e["call"] == "compute_depth" for e in exe)
+    if nd:
+        left.append(f"compute_depth(): {nd} patches")
     if c["mode"] == "refcoco":
-        left.append("dotted: the patch returned")
-    wl = chars(COLX["img"][1] - COLX["img"][0], CS, False)
-    left = [(x, CS, INK, None, 0) for ln in left for x in textwrap.wrap(ln, wl)]
+        left.append("dotted: returned patch")
+    left = [(x, FS - 0.5, INK, None, 0) for ln in left for x in textwrap.wrap(ln, chars(width("img"), FS - 0.5, False))]
 
-    wp, wpm = chars(COLX["prog"][1] - COLX["prog"][0], FS, False), chars(COLX["prog"][1] - COLX["prog"][0] - 0.08, CS, True)
+    wpm = chars(width("prog") - 0.08, CS, True)
     prog = []
     if c["mode"] == "openref":
-        prog.append(("Normaliser (Qwen2.5-Coder-7B) writes:", FS, MUTED, None, 0))
-        prog += [(x, CS, INK, MONO, 0.06) for x in textwrap.wrap(r["normalised"], wpm)]
+        prog += [(x, FS, MUTED, None, 0) for x in textwrap.wrap("Normaliser (Qwen2.5-Coder-7B) writes:", chars(width("prog"), FS, False))]
+        prog += [(x, CS, INK, MONO, 0.06) for x in wrap_code(r["normalised"], wpm)]
         src = "Template program, written by code (no model):" if r["route"] == "T" else "C5-G program by Qwen2.5-Coder-7B:"
     else:
         src = "C5 program by DeepSeek-Coder-V2-Lite:"
-    prog.append((src, FS, MUTED, None, 0))
+    prog += [(x, FS, MUTED, None, 0) for x in textwrap.wrap(src, chars(width("prog"), FS, False))]
     code = [(x, CS, INK, MONO, 0.05) for x in wrap_code(r["program"], wpm)]
+    tcode, thead = [], []
+    pt = r.get("property_test") or {}
+    if pt.get("code"):
+        thead = [("Property test by DeepSeek-Coder-V2-Lite:", FS, MUTED, None, 0)]
+        body = "\n".join(l.strip() for l in pt["code"].rstrip().split("\n")[1:])
+        tcode = [(x, CS, INK, MONO, 0.05) for x in wrap_code(body, wpm)]
 
-    wc, wcm = chars(COLX["chk"][1] - COLX["chk"][0] - 0.12, FS, False), chars(COLX["chk"][1] - COLX["chk"][0] - 0.05, CS - 0.4, True)
+    wc = chars(width("chk") - 0.13, FS, False)
     sg = r["spec_guard"]
     items = []
     if c["mode"] == "openref":
@@ -169,54 +227,66 @@ def build(c):
         v = sg["G1 output contract"]; items.append(("fail" if v["fires"] else "pass", "G1 output contract", v["reason"]))
         v = sg["G2 query preservation in find()"]; items.append(("info", "G2 query preservation (reported only)", v["reason"]))
         v = sg["Whole-image rule (G4, E21)"]; items.append(("fail" if v["fires"] else "pass", "Whole-image rule", v["reason"]))
-        v = sg["Property test (E22)"]; items.append(("fail" if v["fires"] else "pass", "Property test", v["reason"]))
-    test_lines = []
-    pt = r.get("property_test") or {}
-    if pt.get("code"):
-        test_lines += [(x, CS, MUTED, None, 0) for x in textwrap.wrap("Test written by DeepSeek-Coder-V2-Lite, run on the returned patch:", wc + 4)]
-        body = "\n".join(l.strip() for l in pt["code"].rstrip().split("\n")[1:])
-        test_lines += [(x, CS - 0.4, INK, MONO, 0.04) for x in wrap_code(body, wcm)]
-        for e in test:
-            if e["call"] == "find":
-                test_lines += [(x, CS, BLUE, None, 0.04) for x in textwrap.wrap(f'"{e["argument"]}" searched in the patch: {e["n_out"]} found', wc)]
+        v = sg["Property test (E22)"]
+        finds = [e for e in test if e["call"] == "find"]
+        why = "; ".join(f'"{e["argument"]}" searched in the returned patch: {e["n_out"]} found' for e in finds)
+        items.append(("fail" if v["fires"] else "pass", "Property test", f"{why} ({v['reason']})" if why else v["reason"]))
+    items = [(st, textwrap.wrap(lab, wc), textwrap.wrap(why, wc)[:3]) for st, lab, why in items]
     if c["mode"] == "refcoco":
         what = "the program's patch (every check passed)" if r["route"] == "program" else "B0, the detector's top box (the property test failed)"
     else:
         what = "the program's patch" if r["answer_boxes"] else "empty, no such object"
     if not c["gt"]:
         what += "; the image has no target"
-    ans = [(x, FS, INK, None, 0) for x in textwrap.wrap("Answer: " + what, chars(COLX["ans"][1] - COLX["ans"][0], FS, False))]
-    return left, prog, code, items, test_lines, ans, wc
+    ans = [(x, FS - 0.5, INK, None, 0) for x in textwrap.wrap("Answer: " + what, chars(width("ans"), FS - 0.5, False))]
+    return left, prog, code, thead, tcode, items, ans
 
 
 def height_of(lines):
     return sum(lh(s) for _, s, _, _, _ in lines)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--preview", nargs="*", default=[], help="KEY=path to another copy of a case's image")
-    ap.add_argument("--capped-ok", action="store_true", help="preview only: accept a run that logged a capped box list")
-    a = ap.parse_args()
-    prev = dict(x.split("=", 1) for x in a.preview)
-    from PIL import Image
-    d = json.load(open(SRC))
-    assert not a.capped_ok or prev, "--capped-ok is for previews only"
-    status = controls(d, a.capped_ok)
+def items_height(items):
+    return sum(lh(FS) * len(lab) + lh(CS) * len(why) + 0.035 for _, lab, why in items)
 
+
+def zoom_region(c):
+    """crop (x0, y0, x1, y1) of the answer panel: the boxes' union with a margin when they cover a small part"""
+    W, H = c["image_size"]
+    r = c["response"]
+    bs = list(c["gt"]) + list(r["answer_boxes"]) + list((r.get("vlm") or {}).get("boxes") or [])
+    if not bs:
+        return (0, 0, W, H), False
+    x0, y0 = min(b[0] for b in bs), min(b[1] for b in bs)
+    x1, y1 = max(b[2] for b in bs), max(b[3] for b in bs)
+    if (x1 - x0) > 0.35 * W or (y1 - y0) > 0.35 * H:
+        return (0, 0, W, H), False
+    cw, chh = max(0.35 * W, 2.2 * (x1 - x0)), max(0.35 * H, 2.2 * (y1 - y0))
+    cw = chh * W / H if cw / chh < W / H else cw          # keep the image's aspect
+    chh = cw * H / W
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    X0 = min(max(cx - cw / 2, 0), W - cw)
+    Y0 = min(max(cy - chh / 2, 0), H - chh)
+    return (X0, Y0, X0 + cw, Y0 + chh), True
+
+
+def draw_group(d, keys, name, prev):
+    from PIL import Image
+    from matplotlib.lines import Line2D
+    cases = [c for c in d["cases"] if c["key"] in keys]
+    cols = layout(cases)
     rows = []
-    for c in d["cases"]:
+    for c in cases:
         W, H = c["image_size"]
-        s = min((COLX["img"][1] - COLX["img"][0]) / W, IMG_H / H)
-        left, prog, code, items, test_lines, ans, wc = build(c)
-        item_h = sum(lh(FS) + sum(lh(CS) for _ in textwrap.wrap(why, wc)[:2]) + 0.03 for _, _, why in items)
-        h = max(H * s + 0.06 + height_of(left), height_of(prog) + height_of(code) + 0.08,
-                item_h + height_of(test_lines), H * s + 0.06 + height_of(ans))
-        rows.append((c, s, h, left, prog, code, items, test_lines, ans, wc))
-    head_h, title_h, gap, legend_h = 0.22, 0.2, 0.16, 0.25
-    total = head_h + sum(title_h + h + gap for *_, h, _, _, _, _, _, _, _ in [(None,) + r[1:2] + (r[2],) + r[3:] for r in rows]) + legend_h
-    fig = plt.figure(figsize=(7.2, total))
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 7.2); ax.set_ylim(total, 0); ax.axis("off")
+        s = min((cols["img"][1] - cols["img"][0]) / W, IMG_H / H)
+        left, prog, code, thead, tcode, items, ans = build(c, cols)
+        ph = height_of(prog) + height_of(code) + 0.06 + (height_of(thead) + height_of(tcode) + 0.1 if tcode else 0)
+        h = max(H * s + 0.05 + height_of(left), ph, items_height(items), H * s + 0.05 + height_of(ans))
+        rows.append((c, s, h, left, prog, code, thead, tcode, items, ans))
+    head_h, title_h, gap, legend_h = 0.2, 0.2, 0.14, 0.24
+    total = head_h + sum(title_h + r[2] + gap for r in rows) + legend_h
+    fig = plt.figure(figsize=(WIDTH, total))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, WIDTH); ax.set_ylim(total, 0); ax.axis("off")
 
     def T(x, y, s, size, colour=INK, family=None, weight="normal", style="normal"):
         ax.text(x, y, s, fontsize=size, color=colour, family=family, fontweight=weight, style=style, va="top", ha="left")
@@ -227,21 +297,15 @@ def main():
             y += lh(size)
         return y
 
-    def image_at(img, x, y, s, W, H):
-        w, h = W * s, H * s
-        ax.imshow(img, extent=(x, x + w, y + h, y), zorder=1)
-        ax.add_patch(Rectangle((x, y), w, h, fill=False, ec=FAINT, lw=0.5, zorder=2))
-        return w, h
+    def box(x, y, s, b, colour, lw, ls="-", z=3, alpha=1.0, off=(0, 0)):
+        ax.add_patch(Rectangle((x + (b[0] - off[0]) * s, y + (b[1] - off[1]) * s), (b[2] - b[0]) * s, (b[3] - b[1]) * s,
+                               fill=False, ec=colour, lw=lw, ls=ls, zorder=z, alpha=alpha, clip_on=True))
 
-    def box(x, y, s, b, colour, lw, ls="-", z=3, alpha=1.0):
-        ax.add_patch(Rectangle((x + b[0] * s, y + b[1] * s), (b[2] - b[0]) * s, (b[3] - b[1]) * s, fill=False, ec=colour,
-                               lw=lw, ls=ls, zorder=z, alpha=alpha))
-
-    for k, name in (("img", "Execution"), ("prog", "Program"), ("chk", "Checks"), ("ans", "Answer")):
-        T(COLX[k][0], 0.02, name, 7.2, weight="bold")
-    ax.plot([0, 7.2], [head_h - 0.03, head_h - 0.03], color=FAINT, lw=0.6)
+    for k, nm in (("img", "Execution"), ("prog", "Program"), ("chk", "Checks"), ("ans", "Answer")):
+        T(cols[k][0], 0.02, nm, HS, weight="bold")
+    ax.plot([0, WIDTH], [head_h - 0.03, head_h - 0.03], color=FAINT, lw=0.6)
     y = head_h
-    for i, (c, s, h, left, prog, code, items, test_lines, ans, wc) in enumerate(rows):
+    for i, (c, s, h, left, prog, code, thead, tcode, items, ans) in enumerate(rows):
         r = c["response"]
         W, H = c["image_size"]
         path = prev.get(c["key"], c.get("image"))
@@ -249,74 +313,106 @@ def main():
             img = Image.open(path).convert("RGB")
         except Exception:
             img = Image.new("RGB", (W, H), "#e9e8e4")
-        f = img.size[0] / W                                   # a preview copy may be smaller
-        T(0, y, f"({i + 1}) {TITLES[c['key']]}", TS, weight="bold")
-        T(1.55, y, "“" + c["query"] + "”", TS, style="italic")
+        f = img.size[0] / W
+        t = ax.text(0, y, f"({LETTER[c['key']]}) {TITLES[c['key']]}:", fontsize=TS, color=INK, fontweight="bold", va="top")
+        bb = t.get_window_extent(renderer=fig.canvas.get_renderer()).transformed(ax.transData.inverted())
+        T(bb.x1 + 0.06, y, "\u201c" + c["query"] + "\u201d", TS, style="italic")
         y0 = y + title_h
         exe, test, b0 = split_calls(c)
         # execution
-        x = COLX["img"][0]
-        w, hh = image_at(img, x, y0, s / f, img.size[0], img.size[1])
+        x = cols["img"][0]
+        w, hh = W * s, H * s
+        ax.imshow(img, extent=(x, x + w, y0 + hh, y0), zorder=1)
+        ax.add_patch(Rectangle((x, y0), w, hh, fill=False, ec=FAINT, lw=0.5, zorder=2))
         full = [e for e in exe if e["call"] == "find" and e["image_hw"] == [H, W]]
         for k, e in enumerate(full):
             if c["key"] == "T":
                 for bb in e["boxes_bus"]:
-                    box(x, y0, s, xyxy(bb, H), "white", 0.35, alpha=0.95)
+                    box(x, y0, s, xyxy(bb, H), "black", 0.9, z=3)
+                    box(x, y0, s, xyxy(bb, H), "white", 0.45, z=3)
                 g = c["_grouping"]
                 for p in g["line"]:
-                    box(x, y0, s, xyxy([p.left, p.lower, p.right, p.upper], H), BLUE, 0.7, z=4)
+                    box(x, y0, s, xyxy([p.left, p.lower, p.right, p.upper], H), BLUE, 0.9, z=4)
                 p = g["pick"]
-                box(x, y0, s, xyxy([p.left, p.lower, p.right, p.upper], H), ORANGE, 1.3, z=5)
+                box(x, y0, s, xyxy([p.left, p.lower, p.right, p.upper], H), ORANGE, 1.4, z=5)
             else:
                 for bb in e["boxes_bus"]:
-                    box(x, y0, s, xyxy(bb, H), [BLUE, ORANGE][k % 2], 1.0, z=3 + k)
+                    box(x, y0, s, xyxy(bb, H), [BLUE, ORANGE][k % 2], 1.1, z=3 + k)
         if c["mode"] == "refcoco":
             box(x, y0, s, r["program_box"], INK, 1.3, (0, (1, 1.2)), z=6)
         lines_at(x, y0 + hh + 0.05, left)
-        # program
-        x = COLX["prog"][0]
-        yy = lines_at(x, y0, prog) + 0.02
-        ch = height_of(code) + 0.05
-        ax.add_patch(Rectangle((x, yy), COLX["prog"][1] - x, ch, fc="#f4f3f0", ec=FAINT, lw=0.5, zorder=0))
-        lines_at(x, yy + 0.025, code)
+        # program and property test
+        x = cols["prog"][0]
+        yy = lines_at(x, y0, prog) + 0.015
+        for blk in ([code] + ([tcode] if tcode else [])):
+            ch = height_of(blk) + 0.04
+            ax.add_patch(Rectangle((x, yy), cols["prog"][1] - x, ch, fc="#f4f3f0", ec=FAINT, lw=0.5, zorder=0))
+            lines_at(x, yy + 0.02, blk)
+            yy += ch + 0.04
+            if blk is code and tcode:
+                yy = lines_at(x, yy, thead) + 0.015
         # checks
-        x = COLX["chk"][0]
+        x = cols["chk"][0]
         yy = y0
         for state, lab, why in items:
             m, col = mark(state)
-            T(x, yy - 0.01, m, 7, col, weight="bold")
-            T(x + 0.12, yy, lab, FS)
-            yy += lh(FS)
-            for t in textwrap.wrap(why, wc)[:2]:
-                T(x + 0.12, yy, t, CS, MUTED)
-                yy += lh(CS)
-            yy += 0.03
-        lines_at(x, yy, test_lines)
-        # answer
-        x = COLX["ans"][0]
-        w, hh = image_at(img, x, y0, s / f, img.size[0], img.size[1])
+            T(x, yy - 0.01, m, 7.5, col, weight="bold")
+            for t in lab:
+                T(x + 0.13, yy, t, FS); yy += lh(FS)
+            for t in why:
+                T(x + 0.13, yy, t, CS, MUTED); yy += lh(CS)
+            yy += 0.035
+        # answer (cropped around the boxes when they are small)
+        x = cols["ans"][0]
+        (X0, Y0, X1, Y1), zoomed = zoom_region(c)
+        sa = min(w / (X1 - X0), hh / (Y1 - Y0))
+        crop = img.crop((int(X0 * f), int(Y0 * f), int(X1 * f), int(Y1 * f)))
+        aw, ah = (X1 - X0) * sa, (Y1 - Y0) * sa
+        ax.imshow(crop, extent=(x, x + aw, y0 + ah, y0), zorder=1)
+        ax.add_patch(Rectangle((x, y0), aw, ah, fill=False, ec=FAINT, lw=0.5, zorder=2))
+        clip = Rectangle((x, y0), aw, ah, transform=ax.transData)
+        before = len(ax.patches)
         for g in c["gt"]:
-            box(x, y0, s, g, "white", 1.8, z=4)
-            box(x, y0, s, g, "black", 1.8, (0, (2, 2)), z=5)
+            box(x, y0, sa, g, "white", 1.8, z=4, off=(X0, Y0))
+            box(x, y0, sa, g, "black", 1.8, (0, (2, 2)), z=5, off=(X0, Y0))
         for b in (r.get("vlm") or {}).get("boxes") or []:
-            box(x, y0, s, b, GREEN, 1.2, z=6)
+            box(x, y0, sa, b, GREEN, 1.3, z=6, off=(X0, Y0))
         for b in r["answer_boxes"]:
-            box(x, y0, s, b, BLUE, 1.3, z=7)
-        lines_at(x, y0 + hh + 0.05, ans)
+            box(x, y0, sa, b, BLUE, 1.4, z=7, off=(X0, Y0))
+        for pa in ax.patches[before:]:
+            pa.set_clip_path(clip)
+        if zoomed:
+            T(x + 0.03, y0 + 0.03, "zoomed", FS - 1, "white", weight="bold")
+        lines_at(x, y0 + ah + 0.05, ans)
         y = y0 + h + gap
         if i < len(rows) - 1:
-            ax.plot([0, 7.2], [y - gap / 2, y - gap / 2], color=FAINT, lw=0.4)
-    from matplotlib.lines import Line2D
+            ax.plot([0, WIDTH], [y - gap / 2, y - gap / 2], color=FAINT, lw=0.4)
     hs = [Line2D([], [], color="black", ls=(0, (2, 2)), lw=1.4, label="ground truth"),
           Line2D([], [], color=BLUE, lw=1.4, label="system answer"),
-          Line2D([], [], color=GREEN, lw=1.4, label="Qwen3-VL-8B (S1)"),
-          Line2D([], [], color=INK, ls=(0, (1, 1.2)), lw=1.4, label="patch the program returned")]
-    ax.legend(handles=hs, loc="lower center", ncol=4, frameon=False, fontsize=6.2, bbox_to_anchor=(0.5, 0.0),
+          Line2D([], [], color=GREEN, lw=1.4, label="Qwen3-VL-8B (S1)")]
+    if any(c["mode"] == "refcoco" for c in cases):
+        hs.append(Line2D([], [], color=INK, ls=(0, (1, 1.2)), lw=1.4, label="patch the program returned"))
+    ax.legend(handles=hs, loc="lower center", ncol=len(hs), frameon=False, fontsize=FS, bbox_to_anchor=(0.5, 0.0),
               bbox_transform=fig.transFigure)
-    name = "fig_walkthrough_preview" if prev else "fig_walkthrough"
+    out = f"fig_walkthrough_{name}" + ("_preview" if prev else "")
     for ext in ("pdf", "png"):
-        fig.savefig(REPO / f"results/figures/{name}.{ext}", dpi=300)
-    print(f"controls {status}; written results/figures/{name}.{{pdf,png}}")
+        fig.savefig(REPO / f"results/figures/{out}.{ext}", dpi=300)
+    plt.close(fig)
+    return out, total
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--preview", nargs="*", default=[], help="KEY=path to another copy of a case's image")
+    ap.add_argument("--capped-ok", action="store_true", help="preview only: accept a run that logged a capped box list")
+    a = ap.parse_args()
+    prev = dict(x.split("=", 1) for x in a.preview)
+    d = json.load(open(SRC))
+    assert not a.capped_ok or prev, "--capped-ok is for previews only"
+    status = controls(d, a.capped_ok)
+    for name, keys, _ in GROUPS:
+        out, h = draw_group(d, keys, name, prev)
+        print(f"controls {status}; written results/figures/{out}.{{pdf,png}} ({WIDTH} x {h:.2f} in)")
 
 
 if __name__ == "__main__":

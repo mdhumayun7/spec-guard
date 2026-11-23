@@ -15,4 +15,4 @@ wandb/
 .DS_Store
 
 # local previews of the walkthrough figure (reduced or placeholder images); never the figure itself
-results/figures/fig_walkthrough_preview.*
+results/figures/fig_walkthrough_*preview.*
