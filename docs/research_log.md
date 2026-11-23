@@ -1749,3 +1749,16 @@ are drawn only on the all-rows group and labelled as other runs. Figures with gR
 are not published (D40). Fixed while reviewing the preview: the find() colour equalled the answer colour, so
 the legend now follows the step; reference lines first spanned every subset although published numbers are
 for all rows; the acceptance chart started at zero and hid the differences; the jump bar overflowed on a phone.
+
+## 2026-11-24 (00:30) - Demo deployments updated
+
+The researcher and supervisor were added to the About page (photographs supplied by the researcher, cropped
+and saved without metadata; supervisor details from svnit.ac.in/maz, no phone number), with a credit line on
+the Overview and the full institute name in the footer; horizontal overflow at phone width fixed on the Results
+and About pages (71745cb). Deployed from 71745cb: static export on the login node (8948 files, 857 MiB);
+GitHub Pages repository spec-guard-demo commit 0449e40 (11 public figures and the two photographs added);
+Hugging Face Space humayunrahi739/spec-guard uploaded with a fine-grained write token passed for the one
+command and unset afterwards (the token stored on the shared account is read-only and was not replaced). The
+live service started on node1 (cold start control printed) and was stopped; it is started again for the
+evaluation. The Space exists with the static SDK; the CLI's hf upload tried to create it as a Gradio Space
+(402) because the stored token could not see it, so upload_folder was used.
