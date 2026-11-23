@@ -192,6 +192,13 @@ def make_app(pipe, cfg, mode):
             raise HTTPException(404, "image not available on this machine")
         return FileResponse(p, headers={"Cache-Control": "max-age=3600"})
 
+    @api.get("/api/figure/{name}")
+    def figure(name: str):
+        # paper figures, from a fixed list (deploy/results.py PUBLIC_FIGURES); nothing else under results/
+        if name not in {n for n, _ in RES.PUBLIC_FIGURES}:
+            raise HTTPException(404, "not a public figure")
+        return FileResponse(RES.REPO / f"results/figures/{name}.png", headers={"Cache-Control": "max-age=3600"})
+
     @api.post("/api/run")
     async def run(query: str = Form(...), image: UploadFile = File(None), example_id: str = Form(None),
                   example_split: str = Form(None), example_index: int = Form(None),

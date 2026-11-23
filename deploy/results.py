@@ -77,6 +77,7 @@ def summary():
     out["published"] = _j("deploy/published_2026.json")
     out["refcoco"] = refcoco_summary()
     out["by_model"] = best_by_model()
+    out["phase2b"] = phase2b_summary()
     return out
 
 
@@ -236,3 +237,140 @@ def best_by_model():
         out.append({**m, "best": best})
     colmax = {col: max((x["best"][col]["value"] for x in out if col in x["best"]), default=None) for col, _, _ in COLS}
     return {"columns": [{"id": c, "label": l, "metric": m} for c, l, m in COLS], "models": out, "column_max": colmax}
+
+
+def phase2b_summary():
+    """Phase 2B comparison with 2026 systems (E30 to E33), Spec-Guard components and selective prediction
+    (A2, E24 Note A), cost (descriptive), the registered hypotheses and the limits, and the pipeline
+    walkthrough. Every number is read from an archived result file; none is computed here except the
+    walkthrough's box conversion and IoU (the registered scorer's IoU). gRefCOCO and Ref-Adv-s rows,
+    images and expressions are not included: their annotation licences are not confirmed, so only
+    aggregate numbers are served (docs/licences.md, D40)."""
+    out = {"sources": {}}
+    g = {s: _j(f"results/e32/e32_e33_{s}_results.json") for s in ("testA", "testB", "conf")}
+    if all(g.values()):
+        out["grefcoco"] = {s: {"n": {k: v["n"] for k, v in g[s]["scores"]["router"].items()},
+                               "scores": {k: g[s]["scores"][k] for k in ("router", "vlm", "vlm_e") if k in g[s]["scores"]},
+                               "router_empty_rate": g[s].get("router_empty_rate"), "role": g[s].get("role")}
+                           for s in g}
+        out["sources"]["grefcoco"] = "results/e32/e32_e33_{testA,testB,conf}_results.json"
+    hyp = []
+    for f, sp in (("results/e30/e30_testA_results.json", "gRefCOCO testA"), ("results/e30/e30_testB_results.json", "gRefCOCO testB"),
+                  ("results/e32/e32_e33_testA_results.json", "gRefCOCO testA"), ("results/e32/e32_e33_conf_results.json", "gRefCOCO train sample (untouched)"),
+                  ("results/e31/e31_results.json", "Ref-Adv-s")):
+        r = _j(f)
+        if not r:
+            continue
+        exp = "E31" if "e31" in f else "E30" if "e30_" in f else None
+        for k, v in r["hypotheses"].items():
+            if "holds" not in v or "reported" in k:
+                continue
+            e = exp or k.split()[0]
+            name = k if exp else " ".join(k.split()[1:])
+            hyp.append({"exp": e, "name": name, "split": sp, "diff": v["diff"], "ci95": v["ci95"], "holds": v["holds"],
+                        "post_hoc": bool(r.get("role")) and "post hoc" in r["role"] and e == "E32"})
+    out["hypotheses"] = hyp
+    e31 = _j("results/e31/e31_results.json")
+    if e31:
+        out["refadv"] = {"scores": e31["scores"], "fallback_rate": e31.get("fallback_rate")}
+        out["sources"]["refadv"] = "results/e31/e31_results.json"
+    a = _j("results/analysis/a1_a2.json")
+    if a:
+        A2 = a["A2"]
+        names = {"refcoco_testB/c5_ds": "RefCOCO testB", "refcocop_testB/c5_ds": "RefCOCO+ testB", "refadv_s/c5_ds": "Ref-Adv-s"}
+        cell = lambda k: A2[k]  # noqa: E731
+        out["components"] = [{"setting": n, "n": cell(k)["n"], "accuracy": cell(k)["accuracy"],
+                              "coverage": {v: cell(k)[f"{v}_coverage_pct"] for v in ("whole_image_only", "test_only", "both")},
+                              "accepted_acc": {v: cell(k)[f"{v}_accepted_program_acc"] for v in ("whole_image_only", "test_only", "both")},
+                              "both_minus_program": cell(k).get("both_minus_program")} for k, n in names.items()]
+        out["router_rejections"] = {s: a["A1"][s]["A1.1"]["false_rejection (target present, router empty)"].get("exec_error_pct")
+                                    for s in ("testA", "testB", "conf") if s in a["A1"]}
+        out["sources"]["components"] = "results/analysis/a1_a2.json (post hoc, descriptive)"
+    e24 = _j("results/e24/e24_results.json")
+    if e24:
+        out["note_a"] = {"RefCOCO testB": e24["refcoco"]["selective_c5_ds"], "RefCOCO+ testB": e24["refcoco+"]["selective_c5_ds"]}
+        out["sources"]["note_a"] = "results/e24/e24_results.json, selective_c5_ds"
+    cost = _j("results/analysis/cost_accuracy.json")
+    if cost:
+        out["cost"] = cost["settings"]
+        out["sources"]["cost"] = "results/analysis/cost_accuracy.json (descriptive)"
+    out["walkthrough"] = walkthrough_cases()
+    out["figures"] = public_figures()
+    return out
+
+
+def walkthrough_cases():
+    """The pipeline walkthrough (results/walkthrough/walkthrough.json), the cases whose images are public:
+    route T on OpenRef and the two Spec-Guard cases on RefCOCO testB. Boxes are converted from the module
+    bus (left, lower, right, upper; y from the bottom) to image pixels; the route-T grouping is recomputed
+    with the API's own group_lines and order_from and must return the recorded answer."""
+    w = _j("results/walkthrough/walkthrough.json")
+    if not w:
+        return []
+    import sys
+    sys.path.insert(0, str(REPO / "src"))
+    sys.path.insert(0, str(REPO / "scripts"))
+    from specguard.api.grouping import group_lines, order_from
+    from e30_e31_analyze import iou
+
+    class P:
+        def __init__(self, b, i):
+            self.left, self.lower, self.right, self.upper = b
+            self.horizontal_center, self.vertical_center = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            self.i = i
+    out = []
+    for c in w["cases"]:
+        if c["key"] not in ("T", "A", "F"):
+            continue
+        r = c["response"]
+        W, H = c["image_size"]
+        xy = lambda b: [b[0], H - b[3], b[2], H - b[1]]  # noqa: E731
+        n = len(r.get("trace") or [])
+        calls = c["calls"]
+        exe, test = calls[:n], (calls[n:-1] if c["mode"] == "refcoco" else [])
+        finds = [{"arg": e["argument"], "n": e["n_out"], "boxes": [xy(b) for b in e["boxes_bus"]]}
+                 for e in exe if e["call"] == "find" and e["image_hw"] == [H, W]]
+        grouping = None
+        if c["key"] == "T":
+            (s1, i1, _), (s2, i2, _) = r["template"]["clauses"]
+            ps = [P(b, k) for k, b in enumerate(exe[0]["boxes_bus"])]
+            lines = group_lines(ps, s1)
+            pick = order_from(lines[i1 - 1], s2)[i2 - 1]
+            got = xy([pick.left, pick.lower, pick.right, pick.upper])
+            assert all(abs(x - y) <= 1 for x, y in zip(got, r["answer_boxes"][0])), "grouping does not reproduce the answer"
+            grouping = {"lines": len(lines), "line_index": i1, "line": [xy([p.left, p.lower, p.right, p.upper]) for p in lines[i1 - 1]],
+                        "pick": got, "side1": s1, "side2": s2, "k": i2}
+        vb = (r.get("vlm") or {}).get("boxes") or []
+        best = lambda bs: max((iou(b, g) for b in bs for g in c["gt"]), default=0.0)  # noqa: E731
+        out.append({"key": c["key"], "path": c["path"], "mode": c["mode"], "id": c["id"], "query": c["query"],
+                    "image_size": [W, H], "gt": c["gt"], "normalised": r.get("normalised"), "route": r.get("route"),
+                    "route_reason": r.get("route_reason"), "program": r.get("program"), "program_source": r.get("program_source"),
+                    "finds": finds, "depth_calls": sum(e["call"] == "compute_depth" for e in exe), "grouping": grouping,
+                    "spec_guard": r.get("spec_guard"), "property_test": (r.get("property_test") or {}).get("code"),
+                    "test_outcome": (r.get("property_test") or {}).get("outcome"),
+                    "test_finds": [{"arg": e["argument"], "n": e["n_out"]} for e in test if e["call"] == "find"],
+                    "program_box": r.get("program_box"), "b0_box": r.get("b0_box"), "answer": r["answer_boxes"], "vlm": vb,
+                    "iou_system": round(best(r["answer_boxes"]), 2), "iou_vlm": round(best(vb), 2),
+                    "control": c["control"], "run_commit": w.get("commit")})
+    return out
+
+
+# Paper figures shown on the Findings page. Figures that contain gRefCOCO or Ref-Adv-s images
+# (fig_qualitative_v2, fig_walkthrough_router) are not served: their annotation licences are not confirmed.
+PUBLIC_FIGURES = [
+    ("fig_walkthrough_specguard", "Spec-Guard on two queries over one RefCOCO testB image: accept, and fall back to B0"),
+    ("fig_router", "The decidable router"),
+    ("fig_no_target", "No-target accuracy on gRefCOCO: router, Qwen3-VL-8B with S1 and with S1E"),
+    ("fig_risk_coverage", "Accuracy of the programs the checks accept, against coverage"),
+    ("fig_components", "Spec-Guard components on three benchmarks"),
+    ("fig_cost_accuracy", "Accuracy against seconds per query, same rows"),
+    ("fig_gap", "Programs minus the detector they call, both perception stacks"),
+    ("fig_rescue", "Share of Qwen3-VL-8B errors the programs answer correctly"),
+    ("fig_val", "Recovery on unseen validation splits"),
+    ("fig_openref", "OpenRef F1 by query category"),
+    ("fig_qualitative", "RefCOCO testA examples, four categories chosen by a fixed rule"),
+]
+
+
+def public_figures():
+    return [{"name": n, "title": t} for n, t in PUBLIC_FIGURES if (REPO / f"results/figures/{n}.png").exists()]

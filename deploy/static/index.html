@@ -18,6 +18,7 @@
     </a>
     <nav class="tabs" aria-label="Sections">
       <a href="#overview">Overview</a>
+      <a href="#findings">Findings</a>
       <a href="#live">Live demo</a>
       <a href="#explorer">Test set explorer</a>
       <a href="#results">Results</a>
@@ -44,6 +45,7 @@
           deterministic program answers; otherwise a code model writes one, and every program runs in a sandbox under checks.</p>
         <div class="ctas">
           <a class="btn primary" href="#live">Run a query</a>
+          <a class="btn" href="#findings">Watch the pipeline run</a>
           <a class="btn" href="#explorer">Browse the test set</a>
         </div>
       </div>
@@ -55,6 +57,15 @@
       <li><h3>Route</h3><p>If the line parses and every part of it is stated in the expression, a template program answers with no language model. Otherwise a program is generated.</p></li>
       <li><h3>Execute and check</h3><p>The program runs over SAM 3, SigLIP 2 and Depth Anything V2 in a restricted sandbox. Spec-Guard checks the program and its answer.</p></li>
     </ol>
+  </section>
+
+  <!-- Findings -->
+  <section class="view" id="v-findings" aria-labelledby="h-findings">
+    <div class="view-head">
+      <div><h2 id="h-findings">Findings against 2026 systems</h2>
+        <p>The pipeline running step by step, then the comparison with a 2026 vision-language model on two 2026 benchmarks, what the checks accept, what it costs, every registered hypothesis and every limit. Each number is read from an archived result file named on its panel.</p></div>
+    </div>
+    <div class="res-grid" id="fx"></div>
   </section>
 
   <!-- Live -->

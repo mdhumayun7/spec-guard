@@ -205,6 +205,10 @@ def main():
                           "archived_files": rp.integrity, "archived_files_refcoco": rc.integrity,
                           "refcoco_image_join": {}, "refcoco_controls": summary["refcoco_controls"]})
 
+    for f in RES.public_figures():   # paper figures for the Findings page (public list only)
+        (d / "fig").mkdir(exist_ok=True)
+        shutil.copy2(root / f"results/figures/{f['name']}.png", d / "fig" / f"{f['name']}.png")
+
     st = root / "deploy/static"
     shutil.copytree(st, out / "static", ignore=shutil.ignore_patterns("index.html"))
     html = (st / "index.html").read_text().replace('<html lang="en">', '<html lang="en" data-static="1">')

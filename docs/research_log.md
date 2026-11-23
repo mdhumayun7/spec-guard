@@ -1737,3 +1737,15 @@ cluster render (88e1bd1) drew grey panels: the run JSON stores no image path and
 to a placeholder. The script now resolves images by the runner's own case rule, checks each image's size
 against the run, and stops instead of drawing a placeholder; rendered again with the real images (93f2f2c),
 with fig_qualitative_v2 (titles on one baseline) and fig_qualitative (6.3 in) from the same session.
+
+## 2026-11-23 (late night) - Findings page on the demo site
+
+A Findings page was added to the demo (served live and in the static export from the same code): a stepper
+over three walkthrough cases read from results/walkthrough/walkthrough.json (route T, Spec-Guard accepts,
+Spec-Guard falls back), gRefCOCO and Ref-Adv-s panels from the E30 to E33 and E31 result files, the A2
+acceptance panel with Note A, the cost panel, the registered hypotheses with post hoc flags, the limits and
+the public paper figures. Published 2026 numbers (VGE arXiv 2611.22625 Table 1(a); Ref-Adv repository table)
+are drawn only on the all-rows group and labelled as other runs. Figures with gRefCOCO or Ref-Adv-s images
+are not published (D40). Fixed while reviewing the preview: the find() colour equalled the answer colour, so
+the legend now follows the step; reference lines first spanned every subset although published numbers are
+for all rows; the acceptance chart started at zero and hid the differences; the jump bar overflowed on a phone.
