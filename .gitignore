@@ -13,3 +13,6 @@ logs/slurm/
 wandb/
 *.egg-info/
 .DS_Store
+
+# local previews of the walkthrough figure (reduced or placeholder images); never the figure itself
+results/figures/fig_walkthrough_preview.*
