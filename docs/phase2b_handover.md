@@ -438,3 +438,23 @@ Entry conditions for Phase 3: all met except the supervisor's confirmation.
   wrapping; grey placeholder panels in the first cluster render), each now guarded by a check.
 - Open for Phase 3: redesign fig_architecture (predates the router) as the paper's overview figure.
 - Repository: main = d1-ui at 5ae3128. Tag phase2b-complete stays on 6c3a9b4 (close of the research work).
+
+## Addendum, 2026-11-24: demo site and the three deployments
+
+- Findings page (9e73624): a four-step walkthrough of three real runs (route T, Spec-Guard accepts, Spec-Guard
+  falls back) from results/walkthrough/walkthrough.json; gRefCOCO by number of targets; Ref-Adv-s by subset and
+  IoU threshold; acceptance against coverage with Note A; cost; the 16 registered hypotheses with post hoc
+  flags; the limits; the public paper figures. Every number is read from archived JSON by
+  results.phase2b_summary(). Published 2026 numbers (VGE arXiv 2611.22625 Table 1(a); Ref-Adv repository
+  table, ICLR 2026) are drawn on the all-rows group only and labelled as other runs. Figures showing gRefCOCO
+  or Ref-Adv-s images are not published (D40).
+- About page (71745cb): researcher (MD Humayun, P25IS016) and supervisor (Prof. Mukesh A. Zaveri, details from
+  svnit.ac.in/maz, no phone number) with photographs; credit line on the Overview; full institute name in the
+  footer. Horizontal overflow at phone width fixed on the Results and About pages.
+- Deployed from 71745cb: static export (8948 files, 857 MiB); GitHub Pages, spec-guard-demo commit 0449e40;
+  Hugging Face Space humayunrahi739/spec-guard (upload_folder with a fine-grained write token passed for the
+  one command; the token stored on the shared account is read-only). Live service started on node1 and
+  stopped; it is started again for the evaluation (deploy/README.md, presenting order).
+- Research log entry: f01af7d.
+- Open: check both public URLs in a browser; supervisor to see the About page; delete the one-off HF token;
+  rehearse the live demo.
