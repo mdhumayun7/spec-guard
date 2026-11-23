@@ -2325,3 +2325,69 @@ often as the VLM (18.92 against 0.38; 21.19 against 0.28), although the VLM's pa
 it the higher F1. No claim over VGE or any trained system is made. The registered falsifier of H1 (the
 program returning the whole image when find() is empty) did not occur at a rate that removes the
 effect; its frequency is not measured here.
+
+## E31 amendment 1, E32 and E33 (registered 2026-11-23, before any E31, E32 or E33 job and before any E32 number was computed)
+
+### E31 amendment 1 - the Ref-Adv-s ground truth
+The manifest check stopped at row 432 because the pixel box (solution) and its 0-1000 copy
+(normalized_solution) differ by more than 1.5 units. An inspection of all 1,142 rows, made before
+any E31 job, found 91 rows with any deviation above 1.5, all with the image size equal to the
+declared size and the pixel box inside the image up to float error (one row reaches
+768.0000000000001 on a 768-pixel side); the deviations seen are 1.5 to 1.9 units, about 1 to 2
+pixels, i.e. normalized_solution is a rounded copy made with a slightly different scale. Rule: the
+ground truth is solution, as registered; the tolerance of the consistency check becomes 2.5 units
+(the manifest stops if any row exceeds it and prints the largest deviation); boxes are clipped to the
+image. Nothing else in E31 changes.
+
+### E32 - decidable rejection over the VLM
+**Why.** E30 found complementary failures on the same rows: the router rejects absent targets (no-target
+accuracy 30.69 on testA) but localises single targets poorly (F1 51.36); Qwen3-VL-8B localises single
+targets well (92.16) but almost never rejects (0.72). The project's method is a decidable check with a
+fallback; E32 applies it with the VLM as the answer and the router's empty answer as the check.
+**Rule (fixed, no parameter).** C = the empty answer if the E28 router's answer is empty; otherwise
+Qwen3-VL-8B's answer (S1 prompt). Both answers come from one run of the E30 pipeline per row.
+**Origin, stated plainly.** The rule was proposed after E30 testA and testB had been seen, so its values
+on testA and testB are post hoc and are reported as such. Nothing about C has been computed on any
+split before this registration.
+**Confirmation sample.** 4,000 gRefCOCO train expressions (scripts/e32_manifests.py, seed 4): 1,040
+no-target, 1,310 single-target, 1,650 multiple-target, the pooled testA and testB proportions; one
+sentence per reference; no image shared with testA, testB or val (checked). Train is untouched data
+here: every system is training-free and nothing was ever fitted or chosen on it. gRefCOCO val is not
+used: it holds no single-target expression (8,905 no-target and 5,324 multiple-target, counted on
+2026-11-23), so it cannot measure the cost of the rule.
+**Hypotheses (confirmation sample; hold if the lower bound of the 95% paired interval, ref_id clusters,
+is above zero).** H1: C's sample F1 on all rows is above Qwen3-VL-8B's. H2: C's sample F1 on all rows is
+above the router's. Reported without a prediction: C minus Qwen3-VL-8B on target-present rows (the cost)
+and on no-target rows (the gain); the router's empty-answer rate on target-present rows; exact-set
+accuracy; the same numbers on testA and testB, labelled post hoc.
+*Falsifier.* If the router's empty answers on target-present rows remove more correct VLM answers than
+its empty answers on no-target rows add, H1 fails; this is reported as the main E32 result.
+
+### E33 - is E30 H1 an artefact of the VLM prompt?
+**Why.** The S1 prompt does not say that an empty answer is allowed. A reviewer can attribute E30 H1 to
+the prompt. **Condition S1E.** S1 plus one sentence, checked in code to be the only difference: "If no
+object in the image matches the description, answer with an empty list []." Same checkpoint, greedy
+decoding, max_new_tokens, parser and scaling (scripts/e33_vlm_prompt.py). Run on all of gRefCOCO
+testA (paired with E30) and on the E32 confirmation sample.
+**Hypotheses (testA).** H1: the router's no-target accuracy is above Qwen3-VL-8B S1E's (E30 H1 survives
+the prompt). H2: S1E's no-target accuracy is above S1's (the sentence has an effect). Reported without a
+prediction: S1E minus S1 sample F1 on target-present rows; S1E under the VGE convention, where an
+unparsable output scores 0 on every row (in E30 and here an unparsable output counts as no box); the E32
+rule with S1E (C_e) against S1E, on testA and on the confirmation sample.
+*Falsifier.* If S1E's no-target accuracy reaches the router's, E30 H1 was a prompt effect, and the paper
+says so.
+
+### Common to E31, E32 and E33
+**Control (before any analysis).** Manifests: E32 confirmation counts exactly as above, 4,000 distinct
+references, no image missing, no overlap (asserted); E31 largest deviation printed and at most 2.5.
+Runs: every manifest row has exactly one record and at most 1% errors; E33 and E31 smoke runs (5 rows)
+must have an answer and no error on every row before any full run is submitted (smoke outputs are never
+scored). Metrics and intervals are those of E30 (scripts/e30_e31_analyze.py), imported unchanged.
+**Execution.** scripts/e31_e33_watch.sh submits, in order, the E33 smoke, the E32 confirmation run
+(router and Qwen3-VL-8B through deploy/pipeline.py, as E30), E33 on testA (two shards) and on the
+confirmation sample, the E31 smoke and E31; at most two jobs; it runs each registered analysis once
+when every job is complete, with stdout archived. The job scripts now pass "--limit 5" as one or two
+arguments (argument handling only).
+**Not done, by decision.** No threshold, prompt or rule is tuned on any split. gRefCOCO val is not run.
+No comparison with VGE or another trained system is claimed; published numbers are shown as not
+same-run, as in E30.

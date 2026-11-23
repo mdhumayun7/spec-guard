@@ -10,7 +10,7 @@
 # Usage: sbatch --gres=shard:60 scripts/run_e30_e31.sh e30 testA 0 2      (E30 loads Qwen coder + VLM)
 #        sbatch --gres=shard:72 scripts/run_e30_e31.sh e31 - 0 1          (E31 loads both coders + VLM)
 # A shard resumes where it stopped, so a cancelled job is simply submitted again.
-EXP=$1; SPLIT=$2; SHARD=$3; NSHARDS=$4; EXTRA=${5:-}
+EXP=$1; SPLIT=$2; SHARD=$3; NSHARDS=$4; EXTRA="${*:5}"   # "--limit 5" as one or two arguments
 module load anaconda3-2024.2
 module load cuda-12.8
 source "$(conda info --base)/etc/profile.d/conda.sh"

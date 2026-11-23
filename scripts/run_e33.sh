@@ -7,7 +7,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=UNLIMITED
 # E33: Qwen3-VL-8B with the S1E prompt (scripts/e33_vlm_prompt.py). Usage: sbatch --gres=shard:30 scripts/run_e33.sh testA 0 1 ["--limit 5"]
-SPLIT=$1; SHARD=$2; NSHARDS=$3; EXTRA=${4:-}
+SPLIT=$1; SHARD=$2; NSHARDS=$3; EXTRA="${*:4}"
 module load anaconda3-2024.2
 module load cuda-12.8
 source "$(conda info --base)/etc/profile.d/conda.sh"

@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-"""E32 manifests (docs/experiments.md, E32 development protocol; written before any E32 run).
+"""E32 confirmation manifest (docs/experiments.md, E32 registration; written before any E32 run).
 
-dev: 2,000 expressions from gRefCOCO train, seed 4, stratified like testA and testB pooled
-     (520 no-target, 655 single-target, 825 multiple-target), one sentence per reference, so no two
-     rows share a reference. The systems are training-free, so train is a valid development set;
-     its images do not overlap testA, testB or val (checked here).
-val: every expression of gRefCOCO val (14,229), the confirmation split; untouched until E32 is
-     registered. Built now so that its counts are fixed before any result is seen.
+conf: 4,000 expressions from gRefCOCO train, seed 4, stratified like testA and testB pooled
+      (1,040 no-target, 1,310 single-target, 1,650 multiple-target), one sentence per reference, so no
+      two rows share a reference. The systems are training-free and nothing was ever fitted to train,
+      so train is untouched data; its images do not overlap testA, testB or val (checked here).
+      gRefCOCO val is not used for E32: it holds no single-target expression (8,905 no-target and
+      5,324 multiple-target), so it cannot measure the cost of the rule on single-target rows.
 Usage: python scripts/e32_manifests.py --store /home/mazaveri/hpc-prog/humayun/vipergpt_store
 """
 import argparse
@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-QUOTA = {"none": 520, "single": 655, "multiple": 825}
+QUOTA = {"none": 1040, "single": 1310, "multiple": 1650}
 
 
 def kind(n):
@@ -53,13 +53,12 @@ def main():
         if r["sentences"]:
             g = row(r, rng.choice(r["sentences"]), "train")
             by[kind(g["n_targets"])].append(g)
-    dev = []
+    conf = []
     for k, n in QUOTA.items():
-        dev += rng.sample(sorted(by[k], key=lambda x: x["id"]), n)
-    dev.sort(key=lambda x: x["id"])
-    val = [row(r, s, "val") for r in refs if r["split"] == "val" for s in r["sentences"]]
+        conf += rng.sample(sorted(by[k], key=lambda x: x["id"]), n)
+    conf.sort(key=lambda x: x["id"])
     out = REPO / "eval/sample_ids"
-    for name, rows in (("e32_grefcoco_dev.jsonl", dev), ("e32_grefcoco_val.jsonl", val)):
+    for name, rows in (("e32_grefcoco_conf.jsonl", conf),):
         missing = sum(1 for x in {r["image"] for r in rows} if not Path(x).exists())
         with open(out / name, "w") as f:
             for x in rows:

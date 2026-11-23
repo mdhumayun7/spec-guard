@@ -27,12 +27,13 @@ assert PROMPT_S1E.replace(" If no object in the image matches the description, a
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", required=True, choices=["testA", "testB", "val"])
+    ap.add_argument("--split", required=True, choices=["testA", "testB", "conf"])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0, help="smoke test only")
     a = ap.parse_args()
-    rows = [json.loads(l) for l in open(REPO / f"eval/sample_ids/e30_grefcoco_{a.split}.jsonl")]
+    man = "e32_grefcoco_conf.jsonl" if a.split == "conf" else f"e30_grefcoco_{a.split}.jsonl"
+    rows = [json.loads(l) for l in open(REPO / "eval/sample_ids" / man)]
     rows = [r for i, r in enumerate(rows) if i % a.nshards == a.shard][: a.limit or None]
     out = REPO / f"results/e33/runs/e33_{a.split}_shard{a.shard}of{a.nshards}{'_smoke' if a.limit else ''}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
