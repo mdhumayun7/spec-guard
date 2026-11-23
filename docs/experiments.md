@@ -2286,3 +2286,42 @@ after testA is complete. Nothing about systems, data, metric or hypotheses chang
 shards run one after the other. Parts (b) and (c) stand: the out-of-memory rule and the resume check
 are in the run script from commits a757ac1 and 6677fe8 and apply to any shard started with it; testB
 is run after testA by the updated watcher.
+
+## E30 result (2026-11-23). H1 holds on testA and replicates on testB; H2 and H3 are falsified
+
+Runs: testA shards 0 and 1 (jobs 33936 and 33937, 9,600 rows each, 22 November), testB shards 0 and
+1 (jobs 33946 and 33948 and their resubmissions, 8,032 and 8,031 rows, finished 23 November 05:19),
+all at code d5710b6 or later with the same systems. The testA analysis was run once, automatically,
+when testA was complete (scripts/e30_after_testA.sh; stdout archived in
+results/e30/e30_testA_analyze_stdout.txt); testB the same way by hand. Control passed on both splits:
+every manifest row has exactly one record, 0 errors, 0 missing, metric self-test passed. Table:
+results/tables/e30.md, generated from results/e30/e30_{testA,testB}_results.json.
+
+testA (19,200 expressions), router against Qwen3-VL-8B (same run):
+- sample F1, all rows: 43.14 against 53.08; H3 falsified, -9.94 (-11.14, -8.77).
+- no-target accuracy: 30.69 against 0.72; H1 holds, +29.97 (+28.54, +31.44).
+- multiple-target sample F1: 43.91 against 53.28; H2 falsified, -9.37 (-10.79, -7.95).
+- single-target sample F1 (reported): 51.36 against 92.16, -40.80 (-42.38, -39.10).
+- exact-set accuracy on multiple-target rows (registered metric, no hypothesis): 18.92 against 0.38.
+
+testB (16,063 expressions; secondary split, every number reported without a prediction): sample F1
+39.54 against 47.75 (-8.20; -9.70, -6.73); no-target accuracy 31.89 against 4.22 (+27.67; +26.22,
++29.07); multiple-target F1 44.08 against 49.23 (-5.15; -7.05, -3.22); single-target F1 41.27 against
+82.26 (-41.00); exact-set on multiple-target rows 21.19 against 0.28. The testA pattern repeats.
+
+Published numbers on the same splits and metric, not same-run (VGE Table 1(a), original
+instructions): testA VGE 80.6, Qwen3.5-9B LoRA 79.2, Qwen3.5-9B zero-shot 71.1, Groma zero-shot 52.6;
+testB 72.8, 76.6, 66.0, 53.0. The router is below every one of them on sample F1. Its no-target
+accuracy (30.69 testA) is of the order of zero-shot Qwen3.5-9B in VGE (27.2) and far below trained VGE
+(86.0).
+
+Reading. The E28 router does not transfer to RefCOCO-style expressions as a whole: most gRefCOCO
+expressions take the program route, and the program localises a single referent far worse than the
+VLM (-41 points), which is the E23 gap again. What transfers is the property the decidable design
+predicts: when nothing matches, the program returns an empty answer, while Qwen3-VL-8B with the S1
+prompt answers with a box on 99.3 percent (testA) and 95.8 percent (testB) of no-target expressions.
+On multiple-target expressions the router recovers the complete target set exactly about 50 (testA) and 76 (testB) times as
+often as the VLM (18.92 against 0.38; 21.19 against 0.28), although the VLM's partial recovery gives
+it the higher F1. No claim over VGE or any trained system is made. The registered falsifier of H1 (the
+program returning the whole image when find() is empty) did not occur at a rate that removes the
+effect; its frequency is not measured here.
