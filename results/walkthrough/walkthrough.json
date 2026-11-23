@@ -1,0 +1,1839 @@
+{
+ "commit": "0fe8aa1",
+ "cold_start": {
+  "coder_qwen_s": 8.69,
+  "coder_deepseek_s": 8.07,
+  "coders_s": 16.77,
+  "perception_s": 0.01,
+  "vlm_s": 4.07,
+  "total_s": 20.85
+ },
+ "rule": "see module docstring",
+ "cases": [
+  {
+   "key": "T",
+   "path": "Router, route T",
+   "mode": "openref",
+   "id": "test:ordinal:00003#P1",
+   "query": "the fifth drinks from the right in the first row from the top",
+   "gt": [
+    [
+     1569.5473235340928,
+     220.85660181901292,
+     1642.4389759827104,
+     441.3063247338627
+    ]
+   ],
+   "archived": {
+    "source": "E28 template execution",
+    "route": "T",
+    "answer_boxes": [
+     [
+      1569.0,
+      221.0,
+      1640.0,
+      434.0
+     ]
+    ]
+   },
+   "image_size": [
+    1920,
+    2293
+   ],
+   "response": {
+    "mode": "openref",
+    "writer": "qwen",
+    "query": "the fifth drinks from the right in the first row from the top",
+    "image_size": [
+     1920,
+     2293
+    ],
+    "commit": "0fe8aa1",
+    "stages_ms": {
+     "normaliser": 5003.6,
+     "route": 0.5,
+     "program": 0.0,
+     "execution": 2174.2,
+     "vlm": 18665.2
+    },
+    "normalised": "from top {first} row from right {fifth} drink",
+    "route": "T",
+    "route_reason": "template read and stated in the query",
+    "template": {
+     "noun": "drink",
+     "clauses": [
+      [
+       "top",
+       1,
+       "row"
+      ],
+      [
+       "right",
+       5,
+       null
+      ]
+     ],
+     "read": "parsed"
+    },
+    "program": "def execute_command(image) -> ImagePatch:\n    image_patch = ImagePatch(image)\n    patches = image_patch.find(\"drink\")\n    lines = group_lines(patches, \"top\")\n    if len(lines) < 1:\n        return None\n    seq = order_from(lines[0], \"right\")\n    return seq[4] if len(seq) >= 5 else None\n",
+    "program_source": "template program (no language model)",
+    "spec_guard": {
+     "G1 output contract": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "G2 query preservation in find()": {
+      "fires": false,
+      "reason": "not applicable: template program built from the parsed query"
+     },
+     "G4 fallback condition (single referent)": {
+      "fires": false,
+      "reason": "passed"
+     }
+    },
+    "execution": {
+     "kind": "patch",
+     "error": null,
+     "n_items": 1,
+     "n_dropped": 0
+    },
+    "trace": [
+     {
+      "call": "find",
+      "argument": "drink",
+      "n_out": 108,
+      "ms": 2160.6
+     }
+    ],
+    "answer_boxes": [
+     [
+      1569.0,
+      221.0,
+      1640.0,
+      434.0
+     ]
+    ],
+    "fallback_used": false,
+    "vlm": {
+     "boxes": [
+      [
+       1493.76,
+       293.504,
+       1574.3999999999999,
+       444.84200000000004
+      ]
+     ],
+     "raw": "```json\n[\n\t{\"bbox_2d\": [778, 128, 820, 194], \"label\": \"the fifth drinks from the right in the first row from the top\"}\n]\n```"
+    },
+    "total_ms": 25844.0,
+    "peak_gpu_mib": 65997
+   },
+   "calls": [
+    {
+     "call": "find",
+     "argument": "drink",
+     "image_hw": [
+      2293,
+      1920
+     ],
+     "n_out": 108,
+     "boxes_bus": [
+      [
+       1064.0,
+       207.0,
+       1205.0,
+       584.0
+      ],
+      [
+       1466.0,
+       651.0,
+       1556.0,
+       977.0
+      ],
+      [
+       1652.0,
+       646.0,
+       1748.0,
+       973.0
+      ],
+      [
+       913.0,
+       252.0,
+       1045.0,
+       589.0
+      ],
+      [
+       770.0,
+       230.0,
+       906.0,
+       589.0
+      ],
+      [
+       261.0,
+       689.0,
+       356.0,
+       963.0
+      ],
+      [
+       1053.0,
+       1496.0,
+       1175.0,
+       1722.0
+      ],
+      [
+       1366.0,
+       654.0,
+       1463.0,
+       980.0
+      ],
+      [
+       166.0,
+       693.0,
+       262.0,
+       965.0
+      ],
+      [
+       1256.0,
+       660.0,
+       1353.0,
+       981.0
+      ],
+      [
+       1173.0,
+       1492.0,
+       1297.0,
+       1722.0
+      ],
+      [
+       1298.0,
+       1490.0,
+       1417.0,
+       1723.0
+      ],
+      [
+       1049.0,
+       1116.0,
+       1171.0,
+       1353.0
+      ],
+      [
+       471.0,
+       1004.0,
+       562.0,
+       1280.0
+      ],
+      [
+       356.0,
+       691.0,
+       457.0,
+       957.0
+      ],
+      [
+       1314.0,
+       1115.0,
+       1434.0,
+       1358.0
+      ],
+      [
+       1177.0,
+       1114.0,
+       1294.0,
+       1360.0
+      ],
+      [
+       463.0,
+       682.0,
+       559.0,
+       949.0
+      ],
+      [
+       1418.0,
+       1496.0,
+       1532.0,
+       1725.0
+      ],
+      [
+       961.0,
+       700.0,
+       1043.0,
+       953.0
+      ],
+      [
+       1569.0,
+       1859.0,
+       1640.0,
+       2072.0
+      ],
+      [
+       1557.0,
+       650.0,
+       1653.0,
+       974.0
+      ],
+      [
+       924.0,
+       1491.0,
+       1036.0,
+       1696.0
+      ],
+      [
+       781.0,
+       672.0,
+       940.0,
+       977.0
+      ],
+      [
+       1171.0,
+       684.0,
+       1253.0,
+       948.0
+      ],
+      [
+       1699.0,
+       1106.0,
+       1766.0,
+       1333.0
+      ],
+      [
+       1711.0,
+       1848.0,
+       1780.0,
+       2076.0
+      ],
+      [
+       1821.0,
+       1485.0,
+       1915.0,
+       1737.0
+      ],
+      [
+       1640.0,
+       1856.0,
+       1713.0,
+       2078.0
+      ],
+      [
+       801.0,
+       1496.0,
+       925.0,
+       1723.0
+      ],
+      [
+       662.0,
+       1001.0,
+       765.0,
+       1281.0
+      ],
+      [
+       -3.0,
+       701.0,
+       66.0,
+       968.0
+      ],
+      [
+       1746.0,
+       642.0,
+       1846.0,
+       972.0
+      ],
+      [
+       1850.0,
+       647.0,
+       1926.0,
+       991.0
+      ],
+      [
+       460.0,
+       1844.0,
+       548.0,
+       2023.0
+      ],
+      [
+       821.0,
+       1854.0,
+       897.0,
+       2014.0
+      ],
+      [
+       1778.0,
+       1850.0,
+       1863.0,
+       2083.0
+      ],
+      [
+       557.0,
+       684.0,
+       649.0,
+       952.0
+      ],
+      [
+       1631.0,
+       1486.0,
+       1782.0,
+       1722.0
+      ],
+      [
+       564.0,
+       1004.0,
+       658.0,
+       1282.0
+      ],
+      [
+       550.0,
+       1845.0,
+       632.0,
+       2024.0
+      ],
+      [
+       1530.0,
+       1491.0,
+       1628.0,
+       1696.0
+      ],
+      [
+       276.0,
+       1023.0,
+       373.0,
+       1289.0
+      ],
+      [
+       649.0,
+       680.0,
+       748.0,
+       951.0
+      ],
+      [
+       631.0,
+       1846.0,
+       713.0,
+       2016.0
+      ],
+      [
+       266.0,
+       249.0,
+       368.0,
+       554.0
+      ],
+      [
+       931.0,
+       1114.0,
+       1044.0,
+       1352.0
+      ],
+      [
+       164.0,
+       246.0,
+       264.0,
+       545.0
+      ],
+      [
+       362.0,
+       250.0,
+       453.0,
+       530.0
+      ],
+      [
+       1858.0,
+       1849.0,
+       1924.0,
+       2080.0
+      ],
+      [
+       1837.0,
+       1103.0,
+       1908.0,
+       1332.0
+      ],
+      [
+       450.0,
+       240.0,
+       553.0,
+       524.0
+      ],
+      [
+       897.0,
+       1848.0,
+       971.0,
+       2011.0
+      ],
+      [
+       64.0,
+       254.0,
+       166.0,
+       553.0
+      ],
+      [
+       454.0,
+       1598.0,
+       526.0,
+       1788.0
+      ],
+      [
+       713.0,
+       1846.0,
+       806.0,
+       2033.0
+      ],
+      [
+       970.0,
+       1852.0,
+       1048.0,
+       1991.0
+      ],
+      [
+       398.0,
+       1375.0,
+       469.0,
+       1532.0
+      ],
+      [
+       1631.0,
+       1105.0,
+       1699.0,
+       1334.0
+      ],
+      [
+       315.0,
+       1591.0,
+       387.0,
+       1789.0
+      ]
+     ]
+    }
+   ],
+   "wall_s": 25.85,
+   "control": {
+    "same_route": true,
+    "same_answer_boxes": true
+   }
+  },
+  {
+   "key": "E",
+   "path": "Router, absent referent",
+   "mode": "openref",
+   "id": "grefcoco_testA_130_386",
+   "query": "zebra in white",
+   "gt": [],
+   "archived": {
+    "source": "E30 record",
+    "route": "P",
+    "answer_boxes": [],
+    "vlm_boxes": [
+     [
+      303.36,
+      66.125,
+      592.0,
+      494.5
+     ]
+    ]
+   },
+   "image_size": [
+    640,
+    575
+   ],
+   "response": {
+    "mode": "openref",
+    "writer": "qwen",
+    "query": "zebra in white",
+    "image_size": [
+     640,
+     575
+    ],
+    "commit": "0fe8aa1",
+    "stages_ms": {
+     "normaliser": 1702.6,
+     "route": 0.0,
+     "program": 14816.3,
+     "execution": 235.5,
+     "vlm": 15512.2
+    },
+    "normalised": "zebra in white",
+    "route": "P",
+    "route_reason": "normaliser line not read by the E17 parser",
+    "template": null,
+    "program": "def execute_command(image) -> List[ImagePatch]:\n    image_patch = ImagePatch(image)\n    zebra_patches = image_patch.find(\"zebra in white\")\n    return zebra_patches",
+    "program_source": "generated by Qwen2.5-Coder-7B with prompt C5-G",
+    "spec_guard": {
+     "G1 output contract": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "G2 query preservation in find()": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "G4 fallback condition (single referent)": {
+      "fires": true,
+      "reason": "result kind list; a list answer is expected for multi-target expressions"
+     }
+    },
+    "execution": {
+     "kind": "list",
+     "error": null,
+     "n_items": 0,
+     "n_dropped": 0
+    },
+    "trace": [
+     {
+      "call": "find",
+      "argument": "zebra in white",
+      "n_out": 0,
+      "ms": 233.8
+     }
+    ],
+    "answer_boxes": [],
+    "fallback_used": false,
+    "vlm": {
+     "boxes": [
+      [
+       303.36,
+       66.125,
+       591.36,
+       494.5
+      ]
+     ],
+     "raw": "```json\n[\n\t{\"bbox_2d\": [474, 115, 924, 860], \"label\": \"zebra in white\"}\n]\n```"
+    },
+    "total_ms": 32266.9,
+    "peak_gpu_mib": 65333
+   },
+   "calls": [
+    {
+     "call": "find",
+     "argument": "zebra in white",
+     "image_hw": [
+      575,
+      640
+     ],
+     "n_out": 0,
+     "boxes_bus": []
+    }
+   ],
+   "wall_s": 32.27,
+   "control": {
+    "same_route": true,
+    "same_answer_boxes": true
+   }
+  },
+  {
+   "key": "A",
+   "path": "Spec-Guard accepts the program",
+   "mode": "refcoco",
+   "id": "refcoco_testB:3",
+   "query": "taxi",
+   "gt": [
+    [
+     55.67,
+     381.55,
+     333.0,
+     500.0
+    ]
+   ],
+   "archived": {
+    "source": "D1 recorded run 011",
+    "route": "program",
+    "answer_boxes": [
+     [
+      56.0,
+      394.0,
+      333.0,
+      500.0
+     ]
+    ],
+    "program": "def execute_command(image) -> ImagePatch:\n    image_patch = ImagePatch(image)\n    taxis = image_patch.find(\"taxi\")\n    if not taxis: return image_patch\n    return taxis[0]"
+   },
+   "image_size": [
+    333,
+    500
+   ],
+   "response": {
+    "mode": "refcoco",
+    "writer": "deepseek",
+    "condition": "c5",
+    "query": "taxi",
+    "image_size": [
+     333,
+     500
+    ],
+    "commit": "0fe8aa1",
+    "stages_ms": {
+     "program": 19121.6,
+     "execution": 234.9,
+     "test generation": 16759.6,
+     "test execution": 235.0,
+     "detector only": 229.2,
+     "vlm": 14223.4
+    },
+    "program": "def execute_command(image) -> ImagePatch:\n    image_patch = ImagePatch(image)\n    taxis = image_patch.find(\"taxi\")\n    if not taxis: return image_patch\n    return taxis[0]",
+    "program_source": "generated by DeepSeek-Coder-V2-Lite with prompt C5",
+    "execution": {
+     "kind": "patch",
+     "error": null
+    },
+    "trace": [
+     {
+      "call": "find",
+      "argument": "taxi",
+      "n_out": 1,
+      "ms": 234.0
+     }
+    ],
+    "property_test": {
+     "code": "def execute_test(image_patch):\n    assert image_patch.exists(\"taxi\")\n",
+     "outcome": "pass",
+     "detail": null,
+     "generated": true
+    },
+    "b0_box": [
+     56.0,
+     394.0,
+     333.0,
+     500.0
+    ],
+    "b0_candidates": [
+     {
+      "box": [
+       56.0,
+       394.0,
+       333.0,
+       500.0
+      ],
+      "score": 0.9354724884033203
+     },
+     {
+      "box": [
+       298.0,
+       437.0,
+       333.0,
+       499.0
+      ],
+      "score": 0.20207709074020386
+     },
+     {
+      "box": [
+       -1.0,
+       374.0,
+       134.0,
+       498.0
+      ],
+      "score": 0.1279909312725067
+     },
+     {
+      "box": [
+       192.0,
+       381.0,
+       230.0,
+       397.0
+      ],
+      "score": 0.11920566111803055
+     },
+     {
+      "box": [
+       55.0,
+       393.0,
+       331.0,
+       500.0
+      ],
+      "score": 0.04031739383935928
+     }
+    ],
+    "spec_guard": {
+     "G1 output contract": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "G2 query preservation in find()": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "Whole-image rule (G4, E21)": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "Property test (E22)": {
+      "fires": false,
+      "reason": "pass"
+     }
+    },
+    "routed": false,
+    "route_reasons": [],
+    "program_box": [
+     56.0,
+     394.0,
+     333.0,
+     500.0
+    ],
+    "answer_boxes": [
+     [
+      56.0,
+      394.0,
+      333.0,
+      500.0
+     ]
+    ],
+    "fallback_used": false,
+    "route": "program",
+    "route_reason": "every check passed",
+    "vlm": {
+     "boxes": [
+      [
+       55.944,
+       379.0,
+       333.0,
+       494.0
+      ]
+     ],
+     "raw": "```json\n[\n\t{\"bbox_2d\": [168, 758, 1000, 988], \"label\": \"taxi\"}\n]\n```"
+    },
+    "total_ms": 50804.7,
+    "peak_gpu_mib": 65319
+   },
+   "calls": [
+    {
+     "call": "find",
+     "argument": "taxi",
+     "image_hw": [
+      500,
+      333
+     ],
+     "n_out": 1,
+     "boxes_bus": [
+      [
+       56.0,
+       0.0,
+       333.0,
+       106.0
+      ]
+     ]
+    },
+    {
+     "call": "find",
+     "argument": "taxi",
+     "image_hw": [
+      106,
+      277
+     ],
+     "n_out": 1,
+     "boxes_bus": [
+      [
+       1.0,
+       0.0,
+       277.0,
+       105.0
+      ]
+     ]
+    },
+    {
+     "call": "find",
+     "argument": "taxi",
+     "image_hw": [
+      500,
+      333
+     ],
+     "n_out": 200,
+     "boxes_bus": [
+      [
+       56.0,
+       0.0,
+       333.0,
+       106.0
+      ],
+      [
+       298.0,
+       1.0,
+       333.0,
+       63.0
+      ],
+      [
+       -1.0,
+       2.0,
+       134.0,
+       126.0
+      ],
+      [
+       192.0,
+       103.0,
+       230.0,
+       119.0
+      ],
+      [
+       55.0,
+       0.0,
+       331.0,
+       107.0
+      ],
+      [
+       322.0,
+       482.0,
+       335.0,
+       499.0
+      ],
+      [
+       300.0,
+       46.0,
+       328.0,
+       64.0
+      ],
+      [
+       56.0,
+       1.0,
+       332.0,
+       105.0
+      ],
+      [
+       306.0,
+       86.0,
+       331.0,
+       108.0
+      ],
+      [
+       315.0,
+       85.0,
+       331.0,
+       100.0
+      ],
+      [
+       157.0,
+       100.0,
+       187.0,
+       116.0
+      ],
+      [
+       213.0,
+       2.0,
+       303.0,
+       30.0
+      ],
+      [
+       209.0,
+       2.0,
+       306.0,
+       61.0
+      ],
+      [
+       219.0,
+       2.0,
+       302.0,
+       28.0
+      ],
+      [
+       247.0,
+       27.0,
+       300.0,
+       42.0
+      ],
+      [
+       183.0,
+       5.0,
+       306.0,
+       99.0
+      ],
+      [
+       250.0,
+       27.0,
+       300.0,
+       41.0
+      ],
+      [
+       266.0,
+       100.0,
+       282.0,
+       109.0
+      ],
+      [
+       217.0,
+       3.0,
+       301.0,
+       28.0
+      ],
+      [
+       188.0,
+       92.0,
+       233.0,
+       119.0
+      ],
+      [
+       223.0,
+       3.0,
+       304.0,
+       35.0
+      ],
+      [
+       257.0,
+       2.0,
+       302.0,
+       24.0
+      ],
+      [
+       178.0,
+       94.0,
+       232.0,
+       119.0
+      ],
+      [
+       249.0,
+       7.0,
+       302.0,
+       30.0
+      ],
+      [
+       198.0,
+       0.0,
+       312.0,
+       103.0
+      ],
+      [
+       222.0,
+       1.0,
+       301.0,
+       22.0
+      ],
+      [
+       216.0,
+       2.0,
+       304.0,
+       31.0
+      ],
+      [
+       150.0,
+       0.0,
+       329.0,
+       104.0
+      ],
+      [
+       296.0,
+       2.0,
+       308.0,
+       22.0
+      ],
+      [
+       190.0,
+       58.0,
+       274.0,
+       113.0
+      ],
+      [
+       186.0,
+       21.0,
+       321.0,
+       118.0
+      ],
+      [
+       206.0,
+       0.0,
+       332.0,
+       113.0
+      ],
+      [
+       231.0,
+       171.0,
+       248.0,
+       200.0
+      ],
+      [
+       222.0,
+       3.0,
+       300.0,
+       26.0
+      ],
+      [
+       233.0,
+       164.0,
+       249.0,
+       196.0
+      ],
+      [
+       226.0,
+       3.0,
+       300.0,
+       23.0
+      ],
+      [
+       245.0,
+       53.0,
+       290.0,
+       81.0
+      ],
+      [
+       227.0,
+       6.0,
+       299.0,
+       35.0
+      ],
+      [
+       240.0,
+       21.0,
+       312.0,
+       60.0
+      ],
+      [
+       301.0,
+       66.0,
+       332.0,
+       92.0
+      ],
+      [
+       151.0,
+       60.0,
+       231.0,
+       118.0
+      ],
+      [
+       223.0,
+       163.0,
+       247.0,
+       198.0
+      ],
+      [
+       186.0,
+       105.0,
+       227.0,
+       124.0
+      ],
+      [
+       163.0,
+       98.0,
+       255.0,
+       119.0
+      ],
+      [
+       147.0,
+       92.0,
+       231.0,
+       119.0
+      ],
+      [
+       37.0,
+       19.0,
+       336.0,
+       441.0
+      ],
+      [
+       68.0,
+       2.0,
+       195.0,
+       45.0
+      ],
+      [
+       249.0,
+       7.0,
+       311.0,
+       40.0
+      ],
+      [
+       223.0,
+       166.0,
+       247.0,
+       198.0
+      ],
+      [
+       125.0,
+       48.0,
+       231.0,
+       117.0
+      ],
+      [
+       189.0,
+       87.0,
+       247.0,
+       112.0
+      ],
+      [
+       267.0,
+       60.0,
+       310.0,
+       80.0
+      ],
+      [
+       323.0,
+       64.0,
+       332.0,
+       90.0
+      ],
+      [
+       119.0,
+       82.0,
+       224.0,
+       121.0
+      ],
+      [
+       189.0,
+       100.0,
+       272.0,
+       119.0
+      ],
+      [
+       295.0,
+       0.0,
+       308.0,
+       19.0
+      ],
+      [
+       57.0,
+       0.0,
+       81.0,
+       36.0
+      ],
+      [
+       131.0,
+       237.0,
+       189.0,
+       366.0
+      ],
+      [
+       114.0,
+       205.0,
+       331.0,
+       495.0
+      ],
+      [
+       56.0,
+       0.0,
+       162.0,
+       100.0
+      ]
+     ]
+    }
+   ],
+   "wall_s": 50.81,
+   "control": {
+    "same_route": true,
+    "same_answer_boxes": true
+   }
+  },
+  {
+   "key": "F",
+   "path": "Spec-Guard falls back to B0",
+   "mode": "refcoco",
+   "id": "refcoco_testB:2",
+   "query": "black van in front of cab",
+   "gt": [
+    [
+     0.0,
+     373.89,
+     137.59,
+     500.0
+    ]
+   ],
+   "archived": {
+    "source": "D1 recorded run 009",
+    "route": "B0",
+    "answer_boxes": [
+     [
+      0.0,
+      374.0,
+      134.0,
+      499.0
+     ]
+    ],
+    "program": "def execute_command(image) -> ImagePatch:\n    image_patch = ImagePatch(image)\n    vans = image_patch.find(\"black van\")\n    cabs = image_patch.find(\"cab\")\n    if not vans or not cabs: return image_patch\n    van_depth = vans[0].compute_depth()\n    in_front = [c for c in cabs if c.compute_depth() < van_depth]\n    return in_front[0] if in_front else vans[0]"
+   },
+   "image_size": [
+    333,
+    500
+   ],
+   "response": {
+    "mode": "refcoco",
+    "writer": "deepseek",
+    "condition": "c5",
+    "query": "black van in front of cab",
+    "image_size": [
+     333,
+     500
+    ],
+    "commit": "0fe8aa1",
+    "stages_ms": {
+     "program": 25267.2,
+     "execution": 998.1,
+     "test generation": 11381.7,
+     "test execution": 233.3,
+     "detector only": 230.3,
+     "vlm": 3008.7
+    },
+    "program": "def execute_command(image) -> ImagePatch:\n    image_patch = ImagePatch(image)\n    vans = image_patch.find(\"black van\")\n    cabs = image_patch.find(\"cab\")\n    if not vans or not cabs: return image_patch\n    van_depth = vans[0].compute_depth()\n    in_front = [c for c in cabs if c.compute_depth() < van_depth]\n    return in_front[0] if in_front else vans[0]",
+    "program_source": "generated by DeepSeek-Coder-V2-Lite with prompt C5",
+    "execution": {
+     "kind": "patch",
+     "error": null
+    },
+    "trace": [
+     {
+      "call": "find",
+      "argument": "black van",
+      "n_out": 1,
+      "ms": 236.9
+     },
+     {
+      "call": "find",
+      "argument": "cab",
+      "n_out": 1,
+      "ms": 230.8
+     },
+     {
+      "call": "compute_depth",
+      "argument": null,
+      "n_out": null,
+      "ms": 496.8
+     },
+     {
+      "call": "compute_depth",
+      "argument": null,
+      "n_out": null,
+      "ms": 32.4
+     }
+    ],
+    "property_test": {
+     "code": "def execute_test(image_patch):\n    assert image_patch.exists(\"van\")\n    assert image_patch.verify_property(\"van\", \"black\")\n    assert image_patch.best_text_match([\"van in front of cab\", \"cab in front of van\"]) == \"van in front of cab\"\n",
+     "outcome": "assert_fail",
+     "detail": "",
+     "generated": true
+    },
+    "b0_box": [
+     0.0,
+     374.0,
+     134.0,
+     499.0
+    ],
+    "b0_candidates": [
+     {
+      "box": [
+       0.0,
+       374.0,
+       134.0,
+       499.0
+      ],
+      "score": 0.34905439615249634
+     },
+     {
+      "box": [
+       299.0,
+       437.0,
+       333.0,
+       500.0
+      ],
+      "score": 0.09981853514909744
+     },
+     {
+      "box": [
+       57.0,
+       396.0,
+       333.0,
+       500.0
+      ],
+      "score": 0.031864214688539505
+     },
+     {
+      "box": [
+       0.0,
+       374.0,
+       134.0,
+       497.0
+      ],
+      "score": 0.0252139363437891
+     },
+     {
+      "box": [
+       9.0,
+       379.0,
+       133.0,
+       475.0
+      ],
+      "score": 0.02265390194952488
+     }
+    ],
+    "spec_guard": {
+     "G1 output contract": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "G2 query preservation in find()": {
+      "fires": true,
+      "reason": "missing: front"
+     },
+     "Whole-image rule (G4, E21)": {
+      "fires": false,
+      "reason": "passed"
+     },
+     "Property test (E22)": {
+      "fires": true,
+      "reason": "assert_fail"
+     }
+    },
+    "routed": true,
+    "route_reasons": [
+     "the property test failed"
+    ],
+    "program_box": [
+     57.0,
+     396.0,
+     333.0,
+     500.0
+    ],
+    "answer_boxes": [
+     [
+      0.0,
+      374.0,
+      134.0,
+      499.0
+     ]
+    ],
+    "fallback_used": true,
+    "route": "B0",
+    "route_reason": "the property test failed",
+    "vlm": {
+     "boxes": [
+      [
+       0.0,
+       368.0,
+       137.196,
+       494.0
+      ]
+     ],
+     "raw": "```json\n[\n\t{\"bbox_2d\": [0, 736, 412, 988], \"label\": \"black van in front of cab\"}\n]\n```"
+    },
+    "total_ms": 41120.1,
+    "peak_gpu_mib": 66504
+   },
+   "calls": [
+    {
+     "call": "find",
+     "argument": "black van",
+     "image_hw": [
+      500,
+      333
+     ],
+     "n_out": 1,
+     "boxes_bus": [
+      [
+       0.0,
+       1.0,
+       134.0,
+       126.0
+      ]
+     ]
+    },
+    {
+     "call": "find",
+     "argument": "cab",
+     "image_hw": [
+      500,
+      333
+     ],
+     "n_out": 1,
+     "boxes_bus": [
+      [
+       57.0,
+       0.0,
+       333.0,
+       104.0
+      ]
+     ]
+    },
+    {
+     "call": "compute_depth",
+     "argument": null,
+     "image_hw": [
+      125,
+      134
+     ],
+     "result": 0.003042097324090685
+    },
+    {
+     "call": "compute_depth",
+     "argument": null,
+     "image_hw": [
+      104,
+      276
+     ],
+     "result": 0.0029028861960178156
+    },
+    {
+     "call": "find",
+     "argument": "van",
+     "image_hw": [
+      104,
+      276
+     ],
+     "n_out": 0,
+     "boxes_bus": []
+    },
+    {
+     "call": "find",
+     "argument": "black van in front of cab",
+     "image_hw": [
+      500,
+      333
+     ],
+     "n_out": 200,
+     "boxes_bus": [
+      [
+       0.0,
+       1.0,
+       134.0,
+       126.0
+      ],
+      [
+       299.0,
+       0.0,
+       333.0,
+       63.0
+      ],
+      [
+       57.0,
+       0.0,
+       333.0,
+       104.0
+      ],
+      [
+       0.0,
+       3.0,
+       134.0,
+       126.0
+      ],
+      [
+       9.0,
+       25.0,
+       133.0,
+       121.0
+      ],
+      [
+       191.0,
+       102.0,
+       230.0,
+       119.0
+      ],
+      [
+       -1.0,
+       69.0,
+       7.0,
+       111.0
+      ],
+      [
+       187.0,
+       52.0,
+       333.0,
+       104.0
+      ],
+      [
+       16.0,
+       60.0,
+       133.0,
+       122.0
+      ],
+      [
+       93.0,
+       0.0,
+       332.0,
+       104.0
+      ],
+      [
+       0.0,
+       68.0,
+       10.0,
+       116.0
+      ],
+      [
+       18.0,
+       17.0,
+       121.0,
+       115.0
+      ],
+      [
+       0.0,
+       16.0,
+       15.0,
+       117.0
+      ],
+      [
+       0.0,
+       11.0,
+       19.0,
+       118.0
+      ],
+      [
+       0.0,
+       5.0,
+       81.0,
+       119.0
+      ],
+      [
+       248.0,
+       32.0,
+       296.0,
+       44.0
+      ],
+      [
+       247.0,
+       52.0,
+       332.0,
+       97.0
+      ],
+      [
+       153.0,
+       0.0,
+       333.0,
+       111.0
+      ],
+      [
+       322.0,
+       482.0,
+       335.0,
+       500.0
+      ],
+      [
+       247.0,
+       32.0,
+       296.0,
+       45.0
+      ],
+      [
+       300.0,
+       2.0,
+       333.0,
+       40.0
+      ],
+      [
+       8.0,
+       1.0,
+       328.0,
+       114.0
+      ],
+      [
+       27.0,
+       0.0,
+       330.0,
+       117.0
+      ],
+      [
+       0.0,
+       77.0,
+       10.0,
+       111.0
+      ],
+      [
+       249.0,
+       58.0,
+       292.0,
+       87.0
+      ],
+      [
+       250.0,
+       33.0,
+       297.0,
+       44.0
+      ],
+      [
+       0.0,
+       77.0,
+       11.0,
+       115.0
+      ],
+      [
+       0.0,
+       3.0,
+       47.0,
+       120.0
+      ],
+      [
+       20.0,
+       71.0,
+       131.0,
+       115.0
+      ],
+      [
+       -2.0,
+       24.0,
+       9.0,
+       111.0
+      ],
+      [
+       158.0,
+       101.0,
+       188.0,
+       113.0
+      ],
+      [
+       5.0,
+       7.0,
+       334.0,
+       437.0
+      ],
+      [
+       -1.0,
+       76.0,
+       7.0,
+       102.0
+      ],
+      [
+       300.0,
+       46.0,
+       329.0,
+       63.0
+      ],
+      [
+       0.0,
+       67.0,
+       12.0,
+       114.0
+      ],
+      [
+       193.0,
+       1.0,
+       333.0,
+       101.0
+      ],
+      [
+       8.0,
+       0.0,
+       332.0,
+       488.0
+      ],
+      [
+       230.0,
+       164.0,
+       249.0,
+       197.0
+      ],
+      [
+       189.0,
+       76.0,
+       331.0,
+       115.0
+      ],
+      [
+       0.0,
+       4.0,
+       55.0,
+       113.0
+      ],
+      [
+       0.0,
+       11.0,
+       20.0,
+       110.0
+      ],
+      [
+       0.0,
+       32.0,
+       16.0,
+       116.0
+      ],
+      [
+       300.0,
+       51.0,
+       328.0,
+       64.0
+      ],
+      [
+       105.0,
+       45.0,
+       140.0,
+       69.0
+      ],
+      [
+       24.0,
+       1.0,
+       58.0,
+       17.0
+      ],
+      [
+       188.0,
+       52.0,
+       250.0,
+       95.0
+      ],
+      [
+       0.0,
+       17.0,
+       24.0,
+       123.0
+      ],
+      [
+       3.0,
+       12.0,
+       47.0,
+       117.0
+      ],
+      [
+       296.0,
+       66.0,
+       332.0,
+       98.0
+      ],
+      [
+       265.0,
+       100.0,
+       280.0,
+       110.0
+      ],
+      [
+       20.0,
+       35.0,
+       90.0,
+       117.0
+      ],
+      [
+       0.0,
+       4.0,
+       27.0,
+       85.0
+      ],
+      [
+       -1.0,
+       96.0,
+       7.0,
+       117.0
+      ],
+      [
+       103.0,
+       0.0,
+       332.0,
+       100.0
+      ],
+      [
+       189.0,
+       64.0,
+       332.0,
+       116.0
+      ],
+      [
+       20.0,
+       66.0,
+       102.0,
+       116.0
+      ],
+      [
+       20.0,
+       78.0,
+       131.0,
+       123.0
+      ],
+      [
+       0.0,
+       1.0,
+       55.0,
+       39.0
+      ],
+      [
+       185.0,
+       60.0,
+       230.0,
+       119.0
+      ],
+      [
+       19.0,
+       66.0,
+       63.0,
+       113.0
+      ]
+     ]
+    }
+   ],
+   "wall_s": 41.12,
+   "control": {
+    "same_route": true,
+    "same_answer_boxes": true
+   }
+  }
+ ]
+}
