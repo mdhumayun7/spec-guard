@@ -1,0 +1,1052 @@
+{
+ "commit": "d0b0ab7",
+ "cold_start_s": {
+  "coder_qwen_s": 8.43,
+  "coder_deepseek_s": 8.09,
+  "coders_s": 16.53,
+  "perception_s": 0.01,
+  "total_s": 16.54
+ },
+ "n": 50,
+ "summary": {
+  "parity_execution": 50,
+  "parity_b0": 50,
+  "live_program_same_text": 38,
+  "decision_agrees": 47
+ },
+ "end_to_end_ms": {
+  "mean": 7051.6,
+  "median": 4637.4,
+  "n": 50
+ },
+ "stages_ms": {
+  "detector only": {
+   "mean": 281.6,
+   "median": 281.9,
+   "n": 50
+  },
+  "execution": {
+   "mean": 375.5,
+   "median": 280.1,
+   "n": 50
+  },
+  "program": {
+   "mean": 3840.1,
+   "median": 2121.1,
+   "n": 50
+  },
+  "test execution": {
+   "mean": 328.2,
+   "median": 276.6,
+   "n": 50
+  },
+  "test generation": {
+   "mean": 2225.7,
+   "median": 1673.8,
+   "n": 50
+  }
+ },
+ "peak_gpu_mib_max": 54255,
+ "records": [
+  {
+   "index": 59,
+   "query": "white dog",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 43189.5,
+   "stages_ms": {
+    "program": 28623.2,
+    "execution": 237.4,
+    "test generation": 13866.1,
+    "test execution": 234.7,
+    "detector only": 227.2
+   },
+   "peak_gpu_mib": 48561
+  },
+  {
+   "index": 162,
+   "query": "bottom pizza",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": false,
+   "total_ms": 6706.5,
+   "stages_ms": {
+    "program": 1641.8,
+    "execution": 233.9,
+    "test generation": 1730.2,
+    "test execution": 2872.1,
+    "detector only": 227.8
+   },
+   "peak_gpu_mib": 52838
+  },
+  {
+   "index": 210,
+   "query": "half a sub on right",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": false,
+   "total_ms": 16901.7,
+   "stages_ms": {
+    "program": 2972.5,
+    "execution": 228.0,
+    "test generation": 13202.8,
+    "test execution": 269.6,
+    "detector only": 227.5
+   },
+   "peak_gpu_mib": 52928
+  },
+  {
+   "index": 482,
+   "query": "blue suitcase beneath window",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 22369.8,
+   "stages_ms": {
+    "program": 18957.8,
+    "execution": 544.6,
+    "test generation": 2374.5,
+    "test execution": 267.5,
+    "detector only": 224.4
+   },
+   "peak_gpu_mib": 54252
+  },
+  {
+   "index": 544,
+   "query": "girafe right",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 5493.3,
+   "stages_ms": {
+    "program": 2766.7,
+    "execution": 231.6,
+    "test generation": 1997.5,
+    "test execution": 271.9,
+    "detector only": 224.7
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 710,
+   "query": "wedgeshaped thing in the orange bin",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": false,
+   "total_ms": 27057.2,
+   "stages_ms": {
+    "program": 17849.2,
+    "execution": 232.7,
+    "test generation": 8506.7,
+    "test execution": 229.9,
+    "detector only": 237.9
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 731,
+   "query": "right bed",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 3861.0,
+   "stages_ms": {
+    "program": 1969.9,
+    "execution": 231.6,
+    "test generation": 1201.3,
+    "test execution": 232.3,
+    "detector only": 224.5
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 738,
+   "query": "right bed",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4331.8,
+   "stages_ms": {
+    "program": 1969.3,
+    "execution": 226.5,
+    "test generation": 1684.0,
+    "test execution": 225.9,
+    "detector only": 225.5
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 845,
+   "query": "11 oclock",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 3571.3,
+   "stages_ms": {
+    "program": 959.9,
+    "execution": 0.4,
+    "test generation": 2159.9,
+    "test execution": 225.7,
+    "detector only": 225.1
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 869,
+   "query": "triple vodka",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4624.0,
+   "stages_ms": {
+    "program": 1721.8,
+    "execution": 229.7,
+    "test generation": 2213.4,
+    "test execution": 227.1,
+    "detector only": 231.4
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 1269,
+   "query": "top most circle",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4085.1,
+   "stages_ms": {
+    "program": 1919.2,
+    "execution": 230.1,
+    "test generation": 1480.2,
+    "test execution": 226.5,
+    "detector only": 227.8
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 1350,
+   "query": "bottom right of frame dark spot sofa",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": false,
+   "total_ms": 6435.0,
+   "stages_ms": {
+    "program": 3016.6,
+    "execution": 227.9,
+    "test generation": 2651.0,
+    "test execution": 310.9,
+    "detector only": 228.1
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 1414,
+   "query": "cow",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4716.0,
+   "stages_ms": {
+    "program": 2268.4,
+    "execution": 230.1,
+    "test generation": 1758.4,
+    "test execution": 229.2,
+    "detector only": 229.3
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 1456,
+   "query": "right elephant",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 3720.2,
+   "stages_ms": {
+    "program": 1999.7,
+    "execution": 230.6,
+    "test generation": 1027.4,
+    "test execution": 227.8,
+    "detector only": 233.9
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 1584,
+   "query": "front pizza",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": false,
+   "total_ms": 4738.3,
+   "stages_ms": {
+    "program": 1848.9,
+    "execution": 355.4,
+    "test generation": 2018.9,
+    "test execution": 273.1,
+    "detector only": 241.4
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 1598,
+   "query": "sandwhich left closestb to us",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4650.7,
+   "stages_ms": {
+    "program": 2134.3,
+    "execution": 312.2,
+    "test generation": 1686.2,
+    "test execution": 272.0,
+    "detector only": 245.3
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 1756,
+   "query": "bear in white to right of front one in pink",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 12539.4,
+   "stages_ms": {
+    "program": 9759.8,
+    "execution": 229.2,
+    "test generation": 2067.7,
+    "test execution": 230.5,
+    "detector only": 251.4
+   },
+   "peak_gpu_mib": 54255
+  },
+  {
+   "index": 1818,
+   "query": "lower girraff",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": false,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4659.9,
+   "stages_ms": {
+    "program": 2202.3,
+    "execution": 233.8,
+    "test generation": 1688.8,
+    "test execution": 276.6,
+    "detector only": 257.9
+   },
+   "peak_gpu_mib": 54252
+  },
+  {
+   "index": 1933,
+   "query": "cat on left",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4336.8,
+   "stages_ms": {
+    "program": 2186.6,
+    "execution": 234.3,
+    "test generation": 1380.2,
+    "test execution": 274.1,
+    "detector only": 261.0
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2026,
+   "query": "left bear",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 3715.9,
+   "stages_ms": {
+    "program": 1983.5,
+    "execution": 237.0,
+    "test generation": 1003.7,
+    "test execution": 233.1,
+    "detector only": 258.1
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2038,
+   "query": "bowl of carrots",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4115.7,
+   "stages_ms": {
+    "program": 1597.4,
+    "execution": 243.5,
+    "test generation": 1734.4,
+    "test execution": 276.7,
+    "detector only": 263.3
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2132,
+   "query": "front donut",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 3782.4,
+   "stages_ms": {
+    "program": 1753.6,
+    "execution": 354.9,
+    "test generation": 1127.4,
+    "test execution": 278.4,
+    "detector only": 267.5
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2144,
+   "query": "couch",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": false,
+   "total_ms": 3609.2,
+   "stages_ms": {
+    "program": 1470.6,
+    "execution": 252.6,
+    "test generation": 1334.8,
+    "test execution": 246.0,
+    "detector only": 304.5
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2226,
+   "query": "bottom slice of banana",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4144.4,
+   "stages_ms": {
+    "program": 2164.2,
+    "execution": 252.6,
+    "test generation": 1155.9,
+    "test execution": 289.6,
+    "detector only": 281.6
+   },
+   "peak_gpu_mib": 54252
+  },
+  {
+   "index": 2266,
+   "query": "left train",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4708.5,
+   "stages_ms": {
+    "program": 2186.6,
+    "execution": 256.1,
+    "test generation": 1662.4,
+    "test execution": 294.1,
+    "detector only": 308.7
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2293,
+   "query": "front apples",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 8765.8,
+   "stages_ms": {
+    "program": 1689.7,
+    "execution": 4512.6,
+    "test generation": 1972.3,
+    "test execution": 300.8,
+    "detector only": 289.8
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2370,
+   "query": "broc at 5 oclock",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4119.5,
+   "stages_ms": {
+    "program": 1803.9,
+    "execution": 280.2,
+    "test generation": 1405.1,
+    "test execution": 306.7,
+    "detector only": 323.0
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 2372,
+   "query": "broccoli in bottom middle biggest piece",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": false,
+   "total_ms": 23043.5,
+   "stages_ms": {
+    "program": 19972.4,
+    "execution": 237.3,
+    "test generation": 2224.4,
+    "test execution": 331.1,
+    "detector only": 277.4
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 2391,
+   "query": "animal",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": false,
+   "total_ms": 3349.0,
+   "stages_ms": {
+    "program": 1652.0,
+    "execution": 336.1,
+    "test generation": 824.9,
+    "test execution": 256.6,
+    "detector only": 278.9
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2459,
+   "query": "bottle on left with red lable",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": false,
+   "total_ms": 6701.1,
+   "stages_ms": {
+    "program": 3139.5,
+    "execution": 1022.0,
+    "test generation": 1995.7,
+    "test execution": 260.9,
+    "detector only": 282.1
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 2484,
+   "query": "left chair",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4176.6,
+   "stages_ms": {
+    "program": 1996.6,
+    "execution": 267.6,
+    "test generation": 1359.3,
+    "test execution": 265.7,
+    "detector only": 286.9
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2538,
+   "query": "first portolet on left",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4991.5,
+   "stages_ms": {
+    "program": 2240.5,
+    "execution": 280.1,
+    "test generation": 1916.4,
+    "test execution": 269.9,
+    "detector only": 284.0
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 2553,
+   "query": "right remote control",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4833.9,
+   "stages_ms": {
+    "program": 2220.6,
+    "execution": 280.8,
+    "test generation": 1691.4,
+    "test execution": 338.0,
+    "detector only": 302.0
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2764,
+   "query": "tv",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 3962.7,
+   "stages_ms": {
+    "program": 1615.0,
+    "execution": 274.5,
+    "test generation": 1485.8,
+    "test execution": 287.8,
+    "detector only": 299.1
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 2951,
+   "query": "the one on top",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 3984.2,
+   "stages_ms": {
+    "program": 2003.1,
+    "execution": 290.9,
+    "test generation": 1104.5,
+    "test execution": 288.3,
+    "detector only": 296.9
+   },
+   "peak_gpu_mib": 54252
+  },
+  {
+   "index": 3050,
+   "query": "front bottom bed",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": false,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4259.1,
+   "stages_ms": {
+    "program": 2207.0,
+    "execution": 292.6,
+    "test generation": 1109.4,
+    "test execution": 343.6,
+    "detector only": 305.9
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 3177,
+   "query": "adult sheep in center at back of pen",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 5641.4,
+   "stages_ms": {
+    "program": 2410.8,
+    "execution": 291.0,
+    "test generation": 1992.5,
+    "test execution": 439.3,
+    "detector only": 507.2
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 3244,
+   "query": "animal looking forward",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 3940.6,
+   "stages_ms": {
+    "program": 1756.8,
+    "execution": 287.0,
+    "test generation": 1256.3,
+    "test execution": 344.4,
+    "detector only": 295.5
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 3289,
+   "query": "microwave",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": false,
+   "total_ms": 3893.4,
+   "stages_ms": {
+    "program": 1763.8,
+    "execution": 288.7,
+    "test generation": 1207.8,
+    "test execution": 317.6,
+    "detector only": 314.9
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 3391,
+   "query": "far left elephant",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4715.6,
+   "stages_ms": {
+    "program": 2036.0,
+    "execution": 315.3,
+    "test generation": 1688.4,
+    "test execution": 343.9,
+    "detector only": 331.5
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 3879,
+   "query": "right plane",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4516.0,
+   "stages_ms": {
+    "program": 1996.0,
+    "execution": 321.4,
+    "test generation": 1512.4,
+    "test execution": 360.9,
+    "detector only": 324.5
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 3922,
+   "query": "sculpture far right front",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 5029.9,
+   "stages_ms": {
+    "program": 2408.2,
+    "execution": 323.3,
+    "test generation": 1663.7,
+    "test execution": 312.9,
+    "detector only": 321.2
+   },
+   "peak_gpu_mib": 54252
+  },
+  {
+   "index": 4144,
+   "query": "right one",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 3412.6,
+   "stages_ms": {
+    "program": 1599.5,
+    "execution": 308.6,
+    "test generation": 825.5,
+    "test execution": 343.4,
+    "detector only": 335.2
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 4164,
+   "query": "bananas top right",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 5761.5,
+   "stages_ms": {
+    "program": 2843.1,
+    "execution": 341.3,
+    "test generation": 1936.6,
+    "test execution": 327.5,
+    "detector only": 312.4
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 4262,
+   "query": "bowl front left side",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": true,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 6096.1,
+   "stages_ms": {
+    "program": 3768.7,
+    "execution": 308.5,
+    "test generation": 1361.3,
+    "test execution": 339.0,
+    "detector only": 317.8
+   },
+   "peak_gpu_mib": 54252
+  },
+  {
+   "index": 4396,
+   "query": "suitcase bottom right",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "program_fail",
+   "archived_test_outcome": "program_fail",
+   "live_program_same_text": true,
+   "total_ms": 4522.2,
+   "stages_ms": {
+    "program": 2293.7,
+    "execution": 346.6,
+    "test generation": 1563.2,
+    "test execution": 0.0,
+    "detector only": 318.0
+   },
+   "peak_gpu_mib": 54251
+  },
+  {
+   "index": 4486,
+   "query": "small gray plan in front",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": true,
+   "total_ms": 4166.3,
+   "stages_ms": {
+    "program": 1724.4,
+    "execution": 298.7,
+    "test generation": 1484.7,
+    "test execution": 309.2,
+    "detector only": 348.9
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 4500,
+   "query": "center piece of sandwich showing yellow egg salad",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "program_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": false,
+   "total_ms": 7234.1,
+   "stages_ms": {
+    "program": 4482.8,
+    "execution": 350.7,
+    "test generation": 2065.4,
+    "test execution": 0.0,
+    "detector only": 334.5
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 4688,
+   "query": "the giraffe on the right",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": false,
+   "archived_routed": false,
+   "live_test_outcome": "pass",
+   "archived_test_outcome": "pass",
+   "live_program_same_text": true,
+   "total_ms": 4955.6,
+   "stages_ms": {
+    "program": 2349.1,
+    "execution": 319.7,
+    "test generation": 1563.7,
+    "test execution": 396.0,
+    "detector only": 326.5
+   },
+   "peak_gpu_mib": 54253
+  },
+  {
+   "index": 4963,
+   "query": "elephant closest on right",
+   "parity_execution": true,
+   "parity_b0": true,
+   "live_routed": true,
+   "archived_routed": true,
+   "live_test_outcome": "assert_fail",
+   "archived_test_outcome": "assert_fail",
+   "live_program_same_text": false,
+   "total_ms": 4446.4,
+   "stages_ms": {
+    "program": 2107.8,
+    "execution": 321.1,
+    "test generation": 1358.7,
+    "test execution": 330.1,
+    "detector only": 328.1
+   },
+   "peak_gpu_mib": 54252
+  }
+ ]
+}

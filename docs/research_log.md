@@ -1631,3 +1631,67 @@ run once after the commit in the background (stdout archived). Control C-E29 pas
 DeepSeek router 63.71 against 63.45 for the Qwen router on all template rows (+0.25, -1.14 to
 +1.61), although DeepSeek alone is 26 points lower on ordinals. Details in docs/experiments.md
 (E29 result). Next: deployment D1 (roadmap Section 16.7), then the literature check.
+
+## 2026-11-21 - D1: live demo service (roadmap Section 16)
+
+FastAPI service with its own interface (deploy/, configs/deploy.yaml; branch d1-ui, merged by
+fast-forward into main). Installed into the specguard environment with its own interpreter: nine
+new packages (fastapi 0.162.5, the last release for Python 3.10), no existing package changed;
+torch 2.11.0+cu128 and transformers 5.17.0 unchanged. Offline start-up control: 77 of 77 archived
+accuracies recomputed from the row records (14 Spec-Guard values of E23 and E24, 63 E18 post-D34
+program records); all five RefCOCO-family splits joined to COCO images with no query mismatch.
+RefCOCO parity control (job 33913, 50 testB rows, seed 4, code d0b0ab7): archived E24 programs
+executed by the demo 50 of 50, detector-only answer against E14 50 of 50; regenerated programs
+38 of 50 and live decisions 47 of 50 reported (D28); latency 7.05 s mean, 4.64 s median; peak GPU
+54,255 MiB with Qwen2.5-Coder-7B and DeepSeek-Coder-V2-Lite. Job 33915 (duplicate) cancelled by
+hand. Model names in the demo corrected to the checkpoints run (facebook/sam3, Depth Anything V2
+Large). Live use on a group photograph: "the old man" fails on SAM 3 (no detection at 0.40;
+top-1 at 0.0 is another person), while ordinal queries succeed; the interface explains such
+failures and shows the detector's top five candidates. Next: OpenRef bench (deploy/run_d1_bench.sh,
+with the demo stopped), push and tag d1-live, then the literature check.
+
+## 2026-11-22 - D1: OpenRef latency and parity bench; recorded runs for the public showcase
+
+deploy/run_d1_bench.sh at code 726f184 on one H100 NVL shard allocation, 100 fixed E28 test rows
+(25 per query type, seed 4). Parity with the archived E28 run: route 100 of 100, route-T answer
+boxes 50 of 50, normaliser line 92 of 100 (the 8 differing lines are multi-target and single-target
+rows, each still routed as archived; generated text is reported, not required to match, D28). The
+control passed. End to end 2,957 / 2,114 ms (mean / median), Qwen3-VL-8B 5,748 / 2,363 ms on the
+same rows, peak GPU memory 40,950 MiB, cold start 14.39 s. Table: results/tables/d1_latency.md.
+
+deploy/record_runs.py recorded 48 runs of the live service (examples and one group photograph,
+both task modes; H100 NVL, Qwen3-VL-8B loaded), 0 errors, for the static public showcase
+(deploy/export_static.py, 854 MiB). The recording was split across two folders by a folder move
+during the run; the 13 files were moved into place after a check of each request against the index.
+
+## 2026-11-22 to 2026-11-23 - E30: the registered router on gRefCOCO (registered ee000bc, tag e30-e31-registered)
+
+Two 2026 comparison benchmarks registered before any job (D40): E30 gRefCOCO testA and testB, E31
+Ref-Adv-s. E31 deferred: its manifest check stopped at row 432 (box and normalised box disagree).
+E30 smoke run passed (job 33935); amendment 1 (out-of-memory rule, resume check, testB after testA);
+its 47-shard part was not applied (correction recorded). Watcher scripts/e30_watch.sh submitted and
+resubmitted the shards; scripts/e30_after_testA.sh ran the testA analysis once when testA was complete.
+A second watcher started too early submitted a duplicate testA shard-1 job (33940); it was cancelled
+while pending and wrote nothing.
+
+Control passed on both splits (every row one record, 0 errors). testA, router against Qwen3-VL-8B:
+sample F1 43.14 against 53.08 (H3 falsified, -9.94); no-target accuracy 30.69 against 0.72 (H1 holds,
++29.97, +28.54 to +31.44); multiple-target F1 43.91 against 53.28 (H2 falsified); single-target 51.36
+against 92.16. testB repeats the pattern (no-target +27.67). Below every published 2026 system on F1
+(VGE 80.6, zero-shot Qwen3.5-9B 71.1, Groma 52.6, not same-run). Table results/tables/e30.md;
+details in docs/experiments.md (E30 result).
+
+## 2026-11-23 - E31, E32 and E33 (registered e6c2817, tag e31-e33-registered)
+
+Registered before any job: E31 amendment 1 (Ref-Adv-s tolerance 2.5, clip; largest deviation found
+2.40), E32 (empty if the router is empty, else Qwen3-VL-8B; confirmation on 4,000 untouched gRefCOCO
+train expressions; val not used, it has no single-target row), E33 (one prompt sentence allowing an
+empty answer). Watcher scripts/e31_e33_watch.sh; one job slot lent to the account's other user (hold
+until 11:30); three E31 jobs cancelled on node1 while the other user's job waited for it, resumed from
+their files. Analyses ran once at 21:27; control passed everywhere (E31: 1 error of 1,142).
+
+E32 H1 falsified: rule below Qwen3-VL-8B, -4.20 (-5.25, -3.17); H2 holds (+13.85 over the router). The
+router answers empty on 17.5% of target-present rows. E33 H1 holds on testA (router above the S1E
+prompt on no-target accuracy, +17.63) and H2 holds (S1E +12.34 over S1, no cost where a target exists).
+E31 H1 holds (Spec-Guard +6.83 over its program; +2.63 over B0) and H2 holds (Qwen3-VL-8B +24.78).
+Tables results/tables/e32_e33.md and e31.md; details in docs/experiments.md.

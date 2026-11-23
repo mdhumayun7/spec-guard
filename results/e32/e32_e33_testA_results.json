@@ -1,0 +1,251 @@
+{
+ "split": "testA",
+ "role": "post hoc (the rule was proposed after E30 testA and testB were seen)",
+ "control": {
+  "metric_self_test": "passed",
+  "rows": 19200,
+  "e30_missing": 0,
+  "e30_errors": 0,
+  "e33_present": true,
+  "e33_missing": 0,
+  "e33_errors": 0,
+  "passed": true
+ },
+ "scores": {
+  "router": {
+   "all": {
+    "n": 19200,
+    "sample_f1": 43.14,
+    "exact_set": 31.23
+   },
+   "none": {
+    "n": 4448,
+    "sample_f1": 30.69,
+    "exact_set": 30.69
+   },
+   "present": {
+    "n": 14752,
+    "sample_f1": 46.9,
+    "exact_set": 31.39
+   },
+   "single": {
+    "n": 5917,
+    "sample_f1": 51.36,
+    "exact_set": 50.01
+   },
+   "multiple": {
+    "n": 8835,
+    "sample_f1": 43.91,
+    "exact_set": 18.92
+   }
+  },
+  "vlm": {
+   "all": {
+    "n": 19200,
+    "sample_f1": 53.08,
+    "exact_set": 28.74
+   },
+   "none": {
+    "n": 4448,
+    "sample_f1": 0.72,
+    "exact_set": 0.72
+   },
+   "present": {
+    "n": 14752,
+    "sample_f1": 68.87,
+    "exact_set": 37.19
+   },
+   "single": {
+    "n": 5917,
+    "sample_f1": 92.16,
+    "exact_set": 92.16
+   },
+   "multiple": {
+    "n": 8835,
+    "sample_f1": 53.28,
+    "exact_set": 0.38
+   }
+  },
+  "C": {
+   "all": {
+    "n": 19200,
+    "sample_f1": 51.89,
+    "exact_set": 33.71
+   },
+   "none": {
+    "n": 4448,
+    "sample_f1": 30.87,
+    "exact_set": 30.87
+   },
+   "present": {
+    "n": 14752,
+    "sample_f1": 58.22,
+    "exact_set": 34.57
+   },
+   "single": {
+    "n": 5917,
+    "sample_f1": 85.74,
+    "exact_set": 85.74
+   },
+   "multiple": {
+    "n": 8835,
+    "sample_f1": 39.8,
+    "exact_set": 0.31
+   }
+  },
+  "vlm_e": {
+   "all": {
+    "n": 19200,
+    "sample_f1": 56.34,
+    "exact_set": 31.95
+   },
+   "none": {
+    "n": 4448,
+    "sample_f1": 13.06,
+    "exact_set": 13.06
+   },
+   "present": {
+    "n": 14752,
+    "sample_f1": 69.39,
+    "exact_set": 37.65
+   },
+   "single": {
+    "n": 5917,
+    "sample_f1": 92.04,
+    "exact_set": 92.04
+   },
+   "multiple": {
+    "n": 8835,
+    "sample_f1": 54.23,
+    "exact_set": 1.22
+   }
+  },
+  "C_e": {
+   "all": {
+    "n": 19200,
+    "sample_f1": 53.29,
+    "exact_set": 35.07
+   },
+   "none": {
+    "n": 4448,
+    "sample_f1": 35.36,
+    "exact_set": 35.36
+   },
+   "present": {
+    "n": 14752,
+    "sample_f1": 58.69,
+    "exact_set": 34.98
+   },
+   "single": {
+    "n": 5917,
+    "sample_f1": 85.7,
+    "exact_set": 85.7
+   },
+   "multiple": {
+    "n": 8835,
+    "sample_f1": 40.6,
+    "exact_set": 1.01
+   }
+  },
+  "vlm_e_strict": {
+   "all": {
+    "n": 19200,
+    "sample_f1": 56.34,
+    "exact_set": 31.95
+   },
+   "none": {
+    "n": 4448,
+    "sample_f1": 13.06,
+    "exact_set": 13.06
+   },
+   "present": {
+    "n": 14752,
+    "sample_f1": 69.39,
+    "exact_set": 37.65
+   },
+   "single": {
+    "n": 5917,
+    "sample_f1": 92.04,
+    "exact_set": 92.04
+   },
+   "multiple": {
+    "n": 8835,
+    "sample_f1": 54.23,
+    "exact_set": 1.22
+   }
+  }
+ },
+ "router_empty_rate": {
+  "all": 20.84,
+  "none": 30.69,
+  "present": 17.88,
+  "single": 7.99,
+  "multiple": 24.49
+ },
+ "hypotheses": {
+  "E32 H1 C above vlm, sample F1, all rows": {
+   "diff": -1.2,
+   "ci95": [
+    -1.98,
+    -0.35
+   ],
+   "holds": false
+  },
+  "E32 H2 C above router, sample F1, all rows": {
+   "diff": 8.75,
+   "ci95": [
+    7.91,
+    9.6
+   ],
+   "holds": true
+  },
+  "E32 reported: C minus vlm, sample F1, target-present rows": {
+   "diff": -10.65,
+   "ci95": [
+    -11.14,
+    -10.14
+   ],
+   "holds": false
+  },
+  "E32 reported: C minus vlm, no-target accuracy": {
+   "diff": 30.15,
+   "ci95": [
+    28.74,
+    31.59
+   ],
+   "holds": true
+  },
+  "E33 H1 router above vlm_e, no-target accuracy": {
+   "diff": 17.63,
+   "ci95": [
+    16.11,
+    19.22
+   ],
+   "holds": true
+  },
+  "E33 H2 vlm_e above vlm, no-target accuracy": {
+   "diff": 12.34,
+   "ci95": [
+    11.31,
+    13.37
+   ],
+   "holds": true
+  },
+  "E33 reported: vlm_e minus vlm, sample F1, target-present rows": {
+   "diff": 0.52,
+   "ci95": [
+    0.33,
+    0.72
+   ],
+   "holds": true
+  },
+  "E33 reported: C_e minus vlm_e, sample F1, all rows": {
+   "diff": -3.05,
+   "ci95": [
+    -3.76,
+    -2.35
+   ],
+   "holds": false
+  }
+ }
+}

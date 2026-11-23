@@ -1,0 +1,408 @@
+{
+ "service": {
+  "gpu": {
+   "name": "NVIDIA H100 NVL",
+   "allocated_mib": 61243
+  },
+  "commit": "4614994",
+  "vlm": true,
+  "coders": [
+   "deepseek",
+   "qwen"
+  ]
+ },
+ "recorded_at": "2026-11-22 00:10:22 +0530",
+ "photos": [
+  {
+   "key": "group_photo",
+   "title": "Group photograph, SVNIT",
+   "file": "/home/mazaveri/hpc-prog/humayun/demo_photos/group_photo.jpg"
+  }
+ ],
+ "runs": [
+  {
+   "file": "000.json",
+   "image_kind": "example",
+   "image": "test:ordinal:00000",
+   "mode": "openref",
+   "query": "from left {fifth} column from top {first} person",
+   "error": null
+  },
+  {
+   "file": "001.json",
+   "image_kind": "example",
+   "image": "test:ordinal:00000",
+   "mode": "refcoco",
+   "query": "from left {fifth} column from top {first} person",
+   "error": null
+  },
+  {
+   "file": "002.json",
+   "image_kind": "example",
+   "image": "test:ordinal:00000#P4",
+   "mode": "openref",
+   "query": "the topmost person of the fifth column from the left",
+   "error": null
+  },
+  {
+   "file": "003.json",
+   "image_kind": "example",
+   "image": "test:ordinal:00000#P4",
+   "mode": "refcoco",
+   "query": "the topmost person of the fifth column from the left",
+   "error": null
+  },
+  {
+   "file": "004.json",
+   "image_kind": "example",
+   "image": "test:multi:00000",
+   "mode": "openref",
+   "query": "bus",
+   "error": null
+  },
+  {
+   "file": "005.json",
+   "image_kind": "example",
+   "image": "test:multi:00000",
+   "mode": "refcoco",
+   "query": "bus",
+   "error": null
+  },
+  {
+   "file": "006.json",
+   "image_kind": "example",
+   "image": "test:single:00000",
+   "mode": "openref",
+   "query": "brown car",
+   "error": null
+  },
+  {
+   "file": "007.json",
+   "image_kind": "example",
+   "image": "test:single:00000",
+   "mode": "refcoco",
+   "query": "brown car",
+   "error": null
+  },
+  {
+   "file": "008.json",
+   "image_kind": "rcexample",
+   "image": "refcoco_testB:2",
+   "mode": "openref",
+   "query": "black van in front of cab",
+   "error": null
+  },
+  {
+   "file": "009.json",
+   "image_kind": "rcexample",
+   "image": "refcoco_testB:2",
+   "mode": "refcoco",
+   "query": "black van in front of cab",
+   "error": null
+  },
+  {
+   "file": "010.json",
+   "image_kind": "rcexample",
+   "image": "refcoco_testB:3",
+   "mode": "openref",
+   "query": "taxi",
+   "error": null
+  },
+  {
+   "file": "011.json",
+   "image_kind": "rcexample",
+   "image": "refcoco_testB:3",
+   "mode": "refcoco",
+   "query": "taxi",
+   "error": null
+  },
+  {
+   "file": "012.json",
+   "image_kind": "rcexample",
+   "image": "refcocop_testB:0",
+   "mode": "openref",
+   "query": "large dark item next to car",
+   "error": null
+  },
+  {
+   "file": "013.json",
+   "image_kind": "rcexample",
+   "image": "refcocop_testB:0",
+   "mode": "refcoco",
+   "query": "large dark item next to car",
+   "error": null
+  },
+  {
+   "file": "014.json",
+   "image_kind": "rcexample",
+   "image": "refcocop_testB:3",
+   "mode": "openref",
+   "query": "taxi",
+   "error": null
+  },
+  {
+   "file": "015.json",
+   "image_kind": "rcexample",
+   "image": "refcocop_testB:3",
+   "mode": "refcoco",
+   "query": "taxi",
+   "error": null
+  },
+  {
+   "file": "016.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "man holding the framed photo",
+   "error": null
+  },
+  {
+   "file": "017.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "man holding the framed photo",
+   "error": null
+  },
+  {
+   "file": "018.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "framed photo",
+   "error": null
+  },
+  {
+   "file": "019.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "framed photo",
+   "error": null
+  },
+  {
+   "file": "020.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "bouquet of flowers",
+   "error": null
+  },
+  {
+   "file": "021.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "bouquet of flowers",
+   "error": null
+  },
+  {
+   "file": "022.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "man holding the flowers",
+   "error": null
+  },
+  {
+   "file": "023.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "man holding the flowers",
+   "error": null
+  },
+  {
+   "file": "024.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "man with grey hair and glasses",
+   "error": null
+  },
+  {
+   "file": "025.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "man with grey hair and glasses",
+   "error": null
+  },
+  {
+   "file": "026.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "man on the far left",
+   "error": null
+  },
+  {
+   "file": "027.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "man on the far left",
+   "error": null
+  },
+  {
+   "file": "028.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "man in the front on the right",
+   "error": null
+  },
+  {
+   "file": "029.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "man in the front on the right",
+   "error": null
+  },
+  {
+   "file": "030.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "certificate",
+   "error": null
+  },
+  {
+   "file": "031.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "certificate",
+   "error": null
+  },
+  {
+   "file": "032.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "framed certificate on the wall",
+   "error": null
+  },
+  {
+   "file": "033.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "framed certificate on the wall",
+   "error": null
+  },
+  {
+   "file": "034.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "gold trophy",
+   "error": null
+  },
+  {
+   "file": "035.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "gold trophy",
+   "error": null
+  },
+  {
+   "file": "036.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "cardboard boxes on top of the cupboard",
+   "error": null
+  },
+  {
+   "file": "037.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "cardboard boxes on top of the cupboard",
+   "error": null
+  },
+  {
+   "file": "038.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "person",
+   "error": null
+  },
+  {
+   "file": "039.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "person",
+   "error": null
+  },
+  {
+   "file": "040.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "the first person from the left",
+   "error": null
+  },
+  {
+   "file": "041.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "the first person from the left",
+   "error": null
+  },
+  {
+   "file": "042.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "the second person from the left",
+   "error": null
+  },
+  {
+   "file": "043.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "the second person from the left",
+   "error": null
+  },
+  {
+   "file": "044.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "the third person from the left",
+   "error": null
+  },
+  {
+   "file": "045.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "the third person from the left",
+   "error": null
+  },
+  {
+   "file": "046.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "openref",
+   "query": "the first person from the right",
+   "error": null
+  },
+  {
+   "file": "047.json",
+   "image_kind": "photo",
+   "image": "group_photo",
+   "mode": "refcoco",
+   "query": "the first person from the right",
+   "error": null
+  }
+ ]
+}
