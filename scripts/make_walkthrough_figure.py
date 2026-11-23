@@ -245,12 +245,13 @@ def build(c, cols):
     vb = (r.get("vlm") or {}).get("boxes") or []
     if c["gt"]:
         best = lambda bs: max((iou(b, g) for b in bs for g in c["gt"]), default=0.0)
-        ans += [(f"system (blue): IoU {best(r['answer_boxes']):.2f}", FS - 0.5, INK, None, 0),
-                (f"Qwen3-VL-8B (green): IoU {best(vb):.2f}", FS - 0.5, INK, None, 0)]
+        extra = [(f"system (blue): IoU {best(r['answer_boxes']):.2f}", INK),
+                 (f"Qwen3-VL-8B (green): IoU {best(vb):.2f}", INK)]
     else:
-        ans += [("no target in the image", FS - 0.5, MUTED, None, 0),
-                (f"system (blue): {len(r['answer_boxes'])} boxes", FS - 0.5, INK, None, 0),
-                (f"Qwen3-VL-8B (green): {len(vb)} box{'es' if len(vb) != 1 else ''}", FS - 0.5, INK, None, 0)]
+        extra = [("no target in the image", MUTED),
+                 (f"system (blue): {len(r['answer_boxes'])} boxes", INK),
+                 (f"Qwen3-VL-8B (green): {len(vb)} box{'es' if len(vb) != 1 else ''}", INK)]
+    ans += [(x, FS - 0.5, col, None, 0) for t, col in extra for x in textwrap.wrap(t, wa)]
     return left, prog, code, thead, tcode, items, ans
 
 
@@ -293,6 +294,20 @@ def zoom_region(c):
     X0 = min(max(cx - cw / 2, 0), W - cw)
     Y0 = min(max(cy - chh / 2, 0), H - chh)
     return (X0, Y0, X0 + cw, Y0 + chh), True
+
+
+IMAGES = {}
+
+
+def resolve_images(d):
+    """image paths by the runner's own rule (scripts/walkthrough_run.py cases()); the run JSON does not store them"""
+    sys.path.insert(0, str(REPO / "deploy"))
+    from pipeline import load_config
+    from walkthrough_run import cases
+    for c in cases(load_config()):
+        IMAGES[c["key"]] = c["image"]
+        run = next(x for x in d["cases"] if x["key"] == c["key"])
+        assert run["id"] == c["id"] and run["query"] == c["query"], (c["key"], run["id"], c["id"])
 
 
 def draw_group(d, keys, name, prev):
@@ -348,11 +363,14 @@ def draw_group(d, keys, name, prev):
     for i, (c, s, h, left, prog, code, thead, tcode, items, ans) in enumerate(rows):
         r = c["response"]
         W, H = c["image_size"]
-        path = prev.get(c["key"], c.get("image"))
+        path = prev.get(c["key"]) or c.get("image") or IMAGES.get(c["key"])
         try:
             img = Image.open(path).convert("RGB")
-        except Exception:
+        except Exception as ex:
+            if not prev:          # the figure itself never draws a placeholder
+                raise SystemExit(f"[FATAL] image of case {c['key']} not readable: {path!r} ({type(ex).__name__})")
             img = Image.new("RGB", (W, H), "#e9e8e4")
+        assert img.size[0] * H == img.size[1] * W or prev, (c["key"], img.size, (W, H))   # same image as the run
         f = img.size[0] / W
         t = ax.text(MX, y, f"({LETTER[c['key']]}) {TITLES[c['key']]}:", fontsize=TS, color=INK, fontweight="bold", va="top")
         bb = t.get_window_extent(renderer=fig.canvas.get_renderer()).transformed(ax.transData.inverted())
@@ -457,6 +475,7 @@ def main():
     d = json.load(open(SRC))
     assert not a.capped_ok or prev, "--capped-ok is for previews only"
     status = controls(d, a.capped_ok)
+    resolve_images(d)
     for name, keys, _ in GROUPS:
         out, h = draw_group(d, keys, name, prev)
         print(f"controls {status}; written results/figures/{out}.{{pdf,png}} ({WIDTH} x {h:.2f} in)")

@@ -43,7 +43,7 @@ R = REPO / "results"
 SEL = R / "figures/qualitative_v2_selection.json"
 SEED, PER = 4, 2
 RULE = "random.Random(4).sample(sorted eligible ids, 2) per category; see module docstring"
-TITLES = {"a": "(a) No target: router\nanswers nothing; the\nVLM returns a box",
+TITLES = {"a": "(a) No target: router\nanswers nothing,\nVLM returns a box",
           "b": "(b) Several targets:\nrouter returns the\nexact set",
           "c": "(c) Target present:\nrouter answers\nnothing (limit)",
           "d": "(d) Ref-Adv-s: accepted\nprogram right,\nVLM wrong",
@@ -147,13 +147,17 @@ def render():
             ax.set_xlabel(q + ("\n" + note if note else ""), fontsize=6, style="italic", labelpad=2)
             ax.set_xticks([]); ax.set_yticks([])
             if i == 0:
-                ax.set_title(TITLES[c], fontsize=6.4, loc="left", fontweight="bold", pad=3)
+                ax.set_title(" \n \n ", fontsize=6.4, pad=3)      # room for the column title, placed below
     handles = [Line2D([], [], color="black", ls=(0, (3, 3)), lw=1.5, label="ground truth"),
                Line2D([], [], color=COL["sys"], lw=1.5, label="router (a to c) or Spec-Guard (d, e)"),
                Line2D([], [], color=COL["s1"], lw=1.5, label="Qwen3-VL-8B, S1"),
                Line2D([], [], color=COL["s1e"], lw=1.5, ls=(0, (4, 3)), label="Qwen3-VL-8B, S1E")]
     fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=6.4)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.canvas.draw()                            # column titles on one baseline, above the tallest image of row 1
+    top = max(ax.get_position().y1 for ax in axes[0])
+    for j, c in enumerate("abcde"):
+        fig.text(axes[0, j].get_position().x0, top + 0.012, TITLES[c], fontsize=6.4, fontweight="bold", va="bottom", ha="left")
     for ext in ("pdf", "png"):
         fig.savefig(R / f"figures/fig_qualitative_v2.{ext}", dpi=200, bbox_inches="tight")
     print("written results/figures/fig_qualitative_v2.{pdf,png}")
