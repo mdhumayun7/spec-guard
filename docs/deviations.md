@@ -373,3 +373,9 @@ results/e25/d39_stratification.json.
 **Used instead:** In addition, gRefCOCO testA and testB (generalised REC) and the 1,142 released Ref-Adv-s cases.
 **Reason:** The 22 November literature check found 2026 systems reporting on these benchmarks (VGE on gRefCOCO; the Ref-Adv authors and VIRO on Ref-Adv), so they are the only places where the registered systems can be compared with 2026 work on the same samples and metric. No system is tuned on them.
 **Effect on results:** No earlier result changes. New results are reported as E30 and E31 with the published 2026 numbers labelled as not same-run. Licences: gRefCOCO states none on its repository page; Ref-Adv-s is "under its own license" on Hugging Face; both are recorded as unresolved in docs/licences.md and used for research evaluation only.
+
+## D41 - E35 may run on CPU (2026-11-24)
+**Paper / official configuration:** Every job of this project runs on a GPU shard and asserts that a GPU is visible before it starts (roadmap Section 14.0.4).
+**Used instead:** E35 (depth on ground-truth boxes) has a CPU variant, scripts/run_e35_cpu.sh, which requests no GPU and sets E35_DEVICE=cpu; the GPU assertion is replaced by a printed device line. scripts/run_e35.sh, the GPU variant, is unchanged.
+**Reason:** No GPU shard was free on 2026-11-24 and E35 needs only two depth models in inference. The models, checkpoints, wrapper, rows and analysis are identical; only the device differs.
+**Effect on results:** Expected none beyond floating-point differences between CPU and GPU kernels, which can change a choice only where two candidates have near-equal depth. The device is written into results/e35/e35_depth_gt.json ("device"). Unmeasured; if a GPU run is made later, both are reported.

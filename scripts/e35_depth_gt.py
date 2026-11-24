@@ -16,7 +16,8 @@ Correct: the chosen annotation is the target annotation.
 Control (runs before any result is written): same rows for both models; every crop is non-empty; the sign
 convention of each model, read from the depth map of the first image, is near = larger raw value (as job 32875).
 
-Usage (GPU node): python scripts/e35_depth_gt.py  -> results/e35/e35_depth_gt.json
+Usage: python scripts/e35_depth_gt.py  -> results/e35/e35_depth_gt.json
+(GPU by default; E35_DEVICE=cpu runs on CPU, deviation D41)
 """
 import glob
 import json
@@ -84,7 +85,11 @@ def boot(vals, b=B, seed=SEED):
 
 
 def main():
-    assert torch.cuda.is_available(), "no GPU"
+    device = os.environ.get("E35_DEVICE", "cuda:0")
+    if device.startswith("cuda"):
+        assert torch.cuda.is_available(), "no GPU (set E35_DEVICE=cpu to run on CPU, D41)"
+    else:
+        torch.set_num_threads(int(os.environ.get("SLURM_CPUS_PER_TASK", "8")))
     from specguard.tools.legacy.depth import DepthModel
     R = rows()
     assert R, "no eligible rows"
@@ -93,7 +98,7 @@ def main():
     res = {"rows": len(R), "models": {}}
     per_row = {}
     for key, ckpt in MODELS:
-        dm = DepthModel({"depth_model": ckpt, "device": "cuda:0", "depth_center_fraction": 0.5})
+        dm = DepthModel({"depth_model": ckpt, "device": device, "depth_center_fraction": 0.5})
         hits = {"crop": [], "region": [], "crop_flip": [], "region_flip": []}
         chance = []
         sign_checked = False
@@ -123,12 +128,14 @@ def main():
         res["models"][key] = {"checkpoint": ckpt, **{k: boot(v) for k, v in hits.items()}}
         res["chance"] = [100.0 * sum(chance) / len(chance)]
         del dm
-        torch.cuda.empty_cache()
+        if device.startswith("cuda"):
+            torch.cuda.empty_cache()
     a, b = [per_row[r["ref_id"]]["dav2"]["crop"] for r in R], [per_row[r["ref_id"]]["midas"]["crop"] for r in R]
     res["dav2_minus_midas_crop"] = boot([x - y for x, y in zip(a, b)])
     a, b = [per_row[r["ref_id"]]["dav2"]["region"] for r in R], [per_row[r["ref_id"]]["midas"]["region"] for r in R]
     res["dav2_minus_midas_region"] = boot([x - y for x, y in zip(a, b)])
     assert all(set(v) == {"midas", "dav2"} for v in per_row.values()), "rows differ between models"
+    res["device"] = device
     res["control"] = "passed"
     res["note"] = "values are percent: [point, 2.5th, 97.5th]; row bootstrap 2000 draws, seed 0"
     OUT.parent.mkdir(parents=True, exist_ok=True)
