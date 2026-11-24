@@ -2500,3 +2500,38 @@ only 31.44, both 32.31, B0 29.68; accepted programs 45.03% correct at 13.2% cove
 are above either alone in every C5 cell and on Ref-Adv-s; the property test carries most of the gain;
 the whole-image rule adds 0.76 to 0.94 points on top of it. For C1 the program is never correct (D19) and every row is routed,
 so Spec-Guard equals B0.
+
+## E35 - Depth sign and depth ordering on ground-truth boxes, MiDaS against Depth Anything V2 (registered 2026-11-24, before any E35 job)
+
+Purpose. The report's depth figure (Chapter 3) was a September measurement on the 2021-22 stack only (MiDaS,
+ground-truth boxes). The 2026 stack's depth model was checked for sign on one image (job 32875) and Prediction 2
+of the depth model verification (2026-10-29: Depth Anything V2 orders at least as well as MiDaS) was never
+tested, because the earlier test 3 selected among detector candidates. E35 tests both on ground-truth boxes, with
+no detector in the path. It changes no number already reported and decides no method choice. E34 remains the name
+of the calibrated-rejection experiment that was not registered (A1), so this is E35.
+
+Rows. Every RefCOCO testA and RefCOCO+ testA referent whose first expression contains exactly one of a nearness
+word (closest, nearest, closer) or a farness word (farthest, furthest), and whose image holds at least two COCO
+ground-truth annotations of the target's category, none smaller than 8 px on a side (the wrapper returns no depth
+below that). Candidates are those annotations. Nothing is sampled.
+
+Measure. For each model (Intel/dpt-hybrid-midas; depth-anything/Depth-Anything-V2-Large-hf), through the
+unchanged wrapper (src/specguard/tools/legacy/depth.py, inversion included): the candidate chosen as nearest or
+farthest (a) by compute_depth on the cropped patch, the API path, and (b) by depth_of_region on one whole-image
+map; and the same with the sign flipped. Correct means the chosen annotation is the target. Chance is the mean of
+1/n over rows. Intervals: row bootstrap, 2,000 draws, seed 0; the model difference is paired on the same rows.
+
+Hypotheses (crop path primary).
+- H1: for each model, accuracy is above chance (lower bound above the chance value).
+- H2: for each model, accuracy with the sign flipped is below chance (upper bound below the chance value); with
+  H1 this confirms the sign of the wrapper for both checkpoints.
+- H3 (Prediction 2 of 2026-10-29): Depth Anything V2 is at least as accurate as MiDaS. Falsified if the upper
+  bound of DA-V2 minus MiDaS is below zero.
+The region path is reported descriptively.
+
+Control (in scripts/e35_depth_gt.py, before any result is written): the same rows for both models; every crop is
+non-empty; on the first image each model's raw map is larger in the lower third than in the upper third (the
+convention of job 32875).
+
+Run: sbatch --gres=shard:20 scripts/run_e35.sh -> results/e35/e35_depth_gt.json. Figure:
+python scripts/make_report_figures.py depth -> results/figures/fig_report_depth.{pdf,png}.
