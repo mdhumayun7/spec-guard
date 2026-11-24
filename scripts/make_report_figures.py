@@ -3,6 +3,7 @@
 
   python scripts/make_report_figures.py router         -> results/figures/fig_report_router.{pdf,png}
   python scripts/make_report_figures.py ladder         -> results/figures/fig_report_ladder.{pdf,png}
+  python scripts/make_report_figures.py findargs       -> results/figures/fig_report_findargs.{pdf,png}
   python scripts/make_report_figures.py depth          -> results/figures/fig_report_depth.{pdf,png} (reads results/e35)
   python scripts/make_report_figures.py all
 
@@ -171,8 +172,36 @@ def depth():
     save(fig, "fig_report_depth")
 
 
+def findargs():
+    """What reaches the detector: share of find() arguments that are a single word, full splits (Phase 1 programs,
+    results/phase2a_argstats/find_argument_stats.json). Static measurement of program text; no execution."""
+    rows = json.load(open(REPO / "results/phase2a_argstats/find_argument_stats.json"))
+    gens = [("7B", "Qwen2.5-Coder-7B", "o", "#2f6db5"), ("DeepSeek-Coder-V2-Lite", "DeepSeek-Coder-V2-Lite", "s", "#b4621a"),
+            ("Yi-Coder-9B-Chat", "Yi-Coder-9B", "^", "#2e7d4f")]
+    splits = [("refcoco", "RefCOCO testA"), ("refcoco+", "RefCOCO+ testA"), ("refcocog", "RefCOCOg test")]
+    conds = ["C1", "C2", "C3", "C4", "C5"]
+    fig, axes = plt.subplots(1, 3, figsize=(W, 2.1), sharey=True)
+    for ax, (sp, spname) in zip(axes, splits):
+        for g, gname, mk, col in gens:
+            pts = sorted((conds.index(r["condition"]), r["single_word_pct"]) for r in rows
+                         if r["dataset"] == sp and r["generator"] == g)
+            assert len({c for c, _ in pts}) == len(pts), "duplicate cell"
+            if pts:
+                ax.plot([c for c, _ in pts], [v for _, v in pts], marker=mk, color=col, lw=1.1, ms=3.6,
+                        label=gname, mec="white", mew=0.4)
+        ax.set_title(spname, fontsize=7.4); ax.set_xticks(range(5)); ax.set_xticklabels(conds)
+        ax.set_ylim(0, 100); ax.grid(axis="y", color="#e6e8eb", lw=0.6); ax.set_axisbelow(True)
+        for s_ in ("top", "right"):
+            ax.spines[s_].set_visible(False)
+    axes[0].set_ylabel("find() arguments that are\na single word (%)", fontsize=7)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=6.6, bbox_to_anchor=(0.5, 1.06))
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    save(fig, "fig_report_findargs")
+
+
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in [("router", router), ("ladder", ladder), ("depth", depth)]:
+    for name, fn in [("router", router), ("ladder", ladder), ("depth", depth), ("findargs", findargs)]:
         if which in (name, "all"):
             fn()
