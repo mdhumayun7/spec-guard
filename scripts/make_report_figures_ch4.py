@@ -11,6 +11,9 @@ row counts it relies on, so a changed or missing file stops the script instead o
   python scripts/make_report_figures_ch4.py routerf1   -> fig_report_router_f1  (E28, results/e28)
   python scripts/make_report_figures_ch4.py grefcoco   -> fig_report_grefcoco   (E30, E33, results/e32)
   python scripts/make_report_figures_ch4.py refadv     -> fig_report_refadv     (E31, results/e31)
+  python scripts/make_report_figures_ch4.py components|riskcoverage|notarget|cost -> fig_report_components, fig_report_risk_coverage,
+      fig_report_no_target, fig_report_cost (A2, E33, cost analysis): the report versions of the Paper 1 figures, redrawn
+      in the colours of this script; the Paper 1 files are left unchanged
   python scripts/make_report_figures_ch4.py all
 
 Colour carries the system, the same in every figure: the systems of this work blue, the generated program
@@ -25,6 +28,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "results/figures"
@@ -239,8 +243,88 @@ def refadv():
     save(fig, "fig_report_refadv")
 
 
+def components():
+    """A2 (post hoc): accuracy of the program alone, with each check alone, with both (Spec-Guard), and B0."""
+    a2 = load("results/analysis/a1_a2.json")["A2"]
+    sets = [("refcoco_testB/c5_ds", "RefCOCO testB"), ("refcocop_testB/c5_ds", "RefCOCO+ testB"), ("refadv_s/c5_ds", "Ref-Adv-s")]
+    fig, ax = plt.subplots(figsize=(W, 2.2))
+    bars(ax, [l for _, l in sets],
+         [("program alone", [a2[s]["accuracy"]["program"] for s, _ in sets], PROG, ""),
+          ("whole-image rule only", [a2[s]["accuracy"]["whole_image_only"] for s, _ in sets], RULE, "//"),
+          ("property test only", [a2[s]["accuracy"]["test_only"] for s, _ in sets], RULE, ""),
+          ("Spec-Guard (both checks)", [a2[s]["accuracy"]["both"] for s, _ in sets], OURS, ""),
+          ("corrected B0 (detector only)", [a2[s]["accuracy"]["b0"] for s, _ in sets], B0, "..")])
+    ax.set_ylabel("accuracy at IoU 0.5 (%)"); ax.set_ylim(0, 100); style(ax)
+    ax.legend(frameon=False, fontsize=6.3, ncol=5, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+    save(fig, "fig_report_components")
+
+
+def riskcoverage():
+    """A2 (post hoc): coverage against the accuracy of the accepted programs. Four acceptance rules per benchmark;
+    operating points, not a swept curve. Colour and marker follow the rule; a grey line joins one benchmark."""
+    a2 = load("results/analysis/a1_a2.json")["A2"]
+    sets = [("refcoco_testB/c5_ds", "RefCOCO testB"), ("refcocop_testB/c5_ds", "RefCOCO+ testB"), ("refadv_s/c5_ds", "Ref-Adv-s")]
+    rules = [(None, "all programs", PROG, "s", "full"), ("whole_image_only", "whole-image rule passed", RULE, "D", "full"),
+             ("test_only", "property test passed", RULE, "^", "none"), ("both", "both passed (Spec-Guard)", OURS, "*", "full")]
+    fig, ax = plt.subplots(figsize=(W * 0.62, 2.5))
+    for s, lab in sets:
+        e = a2[s]
+        pts = [(100.0, e["accuracy"]["program"]) if v is None else (e[f"{v}_coverage_pct"], e[f"{v}_accepted_program_acc"])
+               for v, *_ in rules]
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=GRID, lw=1.2, zorder=1)
+        for (x, y), (v, rl, col, mk, fill) in zip(pts, rules):
+            ax.plot(x, y, mk, color=col, ms=8 if mk == "*" else 5, mfc=col if fill == "full" else "white", mew=1.0,
+                    zorder=3, label=rl if s == sets[0][0] else None)
+        x, y = pts[-1]
+        ax.annotate(lab, (x, y), xytext=(6, -2), textcoords="offset points", fontsize=6.3, color=INK)
+    ax.set_xlabel("programs accepted (coverage, %)"); ax.set_ylabel("accuracy of accepted programs (%)")
+    ax.set_xlim(0, 108); style(ax); ax.grid(axis="x", color=GRID, lw=0.6)
+    ax.legend(frameon=False, fontsize=6.2, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    save(fig, "fig_report_risk_coverage")
+
+
+def notarget():
+    """E33: no-target accuracy of the router and Qwen3-VL-8B (S1, S1E) on gRefCOCO testA and the untouched
+    confirmation sample."""
+    sp = [("testA", "gRefCOCO testA"), ("conf", "untouched confirmation\nsample (gRefCOCO train)")]
+    sc = {s: load(f"results/e32/e32_e33_{s}_results.json")["scores"] for s, _ in sp}
+    fig, ax = plt.subplots(figsize=(W * 0.62, 2.1))
+    bars(ax, [l for _, l in sp], [("router (this work)", [sc[s]["router"]["none"]["exact_set"] for s, _ in sp], OURS, ""),
+                                  ("Qwen3-VL-8B, original prompt (S1)", [sc[s]["vlm"]["none"]["exact_set"] for s, _ in sp], VLM, ""),
+                                  ("Qwen3-VL-8B, empty answer allowed (S1E)", [sc[s]["vlm_e"]["none"]["exact_set"] for s, _ in sp], VLM, "//")],
+         width=0.66)
+    ax.set_ylabel("no-target accuracy (%)"); style(ax)
+    ax.legend(frameon=False, fontsize=6.2, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    save(fig, "fig_report_no_target")
+
+
+def cost():
+    """Post hoc, descriptive: median seconds per row (bar from 10th to 90th percentile) against accuracy, same rows,
+    same process (results/analysis/cost_accuracy.json)."""
+    d = load("results/analysis/cost_accuracy.json")
+    assert d["control"] == "passed"
+    sty = {"Decidable router": (OURS, "o"), "Spec-Guard": (OURS, "*"), "Qwen3-VL-8B, S1": (VLM, "^"),
+           "Detector only (B0)": (B0, "s"), "Program alone": (PROG, "D")}
+    fig, axes = plt.subplots(1, 2, figsize=(W, 2.3))
+    for ax, (sid, e) in zip(axes, d["settings"].items()):
+        for name, v in e["systems"].items():
+            col, mk = sty[name]
+            ax.plot([v["p10_s"], v["p90_s"]], [v["accuracy"]] * 2, color=col, lw=1.6, alpha=0.45, solid_capstyle="round")
+            ax.plot(v["median_s"], v["accuracy"], mk, color=col, ms=8 if mk == "*" else 5.5, mec="white", mew=0.6, label=name)
+        ax.set_xscale("log"); ax.set_xlim(0.2, 14)
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_xticks([0.25, 0.5, 1, 2, 4, 8]); ax.set_xticklabels(["0.25", "0.5", "1", "2", "4", "8"])
+        ax.set_ylim(0, 100); ax.set_title(e["label"], fontsize=7.2, loc="left"); style(ax); ax.grid(axis="x", color=GRID, lw=0.6)
+        ax.set_xlabel("seconds per row (median; bar 10th to 90th percentile)")
+        ax.set_ylabel("sample F1 (%)" if e["metric"] == "sample_f1" else "accuracy at IoU 0.5 (%)")
+        ax.legend(frameon=False, fontsize=6.2, loc="upper left")
+    fig.tight_layout()
+    save(fig, "fig_report_cost")
+
+
 FIGS = [("threshold", threshold), ("losses", losses), ("ordinal", ordinal), ("paraphrase", paraphrase),
-        ("routerf1", routerf1), ("grefcoco", grefcoco), ("refadv", refadv)]
+        ("routerf1", routerf1), ("grefcoco", grefcoco), ("refadv", refadv),
+        ("components", components), ("riskcoverage", riskcoverage), ("notarget", notarget), ("cost", cost)]
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
