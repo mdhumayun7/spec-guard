@@ -2535,3 +2535,25 @@ convention of job 32875).
 
 Run: sbatch --gres=shard:20 scripts/run_e35.sh -> results/e35/e35_depth_gt.json. Figure:
 python scripts/make_report_figures.py depth -> results/figures/fig_report_depth.{pdf,png}.
+
+### E35 result (recorded 2026-11-26 from results/e35/e35_depth_gt.json, committed dfbfe32 and 565a68c)
+
+57 rows; control passed; device cuda:0. Chance (mean of 1/n) 23.77 percent. Values are percent, row bootstrap
+2,000 draws, seed 0, [point, 2.5th, 97.5th].
+
+| | MiDaS DPT-Hybrid | Depth Anything V2 Large |
+|---|---|---|
+| crop path (primary) | 36.84 [24.56, 49.12] | 50.88 [38.60, 63.16] |
+| crop path, sign flipped | 17.54 [8.77, 28.07] | 14.04 [5.26, 22.81] |
+| region path (descriptive) | 64.91 [52.63, 77.19] | 61.40 [49.12, 73.68] |
+| region path, sign flipped (descriptive) | 7.02 [1.75, 14.04] | 12.28 [5.26, 21.05] |
+
+H1 holds: both lower bounds on the crop path lie above chance (24.56 and 38.60 against 23.77); MiDaS clears it
+by 0.79 points.
+H2 is falsified: Depth Anything V2 flipped has its upper bound below chance (22.81), but MiDaS flipped does not
+(28.07), so the sign of the wrapper is confirmed below chance for one checkpoint and not for the other. With H1,
+the wrapper's sign is above chance for both and the flipped sign is not above chance for either.
+H3 holds: Depth Anything V2 minus MiDaS on the crop path is +14.04 [+1.75, +28.07]; on the region path it is
+-3.51 [-15.79, +8.77], descriptive.
+Limit: 57 rows, so every interval is wide; the result fixes the sign for the 2026 checkpoint and supports, but
+does not by itself establish below chance, the inversion for MiDaS.
