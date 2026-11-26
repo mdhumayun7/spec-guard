@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 W = 6.27
-plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 7})
+plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 8.5})
 INK, GRID, OURS, B0 = "#1f2328", "#e6e8eb", "#2f6db5", "#6e7781"
 
 
@@ -159,7 +159,7 @@ def fmt(v):
 
 def figure():
     n = len(ROWS)
-    fig, ax = plt.subplots(figsize=(W, 4.6))
+    fig, ax = plt.subplots(figsize=(W, 5.6))
     y, ticks, labels, heads = 0, [], [], []
     for g, lab, unit, (d, lo, hi), ver, _ in ROWS:
         if g:
@@ -175,7 +175,7 @@ def figure():
         y += 1
     for yy, g in heads:
         ax.text(-0.01, yy, g, transform=ax.get_yaxis_transform(), ha="right", va="center",
-                fontsize=7, fontweight="bold", color=INK)
+                fontsize=8.5, fontweight="bold", color=INK)
     ax.axvline(0, color=B0, lw=0.8)
     ax.set_yticks(ticks)
     ax.set_yticklabels(labels)
