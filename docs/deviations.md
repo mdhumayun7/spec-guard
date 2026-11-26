@@ -379,3 +379,8 @@ results/e25/d39_stratification.json.
 **Used instead:** E35 (depth on ground-truth boxes) has a CPU variant, scripts/run_e35_cpu.sh, which requests no GPU and sets E35_DEVICE=cpu; the GPU assertion is replaced by a printed device line. scripts/run_e35.sh, the GPU variant, is unchanged.
 **Reason:** No GPU shard was free on 2026-11-24 and E35 needs only two depth models in inference. The models, checkpoints, wrapper, rows and analysis are identical; only the device differs.
 **Effect on results:** Expected none beyond floating-point differences between CPU and GPU kernels, which can change a choice only where two candidates have near-equal depth. The device is written into results/e35/e35_depth_gt.json ("device"). Unmeasured; if a GPU run is made later, both are reported.
+
+**D34 correction (appended 2026-11-26).** The C5 range in the D34 entry, "C5 cells 19 to 46 percent", does not
+match its own source. results/d34/impact_audit.json gives 19.75 to 49.21 percent for the eight C5 cells of the
+RefCOCO family (lowest DeepSeek-Coder-V2-Lite RefCOCO testA, highest Qwen2.5-Coder-7B RefCOCOg test), and 14.93 to
+99.89 percent over all 42 audited files. The entry above is left as written; reports quote the JSON values.
