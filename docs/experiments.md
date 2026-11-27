@@ -2557,3 +2557,42 @@ H3 holds: Depth Anything V2 minus MiDaS on the crop path is +14.04 [+1.75, +28.0
 -3.51 [-15.79, +8.77], descriptive.
 Limit: 57 rows, so every interval is wide; the result fixes the sign for the 2026 checkpoint and supports, but
 does not by itself establish below chance, the inversion for MiDaS.
+
+## E36 - Is the whole-image return taught by the specification? C6 = C5 without the fallback idiom (registered 2026-11-27, before any E36 job)
+
+Purpose. E20 traced 601 of 1,264 losses of C5 DeepSeek-Coder-V2-Lite on RefCOCO testA (2026 stack) to a returned
+whole image, 580 of them after an empty find(). The idiom `if not <name>: return image_patch` does not occur in
+the released specification (C1) and occurs 1, 5, 7 and 9 times in the worked examples of C2 to C5
+(prompts/*.prompt). An external review asked whether the loss is therefore a specification artefact. E36 tests
+this directly. It changes no number already reported.
+
+Condition. C6 = C5 with exactly those nine example lines deleted and nothing else changed
+(scripts/make_c6_prompt.py asserts both; prompts/api_depth_desc_nofb.prompt, 13,379 bytes against 13,789).
+
+Configuration. Generators Qwen2.5-Coder-7B-Instruct and DeepSeek-Coder-V2-Lite-Instruct, chat template, greedy,
+320 new tokens, the same generation code as C5 (vipergpt_repro.eval.codegen_analysis via scripts/run_grid_gen_v4.sh).
+RefCOCO testA, 5,657 rows. Execution on the 2026 stack after D34, SAM 3 at 0.3 (scripts/run_e7.sh modern,
+configs/e36_cells.txt). Comparison rows: the archived post-fix C5 records of the same generators
+(results/e18_e7/records/e7_modern_d34_c5_{ds,q7}_refcoco_records.jsonl) and the corrected B0 (E14).
+
+Measures, per generator, C6 against C5 on identical rows (scripts/e36_analyze.py): share of whole-image returns
+(every coordinate within 1 px of the image box); share of no-patch results (error or non-patch kind); program
+accuracy at IoU 0.5; accuracy with whole-image returns replaced by B0 (rule); accuracy with whole-image or no-patch
+results replaced by B0 (full G4). Paired differences, referent cluster bootstrap, 10,000 draws, seed 4.
+
+Control (run first; no hypothesis is read unless it passes). Both record files have 5,657 rows with identical index
+sets; the C6 programs file has 5,657 programs; make_c6_prompt.py reproduces the C6 prompt byte for byte.
+
+Hypotheses.
+H1. For each generator, C6 returns the whole image on fewer rows than C5: the upper bound of the C6 - C5 interval
+of the whole-image share lies below zero. Falsifier: the upper bound is at or above zero for either generator.
+H2. For each generator, the share of no-patch results rises under C6: the lower bound of the C6 - C5 interval lies
+above zero. Falsifier: the lower bound is at or below zero for either generator.
+Reported without a prediction: program accuracy, rule accuracy and full-G4 accuracy, C6 - C5, with intervals.
+
+Known confound, stated in advance. C5 programs were generated in an earlier job; C6 programs are generated fresh.
+Generation at temperature zero is not deterministic (10 to 13 percent of programs differ across runs, 0.20 accuracy
+points across three runs; D28), so every C6 - C5 difference contains that variation as well as the edit.
+
+Cost estimate. Generation about 2.3 h (Qwen, batch 8) and 2.9 h (DeepSeek, batch 2) from the measured per-item
+latency; execution about 1.2 h per cell. Outputs are program and record files of a few tens of MB.
