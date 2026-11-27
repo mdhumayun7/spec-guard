@@ -384,3 +384,15 @@ results/e25/d39_stratification.json.
 match its own source. results/d34/impact_audit.json gives 19.75 to 49.21 percent for the eight C5 cells of the
 RefCOCO family (lowest DeepSeek-Coder-V2-Lite RefCOCO testA, highest Qwen2.5-Coder-7B RefCOCOg test), and 14.93 to
 99.89 percent over all 42 audited files. The entry above is left as written; reports quote the JSON values.
+
+## D42 - The specification is delivered through each generator's chat template (recorded 2026-11-27)
+
+**Published configuration:** ViperGPT sent its specification to Codex (code-davinci-002) as a completion prompt.
+**Used instead:** every condition, C1 included, is sent to an instruction-tuned checkpoint (Qwen2.5-Coder-7B-Instruct,
+DeepSeek-Coder-V2-Lite-Instruct, Yi-Coder-9B-Chat) as one user message wrapped by the model's own chat template with
+the generation prompt appended (vipergpt_repro/models/codegen.py lines 73-76; vipergpt_repro/eval/codegen_analysis.py
+line 170). The text of the specification is unchanged.
+**Why:** the checkpoints available are instruction-tuned; Codex is withdrawn.
+**Effect:** not measured. C1's 0.00 for two generators could be partly a format effect and not only a content
+effect; the documented causes (string returns, markdown fences) are consistent with either. A completion-format
+control on C1 would measure it. Found while answering an external review; recorded before any such control.
