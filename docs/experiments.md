@@ -2596,3 +2596,68 @@ points across three runs; D28), so every C6 - C5 difference contains that variat
 
 Cost estimate. Generation about 2.3 h (Qwen, batch 8) and 2.9 h (DeepSeek, batch 2) from the measured per-item
 latency; execution about 1.2 h per cell. Outputs are program and record files of a few tens of MB.
+
+### E36 status (2026-11-29): DeepSeek complete, Qwen incomplete; no verdict yet
+
+DeepSeek-Coder-V2-Lite: control passed (5,657 C6 programs and records, same index set as C5). Results in
+results/e36/e36_results.json (scripts/e36_analyze.py ds). For this generator H1 and H2 hold.
+Qwen2.5-Coder-7B: generation job 34163 was cancelled after 9 minutes with 176 of 5,657 programs; the execution job
+nevertheless ran on that file (scripts/run_e7.sh did not check the program count). The 176 records are kept as
+results/e36/records/e36_c6_q7_refcoco_records_partial176.jsonl and are not evaluated. scripts/run_e7.sh now refuses
+an incomplete programs file. H1 and H2 are stated for each generator, so E36 has no verdict until the Qwen cell is
+regenerated, executed and passes the control.
+
+## E38 - Does the router hold on natural ordinal expressions outside the OpenRef templates? (registered 2026-11-29, before any E38 job)
+
+Purpose. The router of E28 (normaliser, decidable parser, query-preservation check, template program; otherwise
+the C5-G program) is above every published system on OpenRef ordinal rows, but OpenRef ordinals are written in
+one template and the four paraphrase variants of E27 were written by this project. E38 asks whether the frozen
+router keeps its advantage on ordinal expressions written by annotators of other datasets.
+
+Data. eval/sample_ids/e38_natural_ordinal.jsonl, built by scripts/e38_manifest.py from the expression text only:
+the lower-cased expression contains an ordinal word (first to tenth, 1st to 10th) or a superlative side word
+(leftmost, rightmost, topmost, bottommost) and a side word (left, right, top, bottom or the -most form). RefCOCO
+testA 147 rows, RefCOCO val 421, RefCOCOg test 60; 628 rows, one ground-truth box each. RefCOCO+ forbids location
+words and contributes no row; RefCOCO testB is excluded as the held-back split used once (E24). The router was
+designed and frozen on OpenRef dev only; no part of it has been run on these splits.
+
+Systems. Router: the E28 router unchanged (scripts/e28_route.py, prompts/e27_normalise.prompt, the amended
+route), template programs executed with live SAM 3 at the frozen E28 threshold (results/e17/selection.json, 0.40)
+and the E25 primitives on the COCO images; route-P rows answered by C5-G Qwen2.5-Coder-7B programs generated in
+this experiment (prompts/api_depth_desc_c5g.prompt, greedy, chat template, 320 new tokens) and executed in the
+same way. The router as registered in E28 (no preservation check) is scored as well. Comparators on every row:
+C5-G Qwen (the router's own route P) and the corrected detector baseline B0 (E14, archived). Descriptive only, on
+the RefCOCO testA and RefCOCOg rows: Qwen3-VL-8B (E9) and the post-fix C5 programs of both generators (archived).
+Code changes, none of which alters an earlier run: scripts/openref_execute.py gains --image-root (default the
+OpenRef image directory); scripts/e38_manifest.py, scripts/run_e38.sh and scripts/e38_analyze.py are new.
+
+Metrics. Acc@0.5 of the first returned box, an empty answer scoring zero (primary); OpenRef per-sample F1
+(scripts/openref_score.py) as secondary. Paired differences on identical rows; referent cluster bootstrap (split
+and ref_id), 10,000 draws, seed 4.
+
+Control (run first; no hypothesis is read unless every part passes; scripts/e38_analyze.py): (a) the manifest has
+628 rows with the per-split counts above and unique ids; (b) the normaliser answered every row and every row has
+a route; (c) one template execution record per row routed T as registered, tau 0.40, primitives grouping; (d) one
+C5-G program and one execution per row; (e) B0 joins every row by index with the same query and ref_id.
+
+Hypotheses.
+H1. The router is more accurate than its own route-P program: the lower bound of the 95% interval of
+Router - C5-G Qwen (Acc@0.5, all 628 rows) lies above zero. Falsifier: the lower bound is at or below zero.
+H2. The router is more accurate than the detector baseline: the lower bound of Router - B0 (Acc@0.5, all rows) lies
+above zero. Falsifier: the lower bound is at or below zero.
+Reported without a prediction: route-T share per split, as amended and as registered; accuracy and F1 per split
+and per route; the same paired differences on route-T and route-P rows; the descriptive archived systems.
+
+Disclosure. The analysis script was tested on synthetic router and C5-G files before registration; that test
+printed the archived B0, Qwen3-VL-8B and C5 accuracies on the selected RefCOCO testA and RefCOCOg rows. No router,
+normaliser or C5-G output for these rows existed at registration.
+
+Known limits, stated in advance. The 628 rows are a subset chosen by a word filter, so neither hypothesis says
+anything about RefCOCO accuracy overall. The template program returns at most one box and returns None where the
+parsed index exceeds the number of detections; RefCOCO ordinals often carry an attribute ("lady in black fourth from
+left"), which the template passes to find() as part of the noun. The SAM 3 threshold is the router's frozen 0.40,
+not the 0.30 of the archived RefCOCO runs; B0 takes the top detection unconditionally and does not depend on it.
+
+Jobs. On the login node, specguard env: python scripts/e38_manifest.py (CPU), commit the manifest and its SHA-256.
+Then sbatch --gres=shard:51 scripts/run_e38.sh, then python scripts/e38_analyze.py. Estimated compute under one
+GPU-hour (628 normaliser lines, 628 C5-G programs, at most 1,256 executions).

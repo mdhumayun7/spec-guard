@@ -95,6 +95,9 @@ def main():
     ap.add_argument("--manifest", default=None,
                     help="E27: join programs to this manifest instead of openref_e17_<set>.jsonl; "
                          "the default is unchanged")
+    ap.add_argument("--image-root", default=DATA,
+                    help="E38: directory the manifest image paths are relative to (COCO images for "
+                         "RefCOCO rows); the default, the OpenRef image directory, is unchanged")
     a = ap.parse_args()
 
     sel_path = REPO / "results/e17/selection.json"
@@ -163,7 +166,7 @@ def main():
     with open(dest, "a") as fh:
         for k, p in enumerate(todo):
             m = man[p["id"]]
-            pil = Image.open(os.path.join(DATA, m["image"])).convert("RGB")
+            pil = Image.open(os.path.join(a.image_root, m["image"])).convert("RGB")
             W, H = pil.size
             chw = torch.from_numpy(np.asarray(pil).transpose(2, 0, 1).astype("float32"))
             ts = time.time()
@@ -180,7 +183,7 @@ def main():
     meta = {"programs": a.programs, "set": a.set, "tau": tau, "stack": a.stack, "suffix": a.suffix,
             "timeout_s": a.timeout, "return_kinds_this_run": kinds,
             "extra_builtins": sorted(EXTRA_BUILTINS) if a.extra_builtins else [],
-            "primitives": a.primitives, "manifest": man_path.name,
+            "primitives": a.primitives, "manifest": man_path.name, "image_root": a.image_root,
             "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             "elapsed_s_this_run": round(time.time() - t0, 1)}
     if a.stack == "vlm":

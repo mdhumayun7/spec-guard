@@ -41,6 +41,13 @@ while read -r DS SPLIT PROG TAG; do
   # PROG may be a glob; take the newest match so cells can be named by content.
   PROG=$(ls -1 $PROG 2>/dev/null | tail -1)
   [ -n "$PROG" ] && [ -f "$PROG" ] || { echo ">>> MISSING cell $TAG"; fail_n=$((fail_n+1)); continue; }
+  # 2026-11-29: refuse an incomplete programs file (E36 Qwen ran on 176 of 5,657 programs before this check).
+  case "$DS/$SPLIT" in refcoco/testA) WANT=5657;; refcoco+/testA) WANT=5726;; refcocog/test) WANT=9602;;
+    refcoco/val) WANT=10834;; refcoco+/val) WANT=10758;; refcoco/testB) WANT=5095;; refcoco+/testB) WANT=4889;; *) WANT=0;; esac
+  HAVE=$(wc -l < "$PROG")
+  if [ "$WANT" -gt 0 ] && [ "$HAVE" -ne "$WANT" ]; then
+    echo ">>> INCOMPLETE $TAG: $HAVE of $WANT programs in $PROG"; fail_n=$((fail_n+1)); continue
+  fi
   echo ""; echo ">>> RUN  $FULLTAG  ds=$DS split=$SPLIT"
   if python -m specguard.eval.execute_refcoco --programs "$PROG" \
        --version "$DS" --split "$SPLIT" --timeout 300 --max-samples 99999 \
