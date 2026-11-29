@@ -1,0 +1,165 @@
+{
+ "note": "descriptive; published figures are other runs and are never ranked as same-run",
+ "harness_check": [
+  {
+   "benchmark": "RefCOCO testA, Acc@0.5",
+   "ours_same_model": 93.39,
+   "published": 93.3,
+   "diff": 0.09,
+   "source": "EGM, arXiv 2601.13633, Table 4"
+  },
+  {
+   "benchmark": "RefCOCO+ testA, Acc@0.5",
+   "ours_same_model": 90.27,
+   "published": 90.3,
+   "diff": -0.03,
+   "source": "EGM, arXiv 2601.13633, Table 4"
+  },
+  {
+   "benchmark": "OpenRef ordinal",
+   "ours_same_model": 26.666666666666668,
+   "published": 27.7,
+   "diff": -1.03,
+   "source": "OpenRef, arXiv 2605.25706, Table 2"
+  },
+  {
+   "benchmark": "OpenRef multi-target",
+   "ours_same_model": 38.223282459298524,
+   "published": 35.5,
+   "diff": 2.72,
+   "source": "OpenRef, arXiv 2605.25706, Table 2"
+  },
+  {
+   "benchmark": "OpenRef single-target",
+   "ours_same_model": 74.48641484426773,
+   "published": 74.7,
+   "diff": -0.21,
+   "source": "OpenRef, arXiv 2605.25706, Table 2"
+  }
+ ],
+ "rows": [
+  {
+   "benchmark": "OpenRef ordinal (template rows)",
+   "this_work": 74.87179487179488,
+   "system": "decidable router",
+   "published_best": 46.7,
+   "published_system": "Qwen2.5-VL-32B",
+   "diff": 28.17,
+   "source": "OpenRef, arXiv 2605.25706, Table 2",
+   "note": "router registered in E28; published best is a 32B model without a checker"
+  },
+  {
+   "benchmark": "OpenRef ordinal, best with a checker",
+   "this_work": 74.87179487179488,
+   "system": "decidable router",
+   "published_best": 37.5,
+   "published_system": "InternVL3.5-8B with MCC checker",
+   "diff": 37.37,
+   "source": "OpenRef, arXiv 2605.25706, Table 4",
+   "note": "published checker: MCC (OpenRef Table 4)"
+  },
+  {
+   "benchmark": "OpenRef multi-target, best without a checker",
+   "this_work": 58.2952885624944,
+   "system": "decidable router",
+   "published_best": 37.4,
+   "published_system": "Qwen2.5-VL-32B",
+   "diff": 20.9,
+   "source": "OpenRef, arXiv 2605.25706, Table 2",
+   "note": ""
+  },
+  {
+   "benchmark": "OpenRef multi-target, best with a checker",
+   "this_work": 58.2952885624944,
+   "system": "decidable router",
+   "published_best": 60.0,
+   "published_system": "GLM-4.6V-9B with MCC checker",
+   "diff": -1.7,
+   "source": "OpenRef, arXiv 2605.25706, Table 4",
+   "note": ""
+  },
+  {
+   "benchmark": "OpenRef single-target",
+   "this_work": 69.10828327381637,
+   "system": "decidable router",
+   "published_best": 75.2,
+   "published_system": "Qwen3-VL-4B",
+   "diff": -6.09,
+   "source": "OpenRef, arXiv 2605.25706, Table 2",
+   "note": ""
+  },
+  {
+   "benchmark": "RefCOCO testA, Acc@0.5",
+   "this_work": 68.87,
+   "system": "Spec-Guard (C5 DeepSeek)",
+   "published_best": 71.9,
+   "published_system": "VIRO (Qwen2.5-72B program writer, GroundingDINO)",
+   "diff": -3.03,
+   "source": "VIRO, arXiv 2601.12781 (target-present accuracy)",
+   "note": "VIRO: program-based, 72B writer, target-present accuracy"
+  },
+  {
+   "benchmark": "RefCOCO testA, Acc@0.5, end-to-end VLM",
+   "this_work": 68.87,
+   "system": "Spec-Guard (C5 DeepSeek)",
+   "published_best": 93.3,
+   "published_system": "Qwen3-VL-8B-Instruct",
+   "diff": -24.43,
+   "source": "EGM, arXiv 2601.13633, Table 4",
+   "note": ""
+  },
+  {
+   "benchmark": "gRefCOCO testA, sample F1",
+   "this_work": 43.14,
+   "system": "decidable router",
+   "published_best": 80.6,
+   "published_system": "VGE (trained; frozen Qwen3.5-9B fused into Grounding DINO)",
+   "diff": -37.46,
+   "source": "VGE, arXiv 2611.22625, Table 1(a), original instructions",
+   "note": "published best is trained; ours is zero-shot"
+  },
+  {
+   "benchmark": "gRefCOCO testA, sample F1, zero-shot only",
+   "this_work": 43.14,
+   "system": "decidable router",
+   "published_best": 71.1,
+   "published_system": "Qwen3.5-9B, zero-shot",
+   "diff": -27.96,
+   "source": "VGE, arXiv 2611.22625, Table 1(a)",
+   "note": ""
+  },
+  {
+   "benchmark": "Ref-Adv-s, Acc@0.5",
+   "this_work": 32.31,
+   "system": "Spec-Guard (C5 DeepSeek)",
+   "published_best": 68.0,
+   "published_system": "Qwen3.5-397B-A17B",
+   "diff": -35.69,
+   "source": "Ref-Adv repository table (ICLR 2026), Acc@0.5 on Ref-Adv-s",
+   "note": ""
+  }
+ ],
+ "no_target_caveat": {
+  "testA": {
+   "no_target_rows": 4448,
+   "rows_with_error": 111,
+   "no_target_acc_as_scored": 30.69,
+   "no_target_acc_errors_excluded": 28.91,
+   "correct_rejections_that_are_errors_pct": 8.13
+  },
+  "testB": {
+   "no_target_rows": 4673,
+   "rows_with_error": 117,
+   "no_target_acc_as_scored": 31.89,
+   "no_target_acc_errors_excluded": 30.14,
+   "correct_rejections_that_are_errors_pct": 7.85
+  },
+  "conf": {
+   "no_target_rows": 1040,
+   "rows_with_error": 19,
+   "no_target_acc_as_scored": 17.98,
+   "no_target_acc_errors_excluded": 16.45,
+   "correct_rejections_that_are_errors_pct": 10.16
+  }
+ }
+}

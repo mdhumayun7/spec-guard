@@ -1,0 +1,243 @@
+{
+ "RefCOCO testA": {
+  "n": {
+   "spatial": 3014,
+   "non-spatial": 2643
+  },
+  "acc": {
+   "B0": {
+    "spatial": 69.34,
+    "non-spatial": 70.11
+   },
+   "Qwen3-VL-8B": {
+    "spatial": 92.97,
+    "non-spatial": 93.87
+   },
+   "C2 Qwen2.5-Coder-7B": {
+    "spatial": 43.17,
+    "non-spatial": 41.7
+   },
+   "C5 Qwen2.5-Coder-7B": {
+    "spatial": 48.61,
+    "non-spatial": 58.15
+   },
+   "C5 Qwen2.5-Coder-7B + whole-image rule": {
+    "spatial": 56.3,
+    "non-spatial": 67.42
+   },
+   "C2 DeepSeek-Coder-V2-Lite": {
+    "spatial": 39.32,
+    "non-spatial": 36.97
+   },
+   "C5 DeepSeek-Coder-V2-Lite": {
+    "spatial": 50.86,
+    "non-spatial": 59.67
+   },
+   "C5 DeepSeek-Coder-V2-Lite + whole-image rule": {
+    "spatial": 59.52,
+    "non-spatial": 71.74
+   }
+  },
+  "c5_minus_b0": {
+   "Qwen2.5-Coder-7B": {
+    "spatial": [
+     -20.74,
+     -22.97,
+     -18.52
+    ],
+    "non-spatial": [
+     -11.96,
+     -13.76,
+     -10.16
+    ]
+   },
+   "DeepSeek-Coder-V2-Lite": {
+    "spatial": [
+     -18.48,
+     -20.74,
+     -16.26
+    ],
+    "non-spatial": [
+     -10.44,
+     -12.48,
+     -8.39
+    ]
+   }
+  },
+  "vlm_flag_disagreements": {
+   "count": 1,
+   "rows": [
+    [
+     3592,
+     "man waiting to take next base"
+    ]
+   ]
+  }
+ },
+ "RefCOCO+ testA": {
+  "n": {
+   "spatial": 594,
+   "non-spatial": 5132
+  },
+  "acc": {
+   "B0": {
+    "spatial": 36.36,
+    "non-spatial": 60.89
+   },
+   "Qwen3-VL-8B": {
+    "spatial": 82.66,
+    "non-spatial": 91.15
+   },
+   "C2 Qwen2.5-Coder-7B": {
+    "spatial": 11.28,
+    "non-spatial": 32.33
+   },
+   "C5 Qwen2.5-Coder-7B": {
+    "spatial": 22.56,
+    "non-spatial": 50.16
+   },
+   "C5 Qwen2.5-Coder-7B + whole-image rule": {
+    "spatial": 31.48,
+    "non-spatial": 59.14
+   },
+   "C2 DeepSeek-Coder-V2-Lite": {
+    "spatial": 21.89,
+    "non-spatial": 31.74
+   },
+   "C5 DeepSeek-Coder-V2-Lite": {
+    "spatial": 27.27,
+    "non-spatial": 52.1
+   },
+   "C5 DeepSeek-Coder-V2-Lite + whole-image rule": {
+    "spatial": 35.52,
+    "non-spatial": 63.19
+   }
+  },
+  "c5_minus_b0": {
+   "Qwen2.5-Coder-7B": {
+    "spatial": [
+     -13.8,
+     -18.48,
+     -9.2
+    ],
+    "non-spatial": [
+     -10.74,
+     -12.08,
+     -9.39
+    ]
+   },
+   "DeepSeek-Coder-V2-Lite": {
+    "spatial": [
+     -9.09,
+     -13.68,
+     -4.67
+    ],
+    "non-spatial": [
+     -8.79,
+     -10.27,
+     -7.29
+    ]
+   }
+  },
+  "vlm_flag_disagreements": {
+   "count": 2,
+   "rows": [
+    [
+     1842,
+     "next man in red shirt"
+    ],
+    [
+     2637,
+     "next woman"
+    ]
+   ]
+  }
+ },
+ "RefCOCOg test": {
+  "n": {
+   "spatial": 3453,
+   "non-spatial": 6149
+  },
+  "acc": {
+   "B0": {
+    "spatial": 62.93,
+    "non-spatial": 75.72
+   },
+   "Qwen3-VL-8B": {
+    "spatial": 86.5,
+    "non-spatial": 90.0
+   },
+   "C2 Qwen2.5-Coder-7B": {
+    "spatial": 31.74,
+    "non-spatial": 30.79
+   },
+   "C5 Qwen2.5-Coder-7B": {
+    "spatial": 40.63,
+    "non-spatial": 53.2
+   },
+   "C5 Qwen2.5-Coder-7B + whole-image rule": {
+    "spatial": 51.87,
+    "non-spatial": 66.64
+   },
+   "C2 DeepSeek-Coder-V2-Lite": {
+    "spatial": 34.03,
+    "non-spatial": 37.11
+   },
+   "C5 DeepSeek-Coder-V2-Lite": {
+    "spatial": 49.17,
+    "non-spatial": 59.96
+   },
+   "C5 DeepSeek-Coder-V2-Lite + whole-image rule": {
+    "spatial": 56.59,
+    "non-spatial": 71.2
+   }
+  },
+  "c5_minus_b0": {
+   "Qwen2.5-Coder-7B": {
+    "spatial": [
+     -22.3,
+     -24.34,
+     -20.22
+    ],
+    "non-spatial": [
+     -22.52,
+     -23.88,
+     -21.18
+    ]
+   },
+   "DeepSeek-Coder-V2-Lite": {
+    "spatial": [
+     -13.76,
+     -15.71,
+     -11.76
+    ],
+    "non-spatial": [
+     -15.76,
+     -17.02,
+     -14.49
+    ]
+   }
+  },
+  "vlm_flag_disagreements": {
+   "count": 4,
+   "rows": [
+    [
+     813,
+     "a nicely made bed next two a window"
+    ],
+    [
+     999,
+     "a sheep standing next another sheep in a field"
+    ],
+    [
+     1085,
+     "a woman in a white colored poka dot shirt next a man"
+    ],
+    [
+     4024,
+     "a pillow with an image of a giraffe rests on a chair next o a desk"
+    ]
+   ]
+  }
+ }
+}

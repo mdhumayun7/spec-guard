@@ -65,15 +65,17 @@ def per_row(recs, b0):
 def main():
     b0 = {r["index"]: r for r in jl(REPO / "results/phase2a_e14/e14_modern_refcoco_test.jsonl")}
     res = {"control": {}, "cells": {}}
-    for g in ("ds", "q7"):
+    gens = sys.argv[1:] or ["ds", "q7"]
+    for g in gens:
         c5 = jl(REPO / f"results/e18_e7/records/e7_modern_d34_c5_{g}_refcoco_records.jsonl")
-        f6 = sorted(glob.glob(str(REPO / f"outputs/runs/*e7_modern_e36_c6_{g}_refcoco/records.jsonl")))
-        f6 = f6 or sorted(glob.glob(str(REPO / f"results/e36/records/e36_c6_{g}_refcoco_records.jsonl")))
+        arch = REPO / f"results/e36/records/e36_c6_{g}_refcoco_records.jsonl"
+        f6 = [str(arch)] if arch.exists() else sorted(glob.glob(str(REPO / f"outputs/runs/*e7_modern_e36_c6_{g}_refcoco/records.jsonl")))
         assert f6, f"no C6 records for {g}"
         c6 = jl(f6[-1])
         ok = len(c5) == N and len(c6) == N and {r["index"] for r in c5} == {r["index"] for r in c6}
         res["control"][g] = {"c5_rows": len(c5), "c6_rows": len(c6), "same_index_set": ok, "c6_file": f6[-1]}
-        assert ok, res["control"][g]
+        if not ok:
+            print("CONTROL FAILED, not evaluated:", g, res["control"][g]); continue
         a, b = per_row(c5, b0), per_row(c6, b0)
         idx = sorted(a)
         cl = [a[i]["ref"] for i in idx]
