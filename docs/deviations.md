@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D38.
+Next deviation number: D43.
 
 ---
 
@@ -396,3 +396,7 @@ line 170). The text of the specification is unchanged.
 **Effect:** not measured. C1's 0.00 for two generators could be partly a format effect and not only a content
 effect; the documented causes (string returns, markdown fences) are consistent with either. A completion-format
 control on C1 would measure it. Found while answering an external review; recorded before any such control.
+
+**Next-number correction (appended 2026-12-03).** The header of this register read "Next deviation number: D38"
+while D38, D39, D40, D41 and D42 were already recorded below it. The header now reads D43. No deviation is
+renumbered and no entry is altered; only the counter line is corrected, and this note records what it said before.
