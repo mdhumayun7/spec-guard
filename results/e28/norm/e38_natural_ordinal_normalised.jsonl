@@ -1,0 +1,628 @@
+{"id": "refcoco_testA:00131", "expression": "rightmost person", "normalised": "from right {first} person", "raw": "from right {first} person"}
+{"id": "refcoco_testA:00173", "expression": "lady in black fourth from left", "normalised": "from left {fourth} lady", "raw": "from left {fourth} lady"}
+{"id": "refcoco_testA:00175", "expression": "second in from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_testA:00193", "expression": "second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:00212", "expression": "second guy from right to left", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:00214", "expression": "person third from the left whos putting his hand in the guys face", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "refcoco_testA:00217", "expression": "second guy on right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:00288", "expression": "man second from left in front with backpack", "normalised": "from left {second} man with backpack", "raw": "from left {second} man with backpack"}
+{"id": "refcoco_testA:00329", "expression": "man second from right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_testA:00330", "expression": "second guy from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:00331", "expression": "second guy from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:00429", "expression": "second person in from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_testA:00601", "expression": "first white bowl on the left", "normalised": "from left {first} white bowl", "raw": "from left {first} white bowl"}
+{"id": "refcoco_testA:00744", "expression": "third from front on right", "normalised": "from right {third} lamp", "raw": "from right {third} lamp"}
+{"id": "refcoco_testA:00747", "expression": "right first guy", "normalised": "from right {first} guy", "raw": "from right {first} guy"}
+{"id": "refcoco_testA:00750", "expression": "second from right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_testA:00756", "expression": "second from left white t", "normalised": "from left {second} white t", "raw": "from left {second} white t"}
+{"id": "refcoco_testA:00766", "expression": "first person on the right", "normalised": "from right {first} person", "raw": "from right {first} person"}
+{"id": "refcoco_testA:00769", "expression": "second from right guy", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:00778", "expression": "boy second from left yellow shirts", "normalised": "from left {second} boy wearing yellow shirts", "raw": "from left {second} boy wearing yellow shirts"}
+{"id": "refcoco_testA:00802", "expression": "player second from left in the foreground", "normalised": "from left {second} player", "raw": "from left {second} player"}
+{"id": "refcoco_testA:00917", "expression": "rightmost player white hat fist up", "normalised": "from right {first} player white hat fist up", "raw": "from right {first} player white hat fist up"}
+{"id": "refcoco_testA:01016", "expression": "second girl from right in white", "normalised": "from right {second} girl", "raw": "from right {second} girl"}
+{"id": "refcoco_testA:01017", "expression": "woman second from right", "normalised": "from right {second} woman", "raw": "from right {second} woman"}
+{"id": "refcoco_testA:01018", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_testA:01020", "expression": "girl second from left", "normalised": "from left {second} girl", "raw": "from left {second} girl"}
+{"id": "refcoco_testA:01021", "expression": "second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:01067", "expression": "man second from left white shirt", "normalised": "from left {second} man wearing white shirt", "raw": "from left {second} man wearing white shirt"}
+{"id": "refcoco_testA:01068", "expression": "second guy from left", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_testA:01177", "expression": "second girl right", "normalised": "from right {second} girl", "raw": "from right {second} girl"}
+{"id": "refcoco_testA:01178", "expression": "child second from the left", "normalised": "from left {second} child", "raw": "from left {second} child"}
+{"id": "refcoco_testA:01179", "expression": "second kid from left dark hair", "normalised": "from left {second} kid", "raw": "from left {second} kid"}
+{"id": "refcoco_testA:01203", "expression": "first woman on right", "normalised": "from right {first} woman", "raw": "from right {first} woman"}
+{"id": "refcoco_testA:01236", "expression": "second guy from left in black tshirt", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_testA:01479", "expression": "leftmost of image", "normalised": "from left {first} image", "raw": "from left {first} image"}
+{"id": "refcoco_testA:01511", "expression": "person second from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:01512", "expression": "second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:01712", "expression": "woman second from right with black jacket and blue jeans", "normalised": "from right {second} woman", "raw": "from right {second} woman"}
+{"id": "refcoco_testA:01716", "expression": "woman second from left", "normalised": "from left {second} woman", "raw": "from left {second} woman"}
+{"id": "refcoco_testA:01732", "expression": "second guy from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:01776", "expression": "back second from left", "normalised": "from left {second} lamp", "raw": "from left {second} lamp"}
+{"id": "refcoco_testA:01777", "expression": "blond lady second from left back row", "normalised": "from left {second} row from back {first} blond lady", "raw": "from left {second} row from back {first} blond lady"}
+{"id": "refcoco_testA:01782", "expression": "second from right holding midriff", "normalised": "from right {second} midriff", "raw": "from right {second} midriff"}
+{"id": "refcoco_testA:01783", "expression": "second girl from the right", "normalised": "from right {second} girl", "raw": "from right {second} girl"}
+{"id": "refcoco_testA:01784", "expression": "back row second from right", "normalised": "from right {second} row", "raw": "from right {second} row"}
+{"id": "refcoco_testA:01956", "expression": "rightmost player", "normalised": "from right {first} player", "raw": "from right {first} player"}
+{"id": "refcoco_testA:01968", "expression": "second from right guy", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:01969", "expression": "second man from right green collared shirt", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_testA:01999", "expression": "second man from front on right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_testA:02000", "expression": "second back old guy on right", "normalised": "from right {second} old guy", "raw": "from right {second} old guy"}
+{"id": "refcoco_testA:02007", "expression": "first man right", "normalised": "from right {first} man", "raw": "from right {first} man"}
+{"id": "refcoco_testA:02070", "expression": "leftmost person", "normalised": "from left {first} person", "raw": "from left {first} person"}
+{"id": "refcoco_testA:02080", "expression": "second man from the left under green part of umbrella", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_testA:02102", "expression": "second man from right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_testA:02103", "expression": "man second from right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_testA:02106", "expression": "rightmost guy", "normalised": "from right {first} guy", "raw": "from right {first} guy"}
+{"id": "refcoco_testA:02140", "expression": "standing man leftmost", "normalised": "from left {first} man", "raw": "from left {first} man"}
+{"id": "refcoco_testA:02154", "expression": "leftmost person boston b cap", "normalised": "from left {first} person boston b cap", "raw": "from left {first} person boston b cap"}
+{"id": "refcoco_testA:02224", "expression": "second man in from left with white hair", "normalised": "from left {second} man with white hair", "raw": "from left {second} man with white hair"}
+{"id": "refcoco_testA:02227", "expression": "leftmost blurry dude back", "normalised": "from left {first} blurry dude", "raw": "from left {first} blurry dude"}
+{"id": "refcoco_testA:02281", "expression": "man in red second from right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_testA:02282", "expression": "guy second from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_testA:02286", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_testA:02288", "expression": "second person from the left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:02554", "expression": "snow board second from left", "normalised": "from left {second} snow board", "raw": "from left {second} snow board"}
+{"id": "refcoco_testA:02562", "expression": "second from right in blue", "normalised": "from right {second} blue", "raw": "from right {second} blue"}
+{"id": "refcoco_testA:02563", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_testA:02565", "expression": "the person third from the left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "refcoco_testA:02566", "expression": "third person from left black hat", "normalised": "from left {third} black hat", "raw": "from left {third} black hat"}
+{"id": "refcoco_testA:02568", "expression": "third from right", "normalised": "from right {third}", "raw": "from right {third}"}
+{"id": "refcoco_testA:02569", "expression": "third from right", "normalised": "from right {third}", "raw": "from right {third}"}
+{"id": "refcoco_testA:02571", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_testA:02572", "expression": "the second dude from the left", "normalised": "from left {second} dude", "raw": "from left {second} dude"}
+{"id": "refcoco_testA:02573", "expression": "person second to left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:02633", "expression": "leftmost guy", "normalised": "from left {first} guy", "raw": "from left {first} guy"}
+{"id": "refcoco_testA:02722", "expression": "leftmost man", "normalised": "from left {first} man", "raw": "from left {first} man"}
+{"id": "refcoco_testA:02732", "expression": "no problem rightmost guy in hat", "normalised": "from right {first} guy in hat", "raw": "from right {first} guy in hat"}
+{"id": "refcoco_testA:02779", "expression": "guy sitting second to left", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_testA:02853", "expression": "second man from the left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_testA:02864", "expression": "leftmost person", "normalised": "from left {first} person", "raw": "from left {first} person"}
+{"id": "refcoco_testA:02867", "expression": "person second from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:03036", "expression": "second from left woman", "normalised": "from left {second} woman", "raw": "from left {second} woman"}
+{"id": "refcoco_testA:03048", "expression": "first person on the left", "normalised": "from left {first} person", "raw": "from left {first} person"}
+{"id": "refcoco_testA:03126", "expression": "leftmost person", "normalised": "from left {first} person", "raw": "from left {first} person"}
+{"id": "refcoco_testA:03176", "expression": "second from left rider", "normalised": "from left {second} rider", "raw": "from left {second} rider"}
+{"id": "refcoco_testA:03263", "expression": "second from right girl", "normalised": "from right {second} girl", "raw": "from right {second} girl"}
+{"id": "refcoco_testA:03320", "expression": "rightmost girl", "normalised": "from right {first} girl", "raw": "from right {first} girl"}
+{"id": "refcoco_testA:03443", "expression": "man standing with back to screen second from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_testA:03444", "expression": "second from left back", "normalised": "from left {second} back", "raw": "from left {second} back"}
+{"id": "refcoco_testA:03483", "expression": "bottom row third from right", "normalised": "from right {third} row from bottom {first}", "raw": "from right {third} row from bottom {first}"}
+{"id": "refcoco_testA:03484", "expression": "girl third from right front row", "normalised": "from right {third} row from front {first} girl", "raw": "from right {third} row from front {first} girl"}
+{"id": "refcoco_testA:03485", "expression": "front row third from right", "normalised": "from right {third} row from front {first} row", "raw": "from right {third} row from front {first} row"}
+{"id": "refcoco_testA:03488", "expression": "second girl from left front row", "normalised": "from left {first} row from left {second} girl", "raw": "from left {first} row from left {second} girl"}
+{"id": "refcoco_testA:03490", "expression": "front row second from left huggin racket", "normalised": "from left {second} row from front {first} huggin racket", "raw": "from left {second} row from front {first} huggin racket"}
+{"id": "refcoco_testA:03492", "expression": "leftmost chick", "normalised": "from left {first} chick", "raw": "from left {first} chick"}
+{"id": "refcoco_testA:03494", "expression": "frt gitl second from right", "normalised": "from right {second} gitl", "raw": "from right {second} gitl"}
+{"id": "refcoco_testA:03495", "expression": "front row second from right", "normalised": "from right {second} row", "raw": "from right {second} row"}
+{"id": "refcoco_testA:03496", "expression": "third from left in back row", "normalised": "from back {third} row from left {first} lamp", "raw": "from back {third} row from left {first} lamp"}
+{"id": "refcoco_testA:03497", "expression": "girl in the back row third from left", "normalised": "from left {third} row from back {first} girl", "raw": "from left {third} row from back {first} girl"}
+{"id": "refcoco_testA:03619", "expression": "second from the right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_testA:03740", "expression": "second man from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_testA:03741", "expression": "second man from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_testA:03742", "expression": "second in from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_testA:03793", "expression": "second from the right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_testA:03833", "expression": "second woman from left in back", "normalised": "from left {second} woman from back", "raw": "from left {second} woman from back"}
+{"id": "refcoco_testA:03901", "expression": "second left person", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:03925", "expression": "third man back from front left in black n gray hair", "normalised": "from left {front} {third} man", "raw": "from left {front} {third} man"}
+{"id": "refcoco_testA:03928", "expression": "person in white jacket second person from bottom", "normalised": "from bottom {second} person", "raw": "from bottom {second} person"}
+{"id": "refcoco_testA:03942", "expression": "first person from right", "normalised": "from right {first} person", "raw": "from right {first} person"}
+{"id": "refcoco_testA:03943", "expression": "women on second from right", "normalised": "from right {second} woman", "raw": "from right {second} woman"}
+{"id": "refcoco_testA:03945", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_testA:03950", "expression": "rightmost back man", "normalised": "from right {first} man", "raw": "from right {first} man"}
+{"id": "refcoco_testA:03979", "expression": "second kid from left", "normalised": "from left {second} kid", "raw": "from left {second} kid"}
+{"id": "refcoco_testA:04129", "expression": "guy second to left between women", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_testA:04315", "expression": "woman third person from the left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "refcoco_testA:04317", "expression": "third girl from the left", "normalised": "from left {third} girl", "raw": "from left {third} girl"}
+{"id": "refcoco_testA:04318", "expression": "second man from the left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_testA:04320", "expression": "second man from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_testA:04433", "expression": "second laptop from left in front of pink shirt", "normalised": "from left {second} laptop", "raw": "from left {second} laptop"}
+{"id": "refcoco_testA:04549", "expression": "guy in middle fourth from left", "normalised": "from left {fourth} guy", "raw": "from left {fourth} guy"}
+{"id": "refcoco_testA:04550", "expression": "girl in front second person from right", "normalised": "from right {second} person from front {first} girl", "raw": "from right {second} person from front {first} girl"}
+{"id": "refcoco_testA:04551", "expression": "girl on ground on right side second to the right person", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_testA:04564", "expression": "bottom rightmost pizza slice as we view the pic", "normalised": "from bottom {first} row from right {first} pizza slice", "raw": "from bottom {first} row from right {first} pizza slice"}
+{"id": "refcoco_testA:04592", "expression": "second baseball player from the left", "normalised": "from left {second} baseball player", "raw": "from left {second} baseball player"}
+{"id": "refcoco_testA:04715", "expression": "bottle second from left", "normalised": "from left {second} bottle", "raw": "from left {second} bottle"}
+{"id": "refcoco_testA:04716", "expression": "second from left bottle dark label", "normalised": "from left {second} bottle dark label", "raw": "from left {second} bottle dark label"}
+{"id": "refcoco_testA:04806", "expression": "second rider from left", "normalised": "from left {second} rider", "raw": "from left {second} rider"}
+{"id": "refcoco_testA:04831", "expression": "second woman on left", "normalised": "from left {second} woman", "raw": "from left {second} woman"}
+{"id": "refcoco_testA:04871", "expression": "rightmost glass", "normalised": "from right {first} glass", "raw": "from right {first} glass"}
+{"id": "refcoco_testA:04907", "expression": "back of head second from left", "normalised": "from left {second} back of head", "raw": "from left {second} back of head"}
+{"id": "refcoco_testA:04987", "expression": "second girl on left", "normalised": "from left {second} girl", "raw": "from left {second} girl"}
+{"id": "refcoco_testA:04990", "expression": "fifth from left sitting", "normalised": "from left {fifth} sitting", "raw": "from left {fifth} sitting"}
+{"id": "refcoco_testA:05058", "expression": "bottom row second from the left", "normalised": "from left {second} row from bottom {first}", "raw": "from left {second} row from bottom {first}"}
+{"id": "refcoco_testA:05059", "expression": "bottom row second from left", "normalised": "from left {second} row from bottom {first}", "raw": "from left {second} row from bottom {first}"}
+{"id": "refcoco_testA:05060", "expression": "second person from left kneeling", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:05064", "expression": "person second from the right on first row", "normalised": "from right {second} person from top {first} row", "raw": "from right {second} person from top {first} row"}
+{"id": "refcoco_testA:05065", "expression": "front row second from right with sunglasses on", "normalised": "from right {second} row from front {first} sunglasses", "raw": "from right {second} row from front {first} sunglasses"}
+{"id": "refcoco_testA:05066", "expression": "front row second from right", "normalised": "from right {second} row", "raw": "from right {second} row"}
+{"id": "refcoco_testA:05176", "expression": "woman in black raincoat second person from left", "normalised": "from left {second} woman", "raw": "from left {second} woman"}
+{"id": "refcoco_testA:05180", "expression": "from left third women", "normalised": "from left {third} woman", "raw": "from left {third} woman"}
+{"id": "refcoco_testA:05182", "expression": "person third from left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "refcoco_testA:05183", "expression": "leftmost jacket", "normalised": "from left {first} jacket", "raw": "from left {first} jacket"}
+{"id": "refcoco_testA:05249", "expression": "second row man yellow tie on the left", "normalised": "from left {second} row from left {first} man with yellow tie", "raw": "from left {second} row from left {first} man with yellow tie"}
+{"id": "refcoco_testA:05308", "expression": "leftmost person dishing it up", "normalised": "from left {first} person", "raw": "from left {first} person"}
+{"id": "refcoco_testA:05417", "expression": "leftmost dude", "normalised": "from left {first} dude", "raw": "from left {first} dude"}
+{"id": "refcoco_testA:05564", "expression": "in back second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_testA:05565", "expression": "spectator second from left", "normalised": "from left {second} spectator", "raw": "from left {second} spectator"}
+{"id": "refcoco_val:00109", "expression": "first case on left", "normalised": "from left {first} case", "raw": "from left {first} case"}
+{"id": "refcoco_val:00110", "expression": "second bag from left", "normalised": "from left {second} bag", "raw": "from left {second} bag"}
+{"id": "refcoco_val:00111", "expression": "second suitcase from left", "normalised": "from left {second} suitcase", "raw": "from left {second} suitcase"}
+{"id": "refcoco_val:00112", "expression": "second suitcase from left", "normalised": "from left {second} suitcase", "raw": "from left {second} suitcase"}
+{"id": "refcoco_val:00113", "expression": "third from left", "normalised": "from left {third}", "raw": "from left {third}"}
+{"id": "refcoco_val:00114", "expression": "suitcase second from right", "normalised": "from right {second} suitcase", "raw": "from right {second} suitcase"}
+{"id": "refcoco_val:00115", "expression": "third from left", "normalised": "from left {third}", "raw": "from left {third}"}
+{"id": "refcoco_val:00133", "expression": "the first half of the sandwich to the left", "normalised": "from left {first} half of the sandwich", "raw": "from left {first} half of the sandwich"}
+{"id": "refcoco_val:00150", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:00151", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:00152", "expression": "second guy from right white shirt", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:00183", "expression": "yellow and blue truck second from left", "normalised": "from left {second} truck", "raw": "from left {second} truck"}
+{"id": "refcoco_val:00190", "expression": "third bus frm left", "normalised": "from left {third} bus", "raw": "from left {third} bus"}
+{"id": "refcoco_val:00212", "expression": "second from the right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_val:00273", "expression": "second elephant from left", "normalised": "from left {second} elephant", "raw": "from left {second} elephant"}
+{"id": "refcoco_val:00428", "expression": "second person from the left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:00518", "expression": "rightmost man", "normalised": "from right {first} man", "raw": "from right {first} man"}
+{"id": "refcoco_val:00527", "expression": "guy second from left", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_val:00596", "expression": "leftmost zeb", "normalised": "from left {first} zeb", "raw": "from left {first} zeb"}
+{"id": "refcoco_val:00630", "expression": "second lady from right", "normalised": "from right {second} lady", "raw": "from right {second} lady"}
+{"id": "refcoco_val:00637", "expression": "woman third from right", "normalised": "from right {third} woman", "raw": "from right {third} woman"}
+{"id": "refcoco_val:00757", "expression": "bottom rightmost banana", "normalised": "from bottom {first} rightmost banana", "raw": "from bottom {first} rightmost banana"}
+{"id": "refcoco_val:00764", "expression": "the second one from the left", "normalised": "from left {second} one", "raw": "from left {second} one"}
+{"id": "refcoco_val:00898", "expression": "second tie from the top", "normalised": "from top {second} tie", "raw": "from top {second} tie"}
+{"id": "refcoco_val:00899", "expression": "tie second bottom from top", "normalised": "from top {second} bottom", "raw": "from top {second} bottom"}
+{"id": "refcoco_val:00900", "expression": "second tie from top paisley", "normalised": "from top {second} tie", "raw": "from top {second} tie"}
+{"id": "refcoco_val:00928", "expression": "second hotdogt from right", "normalised": "from right {second} hotdogt", "raw": "from right {second} hotdogt"}
+{"id": "refcoco_val:00929", "expression": "second hot dog from right", "normalised": "from right {second} hot dog", "raw": "from right {second} hot dog"}
+{"id": "refcoco_val:01011", "expression": "second platter from left", "normalised": "from left {second} platter", "raw": "from left {second} platter"}
+{"id": "refcoco_val:01012", "expression": "second arm from left", "normalised": "from left {second} arm", "raw": "from left {second} arm"}
+{"id": "refcoco_val:01014", "expression": "second from left arm", "normalised": "from left {second} arm", "raw": "from left {second} arm"}
+{"id": "refcoco_val:01024", "expression": "second knife from bottom", "normalised": "from bottom {second} knife", "raw": "from bottom {second} knife"}
+{"id": "refcoco_val:01025", "expression": "butterknife second from bottom", "normalised": "from bottom {second} butter knife", "raw": "from bottom {second} butter knife"}
+{"id": "refcoco_val:01027", "expression": "third knife from bottom", "normalised": "from bottom {third} knife", "raw": "from bottom {third} knife"}
+{"id": "refcoco_val:01028", "expression": "third knife from bottom", "normalised": "from bottom {third} knife", "raw": "from bottom {third} knife"}
+{"id": "refcoco_val:01029", "expression": "third blade from bottom fourth handle from bottom", "normalised": "from bottom {third} blade from bottom {fourth} handle", "raw": "from bottom {third} blade from bottom {fourth} handle"}
+{"id": "refcoco_val:01100", "expression": "the rightmost sheep towards the bottom of the image its not the one being fed", "normalised": "from bottom {last} sheep", "raw": "from bottom {last} sheep"}
+{"id": "refcoco_val:01195", "expression": "leftmost bike partially covered by front bike", "normalised": "from left {first} bike", "raw": "from left {first} bike"}
+{"id": "refcoco_val:01239", "expression": "rightmost broccoli piece", "normalised": "from right {first} broccoli piece", "raw": "from right {first} broccoli piece"}
+{"id": "refcoco_val:01333", "expression": "second car from left blue", "normalised": "from left {second} car", "raw": "from left {second} car"}
+{"id": "refcoco_val:01397", "expression": "leftmost fridge", "normalised": "from left {first} fridge", "raw": "from left {first} fridge"}
+{"id": "refcoco_val:01402", "expression": "second stack of fridges from right", "normalised": "from right {second} stack of fridges", "raw": "from right {second} stack of fridges"}
+{"id": "refcoco_val:01408", "expression": "middle box third row from right", "normalised": "from right {third} row from left {middle} box", "raw": "from right {third} row from left {middle} box"}
+{"id": "refcoco_val:01411", "expression": "top of third applicance over from right", "normalised": "from top {third} appliance from right {first}", "raw": "from top {third} appliance from right {first}"}
+{"id": "refcoco_val:01418", "expression": "second from left fridge", "normalised": "from left {second} fridge", "raw": "from left {second} fridge"}
+{"id": "refcoco_val:01430", "expression": "second from right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_val:01431", "expression": "woman second from right", "normalised": "from right {second} woman", "raw": "from right {second} woman"}
+{"id": "refcoco_val:01451", "expression": "second to right donur lower", "normalised": "from right {second} donur lower", "raw": "from right {second} donur lower"}
+{"id": "refcoco_val:01457", "expression": "second row far left", "normalised": "from left {second} row", "raw": "from left {second} row"}
+{"id": "refcoco_val:01461", "expression": "doughnut bottom second from left", "normalised": "from left {second} doughnut bottom", "raw": "from left {second} doughnut bottom"}
+{"id": "refcoco_val:01462", "expression": "bottom row of donuts second from left", "normalised": "from left {second} row from bottom {first} donut", "raw": "from left {second} row from bottom {first} donut"}
+{"id": "refcoco_val:01463", "expression": "second lower left donut plain glaze", "normalised": "from bottom {second} left donut plain glaze", "raw": "from bottom {second} left donut plain glaze"}
+{"id": "refcoco_val:01556", "expression": "first girl from left side", "normalised": "from left {first} girl", "raw": "from left {first} girl"}
+{"id": "refcoco_val:01688", "expression": "rightmost", "normalised": "from right {first}", "raw": "from right {first}"}
+{"id": "refcoco_val:01689", "expression": "second horse from right", "normalised": "from right {second} horse", "raw": "from right {second} horse"}
+{"id": "refcoco_val:01693", "expression": "first horse in front from the left", "normalised": "from left {first} horse", "raw": "from left {first} horse"}
+{"id": "refcoco_val:01915", "expression": "leftmost chair", "normalised": "from left {first} chair", "raw": "from left {first} chair"}
+{"id": "refcoco_val:01916", "expression": "empty chair on left second one", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:01941", "expression": "rightmost sheep", "normalised": "from right {first} sheep", "raw": "from right {first} sheep"}
+{"id": "refcoco_val:02083", "expression": "bus dead center first red from left", "normalised": "from left {first} red bus", "raw": "from left {first} red bus"}
+{"id": "refcoco_val:02203", "expression": "second from left stripe shirt", "normalised": "from left {second} stripe shirt", "raw": "from left {second} stripe shirt"}
+{"id": "refcoco_val:02251", "expression": "second from left plaid", "normalised": "from left {second} plaid", "raw": "from left {second} plaid"}
+{"id": "refcoco_val:02430", "expression": "woman rightmost", "normalised": "from right {first} woman", "raw": "from right {first} woman"}
+{"id": "refcoco_val:02467", "expression": "the cow second from left", "normalised": "from left {second} cow", "raw": "from left {second} cow"}
+{"id": "refcoco_val:02468", "expression": "second cow from left", "normalised": "from left {second} cow", "raw": "from left {second} cow"}
+{"id": "refcoco_val:02473", "expression": "fourth cow from the left", "normalised": "from left {fourth} cow", "raw": "from left {fourth} cow"}
+{"id": "refcoco_val:02474", "expression": "cow second from the right white tail", "normalised": "from right {second} cow", "raw": "from right {second} cow"}
+{"id": "refcoco_val:02479", "expression": "second zebra from the right", "normalised": "from right {second} zebra", "raw": "from right {second} zebra"}
+{"id": "refcoco_val:02481", "expression": "partial zebra fourth from left", "normalised": "from left {fourth} zebra", "raw": "from left {fourth} zebra"}
+{"id": "refcoco_val:02485", "expression": "second zebra from the left", "normalised": "from left {second} zebra", "raw": "from left {second} zebra"}
+{"id": "refcoco_val:02534", "expression": "second from left top", "normalised": "from left {second} top", "raw": "from left {second} top"}
+{"id": "refcoco_val:02537", "expression": "top row third vase from right", "normalised": "from top {first} row from right {third} vase", "raw": "from top {first} row from right {third} vase"}
+{"id": "refcoco_val:02543", "expression": "second from right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_val:02546", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:02563", "expression": "the first chair on the right", "normalised": "from right {first} chair", "raw": "from right {first} chair"}
+{"id": "refcoco_val:02570", "expression": "first teddy from right second row", "normalised": "from right {first} teddy from top {second} row", "raw": "from right {first} teddy from top {second} row"}
+{"id": "refcoco_val:02593", "expression": "second sink from the left", "normalised": "from left {second} sink", "raw": "from left {second} sink"}
+{"id": "refcoco_val:02596", "expression": "leftmost sink", "normalised": "from left {first} sink", "raw": "from left {first} sink"}
+{"id": "refcoco_val:02606", "expression": "sixth bleacher from the bottom count the one shes sittign on", "normalised": "from bottom {sixth} bleacher", "raw": "from bottom {sixth} bleacher"}
+{"id": "refcoco_val:02622", "expression": "carrot that is second from the right", "normalised": "from right {second} carrot", "raw": "from right {second} carrot"}
+{"id": "refcoco_val:02623", "expression": "carrot second to the far right side", "normalised": "from right {second} carrot", "raw": "from right {second} carrot"}
+{"id": "refcoco_val:02624", "expression": "second carrot from right", "normalised": "from right {second} carrot", "raw": "from right {second} carrot"}
+{"id": "refcoco_val:02732", "expression": "leftmost donut", "normalised": "from left {first} donut", "raw": "from left {first} donut"}
+{"id": "refcoco_val:02890", "expression": "hot dog on grill left side third from bottom", "normalised": "from left {third} hot dog", "raw": "from left {third} hot dog"}
+{"id": "refcoco_val:02891", "expression": "third dog front left", "normalised": "from left {front} {third} dog", "raw": "from left {front} {third} dog"}
+{"id": "refcoco_val:02893", "expression": "left hand row of hot dogs fifth from the front", "normalised": "from front {fifth} row from left {first} hot dog", "raw": "from front {fifth} row from left {first} hot dog"}
+{"id": "refcoco_val:02894", "expression": "fifth hot dog from front on left", "normalised": "from left {fifth} hot dog", "raw": "from left {fifth} hot dog"}
+{"id": "refcoco_val:02896", "expression": "left row second hot dog from bottom", "normalised": "from left {first} row from bottom {second} hot dog", "raw": "from left {first} row from bottom {second} hot dog"}
+{"id": "refcoco_val:02897", "expression": "second hot dog left row", "normalised": "from left {second} row from left {first} hot dog", "raw": "from left {second} row from left {first} hot dog"}
+{"id": "refcoco_val:02898", "expression": "second row from right and second one from front", "normalised": "from right {second} row from front {second} one", "raw": "from right {second} row from front {second} one"}
+{"id": "refcoco_val:02901", "expression": "first hot dog toward front in left column", "normalised": "from left {first} column from front {first} hot dog", "raw": "from left {first} column from front {first} hot dog"}
+{"id": "refcoco_val:02921", "expression": "first motorcycle on the left", "normalised": "from left {first} motorcycle", "raw": "from left {first} motorcycle"}
+{"id": "refcoco_val:02923", "expression": "motorcycle second from left", "normalised": "from left {second} motorcycle", "raw": "from left {second} motorcycle"}
+{"id": "refcoco_val:02927", "expression": "motorcycle rightmost", "normalised": "from right {first} motorcycle", "raw": "from right {first} motorcycle"}
+{"id": "refcoco_val:02959", "expression": "sheep on the right that is facing us the rightmost one", "normalised": "from right {first} sheep", "raw": "from right {first} sheep"}
+{"id": "refcoco_val:02978", "expression": "second bottom right banana", "normalised": "from bottom {second} right banana", "raw": "from bottom {second} right banana"}
+{"id": "refcoco_val:02979", "expression": "second bottom right banana", "normalised": "from bottom {second} right banana", "raw": "from bottom {second} right banana"}
+{"id": "refcoco_val:02980", "expression": "right side second banana up", "normalised": "from right {second} banana", "raw": "from right {second} banana"}
+{"id": "refcoco_val:02987", "expression": "top third from left banana", "normalised": "from left {third} banana", "raw": "from left {third} banana"}
+{"id": "refcoco_val:03043", "expression": "middle row first donut on the left", "normalised": "from left {middle} row from left {first} donut", "raw": "from left {middle} row from left {first} donut"}
+{"id": "refcoco_val:03049", "expression": "chocolate donut second from right in front row", "normalised": "from right {second} donut from top {first} row", "raw": "from right {second} donut from top {first} row"}
+{"id": "refcoco_val:03114", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:03115", "expression": "second from left kid", "normalised": "from left {second} kid", "raw": "from left {second} kid"}
+{"id": "refcoco_val:03116", "expression": "second kid from left", "normalised": "from left {second} kid", "raw": "from left {second} kid"}
+{"id": "refcoco_val:03150", "expression": "first book after the 3 black from right", "normalised": "from right {third} black from right {first} book", "raw": "from right {third} black from right {first} book"}
+{"id": "refcoco_val:03153", "expression": "book second from left", "normalised": "from left {second} book", "raw": "from left {second} book"}
+{"id": "refcoco_val:03188", "expression": "second elephant from right", "normalised": "from right {second} elephant", "raw": "from right {second} elephant"}
+{"id": "refcoco_val:03217", "expression": "fourth remote from left", "normalised": "from left {fourth} remote", "raw": "from left {fourth} remote"}
+{"id": "refcoco_val:03220", "expression": "third from right remote", "normalised": "from right {third} remote", "raw": "from right {third} remote"}
+{"id": "refcoco_val:03222", "expression": "third from right", "normalised": "from right {third}", "raw": "from right {third}"}
+{"id": "refcoco_val:03224", "expression": "second remote from right", "normalised": "from right {second} remote", "raw": "from right {second} remote"}
+{"id": "refcoco_val:03252", "expression": "second from the right giraffee", "normalised": "from right {second} giraffee", "raw": "from right {second} giraffee"}
+{"id": "refcoco_val:03327", "expression": "second car from right", "normalised": "from right {second} car", "raw": "from right {second} car"}
+{"id": "refcoco_val:03354", "expression": "first skier on ski lift on right", "normalised": "from right {first} skier", "raw": "from right {first} skier"}
+{"id": "refcoco_val:03449", "expression": "rightmost elephant", "normalised": "from right {first} elephant", "raw": "from right {first} elephant"}
+{"id": "refcoco_val:03467", "expression": "third man from right light hat dark coat", "normalised": "from right {third} man", "raw": "from right {third} man"}
+{"id": "refcoco_val:03475", "expression": "the man holding hat first from right", "normalised": "from right {first} man holding hat", "raw": "from right {first} man holding hat"}
+{"id": "refcoco_val:03478", "expression": "second person in from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:03482", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:03483", "expression": "second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:03536", "expression": "lower row second from left", "normalised": "from left {second} row", "raw": "from left {second} row"}
+{"id": "refcoco_val:03537", "expression": "bottom row second from left", "normalised": "from left {second} row from bottom {first}", "raw": "from left {second} row from bottom {first}"}
+{"id": "refcoco_val:03539", "expression": "top row fourth from the left", "normalised": "from left {fourth} row from top {first}", "raw": "from left {fourth} row from top {first}"}
+{"id": "refcoco_val:03540", "expression": "joan rothfuss top fourth from left", "normalised": "from left {fourth} Joan Rothfuss", "raw": "from left {fourth} Joan Rothfuss"}
+{"id": "refcoco_val:03541", "expression": "woman in back row fourth from left", "normalised": "from left {fourth} row from back {first} woman", "raw": "from left {fourth} row from back {first} woman"}
+{"id": "refcoco_val:03549", "expression": "debbie mullins second from left top row", "normalised": "from top {first} row from left {second} debbie mullins", "raw": "from top {first} row from left {second} debbie mullins"}
+{"id": "refcoco_val:03550", "expression": "second in top row", "normalised": "from top {first} row from right {second}", "raw": "from top {first} row from right {second}"}
+{"id": "refcoco_val:03554", "expression": "boy second from right front row", "normalised": "from right {second} row from front {first} boy", "raw": "from right {second} row from front {first} boy"}
+{"id": "refcoco_val:03555", "expression": "bottom row second from the right", "normalised": "from right {second} row from bottom {first}", "raw": "from right {second} row from bottom {first}"}
+{"id": "refcoco_val:03556", "expression": "second sitting person from right", "normalised": "from right {second} sitting person", "raw": "from right {second} sitting person"}
+{"id": "refcoco_val:03562", "expression": "im so srry lol second from right back row", "normalised": "from right {second} back row", "raw": "from right {second} back row"}
+{"id": "refcoco_val:03599", "expression": "banana in the front fourth from the right", "normalised": "from right {fourth} banana", "raw": "from right {fourth} banana"}
+{"id": "refcoco_val:03601", "expression": "third from right", "normalised": "from right {third}", "raw": "from right {third}"}
+{"id": "refcoco_val:03612", "expression": "second from left person", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:03614", "expression": "woman second from right tan sweater", "normalised": "from right {second} tan sweater", "raw": "from right {second} tan sweater"}
+{"id": "refcoco_val:03628", "expression": "front second cow from left", "normalised": "from left {second} cow", "raw": "from left {second} cow"}
+{"id": "refcoco_val:03631", "expression": "third cow from left", "normalised": "from left {third} cow", "raw": "from left {third} cow"}
+{"id": "refcoco_val:03636", "expression": "second cow from right all black", "normalised": "from right {second} cow", "raw": "from right {second} cow"}
+{"id": "refcoco_val:03638", "expression": "lamb second from left", "normalised": "from left {second} lamb", "raw": "from left {second} lamb"}
+{"id": "refcoco_val:03639", "expression": "second sheep from left", "normalised": "from left {second} sheep", "raw": "from left {second} sheep"}
+{"id": "refcoco_val:03640", "expression": "second frm left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:03729", "expression": "red bear second to the left in the foreground", "normalised": "from left {second} bear", "raw": "from left {second} bear"}
+{"id": "refcoco_val:03730", "expression": "stuffed animal second to left", "normalised": "from left {second} stuffed animal", "raw": "from left {second} stuffed animal"}
+{"id": "refcoco_val:03744", "expression": "third beat upside down from left", "normalised": "from left {third} beat", "raw": "from left {third} beat"}
+{"id": "refcoco_val:03817", "expression": "giraffe second from left", "normalised": "from left {second} giraffe", "raw": "from left {second} giraffe"}
+{"id": "refcoco_val:03975", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:03977", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:04176", "expression": "redblack second from right", "normalised": "from right {second} redblack", "raw": "from right {second} redblack"}
+{"id": "refcoco_val:04320", "expression": "third teddy bear from right only the legs visible brown bear sort of behind it", "normalised": "from right {third} teddy bear", "raw": "from right {third} teddy bear"}
+{"id": "refcoco_val:04427", "expression": "second horse from the left", "normalised": "from left {second} horse", "raw": "from left {second} horse"}
+{"id": "refcoco_val:04429", "expression": "second from left horse", "normalised": "from left {second} horse", "raw": "from left {second} horse"}
+{"id": "refcoco_val:04434", "expression": "white horse third from left", "normalised": "from left {third} white horse", "raw": "from left {third} white horse"}
+{"id": "refcoco_val:04437", "expression": "first left horse", "normalised": "from left {first} horse", "raw": "from left {first} horse"}
+{"id": "refcoco_val:04442", "expression": "second wedge grapefruit from left to right", "normalised": "from left {second} wedge grapefruit", "raw": "from left {second} wedge grapefruit"}
+{"id": "refcoco_val:04443", "expression": "from left second orange slice down", "normalised": "from left {second} orange slice", "raw": "from left {second} orange slice"}
+{"id": "refcoco_val:04449", "expression": "second glass from left", "normalised": "from left {second} glass", "raw": "from left {second} glass"}
+{"id": "refcoco_val:04599", "expression": "second from right horse", "normalised": "from right {second} horse", "raw": "from right {second} horse"}
+{"id": "refcoco_val:04665", "expression": "doughnut on left second from front", "normalised": "from left {second} doughnut", "raw": "from left {second} doughnut"}
+{"id": "refcoco_val:04731", "expression": "second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:04733", "expression": "second from left guy", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_val:04796", "expression": "leftmost guy", "normalised": "from left {first} guy", "raw": "from left {first} guy"}
+{"id": "refcoco_val:04799", "expression": "third guy rom right", "normalised": "from right {third} guy", "raw": "from right {third} guy"}
+{"id": "refcoco_val:04979", "expression": "middle row second kid from right", "normalised": "from top {middle} row from right {second} kid", "raw": "from top {middle} row from right {second} kid"}
+{"id": "refcoco_val:04980", "expression": "middle row second from right", "normalised": "from right {second} row", "raw": "from right {second} row"}
+{"id": "refcoco_val:04984", "expression": "bottom row second kid from left", "normalised": "from bottom {first} row from left {second} kid", "raw": "from bottom {first} row from left {second} kid"}
+{"id": "refcoco_val:04985", "expression": "second from left front row", "normalised": "from left {second} front row", "raw": "from left {second} front row"}
+{"id": "refcoco_val:04986", "expression": "second from left bottom", "normalised": "from bottom {first} from left {second}", "raw": "from bottom {first} from left {second}"}
+{"id": "refcoco_val:04987", "expression": "boy third left knelling with bat", "normalised": "from left {third} boy", "raw": "from left {third} boy"}
+{"id": "refcoco_val:04992", "expression": "player second row left", "normalised": "from left {second} row from bottom {first} player", "raw": "from left {second} row from bottom {first} player"}
+{"id": "refcoco_val:04994", "expression": "far left boy in the second row", "normalised": "from left {first} boy from top {second} row", "raw": "from left {first} boy from top {second} row"}
+{"id": "refcoco_val:05077", "expression": "second man from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_val:05092", "expression": "woman in army fatigures second left", "normalised": "from left {second} woman", "raw": "from left {second} woman"}
+{"id": "refcoco_val:05093", "expression": "second girl from left", "normalised": "from left {second} girl", "raw": "from left {second} girl"}
+{"id": "refcoco_val:05094", "expression": "second person left to right", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:05095", "expression": "first man on the left third person in", "normalised": "from left {first} man", "raw": "from left {first} man"}
+{"id": "refcoco_val:05096", "expression": "third person from left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "refcoco_val:05097", "expression": "the fourth person from the left", "normalised": "from left {fourth} person", "raw": "from left {fourth} person"}
+{"id": "refcoco_val:05130", "expression": "leftmost goat in left dudes hand", "normalised": "from left {first} goat", "raw": "from left {first} goat"}
+{"id": "refcoco_val:05186", "expression": "second from the right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_val:05187", "expression": "second zebra frm right", "normalised": "from right {second} zebra", "raw": "from right {second} zebra"}
+{"id": "refcoco_val:05225", "expression": "second girl on the right", "normalised": "from right {second} girl", "raw": "from right {second} girl"}
+{"id": "refcoco_val:05226", "expression": "second lady on right", "normalised": "from right {second} lady", "raw": "from right {second} lady"}
+{"id": "refcoco_val:05231", "expression": "first girl on left side of table", "normalised": "from left {first} girl", "raw": "from left {first} girl"}
+{"id": "refcoco_val:05249", "expression": "second to top car big picture one", "normalised": "from top {second} car", "raw": "from top {second} car"}
+{"id": "refcoco_val:05250", "expression": "big tie car second to top", "normalised": "from top {second} tie car", "raw": "from top {second} tie car"}
+{"id": "refcoco_val:05251", "expression": "right tie the car second from the top", "normalised": "from top {second} car from right {first} tie", "raw": "from top {second} car from right {first} tie"}
+{"id": "refcoco_val:05266", "expression": "keyboard on right second from top", "normalised": "from right {second} keyboard", "raw": "from right {second} keyboard"}
+{"id": "refcoco_val:05273", "expression": "fourth from bottom keyboard on left", "normalised": "from left {fourth} keyboard from bottom {first}", "raw": "from left {fourth} keyboard from bottom {first}"}
+{"id": "refcoco_val:05275", "expression": "mouse center bottommost", "normalised": "from bottom {first} mouse", "raw": "from bottom {first} mouse"}
+{"id": "refcoco_val:05276", "expression": "keyboard second up right", "normalised": "from right {second} keyboard", "raw": "from right {second} keyboard"}
+{"id": "refcoco_val:05277", "expression": "third keyboard on right", "normalised": "from right {third} keyboard", "raw": "from right {third} keyboard"}
+{"id": "refcoco_val:05345", "expression": "leftmost guy red shorts", "normalised": "from left {first} guy with red shorts", "raw": "from left {first} guy with red shorts"}
+{"id": "refcoco_val:05405", "expression": "leftmost cop", "normalised": "from left {first} cop", "raw": "from left {first} cop"}
+{"id": "refcoco_val:05407", "expression": "police officer second from left", "normalised": "from left {second} police officer", "raw": "from left {second} police officer"}
+{"id": "refcoco_val:05423", "expression": "second brown banana from the right", "normalised": "from right {second} brown banana", "raw": "from right {second} brown banana"}
+{"id": "refcoco_val:05424", "expression": "brown bananas second from right", "normalised": "from right {second} banana", "raw": "from right {second} banana"}
+{"id": "refcoco_val:05428", "expression": "6th bunch from right", "normalised": "from right {sixth} bunch", "raw": "from right {sixth} bunch"}
+{"id": "refcoco_val:05494", "expression": "second cakelike thing from the left", "normalised": "from left {second} cakelike thing", "raw": "from left {second} cakelike thing"}
+{"id": "refcoco_val:05495", "expression": "second food item from left", "normalised": "from left {second} food item", "raw": "from left {second} food item"}
+{"id": "refcoco_val:05497", "expression": "second foo from right pastry", "normalised": "from right {second} foo", "raw": "from right {second} foo"}
+{"id": "refcoco_val:05498", "expression": "second to the right brown thing", "normalised": "from right {second} brown thing", "raw": "from right {second} brown thing"}
+{"id": "refcoco_val:05507", "expression": "second from left funny hat", "normalised": "from left {second} funny hat", "raw": "from left {second} funny hat"}
+{"id": "refcoco_val:05521", "expression": "the tv on bottom first row closest to us", "normalised": "from bottom {first} row from left {closest} tv", "raw": "from bottom {first} row from left {closest} tv"}
+{"id": "refcoco_val:05527", "expression": "third tv from bottom", "normalised": "from bottom {third} tv", "raw": "from bottom {third} tv"}
+{"id": "refcoco_val:05632", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:05633", "expression": "player second from left", "normalised": "from left {second} player", "raw": "from left {second} player"}
+{"id": "refcoco_val:05634", "expression": "bearded guy second from left looking at cake", "normalised": "from left {second} bearded guy", "raw": "from left {second} bearded guy"}
+{"id": "refcoco_val:05656", "expression": "second bowl from right", "normalised": "from right {second} bowl", "raw": "from right {second} bowl"}
+{"id": "refcoco_val:05657", "expression": "front row of 4 second from right", "normalised": "from right {second} row from top {first}", "raw": "from right {second} row from top {first}"}
+{"id": "refcoco_val:05658", "expression": "second from left bowl", "normalised": "from left {second} bowl", "raw": "from left {second} bowl"}
+{"id": "refcoco_val:05659", "expression": "second white bowl from left", "normalised": "from left {second} white bowl", "raw": "from left {second} white bowl"}
+{"id": "refcoco_val:05660", "expression": "second bowl of soup from the left", "normalised": "from left {second} bowl of soup", "raw": "from left {second} bowl of soup"}
+{"id": "refcoco_val:05703", "expression": "second sitting person from left", "normalised": "from left {second} sitting person", "raw": "from left {second} sitting person"}
+{"id": "refcoco_val:05917", "expression": "guy second from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:06041", "expression": "second chair from left back", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:06042", "expression": "fourth chair from left in closest row", "normalised": "from left {fourth} chair from top {first} row", "raw": "from left {fourth} chair from top {first} row"}
+{"id": "refcoco_val:06044", "expression": "third chair from left", "normalised": "from left {third} chair", "raw": "from left {third} chair"}
+{"id": "refcoco_val:06046", "expression": "row of chairs closest third from the left", "normalised": "from left {third} row of chairs", "raw": "from left {third} row of chairs"}
+{"id": "refcoco_val:06165", "expression": "second guy left to right", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_val:06166", "expression": "second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:06167", "expression": "man second from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_val:06168", "expression": "second man from the right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_val:06169", "expression": "second man from the right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_val:06170", "expression": "second guy from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:06175", "expression": "rightmost person", "normalised": "from right {first} person", "raw": "from right {first} person"}
+{"id": "refcoco_val:06213", "expression": "second 2 left", "normalised": "from left {second} 2", "raw": "from left {second} 2"}
+{"id": "refcoco_val:06214", "expression": "cell phone second from left", "normalised": "from left {second} cell phone", "raw": "from left {second} cell phone"}
+{"id": "refcoco_val:06217", "expression": "fourth remote from left", "normalised": "from left {fourth} remote", "raw": "from left {fourth} remote"}
+{"id": "refcoco_val:06219", "expression": "silver remote third from left", "normalised": "from left {third} remote", "raw": "from left {third} remote"}
+{"id": "refcoco_val:06220", "expression": "third from left", "normalised": "from left {third}", "raw": "from left {third}"}
+{"id": "refcoco_val:06243", "expression": "second head from left", "normalised": "from left {second} head", "raw": "from left {second} head"}
+{"id": "refcoco_val:06250", "expression": "rightmost", "normalised": "from right {first}", "raw": "from right {first}"}
+{"id": "refcoco_val:06320", "expression": "bottom row second from left", "normalised": "from left {second} row from bottom {first}", "raw": "from left {second} row from bottom {first}"}
+{"id": "refcoco_val:06321", "expression": "second person from left bottom row", "normalised": "from bottom {first} row from left {second} person", "raw": "from bottom {first} row from left {second} person"}
+{"id": "refcoco_val:06332", "expression": "leftmost doughnut", "normalised": "from left {first} doughnut", "raw": "from left {first} doughnut"}
+{"id": "refcoco_val:06338", "expression": "second pastry from the right on the bottom", "normalised": "from right {second} pastry from bottom {first}", "raw": "from right {second} pastry from bottom {first}"}
+{"id": "refcoco_val:06347", "expression": "top row second donut from right", "normalised": "from top {first} row from right {second} donut", "raw": "from top {first} row from right {second} donut"}
+{"id": "refcoco_val:06348", "expression": "seasame doughnut top row third from left", "normalised": "from left {third} row from top {first} sesame doughnut", "raw": "from left {third} row from top {first} sesame doughnut"}
+{"id": "refcoco_val:06350", "expression": "top row second from left", "normalised": "from left {second} row from top {first}", "raw": "from left {second} row from top {first}"}
+{"id": "refcoco_val:06351", "expression": "top left second donut", "normalised": "from top {first} left {second} donut", "raw": "from top {first} left {second} donut"}
+{"id": "refcoco_val:06427", "expression": "second bench from left", "normalised": "from left {second} bench", "raw": "from left {second} bench"}
+{"id": "refcoco_val:06429", "expression": "chaise second from right", "normalised": "from right {second} chaise", "raw": "from right {second} chaise"}
+{"id": "refcoco_val:06455", "expression": "rightmost lady", "normalised": "from right {first} lady", "raw": "from right {first} lady"}
+{"id": "refcoco_val:06473", "expression": "leftmost person", "normalised": "from left {first} person", "raw": "from left {first} person"}
+{"id": "refcoco_val:06519", "expression": "person with the second umbrella to the left", "normalised": "from left {second} umbrella", "raw": "from left {second} umbrella"}
+{"id": "refcoco_val:06549", "expression": "player second from the right", "normalised": "from right {second} player", "raw": "from right {second} player"}
+{"id": "refcoco_val:06560", "expression": "leftmost player", "normalised": "from left {first} player", "raw": "from left {first} player"}
+{"id": "refcoco_val:06567", "expression": "leftmost in this image", "normalised": "from left {first} item", "raw": "from left {first} item"}
+{"id": "refcoco_val:06613", "expression": "second gir from left", "normalised": "from left {second} gir", "raw": "from left {second} gir"}
+{"id": "refcoco_val:06614", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:06615", "expression": "second from the left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:06616", "expression": "rightmost giraffe", "normalised": "from right {first} giraffe", "raw": "from right {first} giraffe"}
+{"id": "refcoco_val:06699", "expression": "second girl from right", "normalised": "from right {second} girl", "raw": "from right {second} girl"}
+{"id": "refcoco_val:06708", "expression": "second woman from left chin on hand", "normalised": "from left {second} woman chin on hand", "raw": "from left {second} woman chin on hand"}
+{"id": "refcoco_val:06835", "expression": "second from left top", "normalised": "from left {second} top", "raw": "from left {second} top"}
+{"id": "refcoco_val:06918", "expression": "second from bottom", "normalised": "from bottom {second}", "raw": "from bottom {second}"}
+{"id": "refcoco_val:06923", "expression": "black arm second from right", "normalised": "from right {second} arm", "raw": "from right {second} arm"}
+{"id": "refcoco_val:06970", "expression": "third elephant from right", "normalised": "from right {third} elephant", "raw": "from right {third} elephant"}
+{"id": "refcoco_val:06971", "expression": "third from right elephant", "normalised": "from right {third} elephant", "raw": "from right {third} elephant"}
+{"id": "refcoco_val:06972", "expression": "from right second elephant", "normalised": "from right {second} elephant", "raw": "from right {second} elephant"}
+{"id": "refcoco_val:06973", "expression": "second elephant from right", "normalised": "from right {second} elephant", "raw": "from right {second} elephant"}
+{"id": "refcoco_val:06987", "expression": "vase with flowers second from right", "normalised": "from right {second} vase", "raw": "from right {second} vase"}
+{"id": "refcoco_val:06988", "expression": "second vase from right", "normalised": "from right {second} vase", "raw": "from right {second} vase"}
+{"id": "refcoco_val:06999", "expression": "bear top right third from left", "normalised": "from left {third} from top {right} bear", "raw": "from left {third} from top {right} bear"}
+{"id": "refcoco_val:07063", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:07154", "expression": "second man in from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_val:07162", "expression": "leftmost chair", "normalised": "from left {first} chair", "raw": "from left {first} chair"}
+{"id": "refcoco_val:07165", "expression": "second from left chair", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:07232", "expression": "second from right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_val:07233", "expression": "third wine glass from the left", "normalised": "from left {third} wine glass", "raw": "from left {third} wine glass"}
+{"id": "refcoco_val:07234", "expression": "of the 4 glasses second from right", "normalised": "from right {second} glass", "raw": "from right {second} glass"}
+{"id": "refcoco_val:07235", "expression": "second wine glass from the left", "normalised": "from left {second} wine glass", "raw": "from left {second} wine glass"}
+{"id": "refcoco_val:07236", "expression": "second from left wine glass", "normalised": "from left {second} wine glass", "raw": "from left {second} wine glass"}
+{"id": "refcoco_val:07241", "expression": "third from left second bottle from right", "normalised": "from left {third} bottle from right {second}", "raw": "from left {third} bottle from right {second}"}
+{"id": "refcoco_val:07243", "expression": "bottle in the back third from the left", "normalised": "from left {back third} bottle", "raw": "from left {back third} bottle"}
+{"id": "refcoco_val:07251", "expression": "pice of fruit at very front second from left", "normalised": "from left {second} piece of fruit", "raw": "from left {second} piece of fruit"}
+{"id": "refcoco_val:07272", "expression": "second scissors from the top", "normalised": "from top {second} scissors", "raw": "from top {second} scissors"}
+{"id": "refcoco_val:07292", "expression": "first right guy", "normalised": "from right {first} guy", "raw": "from right {first} guy"}
+{"id": "refcoco_val:07339", "expression": "leftmost lady by cake", "normalised": "from left {first} lady by cake", "raw": "from left {first} lady by cake"}
+{"id": "refcoco_val:07347", "expression": "leftmost guy mustache", "normalised": "from left {first} guy mustache", "raw": "from left {first} guy mustache"}
+{"id": "refcoco_val:07460", "expression": "first pizza in top photo", "normalised": "from top {first} photo from left {first} pizza", "raw": "from top {first} photo from left {first} pizza"}
+{"id": "refcoco_val:07506", "expression": "leftmost construction worker holding something in hand", "normalised": "from left {first} construction worker", "raw": "from left {first} construction worker"}
+{"id": "refcoco_val:07508", "expression": "first guy sitting right", "normalised": "from right {first} guy", "raw": "from right {first} guy"}
+{"id": "refcoco_val:07555", "expression": "person second from the right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:07609", "expression": "leftmost elephant", "normalised": "from left {first} elephant", "raw": "from left {first} elephant"}
+{"id": "refcoco_val:07726", "expression": "front person second from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:07971", "expression": "third boobs from bottom never thought id type that", "normalised": "from bottom {third} boob", "raw": "from bottom {third} boob"}
+{"id": "refcoco_val:07973", "expression": "second from bottom not sure what they are but they look like booby cakes lol", "normalised": "from bottom {second} lamp", "raw": "from bottom {second} lamp"}
+{"id": "refcoco_val:07988", "expression": "slice on left that is second from the center cut", "normalised": "from left {second} slice", "raw": "from left {second} slice"}
+{"id": "refcoco_val:08018", "expression": "guy second from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:08020", "expression": "guy with red tie second from right", "normalised": "from right {second} guy with red tie", "raw": "from right {second} guy with red tie"}
+{"id": "refcoco_val:08024", "expression": "person second from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:08025", "expression": "guy second from the left", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_val:08026", "expression": "second guy from left", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_val:08043", "expression": "leftmost elephant", "normalised": "from left {first} elephant", "raw": "from left {first} elephant"}
+{"id": "refcoco_val:08067", "expression": "girl second right", "normalised": "from right {second} girl", "raw": "from right {second} girl"}
+{"id": "refcoco_val:08075", "expression": "leftmost girl", "normalised": "from left {first} girl", "raw": "from left {first} girl"}
+{"id": "refcoco_val:08104", "expression": "darker blue umbrella second in from top right corner", "normalised": "from top {right} corner from right {second} umbrella", "raw": "from top {right} corner from right {second} umbrella"}
+{"id": "refcoco_val:08106", "expression": "bottom bowl second from top donut", "normalised": "from top {second} bowl from bottom {first} donut", "raw": "from top {second} bowl from bottom {first} donut"}
+{"id": "refcoco_val:08140", "expression": "first piece of cake to the left", "normalised": "from left {first} piece of cake", "raw": "from left {first} piece of cake"}
+{"id": "refcoco_val:08142", "expression": "first section of cake from left", "normalised": "from left {first} section of cake", "raw": "from left {first} section of cake"}
+{"id": "refcoco_val:08143", "expression": "second cake layer from left", "normalised": "from left {second} cake layer", "raw": "from left {second} cake layer"}
+{"id": "refcoco_val:08216", "expression": "first chair on right", "normalised": "from right {first} chair", "raw": "from right {first} chair"}
+{"id": "refcoco_val:08345", "expression": "man far right second step", "normalised": "from right {second} step", "raw": "from right {second} step"}
+{"id": "refcoco_val:08348", "expression": "man second row from bottom third from right", "normalised": "from bottom {second} row from right {third} man", "raw": "from bottom {second} row from right {third} man"}
+{"id": "refcoco_val:08398", "expression": "second bike in from left", "normalised": "from left {second} bike", "raw": "from left {second} bike"}
+{"id": "refcoco_val:08404", "expression": "first guy right", "normalised": "from right {first} guy", "raw": "from right {first} guy"}
+{"id": "refcoco_val:08406", "expression": "person on first motorcycle right guy closest to us", "normalised": "from right {first} motorcycle from right {closest} person", "raw": "from right {first} motorcycle from right {closest} person"}
+{"id": "refcoco_val:08425", "expression": "elephant third frm left", "normalised": "from left {third} elephant", "raw": "from left {third} elephant"}
+{"id": "refcoco_val:08490", "expression": "second from left guy", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_val:08491", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:08492", "expression": "man gray suit second from left", "normalised": "from left {second} man gray suit", "raw": "from left {second} man gray suit"}
+{"id": "refcoco_val:08518", "expression": "second person from the left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:08519", "expression": "second person from left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:08528", "expression": "second from bottom container click at bottom of white tag", "normalised": "from bottom {second} container click at bottom of white tag", "raw": "from bottom {second} container click at bottom of white tag"}
+{"id": "refcoco_val:08529", "expression": "third suitcase from top", "normalised": "from top {third} suitcase", "raw": "from top {third} suitcase"}
+{"id": "refcoco_val:08531", "expression": "second suitcase from top", "normalised": "from top {second} suitcase", "raw": "from top {second} suitcase"}
+{"id": "refcoco_val:08532", "expression": "second from top suitcase", "normalised": "from top {second} suitcase", "raw": "from top {second} suitcase"}
+{"id": "refcoco_val:08533", "expression": "second from top", "normalised": "from top {second}", "raw": "from top {second}"}
+{"id": "refcoco_val:08551", "expression": "front row second from left", "normalised": "from left {second} row", "raw": "from left {second} row"}
+{"id": "refcoco_val:08552", "expression": "front row second from left", "normalised": "from left {second} row", "raw": "from left {second} row"}
+{"id": "refcoco_val:08553", "expression": "front row second from right", "normalised": "from right {second} row", "raw": "from right {second} row"}
+{"id": "refcoco_val:08554", "expression": "front row second from right", "normalised": "from right {second} row", "raw": "from right {second} row"}
+{"id": "refcoco_val:08555", "expression": "front row second from right", "normalised": "from right {second} row", "raw": "from right {second} row"}
+{"id": "refcoco_val:08556", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:08557", "expression": "second from right standing", "normalised": "from right {second} standing", "raw": "from right {second} standing"}
+{"id": "refcoco_val:08558", "expression": "second upper guy from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:08561", "expression": "standing third from left", "normalised": "from left {third} standing", "raw": "from left {third} standing"}
+{"id": "refcoco_val:08562", "expression": "top row third guy", "normalised": "from top {first} row from right {third} guy", "raw": "from top {first} row from right {third} guy"}
+{"id": "refcoco_val:08786", "expression": "second man on right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_val:08787", "expression": "guy second from right head only", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:08788", "expression": "guy second from right", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:08789", "expression": "second left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:08790", "expression": "man second from left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_val:08791", "expression": "man second left", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_val:08846", "expression": "second microwave oven from bottom", "normalised": "from bottom {second} microwave oven", "raw": "from bottom {second} microwave oven"}
+{"id": "refcoco_val:08880", "expression": "leftmost yellow hair", "normalised": "from left {first} yellow hair", "raw": "from left {first} yellow hair"}
+{"id": "refcoco_val:08916", "expression": "first chair on right", "normalised": "from right {first} chair", "raw": "from right {first} chair"}
+{"id": "refcoco_val:08967", "expression": "first umbrella not the one in upper right", "normalised": "from right {upper} {first} umbrella", "raw": "from right {upper} {first} umbrella"}
+{"id": "refcoco_val:09149", "expression": "the third person from the left in the blue shirt", "normalised": "from left {third} person in the blue shirt", "raw": "from left {third} person in the blue shirt"}
+{"id": "refcoco_val:09150", "expression": "man in blue second from right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcoco_val:09152", "expression": "the second person from the left", "normalised": "from left {second} person", "raw": "from left {second} person"}
+{"id": "refcoco_val:09204", "expression": "second kid from right", "normalised": "from right {second} kid", "raw": "from right {second} kid"}
+{"id": "refcoco_val:09206", "expression": "second from right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_val:09389", "expression": "middle glass second from left", "normalised": "from left {second} glass", "raw": "from left {second} glass"}
+{"id": "refcoco_val:09405", "expression": "third from right guy", "normalised": "from right {third} guy", "raw": "from right {third} guy"}
+{"id": "refcoco_val:09420", "expression": "first red book from left", "normalised": "from left {first} red book", "raw": "from left {first} red book"}
+{"id": "refcoco_val:09422", "expression": "red binding fourth from right", "normalised": "from right {fourth} binding", "raw": "from right {fourth} binding"}
+{"id": "refcoco_val:09425", "expression": "book third from right stars and yellow", "normalised": "from right {third} star and yellow book", "raw": "from right {third} star and yellow book"}
+{"id": "refcoco_val:09431", "expression": "second green bottle from left", "normalised": "from left {second} green bottle", "raw": "from left {second} green bottle"}
+{"id": "refcoco_val:09447", "expression": "second man on the left side of the woman", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcoco_val:09478", "expression": "second player from right", "normalised": "from right {second} player", "raw": "from right {second} player"}
+{"id": "refcoco_val:09479", "expression": "second from right guy", "normalised": "from right {second} guy", "raw": "from right {second} guy"}
+{"id": "refcoco_val:09480", "expression": "second person from right", "normalised": "from right {second} person", "raw": "from right {second} person"}
+{"id": "refcoco_val:09481", "expression": "third guy from right", "normalised": "from right {third} guy", "raw": "from right {third} guy"}
+{"id": "refcoco_val:09482", "expression": "third guy from right", "normalised": "from right {third} guy", "raw": "from right {third} guy"}
+{"id": "refcoco_val:09487", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:09489", "expression": "second from left", "normalised": "from left {second}", "raw": "from left {second}"}
+{"id": "refcoco_val:09490", "expression": "third player from left", "normalised": "from left {third} player", "raw": "from left {third} player"}
+{"id": "refcoco_val:09491", "expression": "third from left", "normalised": "from left {third}", "raw": "from left {third}"}
+{"id": "refcoco_val:09492", "expression": "third guy from left", "normalised": "from left {third} guy", "raw": "from left {third} guy"}
+{"id": "refcoco_val:09496", "expression": "fourth guy from right", "normalised": "from right {fourth} guy", "raw": "from right {fourth} guy"}
+{"id": "refcoco_val:09497", "expression": "fourth from the right", "normalised": "from right {fourth}", "raw": "from right {fourth}"}
+{"id": "refcoco_val:09498", "expression": "fourth from right", "normalised": "from right {fourth}", "raw": "from right {fourth}"}
+{"id": "refcoco_val:09502", "expression": "second bike on right", "normalised": "from right {second} bike", "raw": "from right {second} bike"}
+{"id": "refcoco_val:09503", "expression": "second bike right", "normalised": "from right {second} bike", "raw": "from right {second} bike"}
+{"id": "refcoco_val:09504", "expression": "second motorcycle in on right", "normalised": "from right {second} motorcycle", "raw": "from right {second} motorcycle"}
+{"id": "refcoco_val:09591", "expression": "second right front player", "normalised": "from right {second} player", "raw": "from right {second} player"}
+{"id": "refcoco_val:09592", "expression": "second from right front", "normalised": "from right {second} front", "raw": "from right {second} front"}
+{"id": "refcoco_val:09593", "expression": "front row second from left", "normalised": "from left {second} row", "raw": "from left {second} row"}
+{"id": "refcoco_val:09594", "expression": "second bottom from left", "normalised": "from left {second} bottom", "raw": "from left {second} bottom"}
+{"id": "refcoco_val:09595", "expression": "front row second from the left", "normalised": "from left {second} row", "raw": "from left {second} row"}
+{"id": "refcoco_val:09598", "expression": "leftmost player front row", "normalised": "from left {first} player from top {first} row", "raw": "from left {first} player from top {first} row"}
+{"id": "refcoco_val:09755", "expression": "wine glass second from left", "normalised": "from left {second} wine glass", "raw": "from left {second} wine glass"}
+{"id": "refcoco_val:09800", "expression": "back of second chair from left", "normalised": "from left {second} chair from right {last}", "raw": "from left {second} chair from right {last}"}
+{"id": "refcoco_val:09801", "expression": "chairs with backs to us second from left", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:09908", "expression": "third bottle from left", "normalised": "from left {third} bottle", "raw": "from left {third} bottle"}
+{"id": "refcoco_val:09912", "expression": "second bottle fron left", "normalised": "from left {second} bottle", "raw": "from left {second} bottle"}
+{"id": "refcoco_val:09913", "expression": "beer bottle second from the bottom", "normalised": "from bottom {second} beer bottle", "raw": "from bottom {second} beer bottle"}
+{"id": "refcoco_val:09914", "expression": "second beer from the left", "normalised": "from left {second} beer", "raw": "from left {second} beer"}
+{"id": "refcoco_val:09915", "expression": "leftmost beer bottle", "normalised": "from left {first} beer bottle", "raw": "from left {first} beer bottle"}
+{"id": "refcoco_val:09918", "expression": "second chair on left", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:09919", "expression": "chair back second from left", "normalised": "from left {second} chair back", "raw": "from left {second} chair back"}
+{"id": "refcoco_val:09920", "expression": "back of chair second to left", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:10012", "expression": "second z from left bottom", "normalised": "from left {second} z from bottom {first}", "raw": "from left {second} z from bottom {first}"}
+{"id": "refcoco_val:10088", "expression": "second player from left", "normalised": "from left {second} player", "raw": "from left {second} player"}
+{"id": "refcoco_val:10128", "expression": "second duck from left", "normalised": "from left {second} duck", "raw": "from left {second} duck"}
+{"id": "refcoco_val:10129", "expression": "the second bird from the left", "normalised": "from left {second} bird", "raw": "from left {second} bird"}
+{"id": "refcoco_val:10130", "expression": "second from left bird", "normalised": "from left {second} bird", "raw": "from left {second} bird"}
+{"id": "refcoco_val:10131", "expression": "second duck from right", "normalised": "from right {second} duck", "raw": "from right {second} duck"}
+{"id": "refcoco_val:10132", "expression": "second from right", "normalised": "from right {second}", "raw": "from right {second}"}
+{"id": "refcoco_val:10133", "expression": "second duck from right", "normalised": "from right {second} duck", "raw": "from right {second} duck"}
+{"id": "refcoco_val:10135", "expression": "first duck on left", "normalised": "from left {first} duck", "raw": "from left {first} duck"}
+{"id": "refcoco_val:10144", "expression": "first sandwich bottom left", "normalised": "from bottom {first} left sandwich", "raw": "from bottom {first} left sandwich"}
+{"id": "refcoco_val:10222", "expression": "second chair over from left to right", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:10223", "expression": "second chair from left black back", "normalised": "from left {second} chair", "raw": "from left {second} chair"}
+{"id": "refcoco_val:10315", "expression": "first left bus", "normalised": "from left {first} bus", "raw": "from left {first} bus"}
+{"id": "refcoco_val:10352", "expression": "second guy from the left", "normalised": "from left {second} guy", "raw": "from left {second} guy"}
+{"id": "refcoco_val:10492", "expression": "topmost orange", "normalised": "from top {first} orange", "raw": "from top {first} orange"}
+{"id": "refcoco_val:10545", "expression": "third from bottom on right", "normalised": "from right {third} lamp", "raw": "from right {third} lamp"}
+{"id": "refcoco_val:10546", "expression": "third toilet on right", "normalised": "from right {third} toilet", "raw": "from right {third} toilet"}
+{"id": "refcoco_val:10547", "expression": "on right third toilet from bottom", "normalised": "from right {third} toilet from bottom {first}", "raw": "from right {third} toilet from bottom {first}"}
+{"id": "refcoco_val:10548", "expression": "pink toilet left side third down", "normalised": "from left {third} toilet", "raw": "from left {third} toilet"}
+{"id": "refcoco_val:10565", "expression": "second giraffe from left", "normalised": "from left {second} giraffe", "raw": "from left {second} giraffe"}
+{"id": "refcoco_val:10566", "expression": "first one left of pole", "normalised": "from left {first} pole", "raw": "from left {first} pole"}
+{"id": "refcoco_val:10568", "expression": "leftmost giraffe", "normalised": "from left {first} giraffe", "raw": "from left {first} giraffe"}
+{"id": "refcoco_val:10581", "expression": "third boat from left", "normalised": "from left {third} boat", "raw": "from left {third} boat"}
+{"id": "refcoco_val:10582", "expression": "second boat from right", "normalised": "from right {second} boat", "raw": "from right {second} boat"}
+{"id": "refcoco_val:10584", "expression": "second boat from left front", "normalised": "from left {second} boat", "raw": "from left {second} boat"}
+{"id": "refcoco_val:10585", "expression": "the second boat from the left front", "normalised": "from left {second} boat", "raw": "from left {second} boat"}
+{"id": "refcoco_val:10586", "expression": "second boat from left", "normalised": "from left {second} boat", "raw": "from left {second} boat"}
+{"id": "refcoco_val:10660", "expression": "right orange second row", "normalised": "from right {second} row from right {first} orange", "raw": "from right {second} row from right {first} orange"}
+{"id": "refcoco_val:10665", "expression": "left edge of pic second orange from bottom", "normalised": "from bottom {second} orange from left {first} edge", "raw": "from bottom {second} orange from left {first} edge"}
+{"id": "refcoco_val:10678", "expression": "third person from left", "normalised": "from left {third} person", "raw": "from left {third} person"}
+{"id": "refcoco_val:10683", "expression": "from right third person in black", "normalised": "from right {third} person in black", "raw": "from right {third} person in black"}
+{"id": "refcoco_val:10685", "expression": "person third from the right", "normalised": "from right {third} person", "raw": "from right {third} person"}
+{"id": "refcoco_val:10686", "expression": "second to right lady", "normalised": "from right {second} lady", "raw": "from right {second} lady"}
+{"id": "refcoco_val:10687", "expression": "woman in white second from right", "normalised": "from right {second} woman", "raw": "from right {second} woman"}
+{"id": "refcoco_val:10752", "expression": "third bottle from the left", "normalised": "from left {third} bottle", "raw": "from left {third} bottle"}
+{"id": "refcoco_val:10753", "expression": "second from right bottle", "normalised": "from right {second} bottle", "raw": "from right {second} bottle"}
+{"id": "refcoco_val:10800", "expression": "topmost sandwich slice", "normalised": "from top {first} sandwich slice", "raw": "from top {first} sandwich slice"}
+{"id": "refcocog_test:00323", "expression": "second horse from the right", "normalised": "from right {second} horse", "raw": "from right {second} horse"}
+{"id": "refcocog_test:00414", "expression": "leftmost man", "normalised": "from left {first} man", "raw": "from left {first} man"}
+{"id": "refcocog_test:00509", "expression": "bike tire with silver and black bumper that is second from the bottom of the row", "normalised": "from bottom {second} row from right {first} bike tire with silver and black bumper", "raw": "from bottom {second} row from right {first} bike tire with silver and black bumper"}
+{"id": "refcocog_test:00527", "expression": "this is the giraffe that is second from the left", "normalised": "from left {second} giraffe", "raw": "from left {second} giraffe"}
+{"id": "refcocog_test:00574", "expression": "the 5th ram from the left", "normalised": "from left {fifth} ram", "raw": "from left {fifth} ram"}
+{"id": "refcocog_test:00704", "expression": "the leftmost elephant", "normalised": "from left {first} elephant", "raw": "from left {first} elephant"}
+{"id": "refcocog_test:01058", "expression": "first skier on the left", "normalised": "from left {first} skier", "raw": "from left {first} skier"}
+{"id": "refcocog_test:01065", "expression": "the back leftmost horse who ' s ears you can see above the other horse ' s butt", "normalised": "from left {first} horse", "raw": "from left {first} horse"}
+{"id": "refcocog_test:01068", "expression": "the back of the rightmost laptop", "normalised": "from right {first} laptop", "raw": "from right {first} laptop"}
+{"id": "refcocog_test:01489", "expression": "the second brown banana from the left", "normalised": "from left {second} brown banana", "raw": "from left {second} brown banana"}
+{"id": "refcocog_test:01535", "expression": "the first bench on the right", "normalised": "from right {first} bench", "raw": "from right {first} bench"}
+{"id": "refcocog_test:01578", "expression": "the second banana from the right on the grill", "normalised": "from right {second} banana", "raw": "from right {second} banana"}
+{"id": "refcocog_test:01579", "expression": "the banana second from the right on the grill", "normalised": "from right {second} banana on grill", "raw": "from right {second} banana on grill"}
+{"id": "refcocog_test:01714", "expression": "a giraffe looking to the right who is next to a second giraffe", "normalised": "from right {first} giraffe", "raw": "from right {first} giraffe"}
+{"id": "refcocog_test:01780", "expression": "sheep from second left", "normalised": "from left {second} sheep", "raw": "from left {second} sheep"}
+{"id": "refcocog_test:02404", "expression": "second man from the left side of the image", "normalised": "from left {second} man", "raw": "from left {second} man"}
+{"id": "refcocog_test:02465", "expression": "1st car from the left", "normalised": "from left {first} car", "raw": "from left {first} car"}
+{"id": "refcocog_test:02660", "expression": "the leftmost orange in the middle of a white plate with 3 other oranges , an apple , and a muffin setting on top of the fruit", "normalised": "from left {first} orange", "raw": "from left {first} orange"}
+{"id": "refcocog_test:02733", "expression": "the rightmost computer monitor", "normalised": "from right {first} computer monitor", "raw": "from right {first} computer monitor"}
+{"id": "refcocog_test:03226", "expression": "plant that is 2nd from the right", "normalised": "from right {second} plant", "raw": "from right {second} plant"}
+{"id": "refcocog_test:03550", "expression": "a tennis racket held by the man who is second from the left", "normalised": "from left {second} man's tennis racket", "raw": "from left {second} man's tennis racket"}
+{"id": "refcocog_test:03660", "expression": "the leftmost computer monitor that is being blocked by the white lamp", "normalised": "from left {first} computer monitor that is being blocked by the white lamp", "raw": "from left {first} computer monitor that is being blocked by the white lamp"}
+{"id": "refcocog_test:03898", "expression": "first giraffe on the left in front of the fence", "normalised": "from left {first} giraffe", "raw": "from left {first} giraffe"}
+{"id": "refcocog_test:04089", "expression": "the black phone second to the right with the most buttons", "normalised": "from right {second} phone", "raw": "from right {second} phone"}
+{"id": "refcocog_test:04091", "expression": "the second from the bottom luggage", "normalised": "from bottom {second} luggage", "raw": "from bottom {second} luggage"}
+{"id": "refcocog_test:04680", "expression": "second sheep from the right", "normalised": "from right {second} sheep", "raw": "from right {second} sheep"}
+{"id": "refcocog_test:04776", "expression": "the rightmost zebra", "normalised": "from right {first} zebra", "raw": "from right {first} zebra"}
+{"id": "refcocog_test:05070", "expression": "a big i pad is place first from left", "normalised": "from left {first} iPad", "raw": "from left {first} iPad"}
+{"id": "refcocog_test:05166", "expression": "the first piece of cut apple right next to bananas", "normalised": "from right {first} piece of cut apple", "raw": "from right {first} piece of cut apple"}
+{"id": "refcocog_test:05178", "expression": "the red chair that is second from the left", "normalised": "from left {second} red chair", "raw": "from left {second} red chair"}
+{"id": "refcocog_test:05227", "expression": "a double decker bus second on the right", "normalised": "from right {second} double decker bus", "raw": "from right {second} double decker bus"}
+{"id": "refcocog_test:05311", "expression": "first giraffe on the left who is looking towards the right", "normalised": "from left {first} giraffe", "raw": "from left {first} giraffe"}
+{"id": "refcocog_test:05320", "expression": "man third from left", "normalised": "from left {third} man", "raw": "from left {third} man"}
+{"id": "refcocog_test:05439", "expression": "the leftmost of three bottles of township wine", "normalised": "from left {first} bottle", "raw": "from left {first} bottle"}
+{"id": "refcocog_test:05448", "expression": "rightmost kindle", "normalised": "from right {first} kindle", "raw": "from right {first} kindle"}
+{"id": "refcocog_test:05589", "expression": "the cut up banana on the first half of sandwich on the left", "normalised": "from left {first} half of sandwich from bottom {first} cut up banana", "raw": "from left {first} half of sandwich from bottom {first} cut up banana"}
+{"id": "refcocog_test:06132", "expression": "the second commode from the left", "normalised": "from left {second} commode", "raw": "from left {second} commode"}
+{"id": "refcocog_test:06136", "expression": "a bush in the rightmost pot", "normalised": "from right {first} pot", "raw": "from right {first} pot"}
+{"id": "refcocog_test:06225", "expression": "the rightmost and lowest vulture", "normalised": "from right {first} vulture", "raw": "from right {first} vulture"}
+{"id": "refcocog_test:06341", "expression": "the first bottom banana in the right hand picture", "normalised": "from right {first} banana", "raw": "from right {first} banana"}
+{"id": "refcocog_test:06410", "expression": "second umbrella from the right", "normalised": "from right {second} umbrella", "raw": "from right {second} umbrella"}
+{"id": "refcocog_test:06631", "expression": "rightmost woman", "normalised": "from right {first} woman", "raw": "from right {first} woman"}
+{"id": "refcocog_test:06649", "expression": "the leftmost pizza", "normalised": "from left {first} pizza", "raw": "from left {first} pizza"}
+{"id": "refcocog_test:06814", "expression": "the octagon of the leftmost stop sign", "normalised": "from left {first} stop sign", "raw": "from left {first} stop sign"}
+{"id": "refcocog_test:07018", "expression": "closed umbrella second from the left", "normalised": "from left {second} umbrella", "raw": "from left {second} umbrella"}
+{"id": "refcocog_test:07019", "expression": "the second umbrella from the left", "normalised": "from left {second} umbrella", "raw": "from left {second} umbrella"}
+{"id": "refcocog_test:07344", "expression": "the third man from the left , holding a black hat on his lap", "normalised": "from left {third} man", "raw": "from left {third} man"}
+{"id": "refcocog_test:07345", "expression": "a man in a suit second from the right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcocog_test:07530", "expression": "the first monitor from the right", "normalised": "from right {first} monitor", "raw": "from right {first} monitor"}
+{"id": "refcocog_test:07727", "expression": "a man with glass , cutting the cake and standing second from right", "normalised": "from right {second} man", "raw": "from right {second} man"}
+{"id": "refcocog_test:07783", "expression": "the leftmost chair", "normalised": "from left {first} chair", "raw": "from left {first} chair"}
+{"id": "refcocog_test:07960", "expression": "second giraffe on the left", "normalised": "from left {second} giraffe", "raw": "from left {second} giraffe"}
+{"id": "refcocog_test:07961", "expression": "the second giraffe from the left", "normalised": "from left {second} giraffe", "raw": "from left {second} giraffe"}
+{"id": "refcocog_test:08467", "expression": "the second horse from the right", "normalised": "from right {second} horse", "raw": "from right {second} horse"}
+{"id": "refcocog_test:08675", "expression": "the second from the right apple slice", "normalised": "from right {second} apple slice", "raw": "from right {second} apple slice"}
+{"id": "refcocog_test:08799", "expression": "zebra that is too the left of the rightmost zebra", "normalised": "from left {first} zebra", "raw": "from left {first} zebra"}
+{"id": "refcocog_test:09061", "expression": "the third teddy bear from the right", "normalised": "from right {third} teddy bear", "raw": "from right {third} teddy bear"}
+{"id": "refcocog_test:09062", "expression": "the fourth teddy bear from the left", "normalised": "from left {fourth} teddy bear", "raw": "from left {fourth} teddy bear"}
+{"id": "refcocog_test:09183", "expression": "a blue and white tennis racket being held by the rightmost man", "normalised": "from right {first} man holding {blue and white} tennis racket", "raw": "from right {first} man holding {blue and white} tennis racket"}
+{"id": "refcocog_test:09554", "expression": "leftmost truck", "normalised": "from left {first} truck", "raw": "from left {first} truck"}
