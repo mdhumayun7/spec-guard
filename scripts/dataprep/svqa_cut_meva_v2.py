@@ -40,7 +40,7 @@ def list_drop():
 
 def fetch(url, path):
     part = path + ".part"
-    subprocess.run(["curl", "-fsS", "--retry", "5", "--retry-delay", "5", "--retry-all-errors",
+    subprocess.run(["curl", "-fsS", "--retry", "1000", "--retry-delay", "5", "--retry-all-errors",
                     "--speed-limit", "100000", "--speed-time", "60", "-C", "-", "-o", part, url], check=True)
     os.replace(part, path)
     return sha256(path)
@@ -104,7 +104,12 @@ def main():
     for vid in sources:
         key = vids[int(vid.rsplit("_", 1)[1]) - 1]
         src = os.path.join(tmp_dir, key.split("/")[-1])
-        src_sha = fetch(BUCKET + key, src) if not os.path.exists(src) else sha256(src)
+        try:
+            src_sha = fetch(BUCKET + key, src) if not os.path.exists(src) else sha256(src)
+        except subprocess.CalledProcessError as err:
+            print(f"[SKIP] {vid} download failed: {err}", flush=True)
+            tally["source_download_failed"] += 1
+            continue
         info = probe(ffprobe, src, "stream=avg_frame_rate:format=duration")
         num, den = info["avg_frame_rate"].split("/")
         fps, dur = float(num) / float(den), float(info["duration"])
