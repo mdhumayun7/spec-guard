@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D45.
+Next deviation number: D46.
 
 ---
 
@@ -418,4 +418,15 @@ execute_refcoco.py does. For RefCOCO, D13 is therefore not a departure from the 
 the local clone (not shallow, commit 09fe3465).
 **Effect:** C1 results measure the project's base specification. Statements that C1 is the released or
 unmodified prompt are withdrawn. The official RefCOCO prompt is tested in E37.
+## D45 - E38 route shares differ from the registration (recorded 2026-12-12)
+**Registered:** 535 of 628 rows take the template route T (RefCOCO testA 130, RefCOCO val 346, RefCOCOg test 59).
+**Observed in job 34460:** 514 of 628 (RefCOCO testA 126, RefCOCO val 332, RefCOCOg test 56).
+**Reason:** not deliberate; found when the result was read against the registration.
+**Effect:** 21 rows took the program route instead of the template route, so the route-T and route-P
+subsets are not the sets the registration named. The all-rows figures are unaffected in their definition;
+the per-route figures (route T: router 49.22, C5-G 48.05, B0 50.00; route P: router and C5-G 4.39, B0 27.19)
+are reported for the observed routes, not the registered ones. Both hypotheses are falsified either way.
+Next deviation number: D46. (Corrected 2026-12-12: the counter read D38 after an
+older copy of this file was committed in e64b62b, which reverted the D43 set by
+pull request 1. D20 to D45 all exist; no entry was renumbered.)
 
