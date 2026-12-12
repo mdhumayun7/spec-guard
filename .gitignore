@@ -16,3 +16,5 @@ wandb/
 
 # local previews of the walkthrough figure (reduced or placeholder images); never the figure itself
 results/figures/fig_walkthrough_*preview.*
+
+results/figures/paper1/
