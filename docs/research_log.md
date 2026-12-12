@@ -1845,3 +1845,7 @@ results/figures/fig_report_* files and a different width (cost 2047x636 against 
 against 1691x596, risk_coverage 1361x693 against 1471x693), so they are the same figures re-rendered at the
 paper's column width, but no committed script writes to that directory and the width is recorded nowhere.
 They are regenerated from a committed script before they are committed.
+## 2026-12-12 - Removed three models from hf_cache; conda cache cleaned
+Freed: DA3MONO-LARGE 1.3 GB, CLIP ViT-L/14 6.4 GB, MiDaS dpt-hybrid 0.5 GB, plus the conda package cache. Disk before: 477 of 500 GB.
+Reasons: DA3 was rejected under D26 before any wrapper was written; CLIP and MiDaS served only the legacy stack, whose E7 results are archived (roadmap 15.4). No remaining phase needs them.
+Re-download IDs (login node only): depth-anything/DA3MONO-LARGE, openai/clip-vit-large-patch14, Intel/dpt-hybrid-midas.
