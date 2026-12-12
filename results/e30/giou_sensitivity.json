@@ -1,0 +1,214 @@
+{
+ "item": "C6",
+ "metric_self_test": true,
+ "splits": {
+  "testA": {
+   "split": "testA",
+   "manifest": "eval/sample_ids/e30_grefcoco_testA.jsonl",
+   "runs": "results/e30/runs",
+   "rows": 19200,
+   "records": 19200,
+   "missing": 0,
+   "extra_records": 0,
+   "systems": {
+    "router": {
+     "all": {
+      "n": 19200,
+      "exact_set_iou": 31.23,
+      "exact_set_giou": 31.18,
+      "delta": -0.05
+     },
+     "none": {
+      "n": 4448,
+      "exact_set_iou": 30.69,
+      "exact_set_giou": 30.69,
+      "delta": 0.0
+     },
+     "single": {
+      "n": 5917,
+      "exact_set_iou": 50.01,
+      "exact_set_giou": 49.96,
+      "delta": -0.05
+     },
+     "multiple": {
+      "n": 8835,
+      "exact_set_iou": 18.92,
+      "exact_set_giou": 18.85,
+      "delta": -0.07
+     },
+     "control_registered_exact_set_all": 31.23,
+     "control_iou_reproduces_registered": true
+    },
+    "qwen3vl": {
+     "all": {
+      "n": 19200,
+      "exact_set_iou": 28.74,
+      "exact_set_giou": 28.72,
+      "delta": -0.02
+     },
+     "none": {
+      "n": 4448,
+      "exact_set_iou": 0.72,
+      "exact_set_giou": 0.72,
+      "delta": 0.0
+     },
+     "single": {
+      "n": 5917,
+      "exact_set_iou": 92.16,
+      "exact_set_giou": 92.09,
+      "delta": -0.07
+     },
+     "multiple": {
+      "n": 8835,
+      "exact_set_iou": 0.38,
+      "exact_set_giou": 0.38,
+      "delta": 0.0
+     },
+     "control_registered_exact_set_all": 28.74,
+     "control_iou_reproduces_registered": true
+    }
+   },
+   "control_rows_ok": true,
+   "control_passed": true
+  },
+  "testB": {
+   "split": "testB",
+   "manifest": "eval/sample_ids/e30_grefcoco_testB.jsonl",
+   "runs": "results/e30/runs",
+   "rows": 16063,
+   "records": 16063,
+   "missing": 0,
+   "extra_records": 0,
+   "systems": {
+    "router": {
+     "all": {
+      "n": 16063,
+      "exact_set_iou": 30.82,
+      "exact_set_giou": 30.74,
+      "delta": -0.08
+     },
+     "none": {
+      "n": 4673,
+      "exact_set_iou": 31.89,
+      "exact_set_giou": 31.89,
+      "delta": 0.0
+     },
+     "single": {
+      "n": 5646,
+      "exact_set_iou": 39.73,
+      "exact_set_giou": 39.55,
+      "delta": -0.18
+     },
+     "multiple": {
+      "n": 5744,
+      "exact_set_iou": 21.19,
+      "exact_set_giou": 21.15,
+      "delta": -0.04
+     },
+     "control_registered_exact_set_all": 30.82,
+     "control_iou_reproduces_registered": true
+    },
+    "qwen3vl": {
+     "all": {
+      "n": 16063,
+      "exact_set_iou": 30.24,
+      "exact_set_giou": 30.16,
+      "delta": -0.08
+     },
+     "none": {
+      "n": 4673,
+      "exact_set_iou": 4.22,
+      "exact_set_giou": 4.22,
+      "delta": 0.0
+     },
+     "single": {
+      "n": 5646,
+      "exact_set_iou": 82.25,
+      "exact_set_giou": 82.02,
+      "delta": -0.23
+     },
+     "multiple": {
+      "n": 5744,
+      "exact_set_iou": 0.28,
+      "exact_set_giou": 0.28,
+      "delta": 0.0
+     },
+     "control_registered_exact_set_all": 30.24,
+     "control_iou_reproduces_registered": true
+    }
+   },
+   "control_rows_ok": true,
+   "control_passed": true
+  },
+  "confirmation": {
+   "split": "confirmation",
+   "manifest": "eval/sample_ids/e32_grefcoco_conf.jsonl",
+   "runs": "results/e32/runs",
+   "rows": 4000,
+   "records": 4000,
+   "missing": 0,
+   "extra_records": 0,
+   "systems": {
+    "router": {
+     "all": {
+      "n": 4000,
+      "exact_set_iou": 27.22,
+      "exact_set_giou": 27.18,
+      "delta": -0.04
+     },
+     "none": {
+      "n": 1040,
+      "exact_set_iou": 17.98,
+      "exact_set_giou": 17.98,
+      "delta": 0.0
+     },
+     "single": {
+      "n": 1310,
+      "exact_set_iou": 48.47,
+      "exact_set_giou": 48.32,
+      "delta": -0.15
+     },
+     "multiple": {
+      "n": 1650,
+      "exact_set_iou": 16.18,
+      "exact_set_giou": 16.18,
+      "delta": 0.0
+     },
+     "control_registered_exact_set_all": 27.22,
+     "control_iou_reproduces_registered": true
+    },
+    "qwen3vl": {
+     "all": {
+      "n": 4000,
+      "exact_set_iou": 30.58,
+      "exact_set_giou": 30.38,
+      "delta": -0.2
+     },
+     "none": {
+      "n": 1040,
+      "exact_set_iou": 0.19,
+      "exact_set_giou": 0.19,
+      "delta": 0.0
+     },
+     "single": {
+      "n": 1310,
+      "exact_set_iou": 92.67,
+      "exact_set_giou": 92.06,
+      "delta": -0.61
+     },
+     "multiple": {
+      "n": 1650,
+      "exact_set_iou": 0.42,
+      "exact_set_giou": 0.42,
+      "delta": 0.0
+     },
+     "control_registered_exact_set_all": 30.58,
+     "control_iou_reproduces_registered": true
+    }
+   },
+   "control_rows_ok": true,
+   "control_passed": true
+  }
+ },
+ "control_passed": true
+}
