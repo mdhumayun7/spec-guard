@@ -4,13 +4,13 @@
    "c5_rows": 5657,
    "c6_rows": 5657,
    "same_index_set": true,
-   "c6_file": "/home/claude/spec-guard/results/e36/records/e36_c6_ds_refcoco_records.jsonl"
+   "c6_file": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e36/records/e36_c6_ds_refcoco_records.jsonl"
   },
   "q7": {
    "c5_rows": 5657,
-   "c6_rows": 176,
-   "same_index_set": false,
-   "c6_file": "/home/claude/spec-guard/results/e36/records/e36_c6_q7_refcoco_records.jsonl"
+   "c6_rows": 5657,
+   "same_index_set": true,
+   "c6_file": "/home/mazaveri/hpc-prog/humayun/Dessertation/spec-guard/results/e36/records/e36_c6_q7_refcoco_records.jsonl"
   }
  },
  "cells": {
@@ -61,10 +61,60 @@
     ]
    },
    "b0": 69.7
+  },
+  "q7": {
+   "whole": {
+    "c5": 17.98,
+    "c6": 0.58,
+    "c6_minus_c5": [
+     -17.39,
+     -18.48,
+     -16.3
+    ]
+   },
+   "nopatch": {
+    "c5": 3.71,
+    "c6": 19.41,
+    "c6_minus_c5": [
+     15.7,
+     14.53,
+     16.84
+    ]
+   },
+   "prog": {
+    "c5": 53.07,
+    "c6": 53.17,
+    "c6_minus_c5": [
+     0.11,
+     -0.57,
+     0.8
+    ]
+   },
+   "rule": {
+    "c5": 61.5,
+    "c6": 53.19,
+    "c6_minus_c5": [
+     -8.31,
+     -9.33,
+     -7.3
+    ]
+   },
+   "g4": {
+    "c5": 63.44,
+    "c6": 63.76,
+    "c6_minus_c5": [
+     0.32,
+     -0.3,
+     0.91
+    ]
+   },
+   "b0": 69.7
   }
  },
  "hypotheses": {
   "H1_ds_whole_image_lower": true,
-  "H2_ds_nopatch_higher": true
+  "H2_ds_nopatch_higher": true,
+  "H1_q7_whole_image_lower": true,
+  "H2_q7_nopatch_higher": true
  }
 }
