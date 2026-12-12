@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D43.
+Next deviation number: D45.
 
 ---
 
@@ -396,7 +396,26 @@ line 170). The text of the specification is unchanged.
 **Effect:** not measured. C1's 0.00 for two generators could be partly a format effect and not only a content
 effect; the documented causes (string returns, markdown fences) are consistent with either. A completion-format
 control on C1 would measure it. Found while answering an external review; recorded before any such control.
-
 **Next-number correction (appended 2026-12-03).** The header of this register read "Next deviation number: D38"
 while D38, D39, D40, D41 and D42 were already recorded below it. The header now reads D43. No deviation is
 renumbered and no entry is altered; only the counter line is corrected, and this note records what it said before.
+
+## D43 - Detector area filter off (recorded 2026-12-01)
+**Official configuration:** cvlab-columbia/viper configs/benchmarks/refcoco.yaml sets
+ratio_box_area_to_image_area: 0.03 (local clone, commit 09fe3465).
+**Used instead:** 0.0 in every run (src/specguard/eval/execute_refcoco.py line 134; both stacks).
+**Reason:** not deliberate; found while checking C1 provenance.
+**Effect:** not measured. Detections smaller than 3 percent of the image are kept as candidates.
+
+**D13 note (2026-12-01).** The same official RefCOCO configuration sets crop_larger_margin: False, as
+execute_refcoco.py does. For RefCOCO, D13 is therefore not a departure from the official configuration.
+
+## D44 - C1 is the project's base specification, not a released ViperGPT prompt (recorded 2026-12-01)
+**Official configuration:** ViperGPT's RefCOCO configuration uses prompts/benchmarks/refcoco.prompt
+(16,985 bytes, md5 9af580a6...), whose worked examples return ImagePatch, in completion format.
+**Used instead:** prompts/api.prompt (7,645 bytes, md5 acd4c4fe...), added in vipergpt commit a4bfc5e
+(2026-08-10). It matches no version of the official api.prompt or chatapi.prompt in the full history of
+the local clone (not shallow, commit 09fe3465).
+**Effect:** C1 results measure the project's base specification. Statements that C1 is the released or
+unmodified prompt are withdrawn. The official RefCOCO prompt is tested in E37.
+

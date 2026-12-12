@@ -2661,3 +2661,40 @@ not the 0.30 of the archived RefCOCO runs; B0 takes the top detection unconditio
 Jobs. On the login node, specguard env: python scripts/e38_manifest.py (CPU), commit the manifest and its SHA-256.
 Then sbatch --gres=shard:51 scripts/run_e38.sh, then python scripts/e38_analyze.py. Estimated compute under one
 GPU-hour (628 normaliser lines, 628 C5-G programs, at most 1,256 executions).
+### E38 result (2026-12-01)
+
+Job 34460 (40 shards; registration named 51; no cancellation). Analysis scripts/e38_analyze.py, unchanged.
+Control passed in every part: manifest 628 rows (RefCOCO testA 147, RefCOCO val 421, RefCOCOg test 60);
+every row normalised and routed; 535 template executions (rows routed T as registered), tau 0.40;
+628 C5-G programs and executions; B0 joined on every row.
+
+Acc@0.5, all 628 rows: router 41.08, router as registered 41.40, C5-G Qwen 40.13, B0 45.86.
+Route T 514 of 628 (as registered 535). On route-T rows: router 49.22, C5-G 48.05, B0 50.00.
+On route-P rows (114): router and C5-G 4.39, B0 27.19.
+H1 is falsified: router minus C5-G +0.96 (-2.05, +3.95).
+H2 is falsified: router minus B0 -4.78 (-10.08, +0.65).
+Descriptive (archived): Qwen3-VL-8B 86.39 on the RefCOCO testA rows and 90.00 on the RefCOCOg rows.
+Per split, per-sample F1 equals Acc@0.5 except C5-G (one box per row is scored in both).
+
+Reading. The router's OpenRef ordinal advantage does not transfer to ordinal expressions written by
+annotators of RefCOCO and RefCOCOg: it is not above its own program or the detector baseline, and is far
+below Qwen3-VL-8B on the rows where that model was run. Every OpenRef lead is reported with this result.
+The low route-P accuracy is not explained here.
+### E36 result (2026-12-01)
+
+Qwen2.5-Coder-7B regenerated and executed after the cancelled job 34163 (run 20261201T023417); the 176-row
+partial file is kept and not evaluated. Analysis scripts/e36_analyze.py ds q7, unchanged. Control passed for
+both generators: 5,657 C6 rows with the C5 index set.
+
+C6 minus C5, RefCOCO testA, referent cluster bootstrap:
+DeepSeek: whole-image -20.45 (-21.61, -19.29); no-patch +18.26 (+17.13, +19.39); program -1.36 (-2.28, -0.48);
+rule -11.60 (-12.78, -10.43); full G4 -1.27 (-2.07, -0.48).
+Qwen: whole-image -17.39 (-18.48, -16.30); no-patch +15.70 (+14.53, +16.84); program +0.11 (-0.57, +0.80);
+rule -8.31 (-9.33, -7.30); full G4 +0.32 (-0.30, +0.91).
+H1 and H2 hold for both generators.
+
+Reading. The whole-image return is taught by the fallback idiom of the worked examples. Removing it does not
+remove the failure: the same programs return no patch, and program accuracy is unchanged (Qwen) or slightly
+lower (DeepSeek). The whole-image rule alone loses its effect under C6; the full G4 check, which routes both
+forms, is unchanged for Qwen and 1.27 points lower for DeepSeek. The gain of G4 does not depend on the idiom.
+Every C6 - C5 difference includes generation variance (C6 generated fresh, D28).

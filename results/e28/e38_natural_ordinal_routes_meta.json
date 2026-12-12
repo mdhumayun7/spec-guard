@@ -1,0 +1,8 @@
+{
+ "manifest": "e38_natural_ordinal.jsonl",
+ "routes": {
+  "natural_ordinal P0 registered P, amended P": 93,
+  "natural_ordinal P0 registered T, amended P": 21,
+  "natural_ordinal P0 registered T, amended T": 514
+ }
+}
