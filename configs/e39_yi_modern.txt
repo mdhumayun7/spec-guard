@@ -1,0 +1,4 @@
+# E39 (D46). Control first. Fields: dataset split programs_path tag
+refcoco  testA results/phase1_programs/20261016T224655__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl e39ctl_c5_yi_refcoco
+refcoco  testA results/phase1_programs/20261016T040421__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl      d34_c3_yi_refcoco
+refcoco  testA results/phase1_programs/20261016T110038__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl d34_c4_yi_refcoco

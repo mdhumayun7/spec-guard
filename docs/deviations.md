@@ -431,3 +431,8 @@ while D38 to D44 were recorded below it. Pull request 1, merged on GitHub on 03 
 the counter to D43 but had not been pulled into this clone, so this file predated that change; nothing was
 reverted. With D45 now recorded the header reads D46. No deviation is renumbered and no entry is altered.
 
+## D46 - E39: Yi-Coder-9B C3 and C4 run on the 2026 stack after Paper 1 was submitted
+**Paper / official configuration:** D27 reduced the 2026-stack Yi-Coder-9B grid to C1, C2 and C5 on RefCOCO testA.
+**Used instead:** C3 and C4 on RefCOCO testA are added on 2026-12-12 as E39, executing the archived Phase 1 programs, with a re-execution of C5 as the control.
+**Reason:** Paper 1 Table I printed values for these two cells that have no run, record or registration behind them (Open_Items A1). The cells are run so that the table rests on a measurement.
+**Effect on results:** D27's statement that no 2026-stack claim is made for Yi C3 and C4 is superseded for RefCOCO testA only. If the measured values differ from Table I, the table is corrected (CR-6).

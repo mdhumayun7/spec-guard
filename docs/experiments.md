@@ -2698,3 +2698,29 @@ remove the failure: the same programs return no patch, and program accuracy is u
 lower (DeepSeek). The whole-image rule alone loses its effect under C6; the full G4 check, which routes both
 forms, is unchanged for Qwen and 1.27 points lower for DeepSeek. The gain of G4 does not depend on the idiom.
 Every C6 - C5 difference includes generation variance (C6 generated fresh, D28).
+## E39 - Yi-Coder-9B C3 and C4 on the 2026 stack, RefCOCO testA (registered 2026-12-12, before any job)
+
+Why. Paper 1 Table I (submitted 06 December 2026) reports 2026-stack Yi-Coder-9B C3 49.73 and C4 49.83
+on RefCOCO testA. No run, record or registration exists for these cells; D27 states they were not run.
+A read of every archived Yi RefCOCO testA record on 2026-12-12 found neither value (legacy Phase 1 C3
+40.39, C4 45.13; legacy post-D34 C3 41.77, C4 46.67; no modern C3 or C4 record). This experiment
+produces the cells. Deviation D46.
+
+Systems. The archived Phase 1 programs, executed once, no generation:
+- C3: results/phase1_programs/20261016T040421__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_greedy.jsonl
+- C4: results/phase1_programs/20261016T110038__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_cond_greedy.jsonl
+Execution: scripts/run_e7.sh modern, SAM 3 at 0.3 (D33), 300 s timeout, current code (after D34 and D37),
+config configs/e39_yi_modern.txt.
+
+Metric. Acc@0.5 of the returned box over 5,657 rows, as in E7 and Table I.
+
+Control C-E39 (read before C3 or C4). The archived C5 Yi programs
+(20261016T224655__nogit__m1_refcoco_testA_Yi-Coder-9B-Chat_depth_desc_greedy.jsonl) are executed again under
+the tag e39ctl_c5_yi_refcoco and compared row by row with
+results/e18_e7/records/e7_modern_d34_c5_yi_refcoco_records.jsonl (52.98). The control passes if Acc@0.5 is
+52.98 and at most 6 rows (0.1 percent) change hit status. If it fails, C3 and C4 are not read and the cause
+is found first.
+
+Prediction, no hypothesis. If C3 and C4 reproduce 49.73 and 49.83, Table I stands and only its provenance
+is recorded. Otherwise the measured values replace them through camera-ready change CR-6, and the
+dissertation and Paper 2 carry the measured values. Either outcome is reported.
