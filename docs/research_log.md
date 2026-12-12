@@ -1838,3 +1838,10 @@ No entry was renumbered at any point.
 Pushed to GitHub as 0285e7c..f9508f7 and f9508f7..d6c61cc. Left untracked deliberately:
 results/figures/paper1/, because no committed script writes to that directory, and
 scripts/qwen3vl_baseline.py.prefix32, pending a diff against scripts/qwen3vl_baseline.py.
+**Addendum (2026-12-12).** scripts/qwen3vl_baseline.py.prefix32 differed from the committed script only in
+reading the manifest with a plain tab split instead of csv.reader; nothing referenced it, so it was removed.
+results/figures/paper1/ is not committed: its three figures have the same height as the canonical
+results/figures/fig_report_* files and a different width (cost 2047x636 against 1845x638, no_target 1579x596
+against 1691x596, risk_coverage 1361x693 against 1471x693), so they are the same figures re-rendered at the
+paper's column width, but no committed script writes to that directory and the width is recorded nowhere.
+They are regenerated from a committed script before they are committed.
