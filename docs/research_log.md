@@ -1762,3 +1762,79 @@ command and unset afterwards (the token stored on the shared account is read-onl
 live service started on node1 (cold start control printed) and was stopped; it is started again for the
 evaluation. The Space exists with the static SDK; the CLI's hf upload tried to create it as a Gradio Space
 (402) because the stored token could not see it, so upload_folder was used.
+## 2026-12-12 - E38 and E36 committed, the C-block closed, and the register corrected
+
+Entries owed since 2026-11-24, recorded late. The log had no entry after the 2026-11-24 00:30 demo
+deployment note while the following were already in the repository: E35's result (H1 holds, H2 falsified,
+H3 holds +14.04 [+1.75, +28.07] on 57 rows); D41 and the E35 CPU variant (e3423e6); D42, the specification
+delivered through the generators' chat templates, effect unmeasured (05d18dd); the A4 spatial split, the
+published comparison and the E36 DeepSeek analysis (52c4a7e); the E38 registration (tag e38-registered,
+b0fff11) and its manifest (da6b33d). They are named here with their commits rather than written out, so the
+gap is visible and nothing is reconstructed from memory.
+
+Pull request 1 was merged on GitHub on 03 December 2026 (0285e7c: a68d2aa setting the register counter, and
+0bedb9e recording the SHA-256 of the E38 manifest). It had never been pulled into this clone, which was still
+at da6b33d, so this clone's register header still read "Next deviation number: D38". That is the cause of the
+counter confusion recorded below; nothing had been reverted.
+
+E38 (job 34460, 40 shards; the registration named 51; no cancellation), run 01 December 2026, committed today
+as 480509f with its normalised records and template programs following in f9508f7 after an incomplete first
+add. Analysis scripts/e38_analyze.py, unchanged. Every control passed: manifest 628 rows (RefCOCO testA 147,
+RefCOCO val 421, RefCOCOg test 60); every row normalised and routed; 535 template executions at tau 0.40; 628
+C5-G programs and executions; B0 joined on every row. Acc@0.5 over all 628 rows: router 41.08, C5-G Qwen
+40.13, B0 45.86. H1 falsified, router minus C5-G +0.96 (-2.05, +3.95). H2 falsified, router minus B0 -4.78
+(-10.08, +0.65). Route T took 514 of 628 rows against 535 as registered (RefCOCO testA 126 against 130, val
+332 against 346, RefCOCOg test 56 against 59), recorded as D45. Descriptive, archived: Qwen3-VL-8B 86.39 on
+the RefCOCO testA rows and 90.00 on the RefCOCOg rows. Reading: the router's OpenRef ordinal advantage does
+not transfer to ordinal expressions written by the annotators of RefCOCO and RefCOCOg. Paper 1 was submitted
+on 06 December 2026 without this result, because it was neither committed nor logged at the time; the paper
+and the report now owe the bound.
+
+E36, committed today as 86a5435. The Qwen arm had completed at 5,657 rows with the C5 index set, but its
+records sat in the gitignored outputs/runs/ tree, so the committed result pointed outside results/. The
+records were copied to results/e36/records/e36_c6_q7_refcoco_records.jsonl, the name
+scripts/e36_analyze.py looks for, SHA-256
+fe39829538d68629c4165601174159303ce050691b82f428b8674cf60abc9f15, and scripts/e36_analyze.py ds q7 was
+re-run so the committed result points at the archived file. H1 and H2 hold for both generators. The 176-row
+partial is kept as e36_c6_q7_refcoco_records_partial176.jsonl and is not evaluated.
+
+C1, the GREC Pr convention, settled without a run. The GREC definition (arXiv 2308.16182) leaves the Pr
+denominator implicit, so the official evaluation code was read: mdetr/datasets/refexp.py in
+github.com/henghuiding/gRefCOCO reports Pr as correct_image / num_image, with no-target images inside the
+denominator and a correct rejection scoring F1 = 1.0. That is the same quantity as this project's exact-set.
+The published Pr rows are therefore admissible as Tier 2.
+
+C5, the scorer's score filter. scripts/e30_e31_analyze.py reads boxes only and consults no score or confidence
+field. The GREC reference implementation discards predictions below 0.7 inside the scorer; this project's
+0.40 is SAM 3's detector threshold inside the pipeline, not a scorer filter. The published figures therefore
+carry a scorer-side filter this project does not apply, which can only remove predictions and so can only
+lower a published Pr.
+
+C6, the GIoU sensitivity of exact-set, committed as 7c87477. scripts/giou_sensitivity.py recomputes exact-set
+from the archived E30 and E32 records under generalized IoU at 0.5 beside plain IoU at 0.5, with the same
+greedy one-to-one matching, and writes results/e30/giou_sensitivity.json. A metric self-test asserts that
+GIoU equals IoU on identical boxes, is negative on disjoint boxes and never exceeds IoU. Controls: the IoU
+path reproduces every registered exact-set figure exactly (router 31.23 testA, 30.82 testB, 27.22
+confirmation; Qwen3-VL-8B 28.74, 30.24, 30.58) with 0 missing and 0 extra records on 19,200, 16,063 and 4,000
+rows. Result: the all-rows exact-set moves by at most 0.20 points, the router's by at most 0.08, the largest
+difference over all systems, splits and target-count groups is 0.61, and on the no-target column the
+difference is exactly 0.00 on every split. No GPU, no new run.
+
+C2, the published rows, committed as 2c5b29f. The forty-two gRefCOCO rows of RC-GRPO Table 1 (arXiv
+2608.04698v1) were added to deploy/published_2026.json under grefcoco_val, grefcoco_testA and
+grefcoco_testB, with pr, n_acc and source per row; six Qwen2.5 rows carry a caveat because they are garbled
+in the source HTML and one arm assignment was inferred. The hardcoded sentence in
+scripts/make_published_comparison.py stating that no published no-target figure existed was replaced and
+results/tables/published_comparison.md regenerated from the committed script; every comparison row is
+unchanged, which confirms that the new Pr rows are not drawn into a sample-F1 comparison.
+
+The deviation register. D43 (detector area filter off) and D44 (C1 is the project's base specification), both
+recorded 2026-12-01, were committed today, and D45 was added for the E38 route-share difference. The header
+counter had read D38 in this clone for the reason given above; it now reads D46, with D19 to D45 present and
+no gaps. A second counter line introduced alongside D45 was removed in d6c61cc, which also appends a note
+giving the correct account, because the commit message of 1eb4963 states a wrong one and cannot be rewritten.
+No entry was renumbered at any point.
+
+Pushed to GitHub as 0285e7c..f9508f7 and f9508f7..d6c61cc. Left untracked deliberately:
+results/figures/paper1/, because no committed script writes to that directory, and
+scripts/qwen3vl_baseline.py.prefix32, pending a diff against scripts/qwen3vl_baseline.py.

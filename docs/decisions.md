@@ -139,3 +139,51 @@ Status: proposed; supervisor confirmation pending.
 - E34 (a calibrated rejection rule over the VLM) is not registered: A1 showed that no signal available without a new model improves on Qwen3-VL-8B with the S1E prompt even in-sample.
 - S1E (the S1 prompt plus one sentence allowing an empty answer) is the main VLM baseline of Paper 1: it is the strongest same-run system on gRefCOCO.
 - Paper 1 framing (proposed, supervisor confirmation pending): diagnosis plus decidable checks. Claimed: programs lose to their own detector, and why; decidable checks with fallback improve on the unchecked program on every benchmark tested, and the programs they accept are far more precise (selective prediction, A2); decidable programs reject absent referents far more often than a 2026 VLM, even one allowed to answer empty (E30, E33). Not claimed: beating 2026 VLMs or trained 2026 systems on any benchmark; a combination that improves on the VLM (E32 falsified).
+## 2026-12-12 - Phase 3 decisions, recorded late (taken 2026-11-27 to 2026-12-06)
+
+Recorded from the Phase 3 handover; the decisions were taken when the report and Paper 1 were written and
+are logged here because this register had no entry after 2026-11-23.
+
+- Venue INDIACom-2027, not ICVGIP or NCVPRIPG as the roadmap carried, and not ACL 2027 ARR as the Phase 2B
+  handover proposed: the deadline fitted the semester and the venue is Scopus indexed.
+- Eight pages kept against a six-page base limit and the over-length charge paid: cutting to six would have
+  cost either the diagnosis or the method.
+- Six contributions retained against the supervisor's query on the count. Author's decision.
+- The report was written before the paper, because a dissertation report was due the same semester and its
+  verified numbers then fed the paper.
+- No number enters the report or the paper without an archived source; a claim with no source is removed.
+- Published 2026 figures are quoted for scale only and never ranked against same-run columns.
+- Video and surveillance appear only as planned future work, because Phase 4 had not run.
+- Qwen3-VL is described as a 2026 model in the paper text on the author's instruction, although its technical
+  report is dated 2025.
+- A longer related-work review was withdrawn on the author's instruction, leaving a one-sentence lead-in.
+- No running header, because no written rule requires one.
+- The qualitative figure was removed for space and kept commented in results.tex.
+- The error-taxonomy codes are credited to the author in the report, replacing three sentences that credited
+  an AI assistant. Counts, kappa values, amendment references and the test-retest reading are unchanged.
+## 2026-12-12 - Published Pr rows admitted as Tier 2, and the rejection claim narrowed
+
+The published GREC Pr and N-acc rows are admitted as Tier 2 evidence: their own column, no paired interval,
+never ranked against a same-run value, source and split named per row. The convention was confirmed against
+the GREC definition (arXiv 2308.16182) and the official evaluation code, and against this project's own
+scorer. The one difference that could have mattered, generalized IoU against plain IoU, was measured rather
+than argued: at most 0.20 points on any all-rows exact-set and exactly 0.00 on every no-target column
+(results/e30/giou_sensitivity.json). The published figures are computed under the stricter matching rule and
+with a scorer-side score filter this project does not apply, so they are not flattered relative to this
+project's.
+
+The claim recorded on 2026-11-23, that decidable programs reject absent referents far more often than a 2026
+VLM even one allowed to answer empty, is narrowed. It holds for Qwen3-VL-8B under this project's S1 and S1E
+prompts, under this project's scorer: no-target accuracy 0.72 (S1) and 13.06 (S1E) on gRefCOCO testA against
+the router's 28.91 recomputed. It does not hold as a statement about zero-shot 2026 vision-language models in
+general: a published evaluation reports Qwen3-VL-4B-Instruct at N-acc 70.2 on the same split without
+training, and rejection is not monotone in scale, since the 235B checkpoint of the same family scores below
+the 4B on every split in both metrics. The earlier entry is not rewritten; this entry narrows it. What
+remains open for training-free methods is calibrated rejection with a stated error rate, not rejection
+itself.
+
+The E38 result of 01 December 2026 bounds a second claim. The router's OpenRef ordinal advantage does not
+transfer to ordinal expressions written by the annotators of RefCOCO and RefCOCOg: on 628 such expressions
+it reaches Acc@0.5 41.08 against 40.13 for its own program and 45.86 for the detector baseline, and both
+registered hypotheses are falsified. Every statement of the OpenRef ordinal lead, in the paper and in the
+report, is to carry this bound.
