@@ -426,7 +426,8 @@ unmodified prompt are withdrawn. The official RefCOCO prompt is tested in E37.
 subsets are not the sets the registration named. The all-rows figures are unaffected in their definition;
 the per-route figures (route T: router 49.22, C5-G 48.05, B0 50.00; route P: router and C5-G 4.39, B0 27.19)
 are reported for the observed routes, not the registered ones. Both hypotheses are falsified either way.
-Next deviation number: D46. (Corrected 2026-12-12: the counter read D38 after an
-older copy of this file was committed in e64b62b, which reverted the D43 set by
-pull request 1. D20 to D45 all exist; no entry was renumbered.)
+**Next-number correction (appended 2026-12-12).** The header of this clone read "Next deviation number: D38"
+while D38 to D44 were recorded below it. Pull request 1, merged on GitHub on 03 December 2026, had corrected
+the counter to D43 but had not been pulled into this clone, so this file predated that change; nothing was
+reverted. With D45 now recorded the header reads D46. No deviation is renumbered and no entry is altered.
 
