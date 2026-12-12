@@ -1,5 +1,5 @@
 {
- "note": "Numbers reported by other papers on their own evaluation; indicative, not same-sample. Each row names its source.",
+ "note": "Numbers reported by other papers on their own evaluation; indicative, not same-sample. Each row names its source. Pr is GREC Precision@(F1=1, IoU>=0.5) and n_acc is N-acc, confirmed on 2026-12-10 against the GREC definition (arXiv 2308.16182) and the official evaluation code (mdetr/datasets/refexp.py in github.com/henghuiding/gRefCOCO): no-target rows are inside the Pr denominator and a correct rejection is credited, so Pr is the same quantity as this project's exact-set column. The reference implementation matches on generalized IoU at 0.5 and discards predictions scoring below 0.7 before matching; this project's scorer matches on plain IoU at 0.5 and applies no scorer-side score filter. The GIoU difference was measured and is at most 0.08 points on the all-rows exact-set (results/e30/giou_sensitivity.json). RC-GRPO's running text disagrees with its own Table 1, so the table values are the ones recorded here.",
  "openref": [
   {
    "system": "Qwen2.5-VL-32B",
@@ -71,6 +71,97 @@
    "system": "Groma, zero-shot",
    "sample_f1": 52.6,
    "source": "VGE, arXiv 2611.22625, Table 1(a)"
+  },
+  {
+   "system": "UNINEXT-R50 (specialist, trained)",
+   "pr": 46.4,
+   "n_acc": 49.3,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "HieA2G-R101 (specialist, trained)",
+   "pr": 66.0,
+   "n_acc": 60.1,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "InstanceVG (specialist, trained)",
+   "pr": 70.2,
+   "n_acc": 71.1,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Ferret-7B (trained)",
+   "pr": 49.5,
+   "n_acc": 45.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Qwen2.5-VL-7B-Instruct, zero-shot",
+   "pr": 47.2,
+   "n_acc": 3.4,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Qwen3-VL-4B-Instruct, zero-shot",
+   "pr": 68.0,
+   "n_acc": 70.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Counter-example to the general form of this project's rejection claim (item A8, CR-1)."
+  },
+  {
+   "system": "Qwen3-VL-235B-A22B-Instruct, zero-shot",
+   "pr": 58.3,
+   "n_acc": 66.4,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Below the 4B checkpoint on every split in both metrics; rejection is not monotone in scale."
+  },
+  {
+   "system": "ROD-MLLM (Vicuna-7B v1.5, trained)",
+   "pr": 55.4,
+   "n_acc": 63.7,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "CRS (Qwen2.5-7B, trained)",
+   "pr": 45.9,
+   "n_acc": 84.3,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Self-reported: two authors of RC-GRPO are also authors of the CRS paper (TPAMI 2025)."
+  },
+  {
+   "system": "CRS (Qwen3-4B, trained)",
+   "pr": 46.4,
+   "n_acc": 87.3,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Self-reported: two authors of RC-GRPO are also authors of the CRS paper (TPAMI 2025). Published form of the Pr/N-acc trade-off measured internally in analysis A1."
+  },
+  {
+   "system": "RC-GRPO-I (Qwen2.5-VL-7B, trained)",
+   "pr": 59.9,
+   "n_acc": 61.0,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "caveat": "Qwen2.5 rows are typographically garbled in the source HTML; the arm assignment was inferred from the direction of the gain arrows. Do not quote in print until the published version is checked."
+  },
+  {
+   "system": "RC-GRPO-II (Qwen2.5-VL-7B, trained)",
+   "pr": 62.1,
+   "n_acc": 66.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "caveat": "Qwen2.5 rows are typographically garbled in the source HTML; the arm assignment was inferred from the direction of the gain arrows. Do not quote in print until the published version is checked."
+  },
+  {
+   "system": "RC-GRPO-I (Qwen3-VL-4B, trained)",
+   "pr": 69.0,
+   "n_acc": 81.3,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "RC-GRPO-II (Qwen3-VL-4B, trained)",
+   "pr": 71.4,
+   "n_acc": 83.1,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Trained occupant of the rejection gap; after this paper the gap is open for training-free methods only (item A9)."
   }
  ],
  "refadv_s": [
@@ -88,6 +179,192 @@
    "system": "Qwen2.5-VL-72B",
    "acc50": 54.0,
    "source": "Ref-Adv repository table (ICLR 2026), Acc@0.5 on Ref-Adv-s"
+  }
+ ],
+ "grefcoco_val": [
+  {
+   "system": "UNINEXT-R50 (specialist, trained)",
+   "pr": 58.2,
+   "n_acc": 50.6,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "HieA2G-R101 (specialist, trained)",
+   "pr": 67.8,
+   "n_acc": 60.3,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "InstanceVG (specialist, trained)",
+   "pr": 73.5,
+   "n_acc": 72.8,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Ferret-7B (trained)",
+   "pr": 54.8,
+   "n_acc": 48.9,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Qwen2.5-VL-7B-Instruct, zero-shot",
+   "pr": 38.2,
+   "n_acc": 6.4,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Qwen3-VL-4B-Instruct, zero-shot",
+   "pr": 72.4,
+   "n_acc": 77.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Counter-example to the general form of this project's rejection claim (item A8, CR-1)."
+  },
+  {
+   "system": "Qwen3-VL-235B-A22B-Instruct, zero-shot",
+   "pr": 59.5,
+   "n_acc": 65.7,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Below the 4B checkpoint on every split in both metrics; rejection is not monotone in scale."
+  },
+  {
+   "system": "ROD-MLLM (Vicuna-7B v1.5, trained)",
+   "pr": 53.2,
+   "n_acc": 51.8,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "CRS (Qwen2.5-7B, trained)",
+   "pr": 54.9,
+   "n_acc": 85.6,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Self-reported: two authors of RC-GRPO are also authors of the CRS paper (TPAMI 2025)."
+  },
+  {
+   "system": "CRS (Qwen3-4B, trained)",
+   "pr": 56.3,
+   "n_acc": 89.5,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Self-reported: two authors of RC-GRPO are also authors of the CRS paper (TPAMI 2025). Published form of the Pr/N-acc trade-off measured internally in analysis A1."
+  },
+  {
+   "system": "RC-GRPO-I (Qwen2.5-VL-7B, trained)",
+   "pr": 62.8,
+   "n_acc": 67.6,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "caveat": "Qwen2.5 rows are typographically garbled in the source HTML; the arm assignment was inferred from the direction of the gain arrows. Do not quote in print until the published version is checked."
+  },
+  {
+   "system": "RC-GRPO-II (Qwen2.5-VL-7B, trained)",
+   "pr": 64.9,
+   "n_acc": 71.5,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "caveat": "Qwen2.5 rows are typographically garbled in the source HTML; the arm assignment was inferred from the direction of the gain arrows. Do not quote in print until the published version is checked."
+  },
+  {
+   "system": "RC-GRPO-I (Qwen3-VL-4B, trained)",
+   "pr": 74.4,
+   "n_acc": 84.7,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "RC-GRPO-II (Qwen3-VL-4B, trained)",
+   "pr": 75.7,
+   "n_acc": 85.3,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Trained occupant of the rejection gap; after this paper the gap is open for training-free methods only (item A9)."
+  }
+ ],
+ "grefcoco_testB": [
+  {
+   "system": "UNINEXT-R50 (specialist, trained)",
+   "pr": 42.9,
+   "n_acc": 48.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "HieA2G-R101 (specialist, trained)",
+   "pr": 56.5,
+   "n_acc": 56.0,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "InstanceVG (specialist, trained)",
+   "pr": 60.8,
+   "n_acc": 65.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Ferret-7B (trained)",
+   "pr": 43.5,
+   "n_acc": 43.8,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Qwen2.5-VL-7B-Instruct, zero-shot",
+   "pr": 38.3,
+   "n_acc": 4.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "Qwen3-VL-4B-Instruct, zero-shot",
+   "pr": 62.2,
+   "n_acc": 70.2,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Counter-example to the general form of this project's rejection claim (item A8, CR-1)."
+  },
+  {
+   "system": "Qwen3-VL-235B-A22B-Instruct, zero-shot",
+   "pr": 52.3,
+   "n_acc": 56.5,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Below the 4B checkpoint on every split in both metrics; rejection is not monotone in scale."
+  },
+  {
+   "system": "ROD-MLLM (Vicuna-7B v1.5, trained)",
+   "pr": 51.8,
+   "n_acc": 57.9,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "CRS (Qwen2.5-7B, trained)",
+   "pr": 45.6,
+   "n_acc": 75.9,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Self-reported: two authors of RC-GRPO are also authors of the CRS paper (TPAMI 2025)."
+  },
+  {
+   "system": "CRS (Qwen3-4B, trained)",
+   "pr": 47.5,
+   "n_acc": 84.0,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Self-reported: two authors of RC-GRPO are also authors of the CRS paper (TPAMI 2025). Published form of the Pr/N-acc trade-off measured internally in analysis A1."
+  },
+  {
+   "system": "RC-GRPO-I (Qwen2.5-VL-7B, trained)",
+   "pr": 52.6,
+   "n_acc": 57.1,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "caveat": "Qwen2.5 rows are typographically garbled in the source HTML; the arm assignment was inferred from the direction of the gain arrows. Do not quote in print until the published version is checked."
+  },
+  {
+   "system": "RC-GRPO-II (Qwen2.5-VL-7B, trained)",
+   "pr": 54.5,
+   "n_acc": 62.3,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "caveat": "Qwen2.5 rows are typographically garbled in the source HTML; the arm assignment was inferred from the direction of the gain arrows. Do not quote in print until the published version is checked."
+  },
+  {
+   "system": "RC-GRPO-I (Qwen3-VL-4B, trained)",
+   "pr": 63.2,
+   "n_acc": 77.5,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1"
+  },
+  {
+   "system": "RC-GRPO-II (Qwen3-VL-4B, trained)",
+   "pr": 64.8,
+   "n_acc": 78.4,
+   "source": "RC-GRPO, arXiv 2608.04698v1, Table 1",
+   "note": "Trained occupant of the rejection gap; after this paper the gap is open for training-free methods only (item A9)."
   }
  ]
 }

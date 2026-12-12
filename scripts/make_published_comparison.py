@@ -94,8 +94,12 @@ def main():
                "|---|---|---|---|---|---|---|"]
         md += [f"| {r['benchmark']} | {r['this_work']:.2f} | {r['system']} | {r['published_best']:.1f} | "
                f"{r['published_system']} | {r['diff']:+.2f} | {r['note']} |" for r in rows if cond(r["diff"])]
-    md += ["", "No published no-target figure is in deploy/published_2026.json, so the router's no-target accuracy",
-           "is compared only same-run (Qwen3-VL-8B). Recomputed without crediting crashes (A3.2): " +
+    n_pub_nacc = sum(1 for g in ("grefcoco_val", "grefcoco_testA", "grefcoco_testB")
+                     for r in pub.get(g, []) if r.get("n_acc") is not None)
+    md += ["", f"Published no-target figures are now recorded in deploy/published_2026.json ({n_pub_nacc} rows over "
+           "gRefCOCO val, testA and testB, GREC Pr and N-acc, source per row). They are other runs: they are reported",
+           "in their own column and are never ranked against a same-run value, so the router's no-target accuracy",
+           "is still compared same-run only (Qwen3-VL-8B). Recomputed without crediting crashes (A3.2): " +
            "; ".join(f"{s} {v['no_target_acc_errors_excluded']:.2f} (as scored {v['no_target_acc_as_scored']:.2f})"
                      for s, v in res["no_target_caveat"].items()) + "."]
     (REPO / "results/tables/published_comparison.md").write_text("\n".join(md) + "\n")
