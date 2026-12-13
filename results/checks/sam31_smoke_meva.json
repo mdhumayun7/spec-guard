@@ -1,0 +1,98 @@
+{
+ "clip_id": "2018-03-08_10_1_4",
+ "manifest_frames": 300,
+ "prompt": "person",
+ "passed": true,
+ "predictor": "Sam3MultiplexVideoPredictor",
+ "load_s": 11.3,
+ "init_state_params": [
+  "async_loading_frames",
+  "input_is_mp4",
+  "offload_video_to_cpu",
+  "resource_path",
+  "use_cv2",
+  "use_torchcodec"
+ ],
+ "init_state_dropped": {
+  "offload_state_to_cpu": "False"
+ },
+ "init_state_passed": {
+  "resource_path": "/home/mazaveri/hpc-prog/humayun/Dessertation/data/surveillancevqa/clips/MEVA_v2/2018-03-08_10_1_4.mp4",
+  "offload_video_to_cpu": "True",
+  "async_loading_frames": "True",
+  "input_is_mp4": "True"
+ },
+ "offload_video_to_cpu": true,
+ "frame0_output_keys": {
+  "out_obj_ids": {
+   "type": "ndarray",
+   "shape": [
+    0
+   ],
+   "dtype": "int64"
+  },
+  "out_probs": {
+   "type": "ndarray",
+   "shape": [
+    0
+   ],
+   "dtype": "float32"
+  },
+  "out_boxes_xywh": {
+   "type": "ndarray",
+   "shape": [
+    0,
+    4
+   ],
+   "dtype": "float32"
+  },
+  "out_binary_masks": {
+   "type": "ndarray",
+   "shape": [
+    0,
+    1080,
+    1920
+   ],
+   "dtype": "bool"
+  },
+  "frame_stats": {
+   "type": "dict",
+   "keys": [
+    "num_obj_dropped",
+    "num_obj_tracked"
+   ]
+  }
+ },
+ "peak_gb_at_frame": {
+  "25": 22.97,
+  "50": 22.97,
+  "75": 22.97,
+  "100": 22.97,
+  "125": 22.97,
+  "150": 22.97,
+  "175": 22.97,
+  "200": 22.97,
+  "225": 22.97,
+  "250": 22.97,
+  "275": 22.97,
+  "300": 22.97
+ },
+ "frames_out": 300,
+ "frame_index_min": 0,
+ "frame_index_max": 299,
+ "objects_per_frame_first10": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "objects_max": 0,
+ "infer_s": 18.8,
+ "peak_gb": 22.97
+}
