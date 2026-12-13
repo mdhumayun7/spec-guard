@@ -1877,3 +1877,30 @@ results/e18_e7/records/e7_legacy_d34_c5_ds_refcocop_records.jsonl and results/ph
 Control passed: 5,726 rows, queries and ground-truth boxes equal on every row, C5 47.05 and B0 48.93 as in Table I.
 Result: -1.886 (-3.014, -0.753), which rounds to the published -1.89 [-3.01, -0.75]. No change to the paper.
 Output: results/e18_e7/legacy_c5_ds_refcocop_compare.json.
+## 2026-12-13/14 - SAM 3.1 video smoke test and positive control (Phase 4, F2)
+
+Setup: scripts/checks/sam31_smoke.py and scripts/checks/run_sam31_smoke.sh (14.0.4 template, GPU assertion,
+sam3v environment, offline); sam3 at e5c4f02; checkpoint facebook/sam3.1 as verified by job 34841.
+Pass rule fixed before the first run: session starts, prompt accepted, one output per frame, frame count equal
+to the input. Technical check only; no accuracy is measured.
+Problems found and fixed:
+- Job 34849: TypeError at start_session. sam3 e5c4f02 Sam3BasePredictor.start_session passes offload_state_to_cpu
+  to the SAM 3.1 multiplex init_state, which does not accept it; no upstream fix. Worked around in our script by
+  filtering init_state arguments at run time and recording what is dropped (21bb947); the package is not edited.
+  Deviation to register with Phase 4.
+- Job 34853: cv2 missing. Installed opencv-python-headless 4.10.0.84, scipy 1.15.3, scikit-image 0.25.2 into sam3v
+  with numpy held at 1.26.4 (sam3 requires numpy < 2; an unpinned OpenCV install had raised it to 2.5.5 and was
+  reverted). pip check clean; lock file regenerated.
+- Jobs 34854 (16 shards) and 34856 (18 shards): cancelled by root about 30 s into propagation. Cause: per-job GPU
+  memory limit of shards x 1,019 MiB (/etc/slurm/gpu_shard_prolog.sh.old; the live prolog is on the compute nodes).
+- Job 34861 was meant as the positive control but re-ran the MEVA clip: the control patch (d07f00d) had stopped on
+  a stale anchor. Corrected in 26dd4a7 and confirmed by grep before resubmission.
+Results:
+- Job 34857, MEVA 2018-03-08_10_1_4, prompt "person": 300 of 300 frames, inference 18.8 s, PyTorch peak 22.97 GB;
+  0 objects on every frame.
+- Job 34862, positive control, sam3 assets/videos/0001 (270 frames), prompt "person": 270 of 270 frames, 4 objects
+  on each of the first 10 frames, at most 7; nvidia-smi peak 27,716 MiB. Passed.
+Conclusion: the SAM 3.1 pipeline works on this cluster. Whether the MEVA clip has no person or SAM 3.1 misses
+small surveillance figures is not established; a person-presence check goes into the Phase 4 registration before
+any SurveillanceVQA accuracy is read. Phase 4 video jobs use 34 shards with GPU memory logged.
+Committed: results/checks/sam31_smoke_meva.json, sam31_smoke_control.json, results/checks/gpumem/.
