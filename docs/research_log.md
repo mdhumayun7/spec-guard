@@ -1849,3 +1849,20 @@ They are regenerated from a committed script before they are committed.
 Freed: DA3MONO-LARGE 1.3 GB, CLIP ViT-L/14 6.4 GB, MiDaS dpt-hybrid 0.5 GB, plus the conda package cache. Disk before: 477 of 500 GB.
 Reasons: DA3 was rejected under D26 before any wrapper was written; CLIP and MiDaS served only the legacy stack, whose E7 results are archived (roadmap 15.4). No remaining phase needs them.
 Re-download IDs (login node only): depth-anything/DA3MONO-LARGE, openai/clip-vit-large-patch14, Intel/dpt-hybrid-midas.
+## 2026-12-13 - E39 (D46): Yi-Coder-9B C3 and C4 on the 2026 stack
+
+Why: Paper 1 Table I (submitted 2026-12-06) printed 2026-stack Yi-Coder-9B C3 49.73 and C4 49.83 on RefCOCO
+testA with no run, record or registration behind them (Open_Items A1), contradicting D27. A read of every
+archived Yi RefCOCO testA record on 2026-12-12 found neither value.
+Registered: 8371807, tag e39-registered; deviation D46; counter set to D47 in 278630b.
+Run: job 34844, scripts/run_e7.sh modern configs/e39_yi_modern.txt, SAM 3 at 0.3, 16 GPU shards,
+started 2026-12-12 19:02, three cells executed, none failed; peak GPU memory 12,344 MiB.
+Control C-E39 passed: re-executed C5 Acc@0.5 52.98 against the archived 52.98; 0 of 5,657 rows changed hit
+status; 1 row differs in IoU by more than 1e-6 without changing its hit.
+Result: C3 45.52, C4 51.56 (Acc@0.5, 5,657 rows; 297 and 147 rows raised an error). Neither Table I value
+reproduces. Measured C3 is below C2 (49.41), as recorded for Qwen in E7.
+Committed: 54b93c9, tag e39-final; results/e39/e39_results.json, scripts/e39_analyze.py; records archived to
+results/e18_e7/records/e7_modern_d34_c{3,4}_yi_refcoco_records.jsonl and results/e39/records/.
+Consequence: camera-ready change CR-6 replaces 49.73 and 49.83 with 45.52 and 51.56; the dissertation and
+Paper 2 carry the measured values.
+
