@@ -1,0 +1,28 @@
+{
+ "item": "Open_Items A2",
+ "claim": "Paper 1 Table I, RefCOCO+ testA, 2021-22 stack, DeepSeek-Coder-V2-Lite C5 minus B0",
+ "inputs": {
+  "results/e18_e7/records/e7_legacy_d34_c5_ds_refcocop_records.jsonl": "4d7b9bbc5746e447017f216047747beb7dfc48a3ddab59723f10a75def1b04af",
+  "results/phase2a_e14/e14_legacy_refcocop_test.jsonl": "5ebbbcf4605806be344fdfd2c14effbbc13245431d1e92eb522c936aa6bff613"
+ },
+ "n": 5726,
+ "control": {
+  "queries_equal": 5726,
+  "gt_equal": 5726,
+  "acc_c5": 47.05,
+  "acc_b0": 48.93,
+  "expected": {
+   "c5": 47.05,
+   "b0": 48.93
+  },
+  "passed": true
+ },
+ "point_diff": -1.89,
+ "ci95": [
+  -1.8861334264757248,
+  -3.013842649377957,
+  -0.7529329364384522
+ ],
+ "method": "paired per-row Acc@0.5 difference, ref_id cluster bootstrap, 10,000 draws, seed 4 (scripts/e18_e7_compare.py)",
+ "paper_value": "-1.89 [-3.01, -0.75]"
+}
