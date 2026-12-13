@@ -31,6 +31,19 @@ torch.cuda.reset_peak_memory_stats()
 t0 = time.time()
 pred = build_sam3_predictor(checkpoint_path=None, version="sam3.1", use_fa3=False)
 res["predictor"] = type(pred).__name__; res["load_s"] = round(time.time() - t0, 1)
+# Workaround for sam3 e5c4f02: Sam3BasePredictor.start_session passes keyword arguments that the SAM 3.1
+# multiplex init_state does not accept. Filter them in this process only (the package is not edited) and record them.
+import inspect
+_orig_init = pred.model.init_state
+_allowed = set(inspect.signature(_orig_init).parameters)
+res["init_state_params"] = sorted(_allowed); res["init_state_dropped"] = {}
+def _init_state_filtered(**kw):
+    if "input_is_mp4" in _allowed and "input_is_mp4" not in kw:
+        kw["input_is_mp4"] = str(kw.get("resource_path", "")).endswith(".mp4")
+    res["init_state_dropped"].update({k: str(v) for k, v in kw.items() if k not in _allowed})
+    res["init_state_passed"] = {k: str(v) for k, v in kw.items() if k in _allowed}
+    return _orig_init(**{k: v for k, v in kw.items() if k in _allowed})
+pred.model.init_state = _init_state_filtered
 try:
     t1 = time.time()
     sid = pred.handle_request(dict(type="start_session", resource_path=clip))["session_id"]
