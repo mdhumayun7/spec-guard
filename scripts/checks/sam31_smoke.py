@@ -28,6 +28,14 @@ clip = os.path.join(CLIPS, row["clip_id"] + ".mp4")
 assert os.path.exists(clip), clip
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 res = {"clip_id": row["clip_id"], "manifest_frames": int(row["frames"]), "prompt": "person", "passed": False}
+CTRL = os.environ.get("SMOKE_CONTROL_DIR")  # positive control: a JPEG folder known to contain people
+if CTRL:
+    OUT = "results/checks/sam31_smoke_control.json"
+    clip = CTRL
+    res = {"clip_id": "sam3_assets_" + os.path.basename(CTRL.rstrip("/")),
+           "manifest_frames": len([f for f in os.listdir(CTRL) if f.lower().endswith(".jpg")]),
+           "prompt": "person", "control": True,
+           "rule": "frames_out equals the JPEG count and at least one object on some frame", "passed": False}
 torch.cuda.reset_peak_memory_stats()
 t0 = time.time()
 pred = build_sam3_predictor(checkpoint_path=None, version="sam3.1", use_fa3=False)
@@ -66,6 +74,8 @@ try:
                 "infer_s": round(time.time() - t1, 1),
                 "peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)})
     res["passed"] = res["frames_out"] == res["manifest_frames"]
+    if res.get("control"):
+        res["passed"] = res["passed"] and (res["objects_max"] or 0) > 0
 except Exception as e:
     res["error"] = f"{type(e).__name__}: {e}"
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
