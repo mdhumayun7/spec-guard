@@ -121,3 +121,20 @@ one non-OSI licence "in SAM 3.1" applies to SAM 3.
 | gRefCOCO annotations (grefs(unc).json, instances.json) | huggingface.co/datasets/FudanCVL/gRefCOCO; github.com/henghuiding/gRefCOCO | not stated on the repository page | unresolved; images are COCO train2014 (already recorded) |
 | Ref-Adv-s (1,142 cases, images embedded) | huggingface.co/datasets/dddraxxx/ref-adv-s; code Apache 2.0 | "under its own license" (Hugging Face page), not read yet | unresolved; images from COCO val2017 and Open Images |
 Used for research evaluation only; not redistributed (the public demo does not include them).
+
+## 2026-12-13 - Phase 4 data and the Phase 2B benchmarks (Open_Items F5)
+
+Read from each source's own page on 2026-12-12. Research evaluation only; no video or image is redistributed
+by this repository; only manifests, hashes and derived records are committed.
+
+| Data | Licence or terms found | Use here |
+|---|---|---|
+| NExT-GQA annotations (github.com/doc-doc/NExT-GQA) | MIT | Evaluation. Videos are the NExT-QA raw videos, obtained from the unofficial mirror shuzhig/nextgqa; 5 annotation files match the official SHA-256 and 1,557 of 1,557 videos match the official frame counts (deviation to be registered with Phase 4) |
+| SurveillanceVQA-589K (HF fei213/SurveillanceVQA-589K) | Repository licence field "mit"; README empty; the repository holds QA annotations only, no videos | Annotations only. Each source video set is used under its own terms, below |
+| MEVA (source of SurveillanceVQA clips) | CC BY 4.0 (Kitware / IARPA) | 412 test clips cut locally (eval/sample_ids/svqa_meva_test_clips_v2.csv); clips not committed |
+| MSAD (source) | Research-only data-use agreement granted on e-mailed request; no redistribution without written consent | Not used until the agreement is signed |
+| NWPU Campus (source) | Research use only | Not yet downloaded |
+| UCF-Crime (source) | Terms not yet read | Not used until read |
+| UDVideoQA (HF) | MIT | Planned, one set at a time (Open_Items F10) |
+| Ref-Adv-s (HF dddraxxx/ref-adv-s) | CC BY 4.0; image copyright stays with COCO and Open Images | Used in E31 |
+| gRefCOCO (GitHub henghuiding/gRefCOCO; HF FudanCVL/gRefCOCO) | No licence stated on either page; images are COCO train2014 | Used in E30, E32, E33 as research evaluation, not redistributed |
