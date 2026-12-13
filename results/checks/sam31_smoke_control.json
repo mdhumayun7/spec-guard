@@ -1,0 +1,98 @@
+{
+ "clip_id": "sam3_assets_0001",
+ "manifest_frames": 270,
+ "prompt": "person",
+ "control": true,
+ "rule": "frames_out equals the JPEG count and at least one object on some frame",
+ "passed": true,
+ "predictor": "Sam3MultiplexVideoPredictor",
+ "load_s": 19.4,
+ "init_state_params": [
+  "async_loading_frames",
+  "input_is_mp4",
+  "offload_video_to_cpu",
+  "resource_path",
+  "use_cv2",
+  "use_torchcodec"
+ ],
+ "init_state_dropped": {
+  "offload_state_to_cpu": "False"
+ },
+ "init_state_passed": {
+  "resource_path": "/home/mazaveri/hpc-prog/humayun/Dessertation/third_party/sam3/assets/videos/0001",
+  "offload_video_to_cpu": "True",
+  "async_loading_frames": "True",
+  "input_is_mp4": "False"
+ },
+ "offload_video_to_cpu": true,
+ "frame0_output_keys": {
+  "out_obj_ids": {
+   "type": "ndarray",
+   "shape": [
+    4
+   ],
+   "dtype": "int64"
+  },
+  "out_probs": {
+   "type": "ndarray",
+   "shape": [
+    4
+   ],
+   "dtype": "float32"
+  },
+  "out_boxes_xywh": {
+   "type": "ndarray",
+   "shape": [
+    4,
+    4
+   ],
+   "dtype": "float32"
+  },
+  "out_binary_masks": {
+   "type": "ndarray",
+   "shape": [
+    4,
+    720,
+    1280
+   ],
+   "dtype": "bool"
+  },
+  "frame_stats": {
+   "type": "dict",
+   "keys": [
+    "num_obj_dropped",
+    "num_obj_tracked"
+   ]
+  }
+ },
+ "peak_gb_at_frame": {
+  "25": 23.35,
+  "50": 23.77,
+  "75": 23.98,
+  "100": 24.4,
+  "125": 24.61,
+  "150": 25.09,
+  "175": 25.35,
+  "200": 25.94,
+  "225": 26.55,
+  "250": 26.55
+ },
+ "frames_out": 270,
+ "frame_index_min": 0,
+ "frame_index_max": 269,
+ "objects_per_frame_first10": [
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "objects_max": 7,
+ "infer_s": 107.6,
+ "peak_gb": 26.55
+}
