@@ -1866,3 +1866,14 @@ results/e18_e7/records/e7_modern_d34_c{3,4}_yi_refcoco_records.jsonl and results
 Consequence: camera-ready change CR-6 replaces 49.73 and 49.83 with 45.52 and 51.56; the dissertation and
 Paper 2 carry the measured values.
 
+## 2026-12-13 - A2: Table I interval output committed
+
+Paper 1 Table I reports RefCOCO+ testA, 2021-22 stack, DeepSeek-Coder-V2-Lite C5 minus the corrected B0 as
+-1.89 [-3.01, -0.75]; the output had never been committed (Open_Items A2), because scripts/e18_e7_compare.py
+stops at its P1 control when the archived pre-fix run does not reproduce.
+scripts/a2_table1_interval.py recomputes it with the functions of scripts/e18_e7_compare.py (paired per-row
+Acc@0.5 difference, ref_id cluster bootstrap, 10,000 draws, seed 4) from
+results/e18_e7/records/e7_legacy_d34_c5_ds_refcocop_records.jsonl and results/phase2a_e14/e14_legacy_refcocop_test.jsonl.
+Control passed: 5,726 rows, queries and ground-truth boxes equal on every row, C5 47.05 and B0 48.93 as in Table I.
+Result: -1.886 (-3.014, -0.753), which rounds to the published -1.89 [-3.01, -0.75]. No change to the paper.
+Output: results/e18_e7/legacy_c5_ds_refcocop_compare.json.
