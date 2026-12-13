@@ -26,6 +26,7 @@ def n_objects(out):
 row = sorted(csv.DictReader(open(MAN)), key=lambda r: r["clip_id"])[0]
 clip = os.path.join(CLIPS, row["clip_id"] + ".mp4")
 assert os.path.exists(clip), clip
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 res = {"clip_id": row["clip_id"], "manifest_frames": int(row["frames"]), "prompt": "person", "passed": False}
 torch.cuda.reset_peak_memory_stats()
 t0 = time.time()
@@ -46,7 +47,8 @@ def _init_state_filtered(**kw):
 pred.model.init_state = _init_state_filtered
 try:
     t1 = time.time()
-    sid = pred.handle_request(dict(type="start_session", resource_path=clip))["session_id"]
+    sid = pred.handle_request(dict(type="start_session", resource_path=clip, offload_video_to_cpu=True))["session_id"]
+    res["offload_video_to_cpu"] = True
     r = pred.handle_request(dict(type="add_prompt", session_id=sid, frame_index=0, text="person"))
     out0 = r["outputs"]
     res["frame0_output_keys"] = {str(k): describe(v) for k, v in (out0.items() if isinstance(out0, dict) else [("value", out0)])}
@@ -54,6 +56,9 @@ try:
     for resp in pred.handle_stream_request(dict(type="propagate_in_video", session_id=sid)):
         frames[resp["frame_index"]] = True
         objs.append(n_objects(resp["outputs"]))
+        if len(frames) % 25 == 0:
+            res["peak_gb_at_frame"] = {**res.get("peak_gb_at_frame", {}), len(frames): round(torch.cuda.max_memory_allocated() / 1e9, 2)}
+            json.dump(res, open(OUT, "w"), indent=1)
     pred.handle_request(dict(type="close_session", session_id=sid))
     res.update({"frames_out": len(frames), "frame_index_min": min(frames), "frame_index_max": max(frames),
                 "objects_per_frame_first10": objs[:10],
