@@ -19,4 +19,6 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1
 mkdir -p outputs/slurm
 python -c "import torch,sys; ok=torch.cuda.is_available(); print('CUDA:',ok); sys.exit(0 if ok else 1)" \
   || { echo "[FATAL] no GPU"; exit 1; }
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+source scripts/gpumem_logger.sh; gpumem_start 10
 python scripts/checks/sam31_smoke.py
