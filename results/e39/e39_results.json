@@ -1,0 +1,33 @@
+{
+ "experiment": "E39",
+ "deviation": "D46",
+ "n": 5657,
+ "control": {
+  "records": "outputs/runs/20261212T190241__nogit__m2_e7_modern_e39ctl_c5_yi_refcoco/records.jsonl",
+  "sha256": "adebbf1387474e1cfaac9a073480a55b174fb6d7db286f4afc606be63589a08a",
+  "archived": "results/e18_e7/records/e7_modern_d34_c5_yi_refcoco_records.jsonl",
+  "archived_sha256": "ac0a8aa70f61536a220ff943d09def31111ae8867f6ef66f26b0dbc034bf96e0",
+  "acc_control": 52.98,
+  "acc_archived": 52.98,
+  "queries_equal": 5657,
+  "rows_hit_changed": 0,
+  "changed_indices": [],
+  "rows_iou_differ_1e-6": 1,
+  "rule": "acc 52.98 and at most 6 rows change hit status",
+  "passed": true
+ },
+ "C3": {
+  "records": "outputs/runs/20261212T214527__nogit__m2_e7_modern_d34_c3_yi_refcoco/records.jsonl",
+  "sha256": "80ee841fc89973bcffbdb42b8e8425b0cc86f36f1915882a743a07369dca758c",
+  "acc_iou50": 45.52,
+  "errors": 297,
+  "table1_value": 49.73
+ },
+ "C4": {
+  "records": "outputs/runs/20261212T233139__nogit__m2_e7_modern_d34_c4_yi_refcoco/records.jsonl",
+  "sha256": "c841686da5e4282427834bd08a743a602d51a8be5eb2f79a06b66be909497d84",
+  "acc_iou50": 51.56,
+  "errors": 147,
+  "table1_value": 49.83
+ }
+}
