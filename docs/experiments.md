@@ -2796,3 +2796,11 @@ datasets/nextgqa/test.csv in file order. (c) The COCO names and their plural for
 eval/sample_ids/e40_coco_names.json, committed with the samples. A colour word identical to a category name
 ("orange") is matched as written, a known limitation of the registered rule, and the number of such prompts is
 reported. Script: scripts/dataprep/e40_e41_samples.py.
+
+**E40 amendment 2 (2026-12-14, before any E40 job).** Correction of an error in the registration text. Link 1 says
+"score threshold 0.3 (D33), top-1 box". That is wrong for B0: under E14 (D33) the corrected B0 is the detector's
+top-scoring detection for the full expression taken unconditionally, with no threshold; 0.3 is the programs'
+find() threshold. Link 1 therefore uses the E14 definition on both sides: the archived Transformers records give
+top1_pred; the sam3-package side keeps every detection (confidence threshold 0) and takes the highest-scoring box.
+The archived side's control is unchanged: B0 recomputed from the E14 modern RefCOCO testA records must equal
+corrected_b0_acc_iou50 in their summary within 0.01. Nothing else changes.
