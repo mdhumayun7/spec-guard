@@ -436,3 +436,29 @@ reverted. With D45 now recorded the header reads D46. No deviation is renumbered
 **Used instead:** C3 and C4 on RefCOCO testA are added on 2026-12-12 as E39, executing the archived Phase 1 programs, with a re-execution of C5 as the control.
 **Reason:** Paper 1 Table I printed values for these two cells that have no run, record or registration behind them (Open_Items A1). The cells are run so that the table rests on a measurement.
 **Effect on results:** D27's statement that no 2026-stack claim is made for Yi C3 and C4 is superseded for RefCOCO testA only. If the measured values differ from Table I, the table is corrected (CR-6).
+
+## D47 - NExT-GQA videos from an unofficial mirror
+**Paper / official configuration:** NExT-QA raw videos from the authors' distribution.
+**Used instead:** the Hugging Face mirror shuzhig/nextgqa (6.2 GB).
+**Reason:** the official route was not reachable in this setting; the mirror was verified against the official files.
+**Effect on results:** five annotation files match the official SHA-256; no test video missing; 1,557 of 1,557 videos match the official frame count (within 1) and resolution. No effect expected.
+
+## D48 - SAM 3.1 session start through a keyword filter
+**Paper / official configuration:** the sam3 package's start_session as released (commit e5c4f02, latest as of 2026-12-13).
+**Used instead:** the multiplex model's init_state is wrapped at run time so that keyword arguments it does not accept are dropped and recorded; the package is not edited.
+**Reason:** Sam3BasePredictor.start_session passes offload_state_to_cpu, which the SAM 3.1 multiplex init_state does not accept, so every SAM 3.1 session fails as released (job 34849).
+**Effect on results:** the dropped argument had the value False, its default, so behaviour is unchanged; the positive control (job 34862) passed with the filter in place.
+
+## D49 - Image results on SAM 3 (Transformers), video results on SAM 3.1 (sam3 package)
+**Paper / official configuration:** roadmap Phase 4 names SAM 3 in video mode.
+**Used instead:** SAM 3.1 for all video; SAM 3 stays for all image results.
+**Reason:** SAM 3.1 is the current video release (27 March 2026) and has no image model.
+**Effect on results:** measured by E40; every Phase 4 statement that compares with an image result carries E40's figures.
+
+## D50 - Two MEVA segments end beyond their source video
+**Paper / official configuration:** SurveillanceVQA segment boundaries as annotated.
+**Used instead:** the two segments whose annotated end exceeds the source duration are cut at the source's last frame (end_beyond_source in eval/sample_ids/svqa_meva_test_clips_v2.csv).
+**Reason:** no frames exist past the end of the source.
+**Effect on results:** two of 412 clips are shorter than annotated; their questions are kept and flagged.
+
+Note 2026-12-14: the counter was set to D51 in 2d27dc0 before these four entries were written (the nano edits were not saved); the entries are added here, and the tag e40-e41-registered, first placed on 2d27dc0, was removed and set on the commit that carries the registration text.

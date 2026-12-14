@@ -2724,3 +2724,65 @@ is found first.
 Prediction, no hypothesis. If C3 and C4 reproduce 49.73 and 49.83, Table I stands and only its provenance
 is recorded. Otherwise the measured values replace them through camera-ready change CR-6, and the
 dissertation and Paper 2 carry the measured values. Either outcome is reported.
+
+## E40 - Bridging control: image results (SAM 3, Transformers) to video results (SAM 3.1, sam3 package) (registered 2026-12-14, before any E40 job)
+
+Why. Every image result uses SAM 3 through the Transformers wrapper; Phase 4 video uses SAM 3.1 through the sam3
+package, which has no SAM 3.1 image model. Two links, each changing one thing, measure what lies between them.
+Deviation D49.
+
+Link 1 - implementation (same SAM 3 weights, different code).
+Systems: the Transformers wrapper as archived in E14 (corrected B0 records, not re-run) against
+build_sam3_image_model() from sam3 e5c4f02 loading facebook/sam3 sam3.pt; same full referring expression,
+score threshold 0.3 (D33), top-1 box.
+Data: all 5,657 rows of RefCOCO testA (no sampling).
+Measure: Acc@0.5 of each; paired difference; ref_id cluster bootstrap, 10,000 draws, seed 4.
+Equivalence test, fixed now: two one-sided tests at alpha 0.05 (Schuirmann 1987), i.e. the 90 percent interval of
+(sam3 package - Transformers) must lie inside [-1, +1] points. The margin is set below the smallest cross-module
+effect the papers rely on (Spec-Guard minus B0 on Ref-Adv-s, +2.63).
+Also reported: share of rows whose two top-1 boxes have IoU >= 0.9 with each other.
+Control (read first): the E14 records reproduce the archived B0 accuracy on RefCOCO testA; the sam3-package image
+model loads offline with no missing or unexpected checkpoint keys; every row has one output from each side.
+If equivalence fails: the difference is reported with every Phase 4 comparison to an image result, and its cause is
+examined before Paper 2 uses both.
+
+Link 2 - checkpoint (same sam3 code, SAM 3 against SAM 3.1 weights), on video.
+Systems: build_sam3_predictor(version="sam3") against build_sam3_predictor(version="sam3.1"), same session API,
+frames on CPU, the D48 keyword filter applied wherever init_state needs it and recorded.
+Data: 50 NExT-GQA test videos and 50 MEVA test clips (eval/sample_ids/svqa_meva_test_clips_v2.csv), each drawn with
+seed 4; lists committed before the job.
+Prompts: the queries Phase 4 will send, chosen by a deterministic rule fixed now: every COCO category name (80
+names, singular and plural, whole-word, longest match first) found in the video's questions (NExT-GQA test
+questions; SurveillanceVQA test questions for the clip), at most two per video, in order of first appearance;
+a video with no match is replaced by the next draw.
+Measures, per (video, prompt): (a) per-frame object counts; (b) frames where exactly one model finds an object;
+(c) on frames where both find objects, mean IoU of one-to-one matched boxes (Hungarian on box IoU);
+(d) temporal agreement: the "object present" timeline of each model, and the temporal IoU of the two timelines,
+because NExT-GQA's grounding metric is temporal.
+No tolerance: link 2 is reported, not judged, since the two checkpoints are documented to differ.
+Technical rule: both models produce one output per frame on every video.
+Resources: 34 GPU shards, GPU memory logged (smoke-test peak 27,716 MiB).
+
+Later, not part of E40: an end-to-end bridge (a NExT-GQA subset through the full pipeline with each checkpoint,
+Acc@GQA difference) once the video API exists; registered separately.
+
+## E41 - Person-presence recall of SAM 3.1 on SurveillanceVQA MEVA clips (registered 2026-12-14, before any E41 job)
+
+Why. On the smoke-test clip (job 34857) SAM 3.1 found no person on any of 300 frames, while the positive control
+(job 34862) found up to 7 people. Whether SAM 3.1 misses small, distant surveillance figures bounds every
+SurveillanceVQA result and must be known before any of them is read.
+
+Data: every MEVA test clip (412) and its SurveillanceVQA test questions.
+Labels (weak, from the questions, fixed now): a clip is person-positive if any of its questions contains, as a whole
+word, one of: person, people, man, men, woman, women, pedestrian, pedestrians, individual, individuals, boy, girl,
+child, someone, somebody; otherwise person-unlabelled. The labels come from LLM-generated questions and are not
+verified ground truth.
+System: SAM 3.1 (sam3 e5c4f02, D48), prompt "person", every frame, frames on CPU, 34 shards.
+Measures: on person-positive clips, the share with at least one person detection on some frame (clip-level recall
+proxy) and the share of frames with a detection; the same on person-unlabelled clips for contrast; Wilson 95 percent
+intervals.
+Manual check: 30 person-positive clips with no detection (or all, if fewer) and 30 with detections are looked at by
+hand, and each is recorded as person visible or not, before the result is interpreted.
+Decision rule, fixed now: if the clip-level recall proxy on person-positive clips is below 0.80, every SurveillanceVQA
+result is reported with person-dependent questions separated and a perception-limit statement; at or above 0.80, the
+result is reported as is. No hypothesis is tested.
