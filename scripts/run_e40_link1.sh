@@ -5,7 +5,7 @@
 #SBATCH --error=outputs/slurm/%x_%j.err
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=03:00:00
+#SBATCH --time=UNLIMITED
 
 module load anaconda3-2024.2
 module load cuda-12.8
