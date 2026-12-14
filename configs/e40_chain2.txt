@@ -1,0 +1,6 @@
+# E40/E41 chain, second part (2026-12-14). Replaces the remaining steps of configs/e40_chain.txt: SAM 3.1 full runs at
+# 60 shards because the SAM 3.1 smoke (job 34879) peaked at 40,018 MiB against a 40-shard limit of about 40,760 MiB.
+# l1_full is left out until E40 amendment 3 (the 22 unexpected checkpoint keys) is registered.
+# name|job script|shards|export (VAR=value)|gate command (empty = always)
+l2_sam31_full|scripts/run_e40_video.sh|60|E40_ARGS=--task link2 --model sam3.1|python scripts/chain_gate.py results/e40/link2_sam31_smoke_meta.json
+e41_full|scripts/run_e40_video.sh|60|E40_ARGS=--task e41 --model sam3.1|python scripts/chain_gate.py results/e40/link2_sam31_smoke_meta.json
