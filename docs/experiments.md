@@ -2786,3 +2786,13 @@ hand, and each is recorded as person visible or not, before the result is interp
 Decision rule, fixed now: if the clip-level recall proxy on person-positive clips is below 0.80, every SurveillanceVQA
 result is reported with person-dependent questions separated and a perception-limit statement; at or above 0.80, the
 result is reported as is. No hypothesis is tested.
+
+**E40 and E41 amendment 1 (2026-12-14, before any job and before the sample script was run).** Clarification only;
+no rule changes. (a) For a SurveillanceVQA clip, "its questions" means the Q field of every QA list in every test
+JSON for that clip: test_datasets/MEVA_normal or MEVA_abnormal, and for the three abnormal clips also
+test_datasets_add/MEVA_abnormal (12 categories for abnormal clips, 6 for normal); files in path order, lists in key
+order, items in file order. Answers are not used. (b) NExT-GQA questions are read from
+datasets/nextgqa/test.csv in file order. (c) The COCO names and their plural forms are fixed in
+eval/sample_ids/e40_coco_names.json, committed with the samples. A colour word identical to a category name
+("orange") is matched as written, a known limitation of the registered rule, and the number of such prompts is
+reported. Script: scripts/dataprep/e40_e41_samples.py.
