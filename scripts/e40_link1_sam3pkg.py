@@ -78,7 +78,10 @@ big = [r for r in reports if r["n_keys"] > 100]
 print("LOAD", json.dumps([{"module": r["module"], "n_keys": r["n_keys"], "missing": len(r["missing"]),
                            "unexpected": len(r["unexpected"]), "missing_first": r["missing"][:5],
                            "unexpected_first": r["unexpected"][:5]} for r in big]), flush=True)
-if not big or any(r["missing"] or r["unexpected"] for r in big):
+ALLOW = "backbone.vision_backbone.sam2_convs."  # E40 amendment 3
+bad = [r for r in big if r["missing"] or len(r["unexpected"]) not in (0, 22)
+       or any(not k.startswith(ALLOW) for k in r["unexpected"])]
+if not big or bad:
     raise SystemExit("[STOP] checkpoint load control failed: missing or unexpected keys (see LOAD line)")
 print("LOAD_CONTROL_OK", ck[0], "load_s", load_s, flush=True)
 

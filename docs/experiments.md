@@ -2804,3 +2804,12 @@ find() threshold. Link 1 therefore uses the E14 definition on both sides: the ar
 top1_pred; the sam3-package side keeps every detection (confidence threshold 0) and takes the highest-scoring box.
 The archived side's control is unchanged: B0 recomputed from the E14 modern RefCOCO testA records must equal
 corrected_b0_acc_iou50 in their summary within 0.01. Nothing else changes.
+
+**E40 amendment 3 (2026-12-14, before any link-1 row was run).** The link-1 smoke (job 34872) stopped at its
+checkpoint-load control: missing 0, unexpected 22, all under backbone.vision_backbone.sam2_convs. In sam3 e5c4f02 that
+module is built only when add_sam2_neck is true (sam3/model/necks.py lines 98-101; model_builder.py line 116 sets
+add_sam2_neck from enable_inst_interactivity), and it produces a separate output used only by instance interactivity
+(necks.py lines 114-124); text-prompted grounding goes through the main convs. The image model is built with
+enable_inst_interactivity=False, so these weights have no destination and do not affect link 1. The control is
+narrowed to exactly this case: missing keys 0, and unexpected keys either none or exactly 22, every one beginning
+with backbone.vision_backbone.sam2_convs. Any other key still stops the run. Nothing else changes; no row had run.
