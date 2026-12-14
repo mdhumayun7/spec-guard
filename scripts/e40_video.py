@@ -1,0 +1,141 @@
+"""E40 link 2 and E41 (registered c9f9e9c; amendment 1 at 1bc679e). Video runs with the sam3 package.
+--task link2: the committed link-2 samples (eval/sample_ids/e40_link2_{nextgqa,meva}.csv), each prompt on each video,
+              with --model sam3 or sam3.1.
+--task e41:   every MEVA test clip (eval/sample_ids/e41_meva_person_labels.csv), prompt "person", SAM 3.1 only.
+Per (video, prompt): start_session once per video, reset_session before each prompt, text prompt on frame 0,
+propagate over every frame. Stored per frame: object ids, probabilities, boxes as the API returns them (masks are
+not stored). Frames are kept on CPU. The D48 keyword filter is applied to init_state for both models and what it
+drops is recorded (expected: offload_state_to_cpu for SAM 3.1, nothing for SAM 3).
+Checks that stop the run: the first output of a model lacks out_obj_ids, out_probs or out_boxes_xywh; a CUDA
+out-of-memory error. Any other per-video exception is recorded and the run continues. Resumable.
+Technical rule (registered): one output per frame; frames_out is compared with the decoded frame count.
+Usage: python scripts/e40_video.py --task link2 --model sam3.1 [--limit N]   (N > 0 writes _smoke files)"""
+import argparse, csv, inspect, json, os, time
+
+import cv2
+import torch
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--task", choices=["link2", "e41"], required=True)
+ap.add_argument("--model", choices=["sam3", "sam3.1"], required=True)
+ap.add_argument("--limit", type=int, default=0)
+args = ap.parse_args()
+assert not (args.task == "e41" and args.model != "sam3.1"), "E41 is registered for SAM 3.1 only"
+
+REQ = ("out_obj_ids", "out_probs", "out_boxes_xywh")
+OUTD = "results/e40" if args.task == "link2" else "results/e41"
+os.makedirs(OUTD, exist_ok=True)
+tag = f"{args.task}_{args.model.replace('.', '')}{'_smoke' if args.limit else ''}"
+OUT, META = f"{OUTD}/{tag}_records.jsonl", f"{OUTD}/{tag}_meta.json"
+
+jobs = []
+if args.task == "link2":
+    for ds in ("nextgqa", "meva"):
+        for r in csv.DictReader(open(f"eval/sample_ids/e40_link2_{ds}.csv")):
+            vid = r.get("video_id") or r.get("clip_id")
+            jobs.append((ds, vid, r["path"], r["prompts"].split("|")))
+else:
+    for r in csv.DictReader(open("eval/sample_ids/e41_meva_person_labels.csv")):
+        jobs.append(("meva", r["clip_id"], r["path"], ["person"]))
+if args.limit:
+    jobs = jobs[: args.limit]
+for _, vid, path, _ in jobs:
+    assert os.path.exists(path), f"missing video {vid}: {path}"
+
+def decoded_frames(path):
+    cap, n = cv2.VideoCapture(path), 0
+    while cap.grab():
+        n += 1
+    cap.release()
+    return n
+
+done = set()
+if os.path.exists(OUT):
+    for l in open(OUT):
+        if l.strip():
+            d = json.loads(l); done.add((d["dataset"], d["video"], d["prompt"]))
+
+from sam3.model_builder import build_sam3_predictor  # noqa: E402
+t0 = time.time()
+pred = build_sam3_predictor(checkpoint_path=None, version=args.model, use_fa3=False)
+meta = {"task": args.task, "model": args.model, "predictor": type(pred).__name__, "load_s": round(time.time() - t0, 1),
+        "init_state_dropped": {}, "first_output": None, "n_jobs": len(jobs)}
+_orig_init = pred.model.init_state
+_allowed = set(inspect.signature(_orig_init).parameters)
+meta["init_state_params"] = sorted(_allowed)
+def _init_filtered(**kw):  # D48
+    if "input_is_mp4" in _allowed and "input_is_mp4" not in kw:
+        kw["input_is_mp4"] = str(kw.get("resource_path", "")).endswith(".mp4")
+    meta["init_state_dropped"].update({k: str(v) for k, v in kw.items() if k not in _allowed})
+    return _orig_init(**{k: v for k, v in kw.items() if k in _allowed})
+pred.model.init_state = _init_filtered
+
+def tolist(x):
+    return x.tolist() if hasattr(x, "tolist") else list(x)
+
+torch.cuda.reset_peak_memory_stats()
+with open(OUT, "a") as f:
+    for ds, vid, path, prompts in jobs:
+        todo = [p for p in prompts if (ds, vid, p) not in done]
+        if not todo:
+            continue
+        n_dec = decoded_frames(path)
+        sid = None
+        try:
+            sid = pred.handle_request(dict(type="start_session", resource_path=path, offload_video_to_cpu=True))["session_id"]
+            for p in todo:
+                rec = {"dataset": ds, "video": vid, "prompt": p, "model": args.model, "decoded_frames": n_dec,
+                       "frames": {}, "error": None}
+                t1 = time.time()
+                try:
+                    pred.handle_request(dict(type="reset_session", session_id=sid))
+                    pred.handle_request(dict(type="add_prompt", session_id=sid, frame_index=0, text=p))
+                    for resp in pred.handle_stream_request(dict(type="propagate_in_video", session_id=sid)):
+                        o = resp["outputs"]
+                        if meta["first_output"] is None:
+                            missing = [k for k in REQ if k not in o]
+                            bx = o.get("out_boxes_xywh")
+                            meta["first_output"] = {"keys": sorted(map(str, o)), "missing": missing,
+                                                    "box_max": float(bx.max()) if hasattr(bx, "max") and getattr(bx, "size", 1) else None}
+                            json.dump(meta, open(META, "w"), indent=1)
+                            if missing:
+                                raise SystemExit(f"[STOP] output keys missing for {args.model}: {missing}")
+                        rec["frames"][int(resp["frame_index"])] = {"ids": tolist(o["out_obj_ids"]),
+                                                                   "probs": [round(float(v), 4) for v in tolist(o["out_probs"])],
+                                                                   "boxes": [[round(float(c), 5) for c in b] for b in tolist(o["out_boxes_xywh"])]}
+                except SystemExit:
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    if "out of memory" in str(e).lower():
+                        raise
+                    rec["error"] = f"{type(e).__name__}: {e}"[:300]
+                rec["frames_out"] = len(rec["frames"])
+                rec["frames_ok"] = rec["frames_out"] == n_dec
+                rec["s"] = round(time.time() - t1, 1)
+                f.write(json.dumps(rec) + "\n"); f.flush()
+        except SystemExit:
+            raise
+        except Exception as e:  # noqa: BLE001
+            if "out of memory" in str(e).lower():
+                raise
+            for p in todo:
+                f.write(json.dumps({"dataset": ds, "video": vid, "prompt": p, "model": args.model, "decoded_frames": n_dec,
+                                    "frames": {}, "frames_out": 0, "frames_ok": False,
+                                    "error": f"session: {type(e).__name__}: {e}"[:300]}) + "\n")
+            f.flush()
+        finally:
+            if sid is not None:
+                try:
+                    pred.handle_request(dict(type="close_session", session_id=sid))
+                except Exception:  # noqa: BLE001
+                    pass
+
+recs = [json.loads(l) for l in open(OUT) if l.strip()]
+meta.update({"records": len(recs), "errors": sum(bool(r["error"]) for r in recs),
+             "frames_ok": sum(r["frames_ok"] for r in recs),
+             "with_any_object": sum(any(fr["ids"] for fr in r["frames"].values()) for r in recs),
+             "peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2), "elapsed_s": round(time.time() - t0, 1)})
+json.dump(meta, open(META, "w"), indent=1)
+print(json.dumps({k: meta[k] for k in ("task", "model", "predictor", "init_state_dropped", "first_output", "records",
+                                       "errors", "frames_ok", "with_any_object", "peak_gb", "elapsed_s")}, indent=1))
+print("E40_VIDEO_DONE")
