@@ -1904,3 +1904,23 @@ Conclusion: the SAM 3.1 pipeline works on this cluster. Whether the MEVA clip ha
 small surveillance figures is not established; a person-presence check goes into the Phase 4 registration before
 any SurveillanceVQA accuracy is read. Phase 4 video jobs use 34 shards with GPU memory logged.
 Committed: results/checks/sam31_smoke_meva.json, sam31_smoke_control.json, results/checks/gpumem/.
+## 2026-12-14 - E40 and E41 registered; amendments 1 to 3; smokes; chain watcher
+
+Registered: E40 (SAM 3 to SAM 3.1 bridging control, two links) and E41 (person-presence recall of SAM 3.1 on MEVA),
+with deviations D47 to D50; c9f9e9c, tag e40-e41-registered; counter D51. A first commit, 2d27dc0, carried only the
+counter change because the nano edits had not been saved; its tag was removed and re-set on c9f9e9c, and a dated note
+was added under D50.
+Amendment 1 (1bc679e): clarification of "its questions" for SurveillanceVQA, the COCO forms file, the "orange"
+limitation; samples committed with SHA-256 (link 2: 50 NExT-GQA videos, 50 MEVA clips; E41: 297 of 412 person-positive).
+Amendment 2 (7030e28): correction of my registration text; link 1 uses the E14 corrected-B0 definition (top detection,
+no threshold) on both sides, not 0.3.
+Amendment 3 (c38f9a5): the link-1 smoke (job 34872) stopped at its checkpoint-load control (missing 0, unexpected 22,
+all backbone.vision_backbone.sam2_convs). That module is built only with instance interactivity, which is off
+(sam3 necks.py 98-101, 114-124; model_builder.py 116); the control is narrowed to exactly those 22 keys. No row had run.
+Video smokes passed: SAM 3 (job 34877) and SAM 3.1 (job 34879), 3 records each, 0 errors, one output per frame, same
+output keys, boxes normalised xywh; D48 drops offload_state_to_cpu for SAM 3.1 and nothing for SAM 3. nvidia-smi peaks
+31,230 MiB (SAM 3) and 40,018 MiB (SAM 3.1, near the 40-shard limit of about 40,760 MiB), so SAM 3.1 full runs use
+60 shards.
+Jobs: link 2 SAM 3 full running as job 34880 (40 shards). Chain watcher (tmux e40chain, configs/e40_chain3.txt,
+scripts/watch_chain.sh) submits one job at a time within the account's 2-job limit, which counts pending jobs and
+the other user's jobs; full runs only after their smoke passes; it never cancels a job.
