@@ -1924,3 +1924,17 @@ output keys, boxes normalised xywh; D48 drops offload_state_to_cpu for SAM 3.1 a
 Jobs: link 2 SAM 3 full running as job 34880 (40 shards). Chain watcher (tmux e40chain, configs/e40_chain3.txt,
 scripts/watch_chain.sh) submits one job at a time within the account's 2-job limit, which counts pending jobs and
 the other user's jobs; full runs only after their smoke passes; it never cancels a job.
+## 2026-12-15 - E40/E41 amendment 4 and the E40 link 1 result
+
+Overnight: link 2 SAM 3 (job 34880, 40 shards), link 2 SAM 3.1 (34882, 60) and E41 (34887, 60) were cancelled by the
+cluster at its per-job GPU memory limit (peaks 61,250, 60,910 and 61,012 MiB) after 3, 19 and 34 records; memory
+accumulated across videos in one process. The link-1 smoke (34881) passed its load control but every row failed with
+a BFloat16/Float dtype mismatch.
+Amendment 4 (6852040): link 1 under TF32 and bfloat16 autocast, as the sam3 image notebooks; one video per process,
+per-record peak memory, SAM 3 tracking state on CPU, video jobs at 72 shards. The SAM 3.1 and E41 records written so far
+are kept; the 3 SAM 3 records and the failed link-1 smoke are kept under new names and not used. Chain v4 started.
+Link 1 smoke (34908): 20 of 20 rows, 0 errors, peak 5.52 GB. Link 1 full (34909): 5,657 rows, 0 errors, 11 min.
+Link 1 result (scripts/e40_link1_analyze.py; control passed, archived corrected B0 69.70): Acc@0.5 sam3 package 69.17,
+Transformers wrapper 69.70, difference -0.53, 95% (-0.97, -0.09), 90% (-0.90, -0.16). Equivalent by TOST within the
+registered 1-point margin. The 95% interval excludes zero: a small difference, reported with the equivalence claim.
+Top-1 boxes agree (IoU >= 0.9) on 93.94% of rows. Output results/e40/link1_results.json.
