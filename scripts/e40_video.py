@@ -24,6 +24,7 @@ ap.add_argument("--index", type=int, default=-1)  # E40 amendment 4: one video p
 ap.add_argument("--count", action="store_true")  # print the number of videos and exit
 ap.add_argument("--evict", action="store_true")  # amendment 5: evict_cached_frame_outputs during propagation
 ap.add_argument("--out-suffix", default="")  # amendment 5: write to a separate records file (control runs)
+ap.add_argument("--offload-outputs", action="store_true")  # amendment 6: offload_output_to_cpu_for_eval on every tracker module
 args = ap.parse_args()
 assert not (args.task == "e41" and args.model != "sam3.1"), "E41 is registered for SAM 3.1 only"
 
@@ -80,6 +81,16 @@ def _init_filtered(**kw):  # D48
     meta["init_state_dropped"].update({k: str(v) for k, v in kw.items() if k not in _allowed})
     return _orig_init(**{k: v for k, v in kw.items() if k in _allowed})
 pred.model.init_state = _init_filtered
+if args.offload_outputs:  # amendment 6
+    _hits = []
+    for _n, _m in pred.model.named_modules():
+        if hasattr(_m, "offload_output_to_cpu_for_eval"):
+            _m.offload_output_to_cpu_for_eval = True
+            _hits.append([_n or "<root>", type(_m).__name__, bool(_m.training)])
+    print("OFFLOAD_OUTPUTS_SET", _hits, flush=True)
+    if not _hits:
+        raise SystemExit("[STOP] no module has offload_output_to_cpu_for_eval")
+    meta["offload_outputs"] = _hits
 
 def tolist(x):
     return x.tolist() if hasattr(x, "tolist") else list(x)
@@ -129,6 +140,7 @@ with open(OUT, "a") as f:
                 rec["s"] = round(time.time() - t1, 1)
                 rec["peak_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
                 rec["rss_gb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
+                rec["offload"] = args.offload_outputs
                 rec["evict"] = args.evict
                 f.write(json.dumps(rec) + "\n"); f.flush()
         except SystemExit:
