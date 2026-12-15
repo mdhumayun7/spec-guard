@@ -1,9 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=e40_ned
 #SBATCH --partition=gpu
-#SBATCH --gres=shard:56
+#SBATCH --gres=shard:68
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
+#SBATCH --mem=192G
 #SBATCH --time=UNLIMITED
 #SBATCH --output=outputs/slurm/e40_ned_%j.out
 # Diagnostic for amendment 5 (not a result): link 2 SAM 3.1 indices 0-2 without

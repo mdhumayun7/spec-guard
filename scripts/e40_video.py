@@ -10,6 +10,7 @@ Checks that stop the run: the first output of a model lacks out_obj_ids, out_pro
 out-of-memory error. Any other per-video exception is recorded and the run continues. Resumable.
 Technical rule (registered): one output per frame; frames_out is compared with the decoded frame count.
 Usage: python scripts/e40_video.py --task link2 --model sam3.1 [--limit N]   (N > 0 writes _smoke files)"""
+import resource
 import argparse, csv, inspect, json, os, time
 
 import cv2
@@ -127,6 +128,7 @@ with open(OUT, "a") as f:
                 rec["frames_ok"] = rec["frames_out"] == n_dec
                 rec["s"] = round(time.time() - t1, 1)
                 rec["peak_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
+                rec["rss_gb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
                 rec["evict"] = args.evict
                 f.write(json.dumps(rec) + "\n"); f.flush()
         except SystemExit:
