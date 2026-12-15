@@ -2813,3 +2813,17 @@ add_sam2_neck from enable_inst_interactivity), and it produces a separate output
 enable_inst_interactivity=False, so these weights have no destination and do not affect link 1. The control is
 narrowed to exactly this case: missing keys 0, and unexpected keys either none or exactly 22, every one beginning
 with backbone.vision_backbone.sam2_convs. Any other key still stops the run. Nothing else changes; no row had run.
+
+**E40 and E41 amendment 4 (2026-12-15, before the runs are restarted).** (a) Link 1: the link-1 smoke (job 34881)
+passed its load control but every row raised "mat1 and mat2 must have the same dtype, but got BFloat16 and Float", so
+no row produced an output. The sam3 image notebooks run the processor with TF32 enabled and under
+torch.autocast("cuda", dtype=torch.bfloat16); link 1 now does the same. The failed smoke file is kept as
+results/e40/link1_sam3pkg_records_smoke_34881_dtype_error.jsonl. (b) Video: the full runs 34880 (SAM 3, 40 shards),
+34882 (SAM 3.1, 60) and 34887 (E41, 60) were cancelled by the cluster at its per-job GPU memory limit (peaks 61,250,
+60,910 and 61,012 MiB). In 34887 memory accumulated across clips (about 48 GB after some clips against 24.9 GB for a
+single clip in a fresh process) before a final rise. Each video is therefore run in its own process (--index), and
+each record stores its peak memory. SAM 3 also keeps its tracking state on CPU (offload_state_to_cpu=True, accepted by
+its init_state); SAM 3.1 does not accept the option (D48). Video jobs use 72 shards. (c) Records: the 19 SAM 3.1 and 34
+E41 records already written keep their settings and are kept. The 3 SAM 3 records, written without state offload,
+are kept as results/e40/link2_sam3_records_partial_no_offload.jsonl and not used; SAM 3 is run again from the start so
+that all its records share one setting. Nothing else changes; no analysis has been run.

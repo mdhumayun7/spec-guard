@@ -19,6 +19,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--task", choices=["link2", "e41"], required=True)
 ap.add_argument("--model", choices=["sam3", "sam3.1"], required=True)
 ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--index", type=int, default=-1)  # E40 amendment 4: one video per process
+ap.add_argument("--count", action="store_true")  # print the number of videos and exit
 args = ap.parse_args()
 assert not (args.task == "e41" and args.model != "sam3.1"), "E41 is registered for SAM 3.1 only"
 
@@ -41,6 +43,10 @@ if args.limit:
     jobs = jobs[: args.limit]
 for _, vid, path, _ in jobs:
     assert os.path.exists(path), f"missing video {vid}: {path}"
+if args.count:
+    print(len(jobs)); raise SystemExit(0)
+if args.index >= 0:
+    jobs = [jobs[args.index]]
 
 def decoded_frames(path):
     cap, n = cv2.VideoCapture(path), 0
@@ -55,6 +61,8 @@ if os.path.exists(OUT):
         if l.strip():
             d = json.loads(l); done.add((d["dataset"], d["video"], d["prompt"]))
 
+if all((ds, vid, p) in done for ds, vid, _, ps in jobs for p in ps):
+    print("ALL_DONE_FOR_THIS_PROCESS"); raise SystemExit(0)
 from sam3.model_builder import build_sam3_predictor  # noqa: E402
 t0 = time.time()
 pred = build_sam3_predictor(checkpoint_path=None, version=args.model, use_fa3=False)
@@ -82,11 +90,14 @@ with open(OUT, "a") as f:
         n_dec = decoded_frames(path)
         sid = None
         try:
-            sid = pred.handle_request(dict(type="start_session", resource_path=path, offload_video_to_cpu=True))["session_id"]
+            # E40 amendment 4: SAM 3 also keeps its tracking state on CPU; SAM 3.1 does not accept the option (D48)
+            sid = pred.handle_request(dict(type="start_session", resource_path=path, offload_video_to_cpu=True,
+                                           offload_state_to_cpu=(args.model == "sam3")))["session_id"]
             for p in todo:
                 rec = {"dataset": ds, "video": vid, "prompt": p, "model": args.model, "decoded_frames": n_dec,
                        "frames": {}, "error": None}
                 t1 = time.time()
+                torch.cuda.reset_peak_memory_stats()
                 try:
                     pred.handle_request(dict(type="reset_session", session_id=sid))
                     pred.handle_request(dict(type="add_prompt", session_id=sid, frame_index=0, text=p))
@@ -112,6 +123,7 @@ with open(OUT, "a") as f:
                 rec["frames_out"] = len(rec["frames"])
                 rec["frames_ok"] = rec["frames_out"] == n_dec
                 rec["s"] = round(time.time() - t1, 1)
+                rec["peak_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
                 f.write(json.dumps(rec) + "\n"); f.flush()
         except SystemExit:
             raise

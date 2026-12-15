@@ -85,6 +85,10 @@ if not big or bad:
     raise SystemExit("[STOP] checkpoint load control failed: missing or unexpected keys (see LOAD line)")
 print("LOAD_CONTROL_OK", ck[0], "load_s", load_s, flush=True)
 
+# E40 amendment 4: the settings of the sam3 image notebooks (TF32 on, bfloat16 autocast); job 34881 failed every
+# row with a BFloat16/Float dtype mismatch without them.
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
 proc = Sam3Processor(model, confidence_threshold=0.0)
 assert proc.confidence_threshold == 0.0
 
@@ -97,7 +101,7 @@ if os.path.exists(out):
 todo = rows[: args.limit] if args.limit else rows
 torch.cuda.reset_peak_memory_stats()
 t1 = time.time()
-with open(out, "a") as f, torch.inference_mode():
+with open(out, "a") as f, torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
     for r in todo:
         if r["index"] in done:
             continue
