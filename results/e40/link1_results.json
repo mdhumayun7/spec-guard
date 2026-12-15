@@ -1,0 +1,35 @@
+{
+ "experiment": "E40 link 1",
+ "n": 5657,
+ "inputs": {
+  "results/phase2a_e14/e14_modern_refcoco_test.jsonl": "fb28fc9e6371706eed79b57bd129803256037f12051ef317635ca79be7887dbc",
+  "results/e40/link1_sam3pkg_records.jsonl": "3a2d71c3e2d2f2786afdbd75a3a449761aa0e363e821fdd1d87069c9deb43f12"
+ },
+ "control": {
+  "e14_rows": 5657,
+  "pkg_rows": 5657,
+  "index_sets_equal": true,
+  "ref_ids_equal": true,
+  "archived_b0_recomputed": 69.7,
+  "archived_b0_summary": 69.7,
+  "passed": true
+ },
+ "acc_transformers_e14": 69.7,
+ "acc_sam3_package": 69.17,
+ "diff_pkg_minus_tf": -0.53,
+ "ci95": [
+  -0.97,
+  -0.09
+ ],
+ "ci90": [
+  -0.9,
+  -0.16
+ ],
+ "margin": 1.0,
+ "equivalent_tost": true,
+ "rows_both_detect": 5657,
+ "share_top1_iou_ge_0.9_all_rows": 93.94,
+ "pkg_errors": 0,
+ "pkg_no_detection": 0,
+ "method": "TOST alpha 0.05 via 90% ref_id cluster bootstrap (10,000 draws, seed 4); 95% from cluster_ci"
+}
