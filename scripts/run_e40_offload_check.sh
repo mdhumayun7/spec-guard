@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=e40_ofc
+#SBATCH --gres=shard:72
 #SBATCH --partition=gpu
 #SBATCH --output=outputs/slurm/%x_%j.out
 #SBATCH --error=outputs/slurm/%x_%j.err
@@ -28,5 +29,5 @@ for i in 0 1 2; do python scripts/e40_video.py --task e41 --model sam3.1 --index
 L=$(python -c "import csv;fr={r['clip_id']:int(r['frames']) for r in csv.DictReader(open('eval/sample_ids/svqa_meva_test_clips_v2.csv'))};ids=[r['clip_id'] for r in csv.DictReader(open('eval/sample_ids/e41_meva_person_labels.csv'))];print(max(range(len(ids)),key=lambda i:fr[ids[i]]))")
 echo "longest E41 clip index: $L"
 python scripts/e40_video.py --task e41 --model sam3.1 --index $L --evict --offload-outputs --out-suffix _offloadlong
-$PY scripts/e40_identity_control.py _offloadctl _offloadlong
+python scripts/e40_identity_control.py _offloadctl _offloadlong
 echo "E40_EVICT_CHECK_DONE"
