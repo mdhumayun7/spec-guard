@@ -21,13 +21,15 @@ ap.add_argument("--model", choices=["sam3", "sam3.1"], required=True)
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--index", type=int, default=-1)  # E40 amendment 4: one video per process
 ap.add_argument("--count", action="store_true")  # print the number of videos and exit
+ap.add_argument("--evict", action="store_true")  # amendment 5: evict_cached_frame_outputs during propagation
+ap.add_argument("--out-suffix", default="")  # amendment 5: write to a separate records file (control runs)
 args = ap.parse_args()
 assert not (args.task == "e41" and args.model != "sam3.1"), "E41 is registered for SAM 3.1 only"
 
 REQ = ("out_obj_ids", "out_probs", "out_boxes_xywh")
 OUTD = "results/e40" if args.task == "link2" else "results/e41"
 os.makedirs(OUTD, exist_ok=True)
-tag = f"{args.task}_{args.model.replace('.', '')}{'_smoke' if args.limit else ''}"
+tag = f"{args.task}_{args.model.replace('.', '')}{'_smoke' if args.limit else ''}{args.out_suffix}"
 OUT, META = f"{OUTD}/{tag}_records.jsonl", f"{OUTD}/{tag}_meta.json"
 
 jobs = []
@@ -101,7 +103,8 @@ with open(OUT, "a") as f:
                 try:
                     pred.handle_request(dict(type="reset_session", session_id=sid))
                     pred.handle_request(dict(type="add_prompt", session_id=sid, frame_index=0, text=p))
-                    for resp in pred.handle_stream_request(dict(type="propagate_in_video", session_id=sid)):
+                    for resp in pred.handle_stream_request(dict(type="propagate_in_video", session_id=sid,
+                                                                     evict_cached_frame_outputs=args.evict)):
                         o = resp["outputs"]
                         if meta["first_output"] is None:
                             missing = [k for k in REQ if k not in o]
@@ -124,6 +127,7 @@ with open(OUT, "a") as f:
                 rec["frames_ok"] = rec["frames_out"] == n_dec
                 rec["s"] = round(time.time() - t1, 1)
                 rec["peak_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
+                rec["evict"] = args.evict
                 f.write(json.dumps(rec) + "\n"); f.flush()
         except SystemExit:
             raise

@@ -2827,3 +2827,18 @@ its init_state); SAM 3.1 does not accept the option (D48). Video jobs use 72 sha
 E41 records already written keep their settings and are kept. The 3 SAM 3 records, written without state offload,
 are kept as results/e40/link2_sam3_records_partial_no_offload.jsonl and not used; SAM 3 is run again from the start so
 that all its records share one setting. Nothing else changes; no analysis has been run.
+
+**E40 and E41 amendment 5 (2026-12-15, before the remaining runs).** Jobs 34910 (link 2 SAM 3.1), 34916 (E41) and
+34919 (link 2 SAM 3) were cancelled at the 72-shard limit (nvidia-smi peaks 74,202, 72,872 and 74,092 MiB) after 66,
+64 and 66 records; link 2 has 135 (video, prompt) pairs. Memory grows with video length within one process: an E41
+clip of 3,540 frames peaked at 67.73 GB, and 20 remaining MEVA clips exceed 3,500 frames (up to 9,007). In sam3
+e5c4f02 the multiplex model stores every frame's object masks in cached_frame_outputs (sam3_multiplex_tracking.py
+line 1239), and Sam3BasePredictor.propagate_in_video accepts evict_cached_frame_outputs (default False;
+sam3_base_predictor.py lines 300-360), which removes each frame's cache entry after that frame's outputs are
+produced. The remaining runs pass evict_cached_frame_outputs=True. Control, fixed before it runs: the first three
+(video, prompt) records of link 2 SAM 3.1, link 2 SAM 3 and E41 are produced again with eviction into separate files
+and must equal the existing records (object ids equal on every frame; boxes and probabilities within 1e-3; same
+frame count; no error); and the longest E41 clip (9,007 frames) must complete with eviction. Only if both hold do the
+remaining runs continue. Also recorded: propagate_in_video's default direction is "both"; with the prompt on frame 0
+the backward pass yields no frame (log "propagate_in_video: 0it"), and all records, before and after this amendment,
+use that default.

@@ -1,0 +1,6 @@
+# E40/E41 chain v5 (2026-12-15), amendment 5: eviction control first; the remaining runs only if it passed.
+# name|job script|shards|export (VAR=value)|gate command (empty = always)
+evict_check|scripts/run_e40_evict_check.sh|72|E40_ARGS=|
+l2_sam31_rest|scripts/run_e40_video_pervideo.sh|72|E40_ARGS=--task link2 --model sam3.1 --evict|python scripts/chain_gate_evict.py
+l2_sam3_rest|scripts/run_e40_video_pervideo.sh|72|E40_ARGS=--task link2 --model sam3 --evict|python scripts/chain_gate_evict.py
+e41_rest|scripts/run_e40_video_pervideo.sh|72|E40_ARGS=--task e41 --model sam3.1 --evict|python scripts/chain_gate_evict.py
