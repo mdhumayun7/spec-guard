@@ -2,19 +2,9 @@
  "task": "link2",
  "model": "sam3",
  "predictor": "Sam3VideoPredictorMultiGPU",
- "load_s": 8.4,
+ "load_s": 7.7,
  "init_state_dropped": {},
- "first_output": {
-  "keys": [
-   "frame_stats",
-   "out_binary_masks",
-   "out_boxes_xywh",
-   "out_obj_ids",
-   "out_probs"
-  ],
-  "missing": [],
-  "box_max": 0.8020833730697632
- },
+ "first_output": null,
  "n_jobs": 1,
  "init_state_params": [
   "async_loading_frames",
@@ -22,5 +12,22 @@
   "offload_video_to_cpu",
   "resource_path",
   "video_loader_type"
- ]
+ ],
+ "tracker_state_cpu": [
+  [
+   "tracker",
+   "Sam3TrackerPredictor"
+  ]
+ ],
+ "guard": {
+  "limit_mib": 40960,
+  "margin_mib": 6144,
+  "source": "/var/run/slurm-gpu-shards/34942.limit"
+ },
+ "records": 135,
+ "errors": 1,
+ "frames_ok": 134,
+ "with_any_object": 121,
+ "peak_gb": 3.74,
+ "elapsed_s": 13.0
 }
