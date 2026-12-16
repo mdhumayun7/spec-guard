@@ -1,0 +1,29 @@
+{
+ "task": "e41",
+ "model": "sam3.1",
+ "predictor": "Sam3MultiplexVideoPredictor",
+ "load_s": 13.1,
+ "init_state_dropped": {
+  "offload_state_to_cpu": "False"
+ },
+ "first_output": {
+  "keys": [
+   "frame_stats",
+   "out_binary_masks",
+   "out_boxes_xywh",
+   "out_obj_ids",
+   "out_probs"
+  ],
+  "missing": [],
+  "box_max": 0.7812500596046448
+ },
+ "n_jobs": 1,
+ "init_state_params": [
+  "async_loading_frames",
+  "input_is_mp4",
+  "offload_video_to_cpu",
+  "resource_path",
+  "use_cv2",
+  "use_torchcodec"
+ ]
+}

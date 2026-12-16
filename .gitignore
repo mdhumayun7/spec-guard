@@ -18,3 +18,4 @@ wandb/
 results/figures/fig_walkthrough_*preview.*
 
 results/figures/paper1/
+results/checks/memprof/*.pickle

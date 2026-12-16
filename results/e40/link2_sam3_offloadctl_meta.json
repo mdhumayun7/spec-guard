@@ -1,0 +1,29 @@
+{
+ "task": "link2",
+ "model": "sam3",
+ "predictor": "Sam3VideoPredictorMultiGPU",
+ "load_s": 7.8,
+ "init_state_dropped": {},
+ "first_output": null,
+ "n_jobs": 1,
+ "init_state_params": [
+  "async_loading_frames",
+  "offload_state_to_cpu",
+  "offload_video_to_cpu",
+  "resource_path",
+  "video_loader_type"
+ ],
+ "offload_outputs": [
+  [
+   "tracker",
+   "Sam3TrackerPredictor",
+   false
+  ]
+ ],
+ "records": 4,
+ "errors": 4,
+ "frames_ok": 0,
+ "with_any_object": 0,
+ "peak_gb": 38.0,
+ "elapsed_s": 21.8
+}

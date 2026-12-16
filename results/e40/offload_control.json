@@ -1,0 +1,139 @@
+{
+ "control": "amendment 6 offload identity",
+ "suffix": "_offloadctl",
+ "long_suffix": "_offloadlong",
+ "passed": false,
+ "pairs_passed": false,
+ "long_clip_ok": false,
+ "report": {
+  "link2_sam31": [
+   {
+    "video": "4672625782",
+    "prompt": "boat",
+    "frames": 1635,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 37.81,
+    "peak_gb_evict_only": 37.81,
+    "rss_gb_offload": 31.84,
+    "offload_flag": true
+   },
+   {
+    "video": "4084841090",
+    "prompt": "dog",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 25.59,
+    "peak_gb_evict_only": 25.59,
+    "rss_gb_offload": 12.94,
+    "offload_flag": true
+   },
+   {
+    "video": "4084841090",
+    "prompt": "person",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 26.8,
+    "peak_gb_evict_only": 26.8,
+    "rss_gb_offload": 12.94,
+    "offload_flag": true
+   },
+   {
+    "video": "4976487220",
+    "prompt": "person",
+    "frames": 2643,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 54.01,
+    "peak_gb_evict_only": 54.01,
+    "rss_gb_offload": 48.73,
+    "offload_flag": true
+   }
+  ],
+  "link2_sam3": [
+   {
+    "video": "4672625782",
+    "prompt": "boat",
+    "passed": false,
+    "why": "no original or error"
+   },
+   {
+    "video": "4084841090",
+    "prompt": "dog",
+    "passed": false,
+    "why": "no original or error"
+   },
+   {
+    "video": "4084841090",
+    "prompt": "person",
+    "passed": false,
+    "why": "no original or error"
+   },
+   {
+    "video": "4976487220",
+    "prompt": "person",
+    "passed": false,
+    "why": "no original or error"
+   }
+  ],
+  "e41_sam31": [
+   {
+    "video": "2018-03-08_10_1_4",
+    "prompt": "person",
+    "frames": 300,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 22.97,
+    "peak_gb_evict_only": 22.97,
+    "rss_gb_offload": 11.27,
+    "offload_flag": true
+   },
+   {
+    "video": "2018-03-08_11_2_11",
+    "prompt": "person",
+    "frames": 138,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 25.69,
+    "peak_gb_evict_only": 25.69,
+    "rss_gb_offload": 8.24,
+    "offload_flag": true
+   },
+   {
+    "video": "2018-03-08_11_2_13",
+    "prompt": "person",
+    "frames": 246,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 27.35,
+    "peak_gb_evict_only": 27.35,
+    "rss_gb_offload": 11.17,
+    "offload_flag": true
+   }
+  ],
+  "long_clip": []
+ }
+}
