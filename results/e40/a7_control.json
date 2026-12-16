@@ -1,0 +1,134 @@
+{
+ "control": "amendment 7 tracker state on CPU",
+ "suffix": "_a7ctl",
+ "long_suffix": "_a7long",
+ "passed": false,
+ "pairs_passed": false,
+ "long_clip_ok": false,
+ "report": {
+  "link2_sam31": [
+   {
+    "video": "4672625782",
+    "prompt": "boat",
+    "passed": false,
+    "why": "no original or error"
+   },
+   {
+    "video": "4084841090",
+    "prompt": "dog",
+    "passed": false,
+    "why": "no original or error"
+   },
+   {
+    "video": "4084841090",
+    "prompt": "person",
+    "passed": false,
+    "why": "no original or error"
+   },
+   {
+    "video": "4976487220",
+    "prompt": "person",
+    "passed": false,
+    "why": "no original or error"
+   }
+  ],
+  "link2_sam3": [
+   {
+    "video": "4672625782",
+    "prompt": "boat",
+    "frames": 1635,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 25.83,
+    "peak_gb_evict_only": 30.14,
+    "rss_gb_offload": 30.56,
+    "offload_flag": false
+   },
+   {
+    "video": "4084841090",
+    "prompt": "dog",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 11.14,
+    "peak_gb_evict_only": 11.52,
+    "rss_gb_offload": 9.1,
+    "offload_flag": false
+   },
+   {
+    "video": "4084841090",
+    "prompt": "person",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 11.17,
+    "peak_gb_evict_only": 12.77,
+    "rss_gb_offload": 9.1,
+    "offload_flag": false
+   },
+   {
+    "video": "4976487220",
+    "prompt": "person",
+    "frames": 2643,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 38.26,
+    "peak_gb_evict_only": 56.2,
+    "rss_gb_offload": 48.57,
+    "offload_flag": false
+   }
+  ],
+  "e41_sam31": [
+   {
+    "video": "2018-03-08_10_1_4",
+    "prompt": "person",
+    "frames": 300,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 22.97,
+    "peak_gb_evict_only": 22.97,
+    "rss_gb_offload": 11.27,
+    "offload_flag": false
+   },
+   {
+    "video": "2018-03-08_11_2_11",
+    "prompt": "person",
+    "passed": false,
+    "why": "no original or error"
+   },
+   {
+    "video": "2018-03-08_11_2_13",
+    "prompt": "person",
+    "passed": false,
+    "why": "no original or error"
+   }
+  ],
+  "long_clip": [
+   {
+    "video": "2018-03-15_10_152_13",
+    "decoded_frames": 9007,
+    "frames_out": 0,
+    "frames_ok": false,
+    "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!",
+    "peak_gb": 23.33,
+    "rss_gb": 162.74,
+    "offload": false
+   }
+  ]
+ }
+}

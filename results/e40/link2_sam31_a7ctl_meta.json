@@ -1,0 +1,40 @@
+{
+ "task": "link2",
+ "model": "sam3.1",
+ "predictor": "Sam3MultiplexVideoPredictor",
+ "load_s": 12.8,
+ "init_state_dropped": {
+  "offload_state_to_cpu": "False"
+ },
+ "first_output": null,
+ "n_jobs": 1,
+ "init_state_params": [
+  "async_loading_frames",
+  "input_is_mp4",
+  "offload_video_to_cpu",
+  "resource_path",
+  "use_cv2",
+  "use_torchcodec"
+ ],
+ "tracker_state_cpu": [
+  [
+   "tracker",
+   "Sam3MultiplexPredictorWrapper"
+  ],
+  [
+   "tracker.model",
+   "Sam3VideoTrackingMultiplexDemo"
+  ]
+ ],
+ "guard": {
+  "limit_mib": 73728,
+  "margin_mib": 6144,
+  "source": "/var/run/slurm-gpu-shards/34932.limit"
+ },
+ "records": 4,
+ "errors": 4,
+ "frames_ok": 0,
+ "with_any_object": 1,
+ "peak_gb": 23.02,
+ "elapsed_s": 28.0
+}
