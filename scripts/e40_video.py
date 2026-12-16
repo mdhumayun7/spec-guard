@@ -25,6 +25,8 @@ ap.add_argument("--count", action="store_true")  # print the number of videos an
 ap.add_argument("--evict", action="store_true")  # amendment 5: evict_cached_frame_outputs during propagation
 ap.add_argument("--out-suffix", default="")  # amendment 5: write to a separate records file (control runs)
 ap.add_argument("--offload-outputs", action="store_true")  # amendment 6: offload_output_to_cpu_for_eval on every tracker module
+ap.add_argument("--state-cpu31", action="store_true")  # diagnostic: SAM 3.1 storage_device=cpu (library option, not passed by the outer init_state)
+ap.add_argument("--mem-history", default="")  # diagnostic: CUDA allocation history; snapshot written after each prompt
 args = ap.parse_args()
 assert not (args.task == "e41" and args.model != "sam3.1"), "E41 is registered for SAM 3.1 only"
 
@@ -79,7 +81,11 @@ def _init_filtered(**kw):  # D48
     if "input_is_mp4" in _allowed and "input_is_mp4" not in kw:
         kw["input_is_mp4"] = str(kw.get("resource_path", "")).endswith(".mp4")
     meta["init_state_dropped"].update({k: str(v) for k, v in kw.items() if k not in _allowed})
-    return _orig_init(**{k: v for k, v in kw.items() if k in _allowed})
+    _st = _orig_init(**{k: v for k, v in kw.items() if k in _allowed})
+    if args.state_cpu31 and args.model == "sam3.1":
+        meta["state_cpu31_before"] = str(_st.get("storage_device"))
+        _st["storage_device"] = torch.device("cpu"); _st["offload_state_to_cpu"] = True
+    return _st
 pred.model.init_state = _init_filtered
 if args.offload_outputs:  # amendment 6
     _hits = []
@@ -91,6 +97,10 @@ if args.offload_outputs:  # amendment 6
     if not _hits:
         raise SystemExit("[STOP] no module has offload_output_to_cpu_for_eval")
     meta["offload_outputs"] = _hits
+if args.mem_history:
+    os.makedirs(os.path.dirname(args.mem_history), exist_ok=True)
+    torch.cuda.memory._record_memory_history(max_entries=200000)
+    meta["mem_history"] = args.mem_history
 
 def tolist(x):
     return x.tolist() if hasattr(x, "tolist") else list(x)
@@ -141,6 +151,8 @@ with open(OUT, "a") as f:
                 rec["peak_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
                 rec["rss_gb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
                 rec["offload"] = args.offload_outputs
+                if args.mem_history:
+                    torch.cuda.memory._dump_snapshot(f"{args.mem_history}_{vid}_{p}.pickle")
                 rec["evict"] = args.evict
                 f.write(json.dumps(rec) + "\n"); f.flush()
         except SystemExit:
