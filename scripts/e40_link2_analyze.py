@@ -12,6 +12,10 @@ Per (video, prompt), over frames t:
      object on any frame are counted separately and excluded from the mean.
 Summaries per dataset (nextgqa, meva) and overall; the MEVA "orange" prompts (amendment 1) are also reported on their
 own. 95 percent intervals: bootstrap over videos (cluster = dataset and video), 10,000 draws, seed 4.
+Amendments 7 and 8 (d7ce9f2, aa482b7; this change committed before the SAM 3.1 run was complete and before any
+measure was computed): a record whose error is a memory-guard stop (MEM_GUARD_PRECHECK, or MemGuard: MEM_GUARD) is a
+registered exclusion: its (dataset, video, prompt) pair is dropped for both models and listed with the frame count.
+Any other error, or a record without one output per decoded frame, still fails the control.
 Usage (sam3v environment, which has scipy): python scripts/e40_link2_analyze.py"""
 import csv, hashlib, json, random, sys
 from pathlib import Path
@@ -34,6 +38,12 @@ def load(p):
             assert k not in d, f"duplicate record {k} in {p}"
             d[k] = r
     return d
+
+
+def is_guard(r):
+    """Memory-guard stop recorded by scripts/e40_video.py (amendment 7): pre-check or per-frame guard."""
+    e = r.get("error") or ""
+    return e.startswith("MEM_GUARD_PRECHECK") or e.startswith("MemGuard: MEM_GUARD")
 
 
 def expected():
@@ -122,23 +132,34 @@ def summary(rows):
 
 def main():
     a, b, exp = load(A), load(B), expected()
+    keys_ok = set(a) == exp == set(b)
+    dropped = sorted(k for k in exp if keys_ok and (is_guard(a[k]) or is_guard(b[k])))
+    keep = [k for k in sorted(exp) if k not in set(dropped)] if keys_ok else []
     ctl = {"expected_pairs": len(exp), "sam3_pairs": len(a), "sam31_pairs": len(b),
            "sam3_keys_equal": set(a) == exp, "sam31_keys_equal": set(b) == exp,
-           "errors_sam3": sum(bool(r["error"]) for r in a.values()), "errors_sam31": sum(bool(r["error"]) for r in b.values()),
-           "frames_ok_sam3": sum(r["frames_ok"] for r in a.values()), "frames_ok_sam31": sum(r["frames_ok"] for r in b.values())}
-    same_frames = set(a) == exp == set(b) and all(a[k]["decoded_frames"] == b[k]["decoded_frames"] for k in exp)
+           "guard_sam3": sum(is_guard(r) for r in a.values()), "guard_sam31": sum(is_guard(r) for r in b.values()),
+           "errors_sam3": sum(bool(r["error"]) and not is_guard(r) for r in a.values()),
+           "errors_sam31": sum(bool(r["error"]) and not is_guard(r) for r in b.values()),
+           "frames_ok_sam3": sum(bool(a[k]["frames_ok"]) for k in keep), "frames_ok_sam31": sum(bool(b[k]["frames_ok"]) for k in keep),
+           "pairs_dropped_by_guard": len(dropped), "pairs_analysed": len(keep)}
+    same_frames = keys_ok and all(a[k]["decoded_frames"] == b[k]["decoded_frames"] for k in exp)
     ctl["same_decoded_frames"] = same_frames
     ctl["passed"] = (ctl["sam3_keys_equal"] and ctl["sam31_keys_equal"] and ctl["errors_sam3"] == 0 and ctl["errors_sam31"] == 0
-                     and ctl["frames_ok_sam3"] == len(exp) and ctl["frames_ok_sam31"] == len(exp) and same_frames)
+                     and ctl["frames_ok_sam3"] == len(keep) and ctl["frames_ok_sam31"] == len(keep) and len(keep) > 0
+                     and same_frames)
     print("control", json.dumps(ctl))
     if not ctl["passed"]:
         sys.exit("[STOP] control failed: link 2 not summarised")
+    dropped_list = [{"dataset": k[0], "video": k[1], "prompt": k[2], "frames": a[k]["decoded_frames"],
+                     "sam3_error": a[k]["error"] if is_guard(a[k]) else None,
+                     "sam31_error": b[k]["error"] if is_guard(b[k]) else None} for k in dropped]
     rows = []
-    for k in sorted(exp):
+    for k in keep:
         m = pair_metrics(a[k], b[k])
         m.update({"dataset": k[0], "video": k[1], "prompt": k[2], "cluster": f"{k[0]}:{k[1]}"})
         rows.append(m)
     res = {"experiment": "E40 link 2", "inputs": {A: sha(A), B: sha(B)}, "control": ctl,
+           "dropped_by_guard": dropped_list,
            "overall": summary(rows),
            "nextgqa": summary([r for r in rows if r["dataset"] == "nextgqa"]),
            "meva": summary([r for r in rows if r["dataset"] == "meva"]),
@@ -147,7 +168,7 @@ def main():
            "per_pair": [{k: v for k, v in r.items() if k != "cluster"} for r in rows],
            "method": "descriptive; video-cluster bootstrap 10,000 draws seed 4; Hungarian matching on box IoU"}
     Path(OUT).write_text(json.dumps(res, indent=1))
-    print(json.dumps({k: res[k] for k in ("overall", "nextgqa", "meva", "meva_orange_prompts")}, indent=1))
+    print(json.dumps({k: res[k] for k in ("dropped_by_guard", "overall", "nextgqa", "meva", "meva_orange_prompts")}, indent=1))
 
 
 if __name__ == "__main__":
