@@ -1938,3 +1938,22 @@ Link 1 result (scripts/e40_link1_analyze.py; control passed, archived corrected 
 Transformers wrapper 69.70, difference -0.53, 95% (-0.97, -0.09), 90% (-0.90, -0.16). Equivalent by TOST within the
 registered 1-point margin. The 95% interval excludes zero: a small difference, reported with the equivalence claim.
 Top-1 boxes agree (IoU >= 0.9) on 93.94% of rows. Output results/e40/link1_results.json.
+## 2026-12-16 - E40/E41: GPU memory, amendments 5 to 8
+
+Chain v4 (jobs 34910, 34916, 34919) was cancelled by the cluster at the 72-shard GPU limit after 66, 64 and 66 records. Memory grew with video length inside a single video; MEVA clips run up to 9,007 frames (my earlier statement that they are about 300 frames was wrong; that was the smoke clip).
+
+Amendment 5 (evict_cached_frame_outputs) left the outputs exactly unchanged (seven pairs, 0 frames differing) but bounded memory only marginally (SAM 3, same videos: 31.13 to 30.14, 11.63 to 11.52, 13.24 to 12.77 GB). My diagnosis that the frame-output cache was the main cause was incomplete.
+
+Measured drivers from the 143 no-evict records with a peak: SAM 3 peak follows frames (5.75 + 12.14 x thousand frames + 2.42 x thousand object-frames GB, R2 0.972); E41 SAM 3.1 follows object-frames (r 0.849), not frames (r 0.141). SAM 3.1 tracks at most 16 objects (max_num_objects=16); E41 clip-level presence is unaffected, per-frame counts are capped. RAM: job 34916 MaxRSS 114.7 GB with a 64 GB request.
+
+Amendment 6 (offload_output_to_cpu_for_eval) had no effect on SAM 3.1 and failed on SAM 3 (KeyError 'maskmem_features'); withdrawn.
+
+A CUDA allocation history (job 34928, diagnostic) attributed the growth: SAM 3.1 per-frame mask outputs, memory-encoder features and state copies on object removal, all held on the GPU because every tracker state is created with offload_state_to_cpu=False; SAM 3 holds the whole decoded video on the GPU from session start (12.19 MB per frame, 19.94 GB for 1,635 frames, exact), whatever offload_video_to_cpu says.
+
+Amendment 7 added tracker state on CPU, a per-frame memory guard (limit read from the cluster's limit file, 6 GiB margin; a video that would exceed it stops with a MEM_GUARD record and the job continues) and a SAM 3 frame pre-check. Its control (34932): SAM 3 exact on four pairs with lower peaks (56.20 to 38.26 GB at 2,643 frames); SAM 3.1 with CPU tracker state fails with a device-mismatch error (library limitation). The cluster limit is 1,024 MiB per shard, not 1,019 as in the older prolog copy.
+
+Amendment 8: SAM 3 runs with tracker state on CPU; SAM 3.1 with eviction and the guard (exact per the amendment-5 control). Guard-stopped clips are excluded and listed, per the rule fixed in amendment 7; if a SAM 3.1 CPU-state setting later passes the identity control, all guard-stopped SAM 3.1 clips are rerun before any measure is computed.
+
+Errors of mine caught before any record was affected: an undefined $PY and a missing --gres line in a job script (job 34924, no record written); a rename glob that also caught an archived file (restored); two patch drafts with wrong indentation or line counts (caught on a test copy). Records of link 2 and E41 had never been committed; archived in daeb3d1.
+
+Running: 34942 link 2 SAM 3 (40 shards); 34943 link 2 SAM 3.1 (70 shards, pending). E41 follows.
