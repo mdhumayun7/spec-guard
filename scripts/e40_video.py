@@ -11,6 +11,7 @@ out-of-memory error. Any other per-video exception is recorded and the run conti
 Technical rule (registered): one output per frame; frames_out is compared with the decoded frame count.
 Usage: python scripts/e40_video.py --task link2 --model sam3.1 [--limit N]   (N > 0 writes _smoke files)"""
 import resource
+import subprocess, re
 import argparse, csv, inspect, json, os, time
 
 import cv2
@@ -27,6 +28,7 @@ ap.add_argument("--out-suffix", default="")  # amendment 5: write to a separate 
 ap.add_argument("--offload-outputs", action="store_true")  # amendment 6: offload_output_to_cpu_for_eval on every tracker module
 ap.add_argument("--state-cpu31", action="store_true")  # diagnostic: SAM 3.1 storage_device=cpu (library option, not passed by the outer init_state)
 ap.add_argument("--mem-history", default="")  # diagnostic: CUDA allocation history; snapshot written after each prompt
+ap.add_argument("--tracker-state-cpu", action="store_true")  # amendment 7: tracker init_state offload_state_to_cpu=True
 args = ap.parse_args()
 assert not (args.task == "e41" and args.model != "sam3.1"), "E41 is registered for SAM 3.1 only"
 
@@ -97,6 +99,28 @@ if args.offload_outputs:  # amendment 6
     if not _hits:
         raise SystemExit("[STOP] no module has offload_output_to_cpu_for_eval")
     meta["offload_outputs"] = _hits
+if args.tracker_state_cpu:  # amendment 7
+    _tw = []
+    for _n, _m in pred.model.named_modules():
+        _f = getattr(_m, "init_state", None)
+        if _f is None:
+            continue
+        try:
+            _ps = inspect.signature(_f).parameters
+        except (TypeError, ValueError):
+            continue
+        if "offload_state_to_cpu" in _ps and "cached_features" in _ps:
+            def _mk(orig):
+                def _w(*a, **kw):
+                    kw.setdefault("offload_state_to_cpu", True)
+                    return orig(*a, **kw)
+                return _w
+            _m.init_state = _mk(_f)
+            _tw.append([_n or "<root>", type(_m).__name__])
+    print("TRACKER_STATE_CPU_SET", _tw, flush=True)
+    if not _tw:
+        raise SystemExit("[STOP] no tracker init_state with cached_features and offload_state_to_cpu")
+    meta["tracker_state_cpu"] = _tw
 if args.mem_history:
     os.makedirs(os.path.dirname(args.mem_history), exist_ok=True)
     torch.cuda.memory._record_memory_history(max_entries=200000)
@@ -105,6 +129,50 @@ if args.mem_history:
 def tolist(x):
     return x.tolist() if hasattr(x, "tolist") else list(x)
 
+# E40/E41 memory guard: stop one video cleanly before the cluster's per-job GPU limit (shards x 1019 MiB).
+def _guard_limit():
+    jid = os.environ.get("SLURM_JOB_ID", "")
+    lf = f"/var/run/slurm-gpu-shards/{jid}.limit"
+    if jid and os.path.exists(lf):
+        return int(open(lf).read().strip()), lf
+    if jid:
+        out = subprocess.run(["scontrol", "show", "job", jid], capture_output=True, text=True).stdout
+        m = re.search(r"gres/shard[=:](\d+)", out)
+        if m: return int(m.group(1)) * (95830 // 94), "scontrol"
+        raise SystemExit("[STOP] memory guard: job limit unknown")
+    return None, "not in SLURM"
+GUARD_LIMIT_MIB, _gsrc = _guard_limit()
+GUARD_MARGIN_MIB = int(os.environ.get("E40_GUARD_MARGIN_MIB", "6144"))
+meta["guard"] = {"limit_mib": GUARD_LIMIT_MIB, "margin_mib": GUARD_MARGIN_MIB, "source": _gsrc}
+print("MEM_GUARD_SET", meta["guard"], flush=True)
+def _smi_mib():
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,used_memory", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=20).stdout
+        for line in out.splitlines():
+            a = [x.strip() for x in line.split(",")]
+            if len(a) == 2 and a[0] == str(os.getpid()): return int(a[1])
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+class MemGuard(RuntimeError):
+    pass
+_G = {"offset": None, "n": 0}
+def guard_check(rec):
+    if GUARD_LIMIT_MIB is None: return
+    res = torch.cuda.memory_reserved() / 2**20
+    _G["n"] += 1
+    if _G["offset"] is None or _G["n"] % 50 == 0:
+        sm = _smi_mib()
+        if sm is not None: _G["offset"] = max(0.0, sm - res)
+    used = res + (_G["offset"] or 0.0)
+    prev = rec.get("_guard_prev")
+    if prev is not None: rec["guard_max_frame_rise_mib"] = max(rec.get("guard_max_frame_rise_mib", 0), round(used - prev))
+    rec["_guard_prev"] = used
+    rec["guard_max_used_mib"] = max(rec.get("guard_max_used_mib", 0), round(used))
+    if used > GUARD_LIMIT_MIB - GUARD_MARGIN_MIB:
+        raise MemGuard(f"MEM_GUARD used~{used:.0f} MiB > limit {GUARD_LIMIT_MIB} - margin {GUARD_MARGIN_MIB} at frame {len(rec['frames'])}")
+
 torch.cuda.reset_peak_memory_stats()
 with open(OUT, "a") as f:
     for ds, vid, path, prompts in jobs:
@@ -112,6 +180,18 @@ with open(OUT, "a") as f:
         if not todo:
             continue
         n_dec = decoded_frames(path)
+        # amendment 7: SAM 3 holds all frames on the GPU (3 x 1008 x 1008 float32 each) plus about 8 GiB of model and work memory
+        if args.model == "sam3" and GUARD_LIMIT_MIB is not None:
+            _est = n_dec * 3 * 1008 * 1008 * 4 / 2**20 + 8192
+            if _est > GUARD_LIMIT_MIB - GUARD_MARGIN_MIB:
+                for p in todo:
+                    f.write(json.dumps({"dataset": ds, "video": vid, "prompt": p, "model": args.model, "decoded_frames": n_dec,
+                                        "frames": {}, "frames_out": 0, "frames_ok": False, "evict": args.evict,
+                                        "tracker_state_cpu": args.tracker_state_cpu,
+                                        "error": f"MEM_GUARD_PRECHECK frames on GPU ~{_est:.0f} MiB > limit {GUARD_LIMIT_MIB} - margin {GUARD_MARGIN_MIB}"}) + "\n")
+                    f.flush()
+                print("MEM_GUARD_PRECHECK", vid, n_dec, round(_est), flush=True)
+                continue
         sid = None
         try:
             # E40 amendment 4: SAM 3 also keeps its tracking state on CPU; SAM 3.1 does not accept the option (D48)
@@ -139,6 +219,7 @@ with open(OUT, "a") as f:
                         rec["frames"][int(resp["frame_index"])] = {"ids": tolist(o["out_obj_ids"]),
                                                                    "probs": [round(float(v), 4) for v in tolist(o["out_probs"])],
                                                                    "boxes": [[round(float(c), 5) for c in b] for b in tolist(o["out_boxes_xywh"])]}
+                        guard_check(rec)
                 except SystemExit:
                     raise
                 except Exception as e:  # noqa: BLE001
@@ -146,11 +227,13 @@ with open(OUT, "a") as f:
                         raise
                     rec["error"] = f"{type(e).__name__}: {e}"[:300]
                 rec["frames_out"] = len(rec["frames"])
+                rec.pop("_guard_prev", None)
                 rec["frames_ok"] = rec["frames_out"] == n_dec
                 rec["s"] = round(time.time() - t1, 1)
                 rec["peak_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
                 rec["rss_gb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
                 rec["offload"] = args.offload_outputs
+                rec["tracker_state_cpu"] = args.tracker_state_cpu
                 if args.mem_history:
                     torch.cuda.memory._dump_snapshot(f"{args.mem_history}_{vid}_{p}.pickle")
                 rec["evict"] = args.evict

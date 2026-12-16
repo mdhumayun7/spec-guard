@@ -34,7 +34,7 @@ for d, run in RUNS:
 L = load(f"results/e41/e41_sam31{LONG}_records.jsonl")
 long_ok = bool(L) and all(r.get("frames_ok") and r.get("error") is None for r in L)
 rep["long_clip"] = [{k: r.get(k) for k in ("video", "decoded_frames", "frames_out", "frames_ok", "error", "peak_gb", "rss_gb", "offload")} for r in (L or [])]
-out = {"control": "amendment 6 offload identity", "suffix": SUF, "long_suffix": LONG, "passed": bool(ok and long_ok),
+out = {"control": sys.argv[4] if len(sys.argv) > 4 else "amendment 6 offload identity", "suffix": SUF, "long_suffix": LONG, "passed": bool(ok and long_ok),
        "pairs_passed": bool(ok), "long_clip_ok": long_ok, "report": rep}
-json.dump(out, open("results/e40/offload_control.json", "w"), indent=1)
+json.dump(out, open(sys.argv[3] if len(sys.argv) > 3 else "results/e40/offload_control.json", "w"), indent=1)
 print("OFFLOAD_CONTROL_PASSED" if out["passed"] else "OFFLOAD_CONTROL_FAILED", "pairs", ok, "long", long_ok)
