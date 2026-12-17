@@ -2,7 +2,6 @@
 #SBATCH --job-name=e40_tb
 #SBATCH --gres=shard:32
 #SBATCH --nodelist=node1
-#SBATCH --time=01:00:00
 #SBATCH --partition=gpu
 #SBATCH --output=outputs/slurm/%x_%j.out
 #SBATCH --error=outputs/slurm/%x_%j.err
