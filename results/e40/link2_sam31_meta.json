@@ -2,7 +2,7 @@
  "task": "link2",
  "model": "sam3.1",
  "predictor": "Sam3MultiplexVideoPredictor",
- "load_s": 12.2,
+ "load_s": 11.2,
  "init_state_dropped": {
   "offload_state_to_cpu": "False"
  },
@@ -15,7 +15,7 @@
    "out_probs"
   ],
   "missing": [],
-  "box_max": 0.8020833730697632
+  "box_max": 0.7789179086685181
  },
  "n_jobs": 1,
  "init_state_params": [
@@ -25,5 +25,16 @@
   "resource_path",
   "use_cv2",
   "use_torchcodec"
- ]
+ ],
+ "guard": {
+  "limit_mib": 71680,
+  "margin_mib": 6144,
+  "source": "/var/run/slurm-gpu-shards/34956.limit"
+ },
+ "records": 135,
+ "errors": 1,
+ "frames_ok": 134,
+ "with_any_object": 122,
+ "peak_gb": 64.15,
+ "elapsed_s": 1019.8
 }
