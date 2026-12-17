@@ -1,0 +1,208 @@
+control {"expected_pairs": 135, "sam3_pairs": 135, "sam31_pairs": 135, "sam3_keys_equal": true, "sam31_keys_equal": true, "guard_sam3": 1, "guard_sam31": 1, "errors_sam3": 0, "errors_sam31": 0, "frames_ok_sam3": 134, "frames_ok_sam31": 134, "pairs_dropped_by_guard": 1, "pairs_analysed": 134, "same_decoded_frames": true, "passed": true}
+{
+ "dropped_by_guard": [
+  {
+   "dataset": "meva",
+   "video": "2018-03-12_16_95_3",
+   "prompt": "car",
+   "frames": 8154,
+   "sam3_error": "MEM_GUARD_PRECHECK frames on GPU ~103006 MiB > limit 40960 - margin 6144",
+   "sam31_error": "MemGuard: MEM_GUARD used~65888 MiB > limit 71680 - margin 6144 at frame 2401"
+  }
+ ],
+ "overall": {
+  "pairs": 134,
+  "neither_finds_any": 13,
+  "any_sam3": 121,
+  "any_sam31": 121,
+  "share_frames_one_model_only": {
+   "mean": 0.0365,
+   "ci95": [
+    0.0178,
+    0.0603
+   ],
+   "n": 134
+  },
+  "matched_box_iou_mean": {
+   "mean": 0.8051,
+   "ci95": [
+    0.7775,
+    0.8323
+   ],
+   "n": 121
+  },
+  "unmatched_box_share": {
+   "mean": 0.0787,
+   "ci95": [
+    0.0604,
+    0.0976
+   ],
+   "n": 121
+  },
+  "temporal_iou": {
+   "mean": 0.934,
+   "ci95": [
+    0.8993,
+    0.9642
+   ],
+   "n": 121
+  },
+  "mean_objects_sam3": {
+   "mean": 3.6427,
+   "ci95": [
+    2.8911,
+    4.4862
+   ],
+   "n": 134
+  },
+  "mean_objects_sam31": {
+   "mean": 3.3974,
+   "ci95": [
+    2.6893,
+    4.1621
+   ],
+   "n": 134
+  }
+ },
+ "nextgqa": {
+  "pairs": 62,
+  "neither_finds_any": 5,
+  "any_sam3": 57,
+  "any_sam31": 57,
+  "share_frames_one_model_only": {
+   "mean": 0.062,
+   "ci95": [
+    0.0282,
+    0.1052
+   ],
+   "n": 62
+  },
+  "matched_box_iou_mean": {
+   "mean": 0.8246,
+   "ci95": [
+    0.7876,
+    0.8588
+   ],
+   "n": 57
+  },
+  "unmatched_box_share": {
+   "mean": 0.0824,
+   "ci95": [
+    0.0555,
+    0.1098
+   ],
+   "n": 57
+  },
+  "temporal_iou": {
+   "mean": 0.889,
+   "ci95": [
+    0.8311,
+    0.94
+   ],
+   "n": 57
+  },
+  "mean_objects_sam3": {
+   "mean": 1.4241,
+   "ci95": [
+    1.0898,
+    1.8162
+   ],
+   "n": 62
+  },
+  "mean_objects_sam31": {
+   "mean": 1.3201,
+   "ci95": [
+    1.0063,
+    1.6752
+   ],
+   "n": 62
+  }
+ },
+ "meva": {
+  "pairs": 72,
+  "neither_finds_any": 8,
+  "any_sam3": 64,
+  "any_sam31": 64,
+  "share_frames_one_model_only": {
+   "mean": 0.0144,
+   "ci95": [
+    0.001,
+    0.036
+   ],
+   "n": 72
+  },
+  "matched_box_iou_mean": {
+   "mean": 0.7877,
+   "ci95": [
+    0.7465,
+    0.8255
+   ],
+   "n": 64
+  },
+  "unmatched_box_share": {
+   "mean": 0.0755,
+   "ci95": [
+    0.051,
+    0.1029
+   ],
+   "n": 64
+  },
+  "temporal_iou": {
+   "mean": 0.9742,
+   "ci95": [
+    0.9406,
+    0.9987
+   ],
+   "n": 64
+  },
+  "mean_objects_sam3": {
+   "mean": 5.5532,
+   "ci95": [
+    4.3695,
+    6.811
+   ],
+   "n": 72
+  },
+  "mean_objects_sam31": {
+   "mean": 5.1861,
+   "ci95": [
+    4.0615,
+    6.3669
+   ],
+   "n": 72
+  }
+ },
+ "meva_orange_prompts": {
+  "pairs": 8,
+  "neither_finds_any": 8,
+  "any_sam3": 0,
+  "any_sam31": 0,
+  "share_frames_one_model_only": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 8
+  },
+  "matched_box_iou_mean": null,
+  "unmatched_box_share": null,
+  "temporal_iou": null,
+  "mean_objects_sam3": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 8
+  },
+  "mean_objects_sam31": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 8
+  }
+ }
+}
