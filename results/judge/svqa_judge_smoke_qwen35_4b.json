@@ -1,0 +1,139 @@
+{
+ "meta": {
+  "tag": "smoke_qwen35_4b",
+  "model": "/home/mazaveri/hf_cache/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "model_class": "Qwen3_5ForCausalLM",
+  "thinking_off": true,
+  "seed": 0,
+  "n_items": 20,
+  "n_calls": 160,
+  "decoding": "greedy, max_new_tokens 8",
+  "parse_fail_total": 0,
+  "passed": true,
+  "prompt_sources": {
+   "CI": {
+    "source": "1_get_score_CI.py",
+    "sha256": "a536d06bd590ca5e79ae536ce1b06351f66b79dfc291d4cf90e23dcabfeb9827"
+   },
+   "DO": {
+    "source": "2_get_score_DO.py",
+    "sha256": "4e7272e909174e74a5e08402602f9429cdd6723b36ff81dc28f2e6435835c7ab"
+   },
+   "CU": {
+    "source": "3_get_score_CU.py",
+    "sha256": "5b9d18b784b2829e3c5402f7d85f1979bfde459c020269b7b2ea010d47fefd0e"
+   },
+   "TU": {
+    "source": "4_get_score_TU.py",
+    "sha256": "a34ee84e8941d6a8b0c023429924736323fd0baeb03df609ed368aa3a9acf5f8"
+   }
+  },
+  "pass_rule": "parse_fail 0; median identity >= 4 and median mismatch <= 1 in every dimension (D54)"
+ },
+ "summary": {
+  "CI_identity": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 5.0,
+   "hist": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 20
+   }
+  },
+  "CI_mismatch": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 0.0,
+   "hist": {
+    "0": 20,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   }
+  },
+  "DO_identity": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 5.0,
+   "hist": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 20
+   }
+  },
+  "DO_mismatch": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 0.0,
+   "hist": {
+    "0": 20,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   }
+  },
+  "CU_identity": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 5.0,
+   "hist": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 20
+   }
+  },
+  "CU_mismatch": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 0.0,
+   "hist": {
+    "0": 20,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   }
+  },
+  "TU_identity": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 5.0,
+   "hist": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 20
+   }
+  },
+  "TU_mismatch": {
+   "n": 20,
+   "parse_fail": 0,
+   "median": 0.0,
+   "hist": {
+    "0": 20,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   }
+  }
+ }
+}
