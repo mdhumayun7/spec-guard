@@ -12,21 +12,30 @@ Usage (login node):
 Outputs: the full member index (CSV), and a summary of the needed source videos: found / missing, compressed size
 by normal and abnormal, written beside the CSV as <out>.summary.json. Nothing is downloaded except index bytes.
 """
+import time
 import argparse, csv, json, os, re, struct, subprocess, sys
 from collections import defaultdict
 
 
-def fetch(url, start, end):
+def fetch(url, start, end, attempts=10, timeout=600):
     """Bytes [start, end] inclusive."""
     if url.startswith("file://"):
         with open(url[7:], "rb") as f:
             f.seek(start)
             return f.read(end - start + 1)
-    r = subprocess.run(["curl", "-s", "-f", "--retry", "5", "--retry-delay", "5", "-r", f"{start}-{end}", url],
-                       capture_output=True, check=True)
-    if len(r.stdout) != end - start + 1:
-        raise RuntimeError(f"range {start}-{end}: got {len(r.stdout)} bytes")
-    return r.stdout
+    # Each attempt is killed after `timeout` s (a stalled connection otherwise hangs curl indefinitely) and retried.
+    last = None
+    for k in range(attempts):
+        try:
+            r = subprocess.run(["curl", "-s", "-f", "--retry", "5", "--retry-delay", "5", "-r", f"{start}-{end}", url],
+                               capture_output=True, check=True, timeout=timeout)
+            if len(r.stdout) == end - start + 1:
+                return r.stdout
+            last = RuntimeError(f"range {start}-{end}: got {len(r.stdout)} bytes")
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as e:
+            last = e
+        time.sleep(min(60, 5 * (k + 1)))
+    raise RuntimeError(f"range {start}-{end}: failed after {attempts} attempts: {last}")
 
 
 def total_size(url):
