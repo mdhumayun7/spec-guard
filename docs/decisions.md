@@ -193,3 +193,13 @@ Options: keep until Paper 1 acceptance (roadmap 15.4) or remove now and re-downl
 Decision (his): remove now to make room for the D54 primary judge (google/gemma-4-12b-it, 23.92 GB); quota was 484 of 500 GB.
 Evidence: results that use it are archived and pushed (results/e28, results/e38, Phase 2B figures); no running or planned job uses it before Paper 1 camera-ready.
 Re-download, exact revision: Qwen/Qwen2.5-Coder-7B-Instruct at c03e6d358207e414f1eca0bb1891e29f1db0e242 (login node), so any rerun uses the same weights.
+
+## 2026-12-18 - Remove legacy model weights from ~/.cache/huggingface (Humayun's earlier work only)
+Decision (his): remove weights used only by his ViperGPT reproduction, viper_official, VisProg (Dessertation/visual_pro) and BASIC IMPLEMENTATION; none is used by Spec-Guard. Checks: model names searched in his folders and in every other folder under hpc-prog (no match for these six); last access of every blob between 2026-07-12 and 2026-08-03 (/home mounted relatime); no open file under ~/.cache/huggingface; the old projects set no HF_HOME. Kept: openai/clip-vit-base-patch32 and bert-base-uncased (GLIP stack, roadmap 15.4 Keep); facebook/vggt-1b (not his); runwayml/stable-diffusion-inpainting and Salesforce/blip-vqa-base (named in a repository in another user's folder, cloned 2026-08-31, never read after; kept until that user agrees). Code and results of the earlier work are kept.
+Re-download revisions:
+- Salesforce/blip2-flan-t5-xxl at 847ce5bfa5c6b374da8f3216c50c64e2142edbed (46G)
+- facebook/sam-vit-base at 70c1a07f894ebb5b307fd9eaaee97b9dfc16068f (1.3G)
+- microsoft/git-base-vqav2 at a1847946b7f6bd5aa92d1326714d50dd7b11aad0 (1.4G)
+- google/owlvit-base-patch32 at cbc355fb364588351c5d51c7f74465e8e7ec6f72 (1.2G)
+- dandelin/vilt-b32-finetuned-vqa at d0a1f6ab88522427a7ae76ceb6e1e1e7b68a1d08 (450M)
+- meta-llama/Llama-3.1-8B-Instruct at 0e9e39f249a16976918f6564b8830bc894c89659 (8.8M)
