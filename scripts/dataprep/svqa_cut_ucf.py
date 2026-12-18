@@ -1,7 +1,8 @@
 """Cut the SurveillanceVQA-589K UCF-Crime test clips from verified source videos, the same way as the MEVA v2 clips
 (scripts/dataprep/svqa_cut_meva_v2.py): no input seek, one decode per source split into trim filters, libx264
 veryfast CRF 23, no audio; every clip's frame count checked with ffprobe -count_frames against
-round((min(end, duration) - start) * fps) within --frame-tol. Segment boundaries: UCF_qwen_category.json
+round((min(end, decoded_end) - start) * fps) within --frame-tol, where decoded_end = decoded frames / fps of the
+source video stream (D51: the container duration can exceed the decoded video, e.g. 120.318 s against 3,603 frames). Segment boundaries: UCF_qwen_category.json
 "timestamps", clip index 1-based (test clip <source>_<i>.json is timestamps[i-1]).
 
 A source is processed only after the fetcher has verified it (status ok in the fetch manifest). When every clip of
@@ -78,7 +79,9 @@ def main():
         per = defaultdict(list)
         for r in csv.DictReader(open(man)):
             per[r["source"]].append(r)
-        finished = {s for s, rs in per.items() if rs and all(r["source_removed"] == "True" for r in rs)}
+        # D51: the manifest is append-only; the last row for each clip_id is authoritative
+        last = {s: {r["clip_id"]: r for r in rs} for s, rs in per.items()}
+        finished = {s for s, d in last.items() if d and all(r["source_removed"] == "True" for r in d.values())}
     new = not os.path.exists(man)
     mf = open(man, "a", newline="")
     w = csv.DictWriter(mf, fieldnames=FIELDS)
@@ -87,6 +90,13 @@ def main():
     missing_cat = sorted(v for v in by_src if v not in cat)
     if missing_cat:
         sys.exit(f"[FATAL] {len(missing_cat)} test sources not in UCF_qwen_category.json, e.g. {missing_cat[:5]}")
+    probe_csv = os.path.join(a.data_root, "manifests", "ucf_source_probe.csv")
+    new_probe = not os.path.exists(probe_csv)
+    pf = open(probe_csv, "a", newline="")
+    pw = csv.DictWriter(pf, fieldnames=["source", "source_sha256", "container_duration_s", "fps", "decoded_frames", "decoded_end_s"])
+    if new_probe:
+        pw.writeheader()
+    kept = set()  # sources retained in this run are not retried until the next run (no duplicate rows)
     print(f"test sources {len(by_src)}, clips {sum(len(v) for v in by_src.values())}; finished earlier {len(finished)}", flush=True)
     while True:
         verified = {}
@@ -94,7 +104,7 @@ def main():
             for r in csv.DictReader(open(a.fetch_manifest)):
                 if r["status"] == "ok":
                     verified[r["stem"]] = r
-        todo_src = [s for s in verified if s in by_src and s not in finished
+        todo_src = [s for s in verified if s in by_src and s not in finished and s not in kept
                     and os.path.exists(os.path.join(a.sources, s + os.path.splitext(verified[s]["member"])[1]))]
         for vid in todo_src:
             src = os.path.join(a.sources, vid + os.path.splitext(verified[vid]["member"])[1])
@@ -102,10 +112,17 @@ def main():
             info = probe(ffprobe, src, "stream=avg_frame_rate:format=duration")
             num, den = info["avg_frame_rate"].split("/")
             fps, dur = float(num) / float(den), float(info["duration"])
+            nf = n_frames(ffprobe, src)
+            if nf <= 0:
+                print(f"[KEEP] {src} retained: decoded frame count unavailable", flush=True)
+                kept.add(vid); continue
+            dec_end = nf / fps
+            pw.writerow(dict(source=vid, source_sha256=src_sha, container_duration_s=round(dur, 3), fps=round(fps, 3),
+                             decoded_frames=nf, decoded_end_s=round(dec_end, 3))); pf.flush()
             plan = []
             for i in sorted(by_src[vid]):
                 s, e = cat[vid]["timestamps"][i - 1]
-                exp = round((min(e, dur) - s) * fps)
+                exp = round((min(e, dec_end) - s) * fps)
                 out = os.path.join(out_dir, f"{vid}_{i}.mp4")
                 plan.append((i, s, e, exp, out, abs(n_frames(ffprobe, out) - exp) <= a.frame_tol))
             todo = [p for p in plan if not p[5]]
@@ -122,7 +139,7 @@ def main():
                 status = "ok" if n >= 0 and abs(n - exp) <= a.frame_tol else ("short" if 0 < n < exp else ("long" if n > 0 else "FAIL"))
                 all_ok &= status == "ok"
                 rows.append(dict(clip_id=f"{vid}_{i}", source=vid, source_sha256=src_sha, source_duration_s=round(dur, 3),
-                                 source_fps=round(fps, 3), start=s, end=e, end_beyond_source=e > dur, expected_frames=exp,
+                                 source_fps=round(fps, 3), start=s, end=e, end_beyond_source=e > dec_end, expected_frames=exp,
                                  frames=n, bytes=os.path.getsize(out) if n > 0 else 0, sha256=sha256(out) if n > 0 else "",
                                  status=status, method="zip-member-trim-no-seek-v2", source_removed=False))
                 print(f"{status} {vid}_{i} frames {n} expected {exp}", flush=True)
@@ -133,13 +150,14 @@ def main():
                 finished.add(vid)
             else:
                 print(f"[KEEP] {src} retained: not every clip passed", flush=True)
+                kept.add(vid)
             w.writerows(rows); mf.flush()
         left = [s for s in by_src if s not in finished]
-        if not a.watch or not left:
-            print(f"CUT_DONE finished {len(finished)} of {len(by_src)} sources; not finished {len(left)}", flush=True)
+        if not a.watch or not [s for s in left if s not in kept]:
+            print(f"CUT_DONE finished {len(finished)} of {len(by_src)} sources; not finished {len(left)}; kept {len(kept)}", flush=True)
             break
         time.sleep(a.poll_s)
-    mf.close()
+    mf.close(); pf.close()
 
 
 if __name__ == "__main__":

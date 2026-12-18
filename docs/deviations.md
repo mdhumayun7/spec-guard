@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D51.
+Next deviation number: D52.
 
 ---
 
@@ -462,3 +462,10 @@ reverted. With D45 now recorded the header reads D46. No deviation is renumbered
 **Effect on results:** two of 412 clips are shorter than annotated; their questions are kept and flagged.
 
 Note 2026-12-14: the counter was set to D51 in 2d27dc0 before these four entries were written (the nano edits were not saved); the entries are added here, and the tag e40-e41-registered, first placed on 2d27dc0, was removed and set on the commit that carries the registration text.
+
+## D51 — UCF clip check uses decoded frames, not container duration; cutter retry fix
+**Official configuration:** SurveillanceVQA-589K gives UCF clip segments as [start, end] in seconds (UCF_qwen_category.json); no frame-count check is specified. The project cutter (scripts/dataprep/svqa_cut_ucf.py, commit 78972c5) expected round((min(end, container_duration) - start) * fps) frames.
+**Used instead:** expected frames = round((min(end, decoded_frames / fps) - start) * fps), with the decoded frame count of each source taken once with ffprobe -count_frames and recorded in data/surveillancevqa/manifests/ucf_source_probe.csv. Cutting (method zip-member-trim-no-seek-v2) is unchanged; only the check changed. In the same patch: a source retained after a failed check is not retried within the same --watch run, and the last manifest row of each clip_id is authoritative (the manifest stays append-only).
+**Reason:** the container duration can exceed the decoded video stream. Measured 2026-12-18: Arrest004_x264 container 120.318 s, 3,603 decoded frames (120.1 s); Arrest017_x264 container 114.566 s, 3,432 frames (114.4 s). Their final clips (Arrest004_x264_12, 930 frames; Arrest017_x264_8, 3,432 frames) contained every decodable frame but failed the old check (expected 936 and 3,435). Separately, the old --watch loop re-cut retained sources every poll and appended duplicate rows: 24 extra rows for 8 clips of these two sources (249 rows, 225 clips), not deleted.
+**Effect on results:** no clip content changed; the two clips were re-validated without re-cutting and pass (930/930, 3,432/3,432), and both sources were then removed. The number of sources with container duration above decoded duration is measured from ucf_source_probe.csv when cutting completes. Patch tested on a mock source (container 4.3 s, 120 decoded frames) before use; file SHA-256 prefix ac8f654151fc966a before, 9a79e93f9c265ca1 after.
+
