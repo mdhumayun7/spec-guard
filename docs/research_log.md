@@ -1960,3 +1960,34 @@ Running: 34942 link 2 SAM 3 (40 shards); 34943 link 2 SAM 3.1 (70 shards, pendin
 ## 2026-12-18 - Removed model Yi-Coder-9B-Chat from hf_cache
 Size freed: 17 GB. Reason: roadmap Section 15.4 (delete after Phase 1 and E7 are archived); its last use, A1/E39 (Yi C3 and C4 on the 2026 stack), is archived under tag e39-final and pushed (9da38ab). Re-download ID: 01-ai/Yi-Coder-9B-Chat (login node only).
 The freed space is used at once for the UCF-Crime source videos needed by the SurveillanceVQA-589K test split (1,294 sources, all present in the official archive; 90.8 GB compressed, 31.58 GB for sources with abnormal clips), fetched member by member with range requests and verified by size and CRC-32 (scripts/dataprep/ucf_fetch_members.py, manifests/ucf_fetch_manifest.csv); test clips are to be cut from each batch and the sources removed before the next batch.
+## 2026-12-18 — UCF test clips: range-fetch and cut pipeline; D51; amendment 9 registered (job 35008 pending)
+
+UCF-Crime sources for the SurveillanceVQA-589K UCF test split are fetched as individual members of the remote
+UCF archive by HTTP range requests (scripts/dataprep/ucf_zip_index.py, ucf_fetch_members.py, commits c2b107f and
+78972c5), each member checked against its central-directory size and CRC-32, and cut into clips by
+scripts/dataprep/svqa_cut_ucf.py with the MEVA v2 method (no input seek, split and trim, libx264 veryfast CRF 23).
+A source is removed only when every one of its clips passes the frame check.
+
+| item | value |
+|---|---:|
+| archive size (bytes) | 102,957,372,377 |
+| archive members | 1,981 |
+| test sources needed / found | 1,294 / 1,294 |
+| test clips (normal / abnormal) | 4,076 / 633 |
+| duplicate member stems (all byte-identical) | 50 |
+| ffmpeg used (env media) | libavformat 63.16.100, libavcodec 63.24.100, same as the MEVA clip encoder tags |
+
+Two final clips failed the old frame check (Arrest004_x264_12, 930 against 936; Arrest017_x264_8, 3,432 against
+3,435). Counting decoded frames showed both clips complete: the container durations (120.318 s, 114.566 s)
+exceed the decoded video (3,603 frames = 120.1 s; 3,432 frames = 114.4 s). The check now uses decoded frames;
+registered as D51 (commit 5c5bf77). The same inspection found that the old --watch loop re-cut retained sources
+every poll, adding 24 duplicate rows for 8 clips; fixed in the same patch, rows kept, last row per clip_id
+authoritative. The cutter was restarted at 10:48 on the patched file; both clips then passed (930/930,
+3,432/3,432) without re-cutting and both sources were removed.
+
+Expected: clip size small at 320x240. Measured on the first 208 clips: 0.015 MB per second of footage, about
+1.2 GB projected for all test clips; the 90.8 GB of sources are on disk only transiently.
+
+E41 amendment 9 (device-aware module helpers for SAM 3.1 tracker state on CPU) was registered at commit 9da38ab,
+tag e40-e41-amendment9; its identity control is job 35008, pending at the time of writing. Yi-Coder-9B-Chat
+weights (17 GB) were removed per roadmap Section 15.4 after that push.
