@@ -3,7 +3,8 @@
 For each needed source video (from the SurveillanceVQA-589K test split), reads the member's local header, streams
 its compressed bytes in chunks, inflates them (stored or deflate), and checks size and CRC-32 against the central
 directory before the file is kept. Sources with abnormal test clips come first, then normal-only sources; within
-each group the order is the zip index order. Stops before the total kept bytes would exceed --budget-gb.
+each group the order is the zip index order. Keeps at most --budget-gb of source videos on disk at once and never lets the user's quota fall below
+--reserve-gb free; with --wait it waits for the cutter (scripts/dataprep/svqa_cut_ucf.py) to remove processed sources.
 A stem that occurs more than once in the zip with different CRC-32 is skipped and reported (ambiguous source).
 Already-verified files are skipped, so the script can be stopped and restarted.
 
@@ -11,15 +12,29 @@ Usage (login node, in tmux):
   python scripts/dataprep/ucf_fetch_members.py --url https://www.crcv.ucf.edu/data1/chenchen/UCF_Crimes.zip \
      --index manifests/ucf_zip_index.csv --split-root <.../test_datasets/extracted> \
      --out-dir /home/mazaveri/hpc-prog/humayun/Dessertation/data/ucf_crime/sources \
-     --manifest manifests/ucf_fetch_manifest.csv --budget-gb 25
+     --manifest manifests/ucf_fetch_manifest.csv --budget-gb 12 --wait
 """
-import argparse, csv, hashlib, os, struct, sys, time, zlib
+import argparse, csv, hashlib, os, struct, subprocess, sys, time, zlib
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ucf_zip_index import fetch, needed_sources  # noqa: E402
 
 CHUNK = 64 << 20
+
+
+def quota_free_gb():
+    """Free space under the user's quota (GB), from `quota -w` (1 KiB blocks); None if it cannot be read."""
+    try:
+        out = subprocess.run(["quota", "-w"], capture_output=True, text=True, timeout=30).stdout.split("\n")
+        for line in out:
+            f = line.split()
+            if len(f) >= 4 and f[0].startswith("/dev/"):
+                used, limit = int(f[1].rstrip("*")), int(f[3])
+                return round((limit - used) * 1024 / 1e9, 2) if limit > 0 else None
+    except Exception:  # noqa: BLE001
+        return None
+    return None
 
 
 def stem(name):
@@ -63,7 +78,9 @@ def main():
     ap.add_argument("--split-root", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--manifest", required=True)
-    ap.add_argument("--budget-gb", type=float, required=True)
+    ap.add_argument("--budget-gb", type=float, required=True, help="maximum bytes of source videos on disk at once")
+    ap.add_argument("--reserve-gb", type=float, default=4.0, help="never let the user's quota fall below this much free space")
+    ap.add_argument("--wait", action="store_true", help="when over budget, wait for the cutter to remove sources instead of stopping")
     a = ap.parse_args()
     members = list(csv.DictReader(open(a.index)))
     by_stem = defaultdict(list)
@@ -95,9 +112,16 @@ def main():
             print(f"SKIP ambiguous {s}: {[c['name'] for c in cands]}", flush=True)
             continue
         m = cands[0]
-        if kept + int(m["uncompressed"]) > budget:
-            print(f"STOP budget: next {s} needs {int(m['uncompressed'])/1e9:.2f} GB, kept {kept/1e9:.2f} GB", flush=True)
-            break
+        while True:
+            on_disk = sum(os.path.getsize(os.path.join(a.out_dir, f)) for f in os.listdir(a.out_dir))
+            free = quota_free_gb()
+            if (on_disk == 0 or on_disk + int(m["uncompressed"]) <= budget) and (free is None or free - int(m["uncompressed"]) / 1e9 >= a.reserve_gb):
+                break
+            if not a.wait:
+                print(f"STOP budget: next {s} needs {int(m['uncompressed'])/1e9:.2f} GB, on disk {on_disk/1e9:.2f} GB, quota free {free} GB", flush=True)
+                mf.close(); print("FETCH_DONE", flush=True); return
+            print(f"WAIT: on disk {on_disk/1e9:.2f} GB, quota free {free} GB; next {s} {int(m['uncompressed'])/1e9:.2f} GB", flush=True)
+            time.sleep(300)
         grp = "abnormal" if need[s]["abnormal"] else "normal"
         dst = os.path.join(a.out_dir, s + os.path.splitext(m["name"])[1])
         t0 = time.time()
