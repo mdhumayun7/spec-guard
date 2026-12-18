@@ -15,11 +15,20 @@ a clip whose record is a memory-guard stop (MEM_GUARD_PRECHECK, or MemGuard: MEM
 it leaves the denominators and is listed with its frame count and label; counts per label group are reported beside
 the result. Any other error, or a record without one output per decoded frame, still fails the control. SAM 3.1
 tracks at most 16 objects (max_num_objects=16); clip-level presence is unaffected, per-frame counts are not reported.
-Usage: python scripts/e41_analyze.py"""
+Amendment 9 (9da38ab; docs/experiments.md, "E40/E41 amendment 9"; this change committed before any E41 measure is
+computed): the rerun records of the 16 guard-stopped clips (suffix _a9rerun) replace their guard records, whatever they
+contain; a clip stopped again by the guard stays excluded; the rerun file must hold exactly those 16 clips. Clip
+2018-03-10_15_38_6: if its _repro70 rerun has the same error, it is excluded as a reproducible library failure and listed
+with the guard exclusions; if the rerun completes, its record replaces the failed one; any other outcome leaves the
+original record, so the control fails. --check-only stops after the control (no measure is computed).
+Usage: python scripts/e41_analyze.py [--check-only] [--rerun PATH]"""
 import csv, hashlib, json, math, random, sys
 from pathlib import Path
 
 REC = "results/e41/e41_sam31_records.jsonl"
+RERUN = "results/e41/e41_sam31_a9rerun_records.jsonl"
+REPRO = "results/e41/e41_sam31_repro70_records.jsonl"
+LIB_CLIP = "2018-03-10_15_38_6"
 LAB = "eval/sample_ids/e41_meva_person_labels.csv"
 OUT, MAN = "results/e41/e41_results.json", "results/e41/e41_manual_check.csv"
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()  # noqa: E731
@@ -41,7 +50,22 @@ def is_guard(r):
     return e.startswith("MEM_GUARD_PRECHECK") or e.startswith("MemGuard: MEM_GUARD")
 
 
+def load(path):
+    out = {}
+    for l in open(path):
+        if l.strip():
+            r = json.loads(l)
+            assert r["video"] not in out, f"duplicate {r['video']} in {path}"
+            out[r["video"]] = r
+    return out
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rerun", default=RERUN)
+    ap.add_argument("--check-only", action="store_true")
+    a = ap.parse_args()
     labels = {r["clip_id"]: r for r in csv.DictReader(open(LAB))}
     recs = {}
     for l in open(REC):
@@ -49,25 +73,57 @@ def main():
             r = json.loads(l)
             assert r["video"] not in recs, f"duplicate {r['video']}"
             recs[r["video"]] = r
+    # amendment 9: replacements and the library-failure exclusion, applied before the control
+    orig_guard = sorted(c for c, r in recs.items() if is_guard(r))
+    if len(orig_guard) != 16:
+        sys.exit(f"[STOP] amendment 9 expects 16 guard-stopped clips in {REC}; found {len(orig_guard)}")
+    rerun = load(a.rerun)
+    if set(rerun) != set(orig_guard):
+        sys.exit(f"[STOP] amendment 9: {a.rerun} holds {len(rerun)} clips; it must hold exactly the 16 guard-stopped "
+                 f"clips (missing {len(set(orig_guard) - set(rerun))}, extra {len(set(rerun) - set(orig_guard))})")
+    a9 = {"rerun_file": a.rerun, "rerun_replaced": []}
+    for c in orig_guard:
+        recs[c] = rerun[c]
+        r = rerun[c]
+        a9["rerun_replaced"].append({"clip_id": c, "outcome": "guard_again" if is_guard(r) else
+                                     ("error" if r["error"] else "complete"), "frames_ok": r.get("frames_ok")})
+    repro = load(REPRO)
+    assert set(repro) == {LIB_CLIP}, f"{REPRO} must hold only {LIB_CLIP}"
+    o, rp = recs[LIB_CLIP], repro[LIB_CLIP]
+    lib = []
+    if o["error"] and rp["error"] and rp["error"] == o["error"]:
+        lib = [LIB_CLIP]; a9["repro70"] = "same error: excluded as a reproducible library failure"
+    elif not rp["error"]:
+        recs[LIB_CLIP] = rp; a9["repro70"] = "rerun completed: record replaced"
+    else:
+        a9["repro70"] = "different error: original record kept (not covered by the rule; control fails)"
     guard = sorted(c for c, r in recs.items() if is_guard(r))
-    keep = {c: r for c, r in recs.items() if c not in set(guard)}
+    keep = {c: r for c, r in recs.items() if c not in set(guard) | set(lib)}
     ctl = {"labels": len(labels), "records": len(recs), "keys_equal": set(recs) == set(labels),
-           "guard_excluded": len(guard),
-           "errors": sum(bool(r["error"]) and not is_guard(r) for r in recs.values()),
+           "guard_excluded": len(guard), "library_failure_excluded": len(lib),
+           "rerun_replaced": len(a9["rerun_replaced"]),
+           "errors": sum(bool(r["error"]) and not is_guard(r) for c, r in recs.items() if c not in lib),
            "frames_ok": sum(bool(r["frames_ok"]) for r in keep.values()), "clips_analysed": len(keep)}
     ctl["passed"] = (len(labels) == 412 and ctl["keys_equal"] and ctl["errors"] == 0 and ctl["frames_ok"] == len(keep)
                      and len(keep) > 0)
     print("control", json.dumps(ctl))
     if not ctl["passed"]:
         sys.exit("[STOP] control failed: E41 not summarised")
+    if a.check_only:
+        print("CHECK-ONLY: control passed; no measure computed"); return
     excluded = [{"clip_id": c, "frames": recs[c]["decoded_frames"], "frames_out": recs[c].get("frames_out"),
-                 "person_positive": labels[c]["person_positive"] == "1", "error": recs[c]["error"]} for c in guard]
+                 "person_positive": labels[c]["person_positive"] == "1", "error": recs[c]["error"],
+                 "reason": "memory_guard"} for c in guard]
+    excluded_lib = [{"clip_id": c, "frames": recs[c]["decoded_frames"], "frames_out": recs[c].get("frames_out"),
+                     "person_positive": labels[c]["person_positive"] == "1", "error": recs[c]["error"],
+                     "reason": "library_failure"} for c in lib]
     per = {}
     for c, r in keep.items():
         n = r["decoded_frames"]
         det = sum(1 for t in range(n) if r["frames"][str(t)]["ids"])
         per[c] = {"any": det > 0, "frame_share": det / n, "positive": labels[c]["person_positive"] == "1"}
-    res = {"experiment": "E41", "inputs": {REC: sha(REC), LAB: sha(LAB)}, "control": ctl,
+    res = {"experiment": "E41", "inputs": {REC: sha(REC), LAB: sha(LAB), a.rerun: sha(a.rerun), REPRO: sha(REPRO)}, "control": ctl,
+           "amendment9": a9, "excluded_library_failure": {"clips": len(excluded_lib), "list": excluded_lib},
            "excluded_by_guard": {"clips": len(excluded),
                                  "person_positive": sum(e["person_positive"] for e in excluded),
                                  "person_unlabelled": sum(not e["person_positive"] for e in excluded),
@@ -98,6 +154,7 @@ def main():
     Path(OUT).write_text(json.dumps(res, indent=1))
     out = {k: res[k] for k in ("person_positive", "person_unlabelled", "decision", "manual_check")}
     out["excluded_by_guard"] = {k: v for k, v in res["excluded_by_guard"].items() if k != "list"}
+    out["excluded_library_failure"] = res["excluded_library_failure"]["clips"]
     print(json.dumps(out, indent=1))
 
 
