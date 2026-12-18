@@ -121,6 +121,36 @@ if args.tracker_state_cpu:  # amendment 7
     if not _tw:
         raise SystemExit("[STOP] no tracker init_state with cached_features and offload_state_to_cpu")
     meta["tracker_state_cpu"] = _tw
+if args.tracker_state_cpu and args.model == "sam3.1":  # amendment 9: device-aware helpers (see device_helpers_patch.py)
+    import sam3.model.video_tracking_multiplex as _vtm
+    import sam3.model.video_tracking_multiplex_demo as _vtmd
+    def _append_dev(d1, d2, k1, k2, dim=0, strict=True):
+        if strict:
+            assert k1 in d1, f"{k1} not found"
+        else:
+            if k1 not in d1:
+                return
+        x = d2[k2]
+        if hasattr(d1[k1], "device") and hasattr(x, "to"):
+            x = x.to(device=d1[k1].device)
+        d1[k1] = torch.cat([d1[k1], x], dim=dim)
+    def _merge_dev(d1, d2, k1, k2, d2_idx, strict=True):
+        if strict:
+            assert k1 in d1, f"{k1} not found"
+        else:
+            if k1 not in d1:
+                return
+        d1[k1][d2_idx] = d2[k2].to(device=d1[k1].device, dtype=d1[k1].dtype)
+    _pt = []
+    for _mod in (_vtm, _vtmd):
+        for _nm, _fn in (("_append", _append_dev), ("_merge", _merge_dev)):
+            if hasattr(_mod, _nm):
+                setattr(_mod, _nm, _fn)
+                _pt.append(_mod.__name__ + "." + _nm)
+    print("DEVICE_HELPERS_PATCHED", _pt, flush=True)
+    if not {"sam3.model.video_tracking_multiplex._append", "sam3.model.video_tracking_multiplex._merge"} <= set(_pt):
+        raise SystemExit("[STOP] device helpers not found in sam3.model.video_tracking_multiplex")
+    meta["device_helpers_patched"] = _pt
 if args.mem_history:
     os.makedirs(os.path.dirname(args.mem_history), exist_ok=True)
     torch.cuda.memory._record_memory_history(max_entries=200000)
