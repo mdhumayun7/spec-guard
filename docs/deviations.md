@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D53.
+Next deviation number: D54.
 
 ---
 
@@ -474,3 +474,10 @@ Note 2026-12-14: the counter was set to D51 in 2d27dc0 before these four entries
 **Used instead:** within each class or scenario, SurveillanceVQA keys in ascending global number are paired with the release files in lexicographic order of file name (scripts/dataprep/msad_map.py --force-order lexicographic), after two release naming quirks are normalised (xlsx 'restaurant&bar' = files 'restaurant'; files 'perdestrian' = 'pedestrian'). All 720 keys map one to one; the 269 test-split sources map with none missing (3.34 GB). The mapping CSV stays in data/msad (licence: no redistribution) and is not committed.
 **Reason:** three independent checks, run before any video was downloaded, favour lexicographic over numeric order. (1) Duration: the last SurveillanceVQA segment end against frame_num / fps from the release's video_msad_all_720.xlsx; with lexicographic order no segment exceeds the video by more than 0.5 s in 17 of 29 groups (numeric: exceedances in every group); the remaining groups are not decisive because SurveillanceVQA timestamps are imprecise (e.g. five office videos end at 25.0-25.5 s against 20-21 s). (2) Scenario keywords in SurveillanceVQA captions against the xlsx scenario: anomaly videos 182/240 (lexicographic) against 127/240 (numeric); normal testing 44 against 52 (keyword test weak; the duration check is decisive there: 0 against 37 exceedances). (3) Temporal IoU between SurveillanceVQA non-normal segments and the anomaly interval in the release's anomaly_annotation.csv: 0.512 against 0.258 over 240 videos, lexicographic higher in 11 of 11 classes (decision rule fixed before this check was run). Scripts: msad_map.py, msad_scenario_check.py, msad_anomaly_check.py.
 **Effect on results:** unmeasured. The mapping is provisional until the SurveillanceVQA authors confirm it; a request is to be sent. If they supply a different mapping, the MSAD clips are re-cut and every MSAD result is recomputed.
+
+## D53 — Two MSAD clips cut across a gap in the source video's timestamps; kept as cut
+**Official configuration:** SurveillanceVQA-589K states that clips were split from the original videos according to the "timestamps" field; its cutting code is not published, so whether the times are presentation timestamps or frame index / fps is not documented.
+**Used instead:** all MSAD clips are cut by presentation timestamp (scripts/dataprep/svqa_cut_msad.py, the same method as the MEVA and UCF clips). Two clips span a gap in the source: MSAD_normal_testing_videos_358_1 (release file MSAD_normal_testing_97.mp4, segment 0.7-7.4 s) and MSAD_normal_testing_videos_359_1 (MSAD_normal_testing_98.mp4, segment 1.0-7.5 s). Both sources are 30 fps (r_frame_rate = avg_frame_rate = 30/1), start at 1.4 s, and have no frames for 1.000 s and 1.033 s after frame 60 (1.967 to 2.967 s and 1.967 to 3.000 s after the first frame). The clips hold every frame present in their segments (172 and 165 frames against 201 and 195 expected for continuous frames). They are kept, with manifest status ok_source_gap (appended rows; the earlier rows read short).
+**Reason:** the clips are complete with respect to the source; a frame-index reading of the timestamps would select a span about 1 s later in these two clips only and cannot be confirmed without the authors' cutting code. The other 356 MSAD clips have no gap inside their segments, so the two readings coincide for them.
+**Effect on results:** unmeasured. MSAD results are to be reported with and without these two clips (sensitivity check).
+
