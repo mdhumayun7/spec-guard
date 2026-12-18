@@ -203,3 +203,7 @@ Re-download revisions:
 - google/owlvit-base-patch32 at cbc355fb364588351c5d51c7f74465e8e7ec6f72 (1.2G)
 - dandelin/vilt-b32-finetuned-vqa at d0a1f6ab88522427a7ae76ceb6e1e1e7b68a1d08 (450M)
 - meta-llama/Llama-3.1-8B-Instruct at 0e9e39f249a16976918f6564b8830bc894c89659 (8.8M)
+
+## 2026-12-18 - Pre-download Phase 4 assets within a quota reserve
+Decision (his): download now what Phase 4 will certainly need, so the freed space is used for the project: google/gemma-4-12b-it (D54 primary judge, revision 43c9d01) and UDVideoQA set tars and annotations from Set_01 upward (revision pinned at start, recorded per file in data/udvideoqa/udvideoqa_fetch_manifest.csv), stopping while 15 GB of quota stays free for the UCF fetcher, NWPU and working space. Videos_Q_Gen is not downloaded. This changes the 2026-12-12 order for UDVideoQA only in when sets are downloaded: tars are kept unextracted, evaluation stays one set at a time with the split defined first, and a set's tar and extracted videos are removed after its evaluation as planned. Not downloaded (not certainly needed): Qwen3.5-9B, SigLIP 2 SO400M-16, CLIP ViT-L/14, MiDaS, Qwen3-VL-32B.
+
