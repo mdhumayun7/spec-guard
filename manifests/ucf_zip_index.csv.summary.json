@@ -1,0 +1,28 @@
+{
+ "zip_bytes": 102957372377,
+ "members": 1981,
+ "video_members": 1950,
+ "needed_sources": 1294,
+ "found": 1294,
+ "missing": 0,
+ "missing_examples": [],
+ "stems_in_zip_more_than_once": 28,
+ "dup_examples": [
+  "Normal_Videos_015_x264",
+  "Normal_Videos_050_x264",
+  "Normal_Videos_150_x264",
+  "Normal_Videos_247_x264",
+  "Normal_Videos_248_x264",
+  "Normal_Videos_251_x264",
+  "Normal_Videos_310_x264",
+  "Normal_Videos_312_x264",
+  "Normal_Videos_352_x264",
+  "Normal_Videos_360_x264"
+ ],
+ "needed_clips_normal": 4076,
+ "needed_clips_abnormal": 633,
+ "compressed_gb_all_needed": 90.8,
+ "compressed_gb_sources_with_abnormal_clips": 31.58,
+ "compressed_gb_sources_normal_only": 59.22,
+ "store_method_share": 0.0
+}

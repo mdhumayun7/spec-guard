@@ -1957,3 +1957,6 @@ Amendment 8: SAM 3 runs with tracker state on CPU; SAM 3.1 with eviction and the
 Errors of mine caught before any record was affected: an undefined $PY and a missing --gres line in a job script (job 34924, no record written); a rename glob that also caught an archived file (restored); two patch drafts with wrong indentation or line counts (caught on a test copy). Records of link 2 and E41 had never been committed; archived in daeb3d1.
 
 Running: 34942 link 2 SAM 3 (40 shards); 34943 link 2 SAM 3.1 (70 shards, pending). E41 follows.
+## 2026-12-18 - Removed model Yi-Coder-9B-Chat from hf_cache
+Size freed: 17 GB. Reason: roadmap Section 15.4 (delete after Phase 1 and E7 are archived); its last use, A1/E39 (Yi C3 and C4 on the 2026 stack), is archived under tag e39-final and pushed (9da38ab). Re-download ID: 01-ai/Yi-Coder-9B-Chat (login node only).
+The freed space is used at once for the UCF-Crime source videos needed by the SurveillanceVQA-589K test split (1,294 sources, all present in the official archive; 90.8 GB compressed, 31.58 GB for sources with abnormal clips), fetched member by member with range requests and verified by size and CRC-32 (scripts/dataprep/ucf_fetch_members.py, manifests/ucf_fetch_manifest.csv); test clips are to be cut from each batch and the sources removed before the next batch.
