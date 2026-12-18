@@ -1,0 +1,182 @@
+{
+ "control": "amendment 9 tracker state on CPU with device-aware helpers",
+ "suffix": "_a9ctl",
+ "long_suffix": "_a9long",
+ "passed": true,
+ "pairs_passed": true,
+ "long_clip_ok": true,
+ "report": {
+  "link2_sam31": [
+   {
+    "video": "4672625782",
+    "prompt": "boat",
+    "frames": 1635,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 23.2,
+    "peak_gb_evict_only": 37.81,
+    "rss_gb_offload": 48.07,
+    "offload_flag": false
+   },
+   {
+    "video": "4084841090",
+    "prompt": "dog",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 23.03,
+    "peak_gb_evict_only": 25.59,
+    "rss_gb_offload": 13.16,
+    "offload_flag": false
+   },
+   {
+    "video": "4084841090",
+    "prompt": "person",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 23.12,
+    "peak_gb_evict_only": 26.8,
+    "rss_gb_offload": 15.74,
+    "offload_flag": false
+   },
+   {
+    "video": "4976487220",
+    "prompt": "person",
+    "frames": 2643,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 23.67,
+    "peak_gb_evict_only": 54.01,
+    "rss_gb_offload": 81.27,
+    "offload_flag": false
+   }
+  ],
+  "link2_sam3": [
+   {
+    "video": "4672625782",
+    "prompt": "boat",
+    "frames": 1635,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 25.83,
+    "peak_gb_evict_only": 30.14,
+    "rss_gb_offload": 30.57,
+    "offload_flag": false
+   },
+   {
+    "video": "4084841090",
+    "prompt": "dog",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 11.14,
+    "peak_gb_evict_only": 11.52,
+    "rss_gb_offload": 9.09,
+    "offload_flag": false
+   },
+   {
+    "video": "4084841090",
+    "prompt": "person",
+    "frames": 433,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 11.17,
+    "peak_gb_evict_only": 12.77,
+    "rss_gb_offload": 9.09,
+    "offload_flag": false
+   },
+   {
+    "video": "4976487220",
+    "prompt": "person",
+    "frames": 2643,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 38.26,
+    "peak_gb_evict_only": 56.2,
+    "rss_gb_offload": 48.57,
+    "offload_flag": false
+   }
+  ],
+  "e41_sam31": [
+   {
+    "video": "2018-03-08_10_1_4",
+    "prompt": "person",
+    "frames": 300,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 22.97,
+    "peak_gb_evict_only": 22.97,
+    "rss_gb_offload": 11.27,
+    "offload_flag": false
+   },
+   {
+    "video": "2018-03-08_11_2_11",
+    "prompt": "person",
+    "frames": 138,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 24.32,
+    "peak_gb_evict_only": 25.69,
+    "rss_gb_offload": 10.38,
+    "offload_flag": false
+   },
+   {
+    "video": "2018-03-08_11_2_13",
+    "prompt": "person",
+    "frames": 246,
+    "ids_mismatch_frames": 0,
+    "max_box_diff": 0.0,
+    "max_prob_diff": 0.0,
+    "exact": true,
+    "passed": true,
+    "peak_gb_offload": 24.54,
+    "peak_gb_evict_only": 27.35,
+    "rss_gb_offload": 16.08,
+    "offload_flag": false
+   }
+  ],
+  "long_clip": [
+   {
+    "video": "2018-03-15_10_152_13",
+    "decoded_frames": 9007,
+    "frames_out": 9007,
+    "frames_ok": true,
+    "error": null,
+    "peak_gb": 35.11,
+    "rss_gb": 389.25,
+    "offload": false
+   }
+  ]
+ }
+}
