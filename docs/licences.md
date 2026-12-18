@@ -138,3 +138,11 @@ by this repository; only manifests, hashes and derived records are committed.
 | UDVideoQA (HF) | MIT | Planned, one set at a time (Open_Items F10) |
 | Ref-Adv-s (HF dddraxxx/ref-adv-s) | CC BY 4.0; image copyright stays with COCO and Open Images | Used in E31 |
 | gRefCOCO (GitHub henghuiding/gRefCOCO; HF FudanCVL/gRefCOCO) | No licence stated on either page; images are COCO train2014 | Used in E30, E32, E33 as research evaluation, not redistributed |
+
+## 2026-12-18 — Qwen/Qwen3.5-4B (SurveillanceVQA judge, candidate 2 of 2)
+- Source: https://huggingface.co/Qwen/Qwen3.5-4B, revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, downloaded on the login node into HF_HOME=/home/mazaveri/hf_cache.
+- Licence: Apache-2.0 (Hugging Face licence tag). Not gated.
+- Files verified: model.safetensors-00001-of-00002 (5,329,398,688 bytes) and -00002-of-00002 (3,990,429,408 bytes); sizes equal the Hugging Face listing and each file's SHA-256 equals its LFS object id. Config loads in env specguard (transformers 5.17.0, model_type qwen3_5).
+- Use: offline, text-only judge for SurveillanceVQA open-ended answers (Stage 1.10 option A), as the benchmark's own protocol is text-only (VideoGPT+ style, GLM-4-Flash). Second judge, for judge-dependence; it shares a vendor with the system under test Qwen3-VL-8B, so it is not the primary judge. Primary candidate: google/gemma-4-12b-it (Apache-2.0, 23.92 GB), to be downloaded when the UCF fetch has finished. The judge is used only after validation against about 200 manually checked questions (agreement and Cohen's kappa).
+- Removal: per roadmap Section 15.4, after the SurveillanceVQA evaluation is archived.
+
