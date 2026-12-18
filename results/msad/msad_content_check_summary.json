@@ -1,0 +1,82 @@
+{
+ "verdict": "LEXICOGRAPHIC_CONFIRMED",
+ "control_ok": true,
+ "supported": {
+  "lex": true,
+  "num": false
+ },
+ "all": {
+  "lex_vs_rand": {
+   "n": 263,
+   "wins": 263,
+   "losses": 0,
+   "ties": 0,
+   "win_rate": 1.0,
+   "sign_p": 1.349401336733507e-79,
+   "mean_diff": 19.2937
+  },
+  "num_vs_rand": {
+   "n": 263,
+   "wins": 177,
+   "losses": 77,
+   "ties": 9,
+   "win_rate": 0.6969,
+   "sign_p": 3.1144355232728465e-10,
+   "mean_diff": 1.519
+  },
+  "lex_vs_num": {
+   "n": 263,
+   "wins": 262,
+   "losses": 1,
+   "ties": 0,
+   "win_rate": 0.9962,
+   "sign_p": 3.5624195289764584e-77,
+   "mean_diff": 17.7747
+  },
+  "mean_score": {
+   "lex": -0.9582,
+   "num": -18.7329,
+   "rand": -20.2519
+  }
+ },
+ "anomaly": {
+  "lex_vs_rand": {
+   "n": 83,
+   "wins": 83,
+   "losses": 0,
+   "ties": 0,
+   "win_rate": 1.0,
+   "sign_p": 2.0679515313825692e-25,
+   "mean_diff": 13.9518
+  },
+  "num_vs_rand": {
+   "n": 83,
+   "wins": 45,
+   "losses": 36,
+   "ties": 2,
+   "win_rate": 0.5556,
+   "sign_p": 0.3741744176047079,
+   "mean_diff": 0.4322
+  },
+  "lex_vs_num": {
+   "n": 83,
+   "wins": 83,
+   "losses": 0,
+   "ties": 0,
+   "win_rate": 1.0,
+   "sign_p": 2.0679515313825692e-25,
+   "mean_diff": 13.5196
+  },
+  "mean_score": {
+   "lex": -6.0,
+   "num": -19.5196,
+   "rand": -19.9518
+  }
+ },
+ "dry_run": false,
+ "model": "/home/mazaveri/hf_cache/hub/models--Qwen--Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+ "nframes": 8,
+ "max_side": 448,
+ "max_chars": 1200,
+ "seed": 0
+}
