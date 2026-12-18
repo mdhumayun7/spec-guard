@@ -1,7 +1,7 @@
 # Deviation Register
 
 Continues from mdhumayun7/Vipergpt docs/deviations.md (D1–D19).
-Next deviation number: D54.
+Next deviation number: D55.
 
 ---
 
@@ -493,3 +493,20 @@ Content check job 35028 completed (scripts/dataprep/msad_content_check.py, sha25
 - Numeric beats the random file in 177/263 keys overall but not on anomaly keys (45/83, p = 0.374).
 
 D52 is no longer provisional. The dry run (--dry-run: no model, Gaussian placeholder scores) returned INVALID_CONTROL, as expected for placeholder scores, and used the same keys and random files (0 mismatches). Limitation: the GPU run was executed once; score repeatability was not tested. The script's torch peak-memory line printed 0.0 GB (logging defect, no effect on scores); the gpumem logger recorded a peak of 18,244 MiB. Per-key results stay in the data directory (chmod 600) and are not committed. The counter is unchanged.
+
+### D54 SurveillanceVQA judge: published SVQA scoring code with an offline judge model (2026-12-18, registered before any judge run)
+
+Source: SurveillanceVQA-589K (fei213/SurveillanceVQA-589K, revision 8f8445fc2d92d2e85f6263feec14f0585608f587), github/10_get_score/1_get_score_CI.py, 2_get_score_DO.py, 3_get_score_CU.py, 4_get_score_TU.py; Git blob ids of the local copies equal the revision's tree (4/4). Read, never executed. The published 2_get_score_DO.py is truncated: it ends inside parse_args at line 200 (help="Path, no closing quote, no final newline; 9,295 bytes, equal to the revision's tree), so that file cannot run as published; its get_score function (lines 135 to 196, which holds the prompts, model and temperature) is complete. Prompts are therefore read from the get_score function of each file only.
+
+What the published code does: judge glm-4-flash through the ZhipuAI API, temperature 0.0; one system prompt per dimension (0 to 5 rubric; close to VideoGPT+ eval/vcgbench_diverse, commit f044aff7b3f71d9ea108c6bb2b49f39be592fe90); one user prompt shared by all four dimensions (it says "factual accuracy score" also for DO, CU and TU) asking for the integer only; parsing int() of the reply with newlines removed; three retries on an exception, then -1; any score outside 0 to 5 stops the whole run (sys.exit). No averaging code is published; the paper defines Avg as 0.25 x (CI + DO + CU + TU).
+
+Deviation: the judge model. GLM-4-Flash (API) is replaced by offline open-weight judges on the cluster: google/gemma-4-12b-it (primary, after download) and Qwen/Qwen3.5-4B revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a (second judge). Everything else follows the published code:
+- prompts taken verbatim from the four files by parsing them with Python ast (no retyping), including the shared user prompt;
+- greedy decoding (equivalent to temperature 0), max_new_tokens 8;
+- the published parsing rule, int() of the reply with newlines removed, valid only in 0 to 5;
+- system and user roles passed through each model's chat template; Qwen3.5 with enable_thinking=False; the rendered prompt of the first item is stored for audit.
+Difference in failure handling: our run does not stop on a failed parse; the item is recorded as parse_fail, receives no score, and the number of such items is reported.
+
+Smoke test (pipeline check only; produces no accuracy number and no table entry): 20 test items (10 from normal-clip files, 10 from abnormal-clip files, distinct files, seed 0) from extracted/test_datasets; two conditions per item, identity (prediction = reference answer) and mismatch (prediction = the answer of an item from another file and another category, different text); 4 dimensions; 160 judge calls. Pass rule, fixed now: parse_fail 0 of 160; median identity score at least 4 and median mismatch score at most 1 in every dimension. On failure the judge setup is corrected and the change recorded before any further run.
+
+Validity: no judge score enters a table before agreement with about 200 manually checked items (agreement and Cohen's kappa) has been measured. Full outputs (with question and answer text) stay in the data directory; only summaries are committed.
