@@ -187,3 +187,9 @@ transfer to ordinal expressions written by the annotators of RefCOCO and RefCOCO
 it reaches Acc@0.5 41.08 against 40.13 for its own program and 45.86 for the detector baseline, and both
 registered hypotheses are falsified. Every statement of the OpenRef ordinal lead, in the paper and in the
 report, is to carry this bound.
+
+## 2026-12-18 - Remove Qwen2.5-Coder-7B-Instruct weights before Paper 1 acceptance
+Options: keep until Paper 1 acceptance (roadmap 15.4) or remove now and re-download when needed.
+Decision (his): remove now to make room for the D54 primary judge (google/gemma-4-12b-it, 23.92 GB); quota was 484 of 500 GB.
+Evidence: results that use it are archived and pushed (results/e28, results/e38, Phase 2B figures); no running or planned job uses it before Paper 1 camera-ready.
+Re-download, exact revision: Qwen/Qwen2.5-Coder-7B-Instruct at c03e6d358207e414f1eca0bb1891e29f1db0e242 (login node), so any rerun uses the same weights.
