@@ -2034,3 +2034,12 @@ E41 amendment 9 control (job 35008) passed: all SAM 3.1 control pairs exact (box
 reproduced the same library error and is excluded as a library failure. The 16 guard-stopped clips are being
 rerun (job 35026). The E41 records (412 videos) had not been committed after the run finished; archived at
 0b7492a; control outputs at cf67d05.
+## 2026-12-18 16:25 — MSAD content check confirms the lexicographic mapping (D52)
+
+The content check registered before the run (e06041f) was executed as job 35028 (Qwen3-VL-8B-Instruct, 8 frames per clip, 263 keys where the two orders differ, 83 of them anomaly). Verdict: LEXICOGRAPHIC_CONFIRMED. The lexicographic file was preferred over the numeric file in 262 of 263 keys and in all 83 anomaly keys, and over a random file in every key. The numeric order beat the random file in 177 of 263 keys overall but not on anomaly keys (45 of 83), which suggests that it often lands on a video of the right class or scenario but not the right video. D52 is no longer provisional; the result block is in docs/deviations.md (2de640b) and the summary in results/msad/msad_content_check_summary.json. The email to the SurveillanceVQA authors is not needed.
+
+The dry run disagreed with the job (maximum score difference 24.7, verdict INVALID_CONTROL). Reading the script showed that dry mode loads no model and draws Gaussian placeholder scores, so the disagreement is expected and the dry verdict acts as a negative control. Both runs used the same keys and the same random files. The GPU run was executed once, so score repeatability is not tested; the margin of the verdict makes a repeat low priority. The script's torch peak-memory line printed 0.0 GB; the gpumem logger shows 18,244 MiB.
+
+Correction: NWPU meta files were first written inside the repository (spec-guard/data/nwpu); they were moved to Dessertation/data/nwpu, where all datasets live, before any archive was downloaded. NWPU is one 7z archive in 106 volumes with an MD5 list; Google Drive currently refuses the download for quota reasons, and an hourly retry runs in tmux.
+
+E41 rerun job 35026 started with the expected setup lines (device helpers patched, tracker state on CPU, memory guard 49,152 MiB with 6,144 MiB margin).
