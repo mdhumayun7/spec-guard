@@ -1991,3 +1991,46 @@ Expected: clip size small at 320x240. Measured on the first 208 clips: 0.015 MB 
 E41 amendment 9 (device-aware module helpers for SAM 3.1 tracker state on CPU) was registered at commit 9da38ab,
 tag e40-e41-amendment9; its identity control is job 35008, pending at the time of writing. Yi-Coder-9B-Chat
 weights (17 GB) were removed per roadmap Section 15.4 after that push.
+## 2026-12-18 — MSAD for the SurveillanceVQA test split (D52, D53); E41 amendment 9 control passed; E41 records archived
+
+MSAD access was approved on the gated Hugging Face release (Liyun1009/MSAD, revision 3a314ef). The cluster's
+shared Hugging Face token belongs to another user and was not changed; my own token was given per session
+through HF_TOKEN.
+
+SurveillanceVQA numbers MSAD videos globally (anomaly 1-240, normal testing 241-360, normal training 361-720)
+and publishes neither the videos nor a key-to-file list. The MSAD release (README, xlsx, csv, I3D split lists),
+the MSAD GitHub and project page, the VALU repository and the SurveillanceVQA README and code were searched:
+none gives the global numbering. Within each class or scenario, keys were paired with release files in
+lexicographic order of file name (D52, provisional, c42d624), chosen by checks run before any video was
+downloaded:
+
+| check | lexicographic | numeric |
+|---|---:|---:|
+| groups with no segment beyond the video (of 29) | 17 | 0 |
+| anomaly videos with scenario keyword in captions (of 240) | 182 | 127 |
+| mean tIoU, non-normal segments vs release anomaly interval (240 videos) | 0.512 | 0.258 |
+| classes where tIoU is higher (of 11) | 11 | 0 |
+| paper's own example, Shooting_169 (street scene) | Shooting_15, road | Shooting_7, office |
+
+The decision rule for the tIoU check was fixed before it was run. Its first run returned 0.000 everywhere
+because my script looked for the word "abnormal", while normal segments are labelled "normal"; corrected and
+tested on a mock first. The released category data match the paper's Table 1 in segments (1,783), abnormal
+(366) and normal (1,417) segments; the paper's "201 videos" does not match the 720 captioned keys.
+
+| item | value |
+|---|---:|
+| keys mapped | 720 of 720 |
+| test sources downloaded, size and SHA-256 verified | 269 of 269 (3.34 GB) |
+| test clips cut | 358 |
+| clips ok | 356 |
+| clips across a 1 s source timestamp gap (D53, ba36b96) | 2 |
+
+A content check of the mapping with Qwen3-VL-8B on the cluster was registered before running (D52 follow-up,
+e06041f; 263 keys where the orders differ, random-file control). The 147 files of the numeric order were also
+downloaded and verified for it. The email to the SurveillanceVQA authors is held until its verdict.
+
+E41 amendment 9 control (job 35008) passed: all SAM 3.1 control pairs exact (box and probability difference
+0.0), and the longest E41 clip ran 9,007 of 9,007 frames (GPU peak 35.11 GB, RSS 389 GB, 3.3 h). Index 70
+reproduced the same library error and is excluded as a library failure. The 16 guard-stopped clips are being
+rerun (job 35026). The E41 records (412 videos) had not been committed after the run finished; archived at
+0b7492a; control outputs at cf67d05.
